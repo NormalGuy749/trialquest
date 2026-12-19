@@ -8,7 +8,7 @@ import time
 from typing import TypeVar
 
 from dotenv import load_dotenv
-from groq import BadRequestError, Groq, GroqError
+from groq import BadRequestError, Groq, GroqError, RateLimitError
 from pydantic import BaseModel, ValidationError
 
 from prompts import CHECKER_PROMPT, WRITER_PROMPT, checker_request, writer_request
@@ -30,7 +30,11 @@ class GenerationError(RuntimeError):
     """No model produced a quest that is safe to play."""
 
 
-def ask(model: str, system: str, user: str, shape: type[Answer]) -> Answer:
+class QuotaError(GenerationError):
+    """It failed because the free quota ran out, so trying again right away is pointless."""
+
+
+def ask(model: str, system: str, user: str, shape: type[Answer], effort: str = "low") -> Answer:
     """The only function that talks to the AI provider."""
     started = time.perf_counter()
     try:
@@ -42,7 +46,7 @@ def ask(model: str, system: str, user: str, shape: type[Answer]) -> Answer:
                 "type": "json_schema",
                 "json_schema": {"name": shape.__name__, "strict": True, "schema": shape.model_json_schema()},
             },
-            reasoning_effort="low",
+            reasoning_effort=effort,
             max_completion_tokens=MAX_OUTPUT_TOKENS,
         )
         raw, tokens = response.choices[0].message.content or "", response.usage.total_tokens
@@ -75,6 +79,10 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
         return _hide_sentence_numbers(value, notes) if isinstance(value, str) else value
 
     draft = Draft.model_validate(tidy(draft.model_dump(mode="json")))
+    # The model sometimes writes more wrong options than we asked for. Two are enough.
+    for item in draft.false_statements:
+        item.wrong_reasons = item.wrong_reasons[:2]
+        item.bridge_challenge.wrong_answers = item.bridge_challenge.wrong_answers[:2]
 
     def problem(item: TrueStatement | FalseStatement) -> str | None:
         if not item.text.strip() or not 1 <= item.source_sentence_id <= len(sentences):
@@ -125,8 +133,12 @@ def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Rand
             expected.append(position)
 
     request = checker_request([(item.text, proof) for item, proof in zip(items, evidence)], questions)
-    result = ask(model, CHECKER_PROMPT, request, FactCheck)
-    verdicts = {s.id: s.verdict for s in result.statements}
+    # Judging needs more thought than writing: with "low" it accepts statements that could be true.
+    result = ask(model, CHECKER_PROMPT, request, FactCheck, effort="medium")
+    verdicts = {
+        s.id: Verdict.UNCLEAR if s.both_can_be_true == (s.verdict is Verdict.CONTRADICTED) else s.verdict
+        for s in result.statements
+    }
     answers = {q.id: q.answer for q in result.questions}
 
     supported = [item for i, item in enumerate(items) if verdicts.get(i) is Verdict.SUPPORTED]
@@ -206,6 +218,7 @@ def _log_failure(step: str, model: str, error: Exception) -> None:
 
 def build_quest(sentences: list[str]) -> QuestPack:
     rng = random.Random()
+    out_of_quota = False
     # The small model checks first because it has its own quota. If it is not available or rejects
     # too much, the big one gives a second opinion, without seeing which answers were meant to be
     # right. The small model never checks itself: in our tests it approved its own mistakes.
@@ -214,6 +227,7 @@ def build_quest(sentences: list[str]) -> QuestPack:
             draft = clean(ask(writer, WRITER_PROMPT, writer_request(sentences), Draft), sentences)
         except (GroqError, ValueError) as error:
             _log_failure("writing", writer, error)
+            out_of_quota |= isinstance(error, RateLimitError)
             continue
         if len(draft.false_statements) < 3:
             log.warning("writing with %s left too few false statements", writer)
@@ -223,4 +237,5 @@ def build_quest(sentences: list[str]) -> QuestPack:
                 return assemble(check_facts(draft, sentences, checker, rng), sentences, rng)
             except (GroqError, ValueError) as error:
                 _log_failure("checking", checker, error)
-    raise GenerationError("no model produced a quest that is safe to play")
+                out_of_quota |= isinstance(error, RateLimitError)
+    raise (QuotaError if out_of_quota else GenerationError)("no model produced a quest that is safe to play")

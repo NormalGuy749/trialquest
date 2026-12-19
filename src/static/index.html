@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrialQuest</title>
+  <meta name="description" content="TrialQuest slips one false sentence in with your notes. Find it, explain it and see the proof.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Schibsted+Grotesk:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="prefs.js"></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body data-menu="full">
+  <svg hidden>
+    <symbol id="i-logo" viewBox="0 0 30 24"><path d="M0 1h22v5H0zM8 9.500h22v5H8zM0 18h22v5H0z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM9.500 11h5M9.500 15h5"/></symbol>
+    <symbol id="i-look" viewBox="0 0 24 24"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.500"/><circle cx="9" cy="16" r="2.500"/></symbol>
+  </svg>
+
+  <aside id="side"></aside>
+  <main id="view"></main>
+
+  <dialog id="menu" aria-label="Menu"></dialog>
+
+  <dialog id="look" aria-labelledby="look-title">
+    <form method="dialog">
+      <h2 id="look-title">Appearance</h2>
+      <fieldset>
+        <legend>Theme</legend>
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark">Dark</label>
+        <label><input type="radio" name="theme" value="auto">Same as my device</label>
+      </fieldset>
+      <fieldset>
+        <legend>Highlighter</legend>
+        <label><input type="radio" name="marker" value="aqua"><i data-marker="aqua" aria-hidden="true">a</i>Aqua</label>
+        <label><input type="radio" name="marker" value="yellow"><i data-marker="yellow" aria-hidden="true">a</i>Yellow</label>
+        <label><input type="radio" name="marker" value="pink"><i data-marker="pink" aria-hidden="true">a</i>Pink</label>
+        <label><input type="radio" name="marker" value="green"><i data-marker="green" aria-hidden="true">a</i>Green</label>
+        <p class="sample">Your notes will look like this.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Text size</legend>
+        <label><input type="radio" name="size" value="normal">Normal</label>
+        <label><input type="radio" name="size" value="large">Large</label>
+        <label><input type="radio" name="size" value="xl">Extra large</label>
+      </fieldset>
+      <fieldset>
+        <legend>Font</legend>
+        <label><input type="radio" name="font" value="standard">Standard</label>
+        <label><input type="radio" name="font" value="easy">Easy to read</label>
+      </fieldset>
+      <fieldset>
+        <legend>Animations</legend>
+        <label><input type="radio" name="motion" value="on">On</label>
+        <label><input type="radio" name="motion" value="off">Off</label>
+      </fieldset>
+      <footer>
+        <button class="link" type="button" id="look-reset">Reset to default</button>
+        <button class="primary">Done</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <noscript>TrialQuest needs JavaScript to run.</noscript>
+</body>
+</html>

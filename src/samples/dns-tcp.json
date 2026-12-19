@@ -1,0 +1,113 @@
+{
+  "topic": "DNS and TCP",
+  "cases": [
+    {
+      "error_type": "INVERTED_DIRECTION",
+      "statements": [
+        {
+          "text": "Your computer checks its own DNS cache before it asks an external server.",
+          "is_trap": false,
+          "source_sentence_id": 3
+        },
+        {
+          "text": "The server opens the handshake by sending a SYN packet to the client.",
+          "is_trap": true,
+          "source_sentence_id": 7
+        },
+        {
+          "text": "The TCP handshake has three messages: SYN, SYN-ACK and ACK.",
+          "is_trap": false,
+          "source_sentence_id": 6
+        }
+      ],
+      "why_trap_options": [
+        "The first packet of the handshake is an ACK, not a SYN.",
+        "The server sends the SYN to the DNS server, not to the client.",
+        "The client sends the first SYN packet, and the server answers it."
+      ],
+      "correct_reason_index": 2,
+      "bridge_challenge": {
+        "question": "What does the server send back if the port is open?",
+        "options": [
+          "SYN-ACK",
+          "SYN",
+          "ACK"
+        ],
+        "correct_option_index": 0,
+        "explanation": "The client sends a SYN, the server replies with a SYN-ACK, and the client confirms with an ACK."
+      }
+    },
+    {
+      "error_type": "MISSING_CONDITION",
+      "statements": [
+        {
+          "text": "DNS turns names that people can read into IP addresses.",
+          "is_trap": false,
+          "source_sentence_id": 2
+        },
+        {
+          "text": "Unencrypted HTTP uses TCP port 80, and encrypted HTTPS uses TCP port 443.",
+          "is_trap": false,
+          "source_sentence_id": 10
+        },
+        {
+          "text": "Application data can flow as soon as the server replies with a SYN-ACK.",
+          "is_trap": true,
+          "source_sentence_id": 9
+        }
+      ],
+      "why_trap_options": [
+        "Data has to wait until the client confirms with an ACK.",
+        "Data has to wait until the DNS record expires.",
+        "Data can flow earlier, right after the first SYN."
+      ],
+      "correct_reason_index": 0,
+      "bridge_challenge": {
+        "question": "When can application data start to flow?",
+        "options": [
+          "After the client sends the first SYN",
+          "After the client sends the final ACK",
+          "After the server closes the port"
+        ],
+        "correct_option_index": 1,
+        "explanation": "The handshake ends with the ACK from the client, and only then can application data flow."
+      }
+    },
+    {
+      "error_type": "OVER_SCOPE",
+      "statements": [
+        {
+          "text": "Every cached DNS record stays valid for the same amount of time.",
+          "is_trap": true,
+          "source_sentence_id": 4
+        },
+        {
+          "text": "The browser usually opens a TCP connection once it knows the IP address.",
+          "is_trap": false,
+          "source_sentence_id": 5
+        },
+        {
+          "text": "Live voice calls often use UDP to reduce latency, even if some packets get lost.",
+          "is_trap": false,
+          "source_sentence_id": 12
+        }
+      ],
+      "why_trap_options": [
+        "Cached records never expire until you restart the computer.",
+        "Each record has its own TTL, so the time can be different.",
+        "The TTL counts how many times a record is used, not seconds."
+      ],
+      "correct_reason_index": 1,
+      "bridge_challenge": {
+        "question": "What does the TTL of a cached DNS record tell you?",
+        "options": [
+          "How many computers can use the record",
+          "How many digits the IP address has",
+          "How many seconds the record stays valid"
+        ],
+        "correct_option_index": 2,
+        "explanation": "TTL means Time To Live: the number of seconds a record stays valid before it expires."
+      }
+    }
+  ]
+}

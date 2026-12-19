@@ -56,7 +56,10 @@ def honest_checker(request):
     ids = re.findall(r"id (\d+)\n  statement: (\w+)", request)
     options = re.findall(r"id (\d+)\n  question: .*\n  options: (.*)", request)
     return FactCheck.model_validate({
-        "statements": [{"id": i, "verdict": "SUPPORTED" if w == "True" else "CONTRADICTED"} for i, w in ids],
+        "statements": [
+            {"id": i, "both_can_be_true": w == "True", "verdict": "SUPPORTED" if w == "True" else "CONTRADICTED"}
+            for i, w in ids
+        ],
         "questions": [{"id": i, "answer": int(re.search(r"\((\d)\) right", text)[1])} for i, text in options],
     })
 
@@ -232,6 +235,14 @@ def test_malformed_items_are_dropped():
     assert (len(cleaned.true_statements), len(cleaned.false_statements)) == (6, 3)
 
 
+def test_extra_wrong_options_are_ignored():
+    draft = raw_draft()
+    for item in draft["false_statements"]:
+        item["wrong_reasons"].append("bad three")
+        item["bridge_challenge"]["wrong_answers"].append("bad three")
+    assert len(ai_engine.clean(Draft.model_validate(draft), SENTENCES).false_statements) == 5
+
+
 def test_internal_references_are_removed_but_real_ones_stay():
     draft = raw_draft()
     draft["true_statements"][0]["text"] = "Apps are safer (note S7)."
@@ -256,7 +267,7 @@ def test_options_are_shuffled_and_the_right_answer_is_kept():
 
 
 def check_with(monkeypatch, change=lambda result, request: None):
-    def fake(model, system, user, shape):
+    def fake(model, system, user, shape, effort="low"):
         result = honest_checker(user)
         change(result, user)
         return result
@@ -280,6 +291,15 @@ def test_mislabelled_statements_are_dropped(monkeypatch):
     kept = check_with(monkeypatch, disagree)
     assert "False 9" not in [s.text for s in kept.false_statements] and len(kept.false_statements) == 4
     assert "True 3" not in [s.text for s in kept.true_statements] and len(kept.true_statements) == 7
+
+
+def test_a_false_statement_that_could_be_true_is_dropped(monkeypatch):
+    def hesitate(result, request):
+        for statement in result.statements:
+            statement.both_can_be_true = True
+
+    kept = check_with(monkeypatch, hesitate)
+    assert len(kept.true_statements) == 8 and kept.false_statements == []
 
 
 def test_questions_the_checker_answers_differently_are_dropped(monkeypatch):
@@ -357,7 +377,7 @@ def run_build(monkeypatch, fail):
     """Runs build_quest with fake models. `fail` says which (step, model) calls fail and how."""
     calls = []
 
-    def fake(model, system, user, shape):
+    def fake(model, system, user, shape, effort="low"):
         step = ("write" if shape is Draft else "check", model)
         calls.append(step)
         problem = fail.get(step)

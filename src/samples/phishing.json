@@ -1,0 +1,113 @@
+{
+  "topic": "Phishing and passwords",
+  "cases": [
+    {
+      "error_type": "TERM_CONFUSION",
+      "statements": [
+        {
+          "text": "A padlock icon means that the website is honest.",
+          "is_trap": true,
+          "source_sentence_id": 5
+        },
+        {
+          "text": "Hovering over a link shows the real address it leads to.",
+          "is_trap": false,
+          "source_sentence_id": 4
+        },
+        {
+          "text": "The name of a sender is easy to fake, so check the full address too.",
+          "is_trap": false,
+          "source_sentence_id": 3
+        }
+      ],
+      "why_trap_options": [
+        "The padlock only shows that the website has no viruses.",
+        "The padlock only shows that the connection is encrypted.",
+        "The padlock only shows that you have logged in before."
+      ],
+      "correct_reason_index": 1,
+      "bridge_challenge": {
+        "question": "A shop you do not know has a padlock. What can you be sure of?",
+        "options": [
+          "The shop is a real company",
+          "Your payment can be refunded",
+          "The connection is encrypted"
+        ],
+        "correct_option_index": 2,
+        "explanation": "Encryption protects the connection, but a dishonest website can have it too."
+      }
+    },
+    {
+      "error_type": "OVER_SCOPE",
+      "statements": [
+        {
+          "text": "With a password manager, you only need to remember one main password.",
+          "is_trap": false,
+          "source_sentence_id": 9
+        },
+        {
+          "text": "Reusing a password is risky, because one leak can open several accounts.",
+          "is_trap": false,
+          "source_sentence_id": 8
+        },
+        {
+          "text": "Any password with symbols is hard to crack, even a short one.",
+          "is_trap": true,
+          "source_sentence_id": 7
+        }
+      ],
+      "why_trap_options": [
+        "A long password of random words is usually harder to crack than a short one with symbols.",
+        "Symbols make a password easier to guess than plain words.",
+        "Passwords with symbols do not work in a password manager."
+      ],
+      "correct_reason_index": 0,
+      "bridge_challenge": {
+        "question": "Which password is usually harder to crack?",
+        "options": [
+          "Six characters, two of them symbols",
+          "Five random words joined together",
+          "The name of a pet and a symbol"
+        ],
+        "correct_option_index": 1,
+        "explanation": "Length usually wins: several random words are harder to crack than a short password with symbols."
+      }
+    },
+    {
+      "error_type": "INVERTED_DIRECTION",
+      "statements": [
+        {
+          "text": "Two-factor authentication asks for a second proof after your password.",
+          "is_trap": false,
+          "source_sentence_id": 10
+        },
+        {
+          "text": "Codes sent by text message are safer than codes from an app.",
+          "is_trap": true,
+          "source_sentence_id": 12
+        },
+        {
+          "text": "Phishing messages often rush you, so that you act without thinking.",
+          "is_trap": false,
+          "source_sentence_id": 2
+        }
+      ],
+      "why_trap_options": [
+        "Codes sent by text message are worse than no second factor.",
+        "Both kinds of code are equally safe.",
+        "Codes from an app are the safer option of the two."
+      ],
+      "correct_reason_index": 2,
+      "bridge_challenge": {
+        "question": "A website only offers codes by text message. What should you do?",
+        "options": [
+          "Use them: they are better than no second factor",
+          "Turn them off: they make the account weaker",
+          "Share them: each code works only once"
+        ],
+        "correct_option_index": 0,
+        "explanation": "Codes by text message are better than no second factor, even if codes from an app are safer."
+      }
+    }
+  ]
+}

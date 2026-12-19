@@ -61,6 +61,7 @@ class Verdict(str, Enum):
 
 class CheckedStatement(Strict):
     id: int
+    both_can_be_true: bool  # asked before the verdict, so that the model thinks about it first
     verdict: Verdict
 
 

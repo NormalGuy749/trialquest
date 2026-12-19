@@ -1,0 +1,113 @@
+{
+  "topic": "Photosynthesis",
+  "cases": [
+    {
+      "error_type": "WRONG_FACT",
+      "statements": [
+        {
+          "text": "Carbon dioxide enters a plant through small pores called stomata.",
+          "is_trap": false,
+          "source_sentence_id": 3
+        },
+        {
+          "text": "Photosynthesis happens mainly in the leaves, thanks to chlorophyll.",
+          "is_trap": false,
+          "source_sentence_id": 2
+        },
+        {
+          "text": "Plants respire only at night, when there is no light.",
+          "is_trap": true,
+          "source_sentence_id": 11
+        }
+      ],
+      "why_trap_options": [
+        "Plants never respire; they only carry out photosynthesis.",
+        "Plants respire all the time, both day and night.",
+        "Plants respire only during the day, when they have light."
+      ],
+      "correct_reason_index": 1,
+      "bridge_challenge": {
+        "question": "What do plants do at night?",
+        "options": [
+          "They respire, but do not photosynthesize",
+          "They photosynthesize, but do not respire",
+          "They stop both processes until morning"
+        ],
+        "correct_option_index": 0,
+        "explanation": "Respiration goes on day and night, while photosynthesis needs light."
+      }
+    },
+    {
+      "error_type": "INVERTED_DIRECTION",
+      "statements": [
+        {
+          "text": "Respiration takes in carbon dioxide and releases oxygen.",
+          "is_trap": true,
+          "source_sentence_id": 9
+        },
+        {
+          "text": "Cells break down glucose in the mitochondria to release usable energy.",
+          "is_trap": false,
+          "source_sentence_id": 8
+        },
+        {
+          "text": "Underground roots do not normally carry out photosynthesis.",
+          "is_trap": false,
+          "source_sentence_id": 12
+        }
+      ],
+      "why_trap_options": [
+        "Respiration takes in both gases and releases neither.",
+        "Respiration uses water and releases glucose.",
+        "Respiration uses oxygen and releases carbon dioxide."
+      ],
+      "correct_reason_index": 2,
+      "bridge_challenge": {
+        "question": "How does the gas exchange of photosynthesis compare with respiration?",
+        "options": [
+          "It is exactly the same",
+          "It is the opposite",
+          "Photosynthesis exchanges no gases"
+        ],
+        "correct_option_index": 1,
+        "explanation": "Photosynthesis takes in carbon dioxide and releases oxygen, and respiration does the reverse."
+      }
+    },
+    {
+      "error_type": "TERM_CONFUSION",
+      "statements": [
+        {
+          "text": "Splitting water molecules releases oxygen as a by-product.",
+          "is_trap": false,
+          "source_sentence_id": 4
+        },
+        {
+          "text": "The Calvin cycle is the stage that captures sunlight directly.",
+          "is_trap": true,
+          "source_sentence_id": 5
+        },
+        {
+          "text": "Photosynthesis stops if a plant spends days in total darkness.",
+          "is_trap": false,
+          "source_sentence_id": 6
+        }
+      ],
+      "why_trap_options": [
+        "The light-dependent reactions capture light, and the Calvin cycle uses the energy they store.",
+        "The mitochondria capture light, and then pass it to the Calvin cycle.",
+        "The Calvin cycle captures light only in the roots."
+      ],
+      "correct_reason_index": 0,
+      "bridge_challenge": {
+        "question": "What does the Calvin cycle get from the light-dependent reactions?",
+        "options": [
+          "Chlorophyll for the roots",
+          "Light to store in the leaves",
+          "Energy-carrying molecules"
+        ],
+        "correct_option_index": 2,
+        "explanation": "The light-dependent reactions make energy-carrying molecules, and the Calvin cycle depends on them."
+      }
+    }
+  ]
+}
