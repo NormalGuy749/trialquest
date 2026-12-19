@@ -1,0 +1,12 @@
+Photosynthesis is the process in which plants turn light energy into chemical energy stored in glucose.
+It happens mainly in the chloroplasts of the leaves, thanks to a pigment called chlorophyll.
+To make glucose, a plant takes in carbon dioxide from the air through small pores called stomata, and water through its roots.
+During the light-dependent reactions, energy from the sun splits water molecules and releases oxygen as a by-product.
+The Calvin cycle does not use light directly, but it depends on the energy-carrying molecules made in the light-dependent reactions.
+If a plant stays in total darkness for days, photosynthesis stops because those molecules run out.
+As well as photosynthesis, plants carry out cellular respiration twenty-four hours a day.
+Cellular respiration takes place mostly in the mitochondria, where glucose is broken down with oxygen to release usable energy (ATP).
+Respiration uses oxygen and releases carbon dioxide, which is the opposite gas exchange to photosynthesis.
+At night, plants stop producing oxygen through photosynthesis but keep using small amounts of it for respiration.
+A common mistake is to think that plants only respire at night, when in fact they respire day and night.
+Underground roots do not normally carry out photosynthesis, because they have no light and no chlorophyll.
