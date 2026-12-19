@@ -3,12 +3,13 @@ import json
 import logging
 import time
 import uuid
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -26,11 +27,12 @@ HERE = Path(__file__).parent
 SESSION_SECONDS = 60 * 60
 MAX_SESSIONS = 100
 MAX_BODY_BYTES = 3 * 1024 * 1024
-# shortcut: one shared daily limit, add one per visitor once we know which proxy header Render sets.
-MAX_QUESTS_PER_DAY = 25
+MAX_QUESTS_PER_DAY = 25  # what the free AI quota can take
+MAX_QUESTS_PER_VISITOR = 5
 
 TOO_BIG = "This PDF is too big. Use one up to 2 MB and 10 pages."
 NO_QUOTA = "We can't take more notes right now. Try one of our topics."
+NO_QUOTA_LEFT = "You have used your own notes 5 times today. Try one of our topics."
 AI_FAILED = "That didn't work. Try again, or pick one of our topics."
 EXPIRED = "This round has expired. Start a new one."
 
@@ -81,7 +83,7 @@ class Session:
 
 
 SESSIONS: dict[str, Session] = {}
-quota = {"day": date.today(), "used": 0}
+quota = {"day": date.today(), "used": 0, "visitors": Counter()}  # forgotten every day
 
 
 def start_session(sentences: list[str], pack: QuestPack, is_sample: bool) -> QuestPublic:
@@ -102,12 +104,15 @@ def find_session(quest_id: str) -> Session:
     return session
 
 
-def use_quota() -> None:
+def use_quota(visitor: str | None) -> None:
     if quota["day"] != date.today():
-        quota.update(day=date.today(), used=0)
+        quota.update(day=date.today(), used=0, visitors=Counter())
+    if visitor and quota["visitors"][visitor] >= MAX_QUESTS_PER_VISITOR:
+        raise HTTPException(429, NO_QUOTA_LEFT)
     if quota["used"] >= MAX_QUESTS_PER_DAY:
         raise HTTPException(429, NO_QUOTA)
     quota["used"] += 1
+    quota["visitors"][visitor] += 1
 
 
 # --- Rules of the game --------------------------------------------------------
@@ -182,7 +187,9 @@ async def play_sample(sample_id: str) -> QuestPublic:
 
 
 @app.post("/api/quest")
-async def create_quest(text: str = Form(""), file: UploadFile | None = File(None)) -> QuestPublic:
+async def create_quest(
+    request: Request, response: Response, text: str = Form(""), file: UploadFile | None = File(None)
+) -> QuestPublic:
     try:
         if file is not None:
             sentences = await run_in_threadpool(load_pdf, await file.read())
@@ -190,13 +197,18 @@ async def create_quest(text: str = Form(""), file: UploadFile | None = File(None
             sentences = await run_in_threadpool(load_notes, text)
     except NotesError as error:
         raise HTTPException(400, str(error)) from error
-    use_quota()
+    # Render is behind Cloudflare, which sets this header and rejects requests that fake it.
+    visitor = request.headers.get("cf-connecting-ip")
+    use_quota(visitor)
     try:
         pack = await run_in_threadpool(build_quest, sentences)
-    except QuotaError as error:
-        raise HTTPException(429, NO_QUOTA) from error
     except GenerationError as error:
+        quota["visitors"][visitor] -= 1  # our failure, not theirs
+        if isinstance(error, QuotaError):
+            raise HTTPException(429, NO_QUOTA) from error
         raise HTTPException(502, AI_FAILED) from error
+    if visitor:
+        response.headers["RateLimit-Remaining"] = str(MAX_QUESTS_PER_VISITOR - quota["visitors"][visitor])
     return start_session(sentences, pack, is_sample=False)
 
 

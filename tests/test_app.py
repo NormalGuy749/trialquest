@@ -17,7 +17,7 @@ SECRETS = ("is_trap", "correct_reason_index", "correct_option_index", "source_se
 @pytest.fixture
 def client(monkeypatch):
     server.SESSIONS.clear()
-    server.quota.update(used=0)
+    server.quota.update(used=0, visitors=server.Counter())
     monkeypatch.setattr(server, "build_quest", lambda sentences: PACK)
     return TestClient(server.app)
 
@@ -136,6 +136,25 @@ def test_daily_limit(client, monkeypatch):
     assert client.post("/api/quest", data={"text": NOTES}).status_code == 200
     response = client.post("/api/quest", data={"text": NOTES})
     assert (response.status_code, response.json()["detail"]) == (429, server.NO_QUOTA)
+
+
+def test_one_visitor_cannot_use_up_the_day(client):
+    def ask(ip):
+        return client.post("/api/quest", data={"text": NOTES}, headers={"CF-Connecting-IP": ip})
+
+    left = [ask("1.1.1.1").headers["ratelimit-remaining"] for _ in range(server.MAX_QUESTS_PER_VISITOR)]
+    assert left == ["4", "3", "2", "1", "0"]
+    assert ask("1.1.1.1").json()["detail"] == server.NO_QUOTA_LEFT
+    assert ask("2.2.2.2").status_code == 200
+
+
+def test_our_failures_do_not_count_for_the_visitor(client, monkeypatch):
+    def fail(sentences):
+        raise ai_engine.GenerationError
+
+    monkeypatch.setattr(server, "build_quest", fail)
+    client.post("/api/quest", data={"text": NOTES}, headers={"CF-Connecting-IP": "1.1.1.1"})
+    assert server.quota["visitors"]["1.1.1.1"] == 0
 
 
 @pytest.mark.parametrize("error, status", [(ai_engine.QuotaError, 429), (ai_engine.GenerationError, 502)])
