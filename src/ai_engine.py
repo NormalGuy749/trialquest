@@ -1,4 +1,5 @@
-"""Builds a quest in three steps: one model writes it, the other checks it, and code assembles it."""
+"""Builds a quest in three steps: one model writes it, the other checks it, and code assembles it.
+It also reads the reasons that students write."""
 import json
 import logging
 import os
@@ -11,8 +12,31 @@ from dotenv import load_dotenv
 from groq import BadRequestError, Groq, GroqError, RateLimitError
 from pydantic import BaseModel, ValidationError
 
-from prompts import CHECKER_PROMPT, WRITER_PROMPT, checker_request, writer_request
-from schemas import Draft, FactCheck, FalseStatement, QuestPack, TrueStatement, Verdict, three_different
+from prompts import (
+    CHECKER_PROMPT,
+    GRADER_PROMPT,
+    WRITER_PROMPT,
+    grader_request,
+    questions_request,
+    statements_request,
+    writer_request,
+)
+from schemas import (
+    MAX_QUESTIONS,
+    MIN_QUESTIONS,
+    TRUE_OR_FALSE,
+    Draft,
+    DraftQuestion,
+    Explained,
+    FalseStatement,
+    Feedback,
+    Kind,
+    QuestionCheck,
+    QuestPack,
+    StatementCheck,
+    Verdict,
+    three_different,
+)
 
 load_dotenv()
 log = logging.getLogger("trialquest")
@@ -22,6 +46,8 @@ BACKUP_MODEL = "openai/gpt-oss-20b"
 # The free tier allows 8,000 tokens a minute per model, prompt included.
 MAX_OUTPUT_TOKENS = 4_000
 TIMEOUT_SECONDS = 20
+MAX_WAIT_SECONDS = 20  # for the minute of quota to renew
+ITEMS = ("true_statements", "false_statements", "questions", "what_ifs")
 
 Answer = TypeVar("Answer", bound=BaseModel)
 
@@ -34,8 +60,8 @@ class QuotaError(GenerationError):
     """It failed because the free quota ran out, so trying again right away is pointless."""
 
 
-def ask(model: str, system: str, user: str, shape: type[Answer], effort: str = "low") -> Answer:
-    """The only function that talks to the AI provider."""
+def ask(model: str, system: str, user: str, shape: type[Answer], effort: str = "low", patient: bool = True) -> Answer:
+    """The only function that talks to the AI provider. If it is patient, it waits once for the quota to renew."""
     started = time.perf_counter()
     try:
         # No retries: a second call to the same model could use up its minute.
@@ -50,6 +76,13 @@ def ask(model: str, system: str, user: str, shape: type[Answer], effort: str = "
             max_completion_tokens=MAX_OUTPUT_TOKENS,
         )
         raw, tokens = response.choices[0].message.content or "", response.usage.total_tokens
+    except RateLimitError as error:
+        seconds = _seconds_to_wait(error)
+        if not patient or seconds is None:
+            raise
+        log.info("step=%s model=%s waits %.0f s for quota", shape.__name__, model, seconds)
+        time.sleep(seconds)
+        return ask(model, system, user, shape, effort, patient=False)
     except BadRequestError as error:
         # Groq rejects some answers over small format slips, such as wrapping them in a list.
         body = error.body.get("error", {}) if isinstance(error.body, dict) else {}
@@ -59,6 +92,15 @@ def ask(model: str, system: str, user: str, shape: type[Answer], effort: str = "
     log.info("step=%s model=%s seconds=%.1f tokens=%s", shape.__name__, model, time.perf_counter() - started, tokens)
     data = json.loads(raw)
     return shape.model_validate(data[0] if isinstance(data, list) and data else data)
+
+
+def _seconds_to_wait(error: RateLimitError) -> float | None:
+    """Only short waits are worth it. When the whole day is used up, Groq asks for minutes or hours."""
+    try:
+        seconds = float(error.response.headers["retry-after"]) + 1
+    except (KeyError, ValueError):
+        return None
+    return seconds if 0 < seconds <= MAX_WAIT_SECONDS else None
 
 
 def _hide_sentence_numbers(text: str, notes: str) -> str:
@@ -79,33 +121,33 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
         return _hide_sentence_numbers(value, notes) if isinstance(value, str) else value
 
     draft = Draft.model_validate(tidy(draft.model_dump(mode="json")))
-    # The model sometimes writes more wrong options than we asked for. Two are enough.
-    for item in draft.false_statements:
-        item.wrong_reasons = item.wrong_reasons[:2]
-        item.bridge_challenge.wrong_answers = item.bridge_challenge.wrong_answers[:2]
 
-    def problem(item: TrueStatement | FalseStatement) -> str | None:
-        if not item.text.strip() or not 1 <= item.source_sentence_id <= len(sentences):
-            return "empty text or unknown sentence"
+    def problem(item: Explained) -> str | None:
+        if not 1 <= item.source_sentence_id <= len(sentences):
+            return "unknown sentence"
         if any(label not in notes for label in re.findall(r"\bS\d{1,2}\b", item.model_dump_json())):
             return "mentions a sentence number"
-        if isinstance(item, FalseStatement):
-            bridge = item.bridge_challenge
-            if not three_different([item.right_reason, *item.wrong_reasons]):
-                return "needs 3 different reasons"
-            if not three_different([bridge.right_answer, *bridge.wrong_answers]):
-                return "needs 3 different answers"
-            if not bridge.question.strip() or not bridge.explanation.strip():
-                return "empty question"
+        if not three_different([item.right_reason, *item.wrong_reasons]):
+            return "needs 3 different reasons"
+        if isinstance(item, DraftQuestion):
+            if not item.question.strip() or not three_different([item.right_answer, *item.wrong_answers]):
+                return "needs a question and 3 different answers"
+        elif not item.text.strip():
+            return "empty text"
         return None
 
-    def usable(item: TrueStatement | FalseStatement) -> bool:
-        if reason := problem(item):
-            log.info("%s dropped: %s", type(item).__name__, reason)
-        return reason is None
-
-    draft.true_statements = [s for s in draft.true_statements if usable(s)]
-    draft.false_statements = [s for s in draft.false_statements if usable(s)]
+    for name in ITEMS:
+        kept = []
+        for item in getattr(draft, name):
+            # The model sometimes writes more wrong options than we asked for. Two are enough.
+            item.wrong_reasons = item.wrong_reasons[:2]
+            if isinstance(item, DraftQuestion):
+                item.wrong_answers = item.wrong_answers[:2]
+            if reason := problem(item):
+                log.info("%s dropped: %s", name, reason)
+            else:
+                kept.append(item)
+        setattr(draft, name, kept)
     return draft
 
 
@@ -116,98 +158,168 @@ def mix(right: str, wrong: list[str], rng: random.Random) -> tuple[list[str], in
     return options, options.index(right)
 
 
+def split_around(text: str, part: str) -> tuple[list[str], int]:
+    """Splits a sentence into pieces of up to 3 words. Returns them and the position of `part`, or ([], -1)."""
+
+    def bare(words: list[str]) -> list[str]:
+        return [word.strip(".,;:!?\"'()").lower() for word in words]
+
+    words, target = text.split(), bare(part.split())
+    found = [i for i in range(len(words)) if target and bare(words[i : i + len(target)]) == target]
+    if len(found) != 1 or len(target) > 4:
+        return [], -1
+
+    def pieces(group: list[str]) -> list[str]:
+        count = -(-len(group) // 3)
+        edges = [round(i * len(group) / count) for i in range(count + 1)] if count else []
+        return [" ".join(group[a:b]) for a, b in zip(edges, edges[1:])]
+
+    before = pieces(words[: found[0]])
+    after = pieces(words[found[0] + len(target) :])
+    parts = [*before, " ".join(words[found[0] : found[0] + len(target)]), *after]
+    return (parts, len(before)) if 3 <= len(parts) <= 8 else ([], -1)
+
+
 def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Random) -> Draft:
     """The checker never sees our answers. Anything it disagrees with is dropped."""
+
+    def proof(item: Explained) -> str:
+        return sentences[item.source_sentence_id - 1]
+
     items = [*draft.true_statements, *draft.false_statements]
     rng.shuffle(items)
-    evidence = [sentences[item.source_sentence_id - 1] for item in items]
-    questions, expected = [], []
-    for item in draft.false_statements:
-        proof, bridge = sentences[item.source_sentence_id - 1], item.bridge_challenge
-        for question, right, wrong in (
-            (f'Why is this false: "{item.text}"', item.right_reason, item.wrong_reasons),
-            (bridge.question, bridge.right_answer, bridge.wrong_answers),
-        ):
-            options, position = mix(right, wrong, rng)
-            questions.append((question, proof, options))
-            expected.append(position)
-
-    request = checker_request([(item.text, proof) for item, proof in zip(items, evidence)], questions)
+    # Two requests: the questions say which statements are meant to be false, and the small model
+    # trusts that hint. In our tests, it then accepted as false 22 of 30 that could be true, not 6.
+    request = statements_request([(item.text, proof(item)) for item in items])
     # Judging needs more thought than writing: with "low" it accepts statements that could be true.
-    result = ask(model, CHECKER_PROMPT, request, FactCheck, effort="medium")
+    result = ask(model, CHECKER_PROMPT, request, StatementCheck, effort="medium")
     verdicts = {
         s.id: Verdict.UNCLEAR if s.both_can_be_true == (s.verdict is Verdict.CONTRADICTED) else s.verdict
         for s in result.statements
     }
+    judged = {id(item): verdicts.get(i) for i, item in enumerate(items)}
+    kept = draft.model_copy()
+    kept.true_statements = [s for s in draft.true_statements if judged[id(s)] is Verdict.SUPPORTED]
+    kept.false_statements = [s for s in draft.false_statements if judged[id(s)] is Verdict.CONTRADICTED]
+
+    questions, expected = [], []
+
+    def question(text: str, item: Explained, options: list[str], position: int) -> int:
+        questions.append((text, proof(item), options))
+        expected.append(position)
+        return len(expected) - 1
+
+    def why(text: str, item: Explained) -> int:
+        return question(text, item, *mix(item.right_reason, item.wrong_reasons, rng))
+
+    trues = [(s, why(f'Why is this true: "{s.text}"', s)) for s in kept.true_statements]
+    falses, parts = [], []
+    for item in kept.false_statements:
+        falses.append((item, why(f'Why is this false: "{item.text}"', item)))
+        pieces, position = split_around(item.text, item.wrong_part)
+        if pieces:
+            parts.append((item, question(f'Which part must change to make this true: "{item.text}"', item, pieces, position)))
+    asked = {
+        name: [
+            (
+                q,
+                question(q.question, q, *mix(q.right_answer, q.wrong_answers, rng)),
+                why(f'The answer to "{q.question}" is "{q.right_answer}". Why?', q),
+            )
+            for q in getattr(draft, name)
+        ]
+        for name in ("questions", "what_ifs")
+    }
+
+    # "low" keeps both checks within the tokens the free tier allows each minute.
+    result = ask(model, CHECKER_PROMPT, questions_request(questions), QuestionCheck)
     answers = {q.id: q.answer for q in result.questions}
 
-    supported = [item for i, item in enumerate(items) if verdicts.get(i) is Verdict.SUPPORTED]
-    contradicted = [item for i, item in enumerate(items) if verdicts.get(i) is Verdict.CONTRADICTED]
-    kept = draft.model_copy()
-    kept.true_statements = [s for s in draft.true_statements if any(s is item for item in supported)]
+    def agrees(*numbers: int) -> bool:
+        return all(answers.get(n) == expected[n] for n in numbers)
+
+    # A true statement without a good reason can still go next to a false one.
+    kept.true_statements = [s if agrees(n) else s.model_copy(update={"wrong_reasons": []}) for s, n in trues]
+    with_part = {id(item) for item, n in parts if agrees(n)}
     kept.false_statements = [
-        s
-        for i, s in enumerate(draft.false_statements)
-        if any(s is item for item in contradicted)
-        and answers.get(2 * i) == expected[2 * i]
-        and answers.get(2 * i + 1) == expected[2 * i + 1]
+        s if id(s) in with_part else s.model_copy(update={"wrong_part": ""}) for s, n in falses if agrees(n)
     ]
+    kept.questions = [q for q, *numbers in asked["questions"] if agrees(*numbers)]
+    kept.what_ifs = [q for q, *numbers in asked["what_ifs"] if agrees(*numbers)]
     log.info(
-        "checker=%s kept true=%d/%d false=%d/%d",
-        model,
-        len(kept.true_statements),
-        len(draft.true_statements),
-        len(kept.false_statements),
-        len(draft.false_statements),
+        "checker=%s kept %s", model, " ".join(f"{n}={len(getattr(kept, n))}/{len(getattr(draft, n))}" for n in ITEMS)
     )
     return kept
 
 
 def assemble(draft: Draft, sentences: list[str], rng: random.Random) -> QuestPack:
-    """Picks 3 false statements and gives each one 2 true ones that do not reveal it."""
-    by_source: dict[int, FalseStatement] = {}
-    for item in draft.false_statements:
-        by_source.setdefault(item.source_sentence_id, item)
-    # Variety first: statements that repeat an error type go last.
+    """Makes one question of each kind if it can, and never two about the same sentence."""
+    # Variety first: false statements that repeat an error type go last.
     seen, fresh, repeated = set(), [], []
-    for item in by_source.values():
+    for item in draft.false_statements:
         (repeated if item.error_type in seen else fresh).append(item)
         seen.add(item.error_type)
-    traps = (fresh + repeated)[:3]
+    false = fresh + repeated
+    true = [s for s in draft.true_statements if s.wrong_reasons]
+    used: set[int] = set()
+    made: list[dict] = []
 
-    # A sentence behind any trap cannot also appear as a true statement.
-    trap_sources = {trap.source_sentence_id for trap in traps}
-    pool = [s for s in draft.true_statements if s.source_sentence_id not in trap_sources]
-    uses = [0] * len(pool)
-    cases = []
-    for trap in traps:
-        # Least used first, then the closest in the notes, so that each round stays on one subject.
-        nearest = sorted(
-            range(len(pool)), key=lambda i: (uses[i], abs(pool[i].source_sentence_id - trap.source_sentence_id))
-        )[:2]
-        statements = [{"text": trap.text, "is_trap": True, "source_sentence_id": trap.source_sentence_id}]
-        for i in nearest:
-            uses[i] += 1
-            statements.append({**pool[i].model_dump(), "is_trap": False})
-        rng.shuffle(statements)
-        bridge = trap.bridge_challenge
-        reasons, right_reason = mix(trap.right_reason, trap.wrong_reasons, rng)
-        options, right_option = mix(bridge.right_answer, bridge.wrong_answers, rng)
-        cases.append(
+    def take(items: list[Explained]) -> Explained | None:
+        item = next((i for i in items if i.source_sentence_id not in used), None)
+        if item:
+            used.add(item.source_sentence_id)
+        return item
+
+    def add(kind: Kind, item: Explained, prompt: str, options: list[str], right: int) -> None:
+        reasons, right_reason = mix(item.right_reason, item.wrong_reasons, rng)
+        made.append(
             {
-                "error_type": trap.error_type,
-                "statements": statements,
-                "why_trap_options": reasons,
-                "correct_reason_index": right_reason,
-                "bridge_challenge": {
-                    "question": bridge.question,
-                    "options": options,
-                    "correct_option_index": right_option,
-                    "explanation": bridge.explanation,
-                },
+                "kind": kind,
+                "prompt": prompt,
+                "options": options,
+                "right_option": right,
+                "reasons": reasons,
+                "right_reason": right_reason,
+                "source_sentence_id": item.source_sentence_id,
+                "error_type": getattr(item, "error_type", None),
             }
         )
-    return QuestPack.model_validate({"topic": draft.topic, "cases": cases}, context={"sentences": sentences})
+
+    def add_question(kind: Kind, items: list[DraftQuestion]) -> None:
+        if item := take(items):
+            add(kind, item, item.question, *mix(item.right_answer, item.wrong_answers, rng))
+
+    def add_true_or_false() -> None:
+        first, second = (true, false) if rng.random() < 0.5 else (false, true)
+        if item := take(first) or take(second):
+            add(Kind.TRUE_FALSE, item, item.text, TRUE_OR_FALSE, int(isinstance(item, FalseStatement)))
+
+    # The kinds that are harder to fill choose first.
+    add_question(Kind.WHAT_IF, draft.what_ifs)
+    add_question(Kind.BEST_ANSWER, draft.questions)
+    if item := take([s for s in false if s.wrong_part]):
+        add(Kind.FIND_MISTAKE, item, " ".join(item.text.split()), *split_around(item.text, item.wrong_part))
+    if item := take(false):
+        # The closest in the notes, so that the three sentences stay on one subject.
+        pool = {s.source_sentence_id: s for s in draft.true_statements if s.source_sentence_id not in used}
+        near = sorted(pool, key=lambda source: abs(source - item.source_sentence_id))[:2]
+        if len(near) == 2:
+            used.update(near)
+            add(Kind.FIND_FALSE, item, "", *mix(item.text, [pool[source].text for source in near], rng))
+        else:
+            used.remove(item.source_sentence_id)
+    while len(made) < MAX_QUESTIONS:
+        before = len(made)
+        add_true_or_false()
+        if len(made) < MAX_QUESTIONS:
+            add_question(Kind.BEST_ANSWER, draft.questions)
+        if len(made) < MAX_QUESTIONS:
+            add_question(Kind.WHAT_IF, draft.what_ifs)
+        if len(made) == before:
+            break  # nothing left: a shorter game is better than a repeated question
+    order = list(Kind)
+    made.sort(key=lambda q: order.index(q["kind"]))
+    return QuestPack.model_validate({"topic": draft.topic, "questions": made}, context={"sentences": sentences})
 
 
 def _log_failure(step: str, model: str, error: Exception) -> None:
@@ -229,8 +341,8 @@ def build_quest(sentences: list[str]) -> QuestPack:
             _log_failure("writing", writer, error)
             out_of_quota |= isinstance(error, RateLimitError)
             continue
-        if len(draft.false_statements) < 3:
-            log.warning("writing with %s left too few false statements", writer)
+        if sum(len(getattr(draft, name)) for name in ITEMS) < MIN_QUESTIONS:
+            log.warning("writing with %s left too little material", writer)
             continue
         for checker in checkers:
             try:
@@ -239,3 +351,18 @@ def build_quest(sentences: list[str]) -> QuestPack:
                 _log_failure("checking", checker, error)
                 out_of_quota |= isinstance(error, RateLimitError)
     raise (QuotaError if out_of_quota else GenerationError)("no model produced a quest that is safe to play")
+
+
+def grade_reason(question: str, answer: str, reason: str, evidence: str, student: str) -> Feedback:
+    """Compares what the student wrote with the reason that was already checked."""
+    request = grader_request(question, answer, reason, evidence, student)
+    for model in (BACKUP_MODEL, MAIN_MODEL):
+        try:
+            feedback = ask(model, GRADER_PROMPT, request, Feedback, patient=False)
+            # The models often describe the student here instead of giving the missing fact.
+            if re.match(r"(the student|they|you)\b", feedback.missing, re.IGNORECASE):
+                feedback.missing = reason
+            return feedback
+        except (GroqError, ValueError) as error:
+            _log_failure("grading", model, error)
+    raise GenerationError("no model could read the reason")

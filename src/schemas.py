@@ -1,7 +1,8 @@
 """What the models write, what we accept and what the browser sees."""
 from enum import Enum
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, ValidationInfo, model_validator
+from pydantic import BaseModel, ConfigDict, ValidationError, ValidationInfo, model_validator
 
 
 class ErrorType(str, Enum):
@@ -23,34 +24,54 @@ class Strict(BaseModel):
 # Shape only: Groq's structured output rejects richer constraints.
 
 
-# The sentence number goes first, so that the model picks the evidence before writing.
+class Explained(Strict):
+    """Everything the student has to explain. After the fact check, no wrong_reasons means "do not ask why"."""
+
+    source_sentence_id: int  # goes first, so that the model picks the evidence before writing
+    right_reason: str
+    wrong_reasons: list[str]
 
 
-class TrueStatement(Strict):
-    source_sentence_id: int
+class TrueStatement(Explained):
     text: str
 
 
-class DraftQuestion(Strict):
+class FalseStatement(Explained):
+    error_type: ErrorType
+    text: str
+    wrong_part: str
+
+
+class DraftQuestion(Explained):
     question: str
     right_answer: str
     wrong_answers: list[str]
-    explanation: str
-
-
-class FalseStatement(Strict):
-    source_sentence_id: int
-    error_type: ErrorType
-    text: str
-    right_reason: str
-    wrong_reasons: list[str]
-    bridge_challenge: DraftQuestion
 
 
 class Draft(Strict):
     topic: str
     true_statements: list[TrueStatement]
     false_statements: list[FalseStatement]
+    questions: list[DraftQuestion]
+    what_ifs: list[DraftQuestion]
+
+    @model_validator(mode="before")
+    @classmethod
+    def keep_whole_items(cls, data):
+        """The AI sometimes forgets a field in a few items. The others are still useful."""
+        if not isinstance(data, dict):
+            return data
+
+        def whole(shape, item) -> bool:
+            try:
+                shape.model_validate(item)
+            except ValidationError:
+                return False
+            return True
+
+        shapes = {"true_statements": TrueStatement, "false_statements": FalseStatement, "questions": DraftQuestion, "what_ifs": DraftQuestion}
+        lists = {name: data.get(name) if isinstance(data.get(name), list) else [] for name in shapes}
+        return {**data, **{name: [item for item in items if whole(shapes[name], item)] for name, items in lists.items()}}
 
 
 class Verdict(str, Enum):
@@ -70,90 +91,106 @@ class CheckedQuestion(Strict):
     answer: int
 
 
-class FactCheck(Strict):
+# Two shapes: with a single one, the big model sometimes filled in the part that was not asked.
+
+
+class StatementCheck(Strict):
     statements: list[CheckedStatement]
+
+
+class QuestionCheck(Strict):
     questions: list[CheckedQuestion]
+
+
+class Feedback(Strict):
+    """What the AI says about a reason that the student wrote."""
+
+    understood: str
+    missing: str
+    verdict: Literal["GOT_IT", "PARTLY", "NOT_YET"]
 
 
 # --- Safe to play -----------------------------------------------------------
 
 
-class Statement(Strict):
-    text: str
-    is_trap: bool
-    source_sentence_id: int
+class Kind(str, Enum):
+    """In the order they are played: the ones that need more thought go last."""
+
+    TRUE_FALSE = "TRUE_FALSE"
+    BEST_ANSWER = "BEST_ANSWER"
+    FIND_FALSE = "FIND_FALSE"
+    FIND_MISTAKE = "FIND_MISTAKE"
+    WHAT_IF = "WHAT_IF"
 
 
-class Question(Strict):
-    question: str
-    options: list[str]
-    correct_option_index: int
-    explanation: str
-
-
-class Case(Strict):
-    error_type: ErrorType
-    statements: list[Statement]
-    why_trap_options: list[str]
-    correct_reason_index: int
-    bridge_challenge: Question
+TRUE_OR_FALSE = ["True", "False"]
+MIN_QUESTIONS, MAX_QUESTIONS = 3, 5
 
 
 def three_different(texts: list[str]) -> bool:
     return len(texts) == 3 and all(t.strip() for t in texts) and len({t.strip().lower() for t in texts}) == 3
 
 
+class Question(Strict):
+    kind: Kind
+    prompt: str  # a sentence or a question, and empty in FIND_FALSE
+    options: list[str]
+    right_option: int
+    reasons: list[str]
+    right_reason: int
+    source_sentence_id: int
+    error_type: ErrorType | None
+
+    @model_validator(mode="after")
+    def check_rules(self) -> "Question":
+        if self.kind is Kind.TRUE_FALSE:
+            fits = self.options == TRUE_OR_FALSE
+        elif self.kind is Kind.FIND_MISTAKE:
+            fits = 3 <= len(self.options) <= 8 and " ".join(self.options) == self.prompt
+        else:
+            fits = three_different(self.options)
+        if not fits or not three_different(self.reasons):
+            raise ValueError("the options do not fit this kind of question")
+        if self.right_option not in range(len(self.options)) or self.right_reason not in range(3):
+            raise ValueError("right index out of range")
+        if not self.prompt.strip() and self.kind is not Kind.FIND_FALSE:
+            raise ValueError("empty question")
+        return self
+
+
 class QuestPack(Strict):
     """Validate with context={"sentences": [...]}."""
 
     topic: str
-    cases: list[Case]
+    questions: list[Question]
 
     @model_validator(mode="after")
     def check_rules(self, info: ValidationInfo) -> "QuestPack":
-        total = len(info.context["sentences"])
-        traps = []
-        for case in self.cases:
-            bridge = case.bridge_challenge
-            for texts in ([s.text for s in case.statements], case.why_trap_options, bridge.options):
-                if not three_different(texts):
-                    raise ValueError("expected 3 different texts")
-            if case.correct_reason_index not in range(3) or bridge.correct_option_index not in range(3):
-                raise ValueError("correct index out of range")
-            sources = [s.source_sentence_id for s in case.statements]
-            if any(not 1 <= source <= total for source in sources):
-                raise ValueError("source_sentence_id out of range")
-            trap = [s.source_sentence_id for s in case.statements if s.is_trap]
-            if len(trap) != 1:
-                raise ValueError("expected exactly 1 trap per case")
-            if sources.count(trap[0]) > 1:
-                raise ValueError("a true statement gives away the trap")
-            traps += trap
-        if len(traps) != 3 or len(set(traps)) != 3:
-            raise ValueError("expected 3 cases with traps from different sentences")
+        if not MIN_QUESTIONS <= len(self.questions) <= MAX_QUESTIONS:
+            raise ValueError("expected 3 to 5 questions")
+        sources = [q.source_sentence_id for q in self.questions]
+        if len(set(sources)) != len(sources):
+            raise ValueError("two questions about the same sentence")
+        if any(not 1 <= source <= len(info.context["sentences"]) for source in sources):
+            raise ValueError("source_sentence_id out of range")
         return self
 
 
-class PublicCase(Strict):
-    statements: list[str]
+class PublicQuestion(Strict):
+    kind: Kind
+    prompt: str
+    options: list[str]
 
 
 class QuestPublic(Strict):
-    """Sent before the student answers: no trap, error type, indexes or quotes."""
+    """Sent before the student answers: no indexes, reasons, error types or quotes."""
 
     quest_id: str
     topic: str
-    cases: list[PublicCase]
+    questions: list[PublicQuestion]
+    notes: str | None = None  # the text read from a PDF, so that the browser can save it
 
     @classmethod
     def from_pack(cls, quest_id: str, pack: QuestPack) -> "QuestPublic":
-        return cls(
-            quest_id=quest_id,
-            topic=pack.topic,
-            cases=[
-                PublicCase(
-                    statements=[s.text for s in case.statements],
-                )
-                for case in pack.cases
-            ],
-        )
+        shown = [PublicQuestion(kind=q.kind, prompt=q.prompt, options=q.options) for q in pack.questions]
+        return cls(quest_id=quest_id, topic=pack.topic, questions=shown)

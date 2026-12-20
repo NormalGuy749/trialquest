@@ -1,113 +1,96 @@
 {
   "topic": "DNS and TCP",
-  "cases": [
+  "questions": [
     {
-      "error_type": "INVERTED_DIRECTION",
-      "statements": [
-        {
-          "text": "Your computer checks its own DNS cache before it asks an external server.",
-          "is_trap": false,
-          "source_sentence_id": 3
-        },
-        {
-          "text": "The server opens the handshake by sending a SYN packet to the client.",
-          "is_trap": true,
-          "source_sentence_id": 7
-        },
-        {
-          "text": "The TCP handshake has three messages: SYN, SYN-ACK and ACK.",
-          "is_trap": false,
-          "source_sentence_id": 6
-        }
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "Your computer looks in its own DNS cache before it asks an external server.",
+      "options": [
+        "True",
+        "False"
       ],
-      "why_trap_options": [
-        "The first packet of the handshake is an ACK, not a SYN.",
-        "The server sends the SYN to the DNS server, not to the client.",
-        "The client sends the first SYN packet, and the server answers it."
+      "right_option": 0,
+      "reasons": [
+        "The external server has to give permission first",
+        "It saves time when the address is already there",
+        "The cache is the one place that stores IP addresses"
       ],
-      "correct_reason_index": 2,
-      "bridge_challenge": {
-        "question": "What does the server send back if the port is open?",
-        "options": [
-          "SYN-ACK",
-          "SYN",
-          "ACK"
-        ],
-        "correct_option_index": 0,
-        "explanation": "The client sends a SYN, the server replies with a SYN-ACK, and the client confirms with an ACK."
-      }
+      "right_reason": 1,
+      "error_type": null
     },
     {
-      "error_type": "MISSING_CONDITION",
-      "statements": [
-        {
-          "text": "DNS turns names that people can read into IP addresses.",
-          "is_trap": false,
-          "source_sentence_id": 2
-        },
-        {
-          "text": "Unencrypted HTTP uses TCP port 80, and encrypted HTTPS uses TCP port 443.",
-          "is_trap": false,
-          "source_sentence_id": 10
-        },
-        {
-          "text": "Application data can flow as soon as the server replies with a SYN-ACK.",
-          "is_trap": true,
-          "source_sentence_id": 9
-        }
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 10,
+      "prompt": "Which port does encrypted web traffic use?",
+      "options": [
+        "Port 80",
+        "Port 53",
+        "Port 443"
       ],
-      "why_trap_options": [
-        "Data has to wait until the client confirms with an ACK.",
-        "Data has to wait until the DNS record expires.",
-        "Data can flow earlier, right after the first SYN."
+      "right_option": 2,
+      "reasons": [
+        "HTTPS listens on 443, and 80 is for unencrypted HTTP",
+        "HTTP and HTTPS share a port, and the browser encrypts it",
+        "The server picks a free port for each encrypted visit"
       ],
-      "correct_reason_index": 0,
-      "bridge_challenge": {
-        "question": "When can application data start to flow?",
-        "options": [
-          "After the client sends the first SYN",
-          "After the client sends the final ACK",
-          "After the server closes the port"
-        ],
-        "correct_option_index": 1,
-        "explanation": "The handshake ends with the ACK from the client, and only then can application data flow."
-      }
+      "right_reason": 0,
+      "error_type": null
     },
     {
-      "error_type": "OVER_SCOPE",
-      "statements": [
-        {
-          "text": "Every cached DNS record stays valid for the same amount of time.",
-          "is_trap": true,
-          "source_sentence_id": 4
-        },
-        {
-          "text": "The browser usually opens a TCP connection once it knows the IP address.",
-          "is_trap": false,
-          "source_sentence_id": 5
-        },
-        {
-          "text": "Live voice calls often use UDP to reduce latency, even if some packets get lost.",
-          "is_trap": false,
-          "source_sentence_id": 12
-        }
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 4,
+      "prompt": "",
+      "options": [
+        "The browser usually opens a TCP connection once it has the IP address.",
+        "Every cached DNS record stays valid for the same amount of time.",
+        "The TCP handshake has three messages: SYN, SYN-ACK and ACK."
       ],
-      "why_trap_options": [
-        "Cached records never expire until you restart the computer.",
-        "Each record has its own TTL, so the time can be different.",
-        "The TTL counts how many times a record is used, not seconds."
+      "right_option": 1,
+      "reasons": [
+        "Cached records stay valid until the computer restarts",
+        "The TTL counts the visits to a website, not the time",
+        "Each record has its own TTL, so the time can be different"
       ],
-      "correct_reason_index": 1,
-      "bridge_challenge": {
-        "question": "What does the TTL of a cached DNS record tell you?",
-        "options": [
-          "How many computers can use the record",
-          "How many digits the IP address has",
-          "How many seconds the record stays valid"
-        ],
-        "correct_option_index": 2,
-        "explanation": "TTL means Time To Live: the number of seconds a record stays valid before it expires."
-      }
+      "right_reason": 2,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 7,
+      "prompt": "The server opens the TCP handshake by sending a SYN packet.",
+      "options": [
+        "The",
+        "server",
+        "opens the TCP",
+        "handshake by sending",
+        "a SYN packet."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "DNS sends the first SYN, before the IP address is known",
+        "The client asks for the connection, so it sends the first SYN",
+        "Both sides send a SYN at once, and the fastest one wins"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 12,
+      "prompt": "You are on a live voice call over UDP and a few packets get lost. What happens?",
+      "options": [
+        "The call goes on, with a small gap in the sound",
+        "The call waits until the packets arrive again",
+        "The call closes and has to connect again"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "UDP asks for the lost packets again after the call",
+        "UDP sends every packet twice, in case one gets lost",
+        "UDP skips acknowledgments to be fast, and accepts some loss"
+      ],
+      "right_reason": 2,
+      "error_type": null
     }
   ]
 }

@@ -1,113 +1,95 @@
 {
   "topic": "Phishing and passwords",
-  "cases": [
+  "questions": [
     {
-      "error_type": "TERM_CONFUSION",
-      "statements": [
-        {
-          "text": "A padlock icon means that the website is honest.",
-          "is_trap": true,
-          "source_sentence_id": 5
-        },
-        {
-          "text": "Hovering over a link shows the real address it leads to.",
-          "is_trap": false,
-          "source_sentence_id": 4
-        },
-        {
-          "text": "The name of a sender is easy to fake, so check the full address too.",
-          "is_trap": false,
-          "source_sentence_id": 3
-        }
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "A padlock icon means that the website is honest.",
+      "options": [
+        "True",
+        "False"
       ],
-      "why_trap_options": [
-        "The padlock only shows that the website has no viruses.",
-        "The padlock only shows that the connection is encrypted.",
-        "The padlock only shows that you have logged in before."
+      "right_option": 1,
+      "reasons": [
+        "The padlock shows that the website has no viruses",
+        "The padlock shows that the connection is encrypted, and nothing else",
+        "The padlock shows that you have logged in before"
       ],
-      "correct_reason_index": 1,
-      "bridge_challenge": {
-        "question": "A shop you do not know has a padlock. What can you be sure of?",
-        "options": [
-          "The shop is a real company",
-          "Your payment can be refunded",
-          "The connection is encrypted"
-        ],
-        "correct_option_index": 2,
-        "explanation": "Encryption protects the connection, but a dishonest website can have it too."
-      }
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
     },
     {
-      "error_type": "OVER_SCOPE",
-      "statements": [
-        {
-          "text": "With a password manager, you only need to remember one main password.",
-          "is_trap": false,
-          "source_sentence_id": 9
-        },
-        {
-          "text": "Reusing a password is risky, because one leak can open several accounts.",
-          "is_trap": false,
-          "source_sentence_id": 8
-        },
-        {
-          "text": "Any password with symbols is hard to crack, even a short one.",
-          "is_trap": true,
-          "source_sentence_id": 7
-        }
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 7,
+      "prompt": "Which password is usually harder to crack?",
+      "options": [
+        "Six characters, two of them symbols",
+        "The name of a pet and a symbol",
+        "Five random words joined together"
       ],
-      "why_trap_options": [
-        "A long password of random words is usually harder to crack than a short one with symbols.",
-        "Symbols make a password easier to guess than plain words.",
-        "Passwords with symbols do not work in a password manager."
+      "right_option": 2,
+      "reasons": [
+        "Length makes it harder to crack than a few symbols do",
+        "Words are harder to read than symbols for a computer",
+        "Websites protect passwords without symbols better"
       ],
-      "correct_reason_index": 0,
-      "bridge_challenge": {
-        "question": "Which password is usually harder to crack?",
-        "options": [
-          "Six characters, two of them symbols",
-          "Five random words joined together",
-          "The name of a pet and a symbol"
-        ],
-        "correct_option_index": 1,
-        "explanation": "Length usually wins: several random words are harder to crack than a short password with symbols."
-      }
+      "right_reason": 0,
+      "error_type": null
     },
     {
-      "error_type": "INVERTED_DIRECTION",
-      "statements": [
-        {
-          "text": "Two-factor authentication asks for a second proof after your password.",
-          "is_trap": false,
-          "source_sentence_id": 10
-        },
-        {
-          "text": "Codes sent by text message are safer than codes from an app.",
-          "is_trap": true,
-          "source_sentence_id": 12
-        },
-        {
-          "text": "Phishing messages often rush you, so that you act without thinking.",
-          "is_trap": false,
-          "source_sentence_id": 2
-        }
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 12,
+      "prompt": "",
+      "options": [
+        "Two-factor authentication asks for a second proof after your password.",
+        "The name of a sender is easy to fake, so check the full address too.",
+        "Codes sent by text message are safer than codes from an app."
       ],
-      "why_trap_options": [
-        "Codes sent by text message are worse than no second factor.",
-        "Both kinds of code are equally safe.",
-        "Codes from an app are the safer option of the two."
+      "right_option": 2,
+      "reasons": [
+        "Codes by text message are worse than no second factor",
+        "Codes from an app are the safer option of the two",
+        "Both kinds of code protect the account equally well"
       ],
-      "correct_reason_index": 2,
-      "bridge_challenge": {
-        "question": "A website only offers codes by text message. What should you do?",
-        "options": [
-          "Use them: they are better than no second factor",
-          "Turn them off: they make the account weaker",
-          "Share them: each code works only once"
-        ],
-        "correct_option_index": 0,
-        "explanation": "Codes by text message are better than no second factor, even if codes from an app are safer."
-      }
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 9,
+      "prompt": "A password manager uses the same password for each account.",
+      "options": [
+        "A password manager",
+        "uses",
+        "the same password",
+        "for each account."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "It creates a different one for each account and remembers it for you",
+        "It deletes each password after you use it once",
+        "It asks each website to choose the password"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 8,
+      "prompt": "A small forum leaks your password, and you use the same one for your email. What should you expect?",
+      "options": [
+        "Your email is safe, because it is another website",
+        "Someone could get into your email too",
+        "The forum will change both passwords for you"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "A leak also breaks the encryption of other websites",
+        "Email accounts are connected to the forums you visit",
+        "One leaked password opens every account that shares it"
+      ],
+      "right_reason": 2,
+      "error_type": null
     }
   ]
 }
