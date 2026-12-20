@@ -4,20 +4,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TrialQuest</title>
-  <meta name="description" content="TrialQuest slips one false sentence in with your notes. Find it, explain it and see the proof.">
+  <meta name="description" content="Questions from your own notes that ask for the answer, and then for the reason.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Schibsted+Grotesk:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Gabarito:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="prefs.js"></script>
   <script src="app.js" type="module"></script>
 </head>
-<body data-menu="full">
+<body data-menu="none">
   <svg hidden>
-    <symbol id="i-logo" viewBox="0 0 30 24"><path d="M0 1h22v5H0zM8 9.500h22v5H8zM0 18h22v5H0z" fill="currentColor"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
     <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM9.500 11h5M9.500 15h5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V4M19 20v-9"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.500 2.500C13 7 18.500 9 18.500 14.500a6.500 6.500 0 0 1-13 0c0-2.500 1.200-4.300 2.700-5.800.3 1.600 1 2.500 2 3C9.800 8.500 10.300 5 12.500 2.500z"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><path d="M12 8v4M6 16v-4h12v4"/><rect x="9" y="3" width="6" height="5" rx="1.500"/><rect x="3" y="16" width="6" height="5" rx="1.500"/><rect x="15" y="16" width="6" height="5" rx="1.500"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM5 19c2.500-5 5.500-7.500 9-9"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-look" viewBox="0 0 24 24"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.500"/><circle cx="9" cy="16" r="2.500"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="cam" viewBox="0 0 194 172">
+      <!-- The m-… parts are the moods. Only chameleon() in app.js shows them. -->
+      <g class="m-all">
+        <path class="c-line m-tail" stroke-width="12" d="M50 100C22 94 4 114 8 136C12 160 44 166 54 146C61 130 46 116 33 123C24 129 28 143 38 140"/>
+        <path class="c-dark" stroke-width="13" d="M74 128L68 160L82 162M124 122L134 160L148 161"/>
+        <path class="c-fill" d="M38 110C40 74 66 56 96 60C124 66 134 92 130 116C124 142 84 148 60 138C46 132 38 122 38 110Z"/>
+        <path class="c-light" d="M64 139C84 147 122 142 130 118C112 130 84 134 64 139Z"/>
+        <path class="c-dark" stroke-width="6" d="M54 86C58 96 60 104 60 114M70 76C76 88 78 100 78 112"/>
+        <path class="c-line" stroke-width="13" d="M90 130L94 161L108 162"/>
+        <g class="m-head">
+          <path class="m-tongue" fill="none" stroke="#ec6f58" stroke-linecap="round" stroke-width="9" pathLength="1" d="M164 82C196 82 214 62 248 74"/>
+          <path class="c-fill" d="M90 112C84 86 76 52 74 24C73 13 84 8 94 14C118 30 150 42 174 54C190 62 192 80 178 88C164 98 148 104 134 114C118 126 98 124 90 112Z"/>
+          <path class="c-dark" stroke-width="5" d="M86 30C90 48 94 62 100 76M100 32C102 40 104 46 107 52"/>
+          <path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4" d="M183 72C168 88 148 94 130 86"/>
+          <g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M183 71C168 82 148 87 130 84C137 102 172 101 183 71Z"/><path fill="#ec6f58" d="M146 96C150 89 164 86 171 89C165 97 155 99 146 96Z"/></g>
+          <path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4" d="M180 86C170 76 152 80 142 96"/>
+          <circle class="c-light" cx="134" cy="56" r="23"/><circle class="c-dark" stroke-width="3" cx="134" cy="56" r="17.500"/><circle fill="#fff" cx="136" cy="56" r="12.500"/>
+          <g class="m-look"><circle fill="#1b1d24" cx="139" cy="56" r="7"/><circle fill="#fff" cx="141.500" cy="53" r="2.300"/></g>
+          <circle class="c-light m-blink" cx="135" cy="56" r="16"/>
+          <g class="m-happy"><circle class="c-light" cx="135" cy="56" r="16"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M125 60C127 49 143 49 145 60"/></g>
+          <path class="c-dark m-sad" stroke-width="7" d="M110 64C113 48 130 32 154 29"/>
+          <path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M124 80C118 89 117 97 124 97C131 97 130 89 124 80Z"/>
+        </g>
+      </g>
+    </symbol>
   </svg>
+
+  <template id="landing">
+    <div class="land">
+      <header class="wide top">
+        <p class="brand"><img src="logo.svg" alt="">TrialQuest</p>
+        <a href="#how">How it works</a>
+        <a href="#kinds">Kinds of question</a>
+        <a href="#questions">Questions</a>
+        <button class="icon" type="button" data-go="look" aria-label="Appearance"><svg aria-hidden="true"><use href="#i-look"/></svg></button>
+        <button class="secondary" type="button" data-go="home">Open the app</button>
+      </header>
+
+      <div class="wide hero">
+        <div>
+          <h1 tabindex="-1">Don't just know the answer. Know why.</h1>
+          <p class="lead">Add your notes and get questions made from them. Each one asks for the answer, and then for the reason.</p>
+          <p class="actions">
+            <button class="primary" type="button" data-go="notes">Add your notes</button>
+            <button class="secondary" type="button" data-go="example">Try an example</button>
+          </p>
+          <p class="alert" role="alert"></p>
+          <p class="small">Free, and no account needed.</p>
+        </div>
+        <div class="demo">
+          <div class="up">
+            <svg class="cam" aria-hidden="true"><use href="#cam"/></svg>
+            <p aria-live="polite"><strong>True or false?</strong><span>Then tell me why.</span></p>
+          </div>
+          <p class="claim">Summer comes when the Earth is closest to the Sun.</p>
+          <ul class="answers pair">
+            <li><button type="button"><i></i><span>True</span></button></li>
+            <li><button type="button" data-right><i></i><span>False</span></button></li>
+          </ul>
+          <ul class="answers" hidden>
+            <li><button type="button"><i></i><span>The Earth is at the same distance all year.</span></button></li>
+            <li><button type="button" data-right><i></i><span>The tilt of the Earth makes the seasons.</span></button></li>
+            <li><button type="button"><i></i><span>The Sun shines with less power in winter.</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="wide alt" id="how">
+        <h2>From your notes to a game in seconds</h2>
+        <ol class="steps">
+          <li>
+            <div class="pic"><p class="sheet">The seasons come from the tilt of the Earth's axis, not from its distance to the Sun. The Moon has no light of its own: it reflects light from the Sun.</p></div>
+            <h3>1. Add your notes</h3>
+            <p>Paste them or upload a PDF. You can also start with a ready-made topic.</p>
+          </li>
+          <li>
+            <div class="pic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>2. Answer, and say why</h3>
+            <p>A lucky guess is not enough: the reason is worth double. If you miss the answer, you still work out why.</p>
+          </li>
+          <li>
+            <div class="pic"><small>Your notes say:</small><q>The seasons come from the <mark>tilt</mark> of the Earth's axis, not from its distance to the Sun.</q></div>
+            <h3>3. See the proof</h3>
+            <p>After each question, you see the exact sentence of your notes that decides it.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="wide mistakes kinds" id="kinds">
+        <div>
+          <h2>Five ways to ask, and always a why</h2>
+          <p class="lead">In the last question of each game, you write the reason yourself. The AI tells you what you got and what was missing.</p>
+        </div>
+        <dl>
+          <div><dt>True or false</dt><dd>Is this sentence right? Both answers are possible.</dd></div>
+          <div><dt>The right answer</dt><dd>Three answers that look alike, and one that your notes prove.</dd></div>
+          <div><dt>The false sentence</dt><dd>Three sentences, and one of them does not match your notes.</dd></div>
+          <div><dt>The mistake</dt><dd>A false sentence in pieces. Find the one that has to change.</dd></div>
+          <div><dt>What if</dt><dd>A new situation where you have to use what you know.</dd></div>
+        </dl>
+      </section>
+
+      <section class="wide alt mistakes" id="mistakes">
+        <div>
+          <h2>Seven ways to be almost right</h2>
+          <p class="lead">Every false sentence hides one of these. Once you have said why, you see which one it was.</p>
+          <svg class="cam" aria-hidden="true"><use href="#cam"/></svg>
+        </div>
+        <dl>
+          <div><dt>Wrong fact</dt><dd>HTTPS uses port <s>80</s> <mark>443</mark>.</dd></div>
+          <div><dt>Mixed-up terms</dt><dd><s>Veins</s> <mark>Arteries</mark> carry blood away from the heart.</dd></div>
+          <div><dt>Reversed order</dt><dd>Thunder comes <s>before</s> <mark>after</mark> lightning.</dd></div>
+          <div><dt>Missing condition</dt><dd>Water boils at 100 °C <s>everywhere</s> <mark>at sea level</mark>.</dd></div>
+          <div><dt>Overgeneralized</dt><dd><s>All</s> <mark>Some</mark> bacteria cause disease.</dd></div>
+          <div><dt>False comparison</dt><dd>Sound travels <s>faster</s> <mark>slower</mark> in air than in water.</dd></div>
+          <div><dt>Coincidence, not cause</dt><dd>Ice cream sales <s>cause</s> <mark>rise at the same time as</mark> sunburn.</dd></div>
+        </dl>
+      </section>
+
+      <section class="wide checked">
+        <div>
+          <h2>Checked before you see it</h2>
+          <h3>One writes, another checks</h3>
+          <p>A second AI answers every question without seeing the solution, or the first one does it if the second is busy. If the answers do not match, the question is thrown out.</p>
+          <h3>The proof is never made up</h3>
+          <p>The AI only points to a sentence. The quote you see is copied from your notes.</p>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Sentence</th><th scope="col">Writer</th><th scope="col">Checker</th></tr></thead>
+          <tbody>
+            <tr><td>The Moon reflects light from the Sun.</td><td>True</td><td>True</td></tr>
+            <tr><td>Winter means the Earth is far from the Sun.</td><td>False</td><td>False</td></tr>
+            <tr><td><s>Stars only shine at night.</s><small>Thrown out</small></td><td>False</td><td>Not sure</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wide alt questions" id="questions">
+        <h2>Before you start</h2>
+        <div>
+          <details open><summary>What can I use as notes?</summary><p>Paste text in English, up to 5,000 characters, or upload a PDF of up to 2 MB and 10 pages. You need at least 8 full sentences. Scanned pages do not work.</p></details>
+          <details><summary>Do I need an account?</summary><p>No, and it is free. You can make up to 5 games a day from your own notes, and play the ready-made topics as often as you like.</p></details>
+          <details><summary>What happens to my notes?</summary><p>They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. TrialQuest has no database and forgets each game after an hour at most. Your notes, points and streak are saved only in your browser, and you can delete them there. Leave out anything personal.</p></details>
+          <details><summary>Can the AI get it wrong?</summary><p>Yes, sometimes. Checking makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</p></details>
+        </div>
+      </section>
+
+      <section class="wide end">
+        <div>
+          <h2>Can you say why?</h2>
+          <p>Find out with your own notes.</p>
+          <button class="secondary" type="button" data-go="notes">Add your notes</button>
+        </div>
+        <svg class="cam" aria-hidden="true"><use href="#cam"/></svg>
+      </section>
+
+      <footer class="wide">
+        <span>TrialQuest, made by a student for ForgeHacks 2026</span>
+        <a href="https://github.com/NormalGuy749/trialquest">Code on GitHub</a>
+      </footer>
+    </div>
+  </template>
 
   <aside id="side"></aside>
   <main id="view"></main>
@@ -27,35 +197,39 @@
   <dialog id="look" aria-labelledby="look-title">
     <form method="dialog">
       <h2 id="look-title">Appearance</h2>
-      <fieldset>
+      <fieldset class="pills">
         <legend>Theme</legend>
         <label><input type="radio" name="theme" value="light">Light</label>
         <label><input type="radio" name="theme" value="dark">Dark</label>
         <label><input type="radio" name="theme" value="auto">Same as my device</label>
       </fieldset>
-      <fieldset>
-        <legend>Highlighter</legend>
-        <label><input type="radio" name="marker" value="aqua"><i data-marker="aqua" aria-hidden="true">a</i>Aqua</label>
-        <label><input type="radio" name="marker" value="yellow"><i data-marker="yellow" aria-hidden="true">a</i>Yellow</label>
-        <label><input type="radio" name="marker" value="pink"><i data-marker="pink" aria-hidden="true">a</i>Pink</label>
-        <label><input type="radio" name="marker" value="green"><i data-marker="green" aria-hidden="true">a</i>Green</label>
-        <p class="sample">Your notes will look like this.</p>
+      <fieldset class="pills">
+        <legend>Focus mode</legend>
+        <label><input type="radio" name="focus" value="off">Off</label>
+        <label><input type="radio" name="focus" value="on">On</label>
+        <p>One thing at a time and nothing else. It can read it aloud.</p>
       </fieldset>
-      <fieldset>
+      <fieldset class="pills">
         <legend>Text size</legend>
         <label><input type="radio" name="size" value="normal">Normal</label>
         <label><input type="radio" name="size" value="large">Large</label>
         <label><input type="radio" name="size" value="xl">Extra large</label>
       </fieldset>
-      <fieldset>
+      <fieldset class="pills">
         <legend>Font</legend>
         <label><input type="radio" name="font" value="standard">Standard</label>
         <label><input type="radio" name="font" value="easy">Easy to read</label>
       </fieldset>
-      <fieldset>
+      <fieldset class="pills">
         <legend>Animations</legend>
         <label><input type="radio" name="motion" value="on">On</label>
         <label><input type="radio" name="motion" value="off">Off</label>
+      </fieldset>
+      <fieldset class="pills">
+        <legend>Sounds</legend>
+        <label><input type="radio" name="sound" value="on">On</label>
+        <label><input type="radio" name="sound" value="off">Off</label>
+        <p>Focus mode is always quiet.</p>
       </fieldset>
       <footer>
         <button class="link" type="button" id="look-reset">Reset to default</button>

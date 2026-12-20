@@ -1,6 +1,6 @@
 // Loaded before the page is painted, so that the chosen theme never flashes.
 const prefs = (() => {
-  const defaults = { theme: "auto", marker: "aqua", size: "normal", font: "standard", motion: "on", focus: "off" };
+  const defaults = { theme: "auto", size: "normal", font: "standard", motion: "on", sound: "on", focus: "off", length: "long" };
   const deviceIsDark = matchMedia("(prefers-color-scheme: dark)");
   let saved = {};
   try {
@@ -27,6 +27,6 @@ const prefs = (() => {
 
   deviceIsDark.addEventListener("change", apply);
   apply();
-  const reset = () => set({ ...defaults, focus: values.focus });
+  const reset = () => set(defaults);
   return { values, set, reset };
 })();
