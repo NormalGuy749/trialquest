@@ -2,6 +2,7 @@ import io
 import json
 import random
 import re
+import subprocess
 import textwrap
 import time
 from pathlib import Path
@@ -135,7 +136,11 @@ def pdf_bytes(pages):
 
 
 def test_a_pdf_that_takes_too_long_is_stopped(monkeypatch):
-    monkeypatch.setattr(text_loader, "PDF_SECONDS", 0.001)
+    # A real time limit of a few ms can kill the venv launcher on Windows before its child runs, and hang.
+    def too_slow(command, **options):
+        raise subprocess.TimeoutExpired(command, options["timeout"])
+
+    monkeypatch.setattr(text_loader.subprocess, "run", too_slow)
     with pytest.raises(NotesError, match="can't read"):
         load_pdf(pdf_bytes(1))
 
