@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://trialquest.onrender.com http://localhost:8000; base-uri 'none'; form-action 'none'">
+  <title>TrialQuest: don't just know the answer, know why</title>
+  <meta name="description" content="A card game made from your own notes. Play your answer, then play the reason.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" type="module"></script>
+</head>
+<body>
+  <header class="poster">
+    <div class="top">
+      <p class="brand"><img src="logo.svg" alt="">TrialQuest</p>
+      <a href="https://trialquest.onrender.com/#account">Sign in</a>
+    </div>
+    <div class="title">
+      <h1>Don't just know the answer. Know why.</h1>
+      <p>A card game made from your own notes. Play your answer, then play the reason.</p>
+      <a class="button" href="https://trialquest.onrender.com/#play">Play now</a>
+      <small>Free, and no account needed.</small>
+    </div>
+    <div class="spread" aria-hidden="true">
+      <svg class="cam" data-mood="idle" viewBox="40 0 160 250">
+<g class="m-head"><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M94 102C106 113 134 113 146 102"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 99H148C144 122 96 122 92 99Z"/><path fill="#ec6f58" d="M107 113C113 108 127 108 133 113C126 118 114 118 107 113Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 112C110 101 130 101 140 112"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 74c2 -11 18 -11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 74c2 -11 18 -11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 66A21 21 0 0 1 95 66Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 66A21 21 0 0 1 187 66Z" transform="rotate(16 166 70)"/></g><path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M62 92C56 101 55 109 62 109C69 109 68 101 62 92Z"/></g>
+      </svg>
+      <span class="card">True</span>
+      <span class="card">False</span>
+      <span class="card dark" id="hand-card">Why?</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="try" id="try">
+      <div class="talk">
+        <h2>Go on, try one</h2>
+        <p class="say" role="status">Pick a card.</p>
+        <div class="table">
+          <p class="card slot">Your answer</p>
+          <p class="card slot">Why</p>
+        </div>
+        <div class="hand"></div>
+        <noscript>This round needs JavaScript. You can still <a href="https://trialquest.onrender.com/#play">open the game</a>.</noscript>
+      </div>
+      <div class="ask">
+        <div class="flip question" data-from="#hand-card">
+          <p class="card dark"><small>True or false?</small>Summer comes when the Earth is closest to the Sun.</p>
+          <span class="card dark back why" aria-hidden="true">Why?</span>
+        </div>
+        <svg class="cam" data-mood="idle" viewBox="0 0 240 250" aria-hidden="true">
+        <path class="c-line m-tail" stroke-width="12" d="M146 168C176 178 204 196 196 222C188 244 154 240 154 218C155 203 176 202 177 216"/><path class="wood" d="M2 195C60 182 150 192 420 172H1800V196H420C150 212 60 198 2 195Z"/><path class="leaf" d="M14 192C2 164 12 146 30 140C40 160 32 180 14 192Z"/><path class="leaf" d="M214 198C226 202 250 220 250 240C226 238 212 220 214 198Z"/>
+        <g class="m-all"><path class="c-fill" d="M82 186C74 146 92 104 120 104C148 104 166 146 158 186C148 200 92 200 82 186Z"/><path class="c-light" d="M100 186C94 156 104 132 120 132C136 132 146 156 140 186C132 192 108 192 100 186Z"/><g class="m-calm"><path class="c-dark" stroke-width="13" d="M88 140C80 154 78 168 80 182M152 140C160 154 162 168 160 182"/><path class="c-line" stroke-width="13" d="M73 184v13M87 184v13"/><path class="c-line" stroke-width="13" d="M153 184v13M167 184v13"/></g>
+        <g class="m-sad"><path class="c-dark" stroke-width="13" d="M88 144C80 156 78 168 80 182M152 144C160 156 162 168 160 182"/><path class="c-line" stroke-width="13" d="M73 184v13M87 184v13"/><path class="c-line" stroke-width="13" d="M153 184v13M167 184v13"/></g>
+        <g class="m-happy arms"><path class="c-dark" stroke-width="13" d="M90 146C66 144 46 134 36 116M150 146C174 144 194 134 204 116"/><path class="c-line" stroke-width="12" d="M36 116L26 106M36 116L40 101M204 116L214 106M204 116L200 101"/></g>
+        <g class="m-head"><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M94 102C106 113 134 113 146 102"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 99H148C144 122 96 122 92 99Z"/><path fill="#ec6f58" d="M107 113C113 108 127 108 133 113C126 118 114 118 107 113Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 112C110 101 130 101 140 112"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 74c2 -11 18 -11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 74c2 -11 18 -11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 66A21 21 0 0 1 95 66Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 66A21 21 0 0 1 187 66Z" transform="rotate(16 166 70)"/></g><path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M62 92C56 101 55 109 62 109C69 109 68 101 62 92Z"/></g></g><path class="c-line" stroke-width="13" d="M95 188v13M109 188v13"/><path class="c-line" stroke-width="13" d="M131 188v13M145 188v13"/>
+    
+        </svg>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>From your notes to a game</h2>
+      <svg class="cam" data-mood="idle" data-pose="hang" viewBox="0 0 240 250" aria-hidden="true">
+        <g class="m-all"><g transform="rotate(180 120 124)"><path class="c-fill" d="M84 178C76 146 94 104 120 104C146 104 164 146 156 178C148 194 92 194 84 178Z"/><path class="c-light" d="M101 176C96 152 106 132 120 132C134 132 144 152 139 176C132 184 108 184 101 176Z"/><path class="c-dark" stroke-width="12" d="M90 142C72 140 58 130 52 116M150 142C168 140 182 130 188 116"/><path class="c-line" stroke-width="11" d="M52 116L42 109M52 116L54 103M188 116L198 109M188 116L186 103"/>
+        <g class="m-head"><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M98 108C108 99 132 99 142 108"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 114H148C144 92 96 92 92 114Z"/><path fill="#ec6f58" d="M107 101C113 106 127 106 133 101C126 97 114 97 107 101Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 101C110 111 130 111 140 101"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 66c2 11 18 11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 66c2 11 18 11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 72A21 21 0 0 0 95 72Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 72A21 21 0 0 0 187 72Z" transform="rotate(16 166 70)"/></g></g></g><path class="c-line" stroke-width="13" d="M120 66C118 50 108 40 104 24"/></g><path class="wood" d="M2 27C60 14 150 24 420 4H1800V28H420C150 44 60 30 2 27Z"/><path class="c-line" stroke-width="12" d="M104 40C92 34 92 8 106 8C120 8 120 34 108 42"/><path class="leaf" d="M196 22C186 46 194 62 210 70C222 52 216 32 196 22Z"/>
+    
+      </svg>
+      <div class="gap" aria-hidden="true"><i id="pile-1"></i><i id="pile-2"></i><i id="pile-3"></i></div>
+      <ol>
+        <li class="flip" data-from="#pile-1">
+          <div class="card step">
+          <b>1</b>
+          <h3>Add your notes</h3>
+          <p>Paste them or upload a PDF. In about ten seconds you have a deck. There are ready-made ones too.</p>
+          </div>
+          <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
+        </li>
+        <li class="flip" data-from="#pile-2" data-alone>
+          <div class="card dark step">
+          <b>2</b>
+          <h3>Play the answer, then the reason</h3>
+          <p>A lucky guess is not enough: the reason is worth double. In the last question you write it yourself, and the AI reads it.</p>
+          </div>
+          <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
+        </li>
+        <li class="flip" data-from="#pile-3" data-alone>
+          <div class="card green step">
+          <b>3</b>
+          <h3>See the proof</h3>
+          <p>After each question you see the exact sentence of your notes that decides it. You keep the card only if you knew why.</p>
+          </div>
+          <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="faq">
+      <h2>Before you start</h2>
+      <div>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What can I use as notes?</b></span><span class="card dark back">Text in English, up to 5,000 characters, or a PDF of up to 2 MB and 10 pages. You need at least 8 full sentences. Scanned pages do not work.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Do I need an account?</b></span><span class="card dark back">No. You can play the ready-made topics as often as you like, and make 2 games a day from your own notes. With a free account you get 5 a day, and your cards and notes on all your devices.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What happens to my notes?</b></span><span class="card dark back">They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. Without an account, your notes and your progress are saved only in your browser. With one, Supabase stores them too, and you can delete your account and everything in it at any time. Leave out anything personal.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Can the AI get it wrong?</b></span><span class="card dark back">Yes, sometimes. A second AI answers every question before you see it, and if they do not agree, the question is thrown out. That makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</span></button>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="title">
+        <h2>Your turn. Do you know why?</h2>
+        <a class="button" href="https://trialquest.onrender.com/#play">Play now</a>
+      </div>
+      <div class="deck" aria-hidden="true">
+        <svg class="cam" data-mood="idle" viewBox="40 0 160 250">
+<g class="m-head"><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M94 102C106 113 134 113 146 102"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 99H148C144 122 96 122 92 99Z"/><path fill="#ec6f58" d="M107 113C113 108 127 108 133 113C126 118 114 118 107 113Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 112C110 101 130 101 140 112"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 74c2 -11 18 -11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 74c2 -11 18 -11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 66A21 21 0 0 1 95 66Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 66A21 21 0 0 1 187 66Z" transform="rotate(16 166 70)"/></g><path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M62 92C56 101 55 109 62 109C69 109 68 101 62 92Z"/></g>
+        </svg>
+        <i id="last-card"></i>
+        <span class="card green"></span>
+        <span class="card"></span>
+        <div class="flip" data-from="#last-card">
+          <span class="card dark why">Why?</span>
+          <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TrialQuest, made by a student for ForgeHacks 2026</span>
+    <a href="https://github.com/NormalGuy749/trialquest">Code on GitHub</a>
+    <a href="https://trialquest.onrender.com">Open the app</a>
+  </footer>
+</body>
+</html>

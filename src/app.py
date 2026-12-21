@@ -1,6 +1,8 @@
 """The web server: creates quests, checks every answer and never reveals one too early."""
+import asyncio
 import json
 import logging
+import os
 import random
 import time
 import uuid
@@ -10,42 +12,59 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
+import httpx
+from dotenv import load_dotenv
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from ai_engine import GenerationError, QuotaError, build_quest, grade_reason
-from schemas import MAX_QUESTIONS, MIN_QUESTIONS, Kind, Question, QuestPack, QuestPublic
+from schemas import BATCH, MAX_QUESTIONS, MIN_QUESTIONS, Kind, More, Question, QuestPack, QuestPublic, public
 from text_loader import NotesError, load_notes, load_pdf
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger("trialquest")
 
+load_dotenv()
 HERE = Path(__file__).parent
+# Accounts are optional: without these two, everybody plays as a guest. The key is the public one.
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
+ACCOUNTS = bool(SUPABASE_URL and SUPABASE_KEY)
+SUPABASE_FROM_SERVER = os.getenv("SUPABASE_SERVER_URL", SUPABASE_URL)  # inside Docker it has another address
 SESSION_SECONDS = 60 * 60
-MAX_SESSIONS = 100
+MAX_SESSIONS = 500
+MAX_SESSIONS_PER_VISITOR = 20  # so that one person cannot push everybody else's games out
 MAX_BODY_BYTES = 3 * 1024 * 1024
-MAX_QUESTS_PER_DAY = 25  # what the free AI quota can take
-MAX_QUESTS_PER_VISITOR = 5
+MAX_QUESTS_PER_DAY = 25  # what the free AI quota can take; each part of a long game counts as one
+MAX_QUESTS_PER_VISITOR = 5  # with an account, or when there are no accounts
+MAX_QUESTS_PER_GUEST = 2 if ACCOUNTS else MAX_QUESTS_PER_VISITOR
 MAX_REASONS_PER_DAY = 45  # they share the quota of the model that checks the quests
 MAX_REASONS_PER_VISITOR = 10
+MAX_FAILURES_PER_VISITOR = 3  # a failed game costs AI quota too, even if it does not count as one of theirs
+MAX_PDFS_PER_VISITOR = 10
+PDF_SLOT = asyncio.Semaphore(1)  # one PDF at a time: a heavy one must not take all the memory
 
 TOO_BIG = "This PDF is too big. Use one up to 2 MB and 10 pages."
 NO_QUOTA = "We can't take more notes right now. Try one of our topics."
-NO_QUOTA_LEFT = "You have used your own notes 5 times today. Try one of our topics."
+NO_QUOTA_LEFT = "You have used your own notes {} times today. Try one of our topics{}."
+NO_PDFS = "You have sent many PDFs today. Paste your notes instead."
 AI_FAILED = "That didn't work. Try again, or pick one of our topics."
 EXPIRED = "This game has expired. Start a new one."
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+        f"connect-src 'self' {SUPABASE_URL if ACCOUNTS else ''}; "
         "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     ),
     "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-cache",  # ask every time, or a browser can mix old files with new ones
     "Referrer-Policy": "no-referrer",
+    "Strict-Transport-Security": "max-age=31536000",
 }
 
 
@@ -62,6 +81,8 @@ def load_samples() -> dict[str, tuple[list[str], QuestPack]]:
 
 
 SAMPLES = load_samples()
+# The practice game of the tutorial: it is not in the list, and its last question has a card to pick instead of a text to write, so it never calls the AI.
+GUIDED = "first-steps"
 
 
 # --- Sessions ---------------------------------------------------------------
@@ -83,24 +104,47 @@ class Session:
     is_sample: bool
     created: float
     turns: list[TurnState]
+    guided: bool = False
+    planned: int = 0  # how many questions the game will have
+    writing: bool = False  # a next part is being written
+    failures: int = 0
+    owner: str = ""  # who started it: an account or an address
+    most_parts: int = 0  # how many next parts its owner may have written in a day
 
 
 SESSIONS: dict[str, Session] = {}
-quota = {"day": date.today(), "used": 0, "visitors": Counter(), "explained": 0, "explainers": Counter()}
 
 
-def start_session(sentences: list[str], pack: QuestPack, is_sample: bool, short: bool) -> QuestPublic:
-    if short:
-        kept = sorted(random.sample(range(len(pack.questions)), MIN_QUESTIONS))
+def fresh_quota() -> dict:
+    counters = {name: Counter() for name in ("visitors", "explainers", "failed", "parts", "pdfs")}
+    return {"day": date.today(), "used": 0, "explained": 0, **counters}
+
+
+quota = fresh_quota()
+
+
+def start_session(
+    sentences: list[str], pack: QuestPack, is_sample: bool, count: int, owner: str,
+    guided: bool = False, planned: int = 0, most_parts: int = 0,
+) -> QuestPublic:
+    if not guided and count < len(pack.questions):
+        kept = sorted(random.sample(range(len(pack.questions)), count))
         pack = pack.model_copy(update={"questions": [pack.questions[i] for i in kept]})
     now = time.monotonic()
     for key in [k for k, s in SESSIONS.items() if now - s.created > SESSION_SECONDS]:
         del SESSIONS[key]
+    theirs = [k for k, s in SESSIONS.items() if s.owner == owner]
+    for key in theirs[: max(0, len(theirs) - MAX_SESSIONS_PER_VISITOR + 1)]:
+        del SESSIONS[key]
     while len(SESSIONS) >= MAX_SESSIONS:
         del SESSIONS[next(iter(SESSIONS))]  # the oldest one
     quest_id = uuid.uuid4().hex
-    SESSIONS[quest_id] = Session(sentences, pack, is_sample, now, [TurnState() for _ in pack.questions])
-    return QuestPublic.from_pack(quest_id, pack)
+    planned = max(planned, len(pack.questions))
+    turns = [TurnState() for _ in pack.questions]
+    SESSIONS[quest_id] = Session(
+        sentences, pack, is_sample, now, turns, guided, planned, owner=owner, most_parts=most_parts
+    )
+    return QuestPublic.from_pack(quest_id, pack, planned)
 
 
 def find_session(quest_id: str) -> Session:
@@ -112,14 +156,37 @@ def find_session(quest_id: str) -> Session:
 
 def new_day() -> None:
     if quota["day"] != date.today():
-        quota.update(day=date.today(), used=0, visitors=Counter(), explained=0, explainers=Counter())
+        quota.update(fresh_quota())
 
 
-def use_quota(visitor: str | None) -> None:
+async def account_of(request: Request) -> str | None:
+    """The id of the student's account. Supabase checks the token, so a fake or old one counts as a guest."""
+    token = request.headers.get("authorization", "")
+    if not (ACCOUNTS and token.startswith("Bearer ")):
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=5) as client:
+            url = f"{SUPABASE_FROM_SERVER}/auth/v1/user"
+            response = await client.get(url, headers={"apikey": SUPABASE_KEY, "Authorization": token})
+        return response.json()["id"] if response.status_code == 200 else None
+    except (httpx.HTTPError, ValueError, KeyError):
+        log.warning("could not check an account")
+        return None
+
+
+def visitor_of(request: Request, account: str | None = None) -> str:
+    """Who the daily limits count. Render is behind Cloudflare, which sets the header and rejects requests that fake it."""
+    if account:
+        return f"account {account}"
+    return request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "unknown")
+
+
+def use_quota(visitor: str, limit: int) -> None:
     new_day()
-    if visitor and quota["visitors"][visitor] >= MAX_QUESTS_PER_VISITOR:
-        raise HTTPException(429, NO_QUOTA_LEFT)
-    if quota["used"] >= MAX_QUESTS_PER_DAY:
+    if quota["visitors"][visitor] >= limit:
+        more = "" if limit == MAX_QUESTS_PER_VISITOR else f", or get {MAX_QUESTS_PER_VISITOR} a day with a free account"
+        raise HTTPException(429, NO_QUOTA_LEFT.format(limit, more))
+    if quota["used"] >= MAX_QUESTS_PER_DAY or quota["failed"][visitor] >= MAX_FAILURES_PER_VISITOR:
         raise HTTPException(429, NO_QUOTA)
     quota["used"] += 1
     quota["visitors"][visitor] += 1
@@ -149,12 +216,17 @@ def statement_of(question: Question) -> str:
     return question.prompt
 
 
-def may_explain(visitor: str | None) -> bool:
+def reasons_left(visitor: str) -> bool:
     """Reading a written reason uses the AI, so it has its own daily limit."""
     new_day()
     if quota["explained"] >= MAX_REASONS_PER_DAY:
         return False
-    if visitor and quota["explainers"][visitor] >= MAX_REASONS_PER_VISITOR:
+    return quota["explainers"][visitor] < MAX_REASONS_PER_VISITOR
+
+
+def may_explain(visitor: str) -> bool:
+    """Takes one of the day's written reasons, if there is one left."""
+    if not reasons_left(visitor):
         return False
     quota["explained"] += 1
     quota["explainers"][visitor] += 1
@@ -184,16 +256,24 @@ async def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/api/config")
+async def config() -> dict:
+    return {"url": SUPABASE_URL, "key": SUPABASE_KEY} if ACCOUNTS else {}
+
+
 @app.get("/api/samples")
 async def samples() -> list[dict]:
-    return [{"id": key, "title": pack.topic} for key, (_, pack) in SAMPLES.items()]
+    return [{"id": key, "title": pack.topic, "cards": len(pack.questions)} for key, (_, pack) in SAMPLES.items() if key != GUIDED]
 
 
 @app.post("/api/samples/{sample_id}")
-async def play_sample(sample_id: str, short: bool = False) -> QuestPublic:
+async def play_sample(
+    request: Request, sample_id: str, count: int = Query(BATCH, ge=MIN_QUESTIONS, le=MAX_QUESTIONS)
+) -> QuestPublic:
     if sample_id not in SAMPLES:
         raise HTTPException(404, "We don't have that topic.")
-    return start_session(*SAMPLES[sample_id], is_sample=True, short=short)
+    guided = sample_id == GUIDED
+    return start_session(*SAMPLES[sample_id], is_sample=True, count=count, owner=visitor_of(request), guided=guided)
 
 
 @app.post("/api/quest")
@@ -202,31 +282,84 @@ async def create_quest(
     response: Response,
     text: str = Form(""),
     file: UploadFile | None = File(None),
-    short: bool = Form(False),
+    count: int = Form(BATCH, ge=MIN_QUESTIONS, le=MAX_QUESTIONS),
 ) -> QuestPublic:
+    account = await account_of(request)
+    visitor = visitor_of(request, account)
     try:
         if file is not None:
-            sentences = await run_in_threadpool(load_pdf, await file.read())
+            new_day()
+            if quota["pdfs"][visitor] >= MAX_PDFS_PER_VISITOR:  # before reading it: that is the costly part
+                raise HTTPException(429, NO_PDFS)
+            quota["pdfs"][visitor] += 1
+            data = await file.read()
+            async with PDF_SLOT:
+                sentences = await run_in_threadpool(load_pdf, data)
         else:
             sentences = await run_in_threadpool(load_notes, text)
     except NotesError as error:
         raise HTTPException(400, str(error)) from error
-    # Render is behind Cloudflare, which sets this header and rejects requests that fake it.
-    visitor = request.headers.get("cf-connecting-ip")
-    use_quota(visitor)
+    limit = MAX_QUESTS_PER_VISITOR if account else MAX_QUESTS_PER_GUEST
+    use_quota(visitor, limit)
     try:
         pack = await run_in_threadpool(build_quest, sentences)
     except GenerationError as error:
         quota["visitors"][visitor] -= 1  # our failure, not theirs
+        quota["failed"][visitor] += 1
         if isinstance(error, QuotaError):
             raise HTTPException(429, NO_QUOTA) from error
         raise HTTPException(502, AI_FAILED) from error
-    if visitor:
-        response.headers["RateLimit-Remaining"] = str(MAX_QUESTS_PER_VISITOR - quota["visitors"][visitor])
-    quest = start_session(sentences, pack, is_sample=False, short=short)
+    response.headers["RateLimit-Remaining"] = str(limit - quota["visitors"][visitor])
+    # Each question is about a different sentence, so the notes set the limit of a long game.
+    most_parts = limit + 2
+    can_write = BATCH * (1 + max(0, most_parts - quota["parts"][visitor]))
+    planned = min(count, len(sentences), can_write) if count > BATCH else 0
+    quest = start_session(
+        sentences, pack, is_sample=False, count=count, owner=visitor, planned=planned, most_parts=most_parts
+    )
     if file is not None:
         quest.notes = "\n".join(sentences)
     return quest
+
+
+@app.post("/api/quest/{quest_id}/more")
+async def more(quest_id: str, have: int | None = Query(None, ge=0, le=MAX_QUESTIONS)) -> More:
+    """Writes the next part of a long game, from sentences that no question has used yet."""
+    session = find_session(quest_id)
+    if have is not None and have < len(session.turns):  # the browser missed a part that is already written
+        return More(questions=public(session.pack.questions[have:]), planned=session.planned)
+    if session.writing:
+        raise HTTPException(409, "The next questions are already being written.")
+    have = len(session.turns)
+    used = {q.source_sentence_id for q in session.pack.questions}
+    free = [i for i in range(1, len(session.sentences) + 1) if i not in used]
+    new_day()
+    spent = quota["used"] >= MAX_QUESTS_PER_DAY or quota["parts"][session.owner] >= session.most_parts
+    if have >= session.planned or not free or spent:
+        session.planned = have  # the game ends with what it has
+        return More(questions=[], planned=have)
+    quota["used"] += 1
+    quota["parts"][session.owner] += 1
+    session.writing = True
+    try:
+        pack = await run_in_threadpool(build_quest, [session.sentences[i - 1] for i in free], 1)
+    except GenerationError as error:
+        quota["used"] -= 1
+        quota["parts"][session.owner] -= 1
+        if isinstance(error, QuotaError):  # the minute of free quota: the browser asks again later
+            raise HTTPException(429, NO_QUOTA) from error
+        session.failures += 1
+        if session.failures < 3:
+            raise HTTPException(502, AI_FAILED) from error
+        session.planned = have
+        return More(questions=[], planned=have)
+    finally:
+        session.writing = False
+    new = [q.model_copy(update={"source_sentence_id": free[q.source_sentence_id - 1]}) for q in pack.questions]
+    new = new[: session.planned - have]
+    session.pack = session.pack.model_copy(update={"questions": [*session.pack.questions, *new]})
+    session.turns.extend(TurnState() for _ in new)
+    return More(questions=public(new), planned=session.planned)
 
 
 class Turn(BaseModel):
@@ -236,6 +369,7 @@ class Turn(BaseModel):
 class Choice(Turn):
     step: Literal["answer", "why"]
     choice: int = Field(ge=0, lt=8)
+    write: bool = False  # the student wants to write the reason of this question too
 
 
 class Explanation(Turn):
@@ -265,7 +399,7 @@ def check_open(session: Session, body: Turn, state: TurnState, step: str) -> Non
 
 
 @app.post("/api/quest/{quest_id}/answer")
-async def answer(quest_id: str, body: Choice) -> dict:
+async def answer(request: Request, quest_id: str, body: Choice) -> dict:
     session, question, state = find_turn(quest_id, body.index)
     if reply := already_sent(state, body.step, body.choice):
         return reply
@@ -274,7 +408,8 @@ async def answer(quest_id: str, body: Choice) -> dict:
         if body.choice >= len(question.options):
             raise HTTPException(422, "This option does not exist.")
         right = question.right_option
-        written = body.index == len(session.turns) - 1
+        asked = body.write and reasons_left(visitor_of(request))
+        written = (body.index == session.planned - 1 or asked) and not session.guided
         state.step = "explain" if written else "why"
         reply = {"reasons": None if written else question.reasons}
     else:
@@ -299,7 +434,7 @@ async def explain(request: Request, quest_id: str, body: Explanation) -> dict:
         raise HTTPException(422, "Write your reason first.")
     state.step = "reading"  # so that a second request cannot come in during the wait
     feedback = None
-    if may_explain(request.headers.get("cf-connecting-ip")):
+    if may_explain(visitor_of(request)):
         given = question.options[question.right_option]
         told = solution(session, question)
         try:

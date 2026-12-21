@@ -7,17 +7,21 @@
   <meta name="description" content="Questions from your own notes that ask for the answer, and then for the reason.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Gabarito:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script src="prefs.js"></script>
-  <script src="app.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <!-- ?v=3: browsers that saved the files before the server sent "no-cache" must not reuse them. -->
+  <script src="prefs.js?v=3"></script>
+  <script src="app.js?v=3" type="module"></script>
 </head>
 <body data-menu="none">
   <svg hidden>
+    <symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.500 5v14"/></symbol>
+    <symbol id="vine" viewBox="0 0 200 600" preserveAspectRatio="xMinYMax meet"><path class="stem" d="M-10 590C60 560 40 470 70 400C100 330 70 270 100 210C122 166 108 120 118 70"/><path class="stem thin" d="M-10 596C50 570 100 590 170 540"/><path class="leaf-a" transform="translate(14 520) rotate(-60)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-b" transform="translate(52 488) rotate(10)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-a" transform="translate(40 430) rotate(-140)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-b" transform="translate(86 392) rotate(-20)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-a" transform="translate(66 330) rotate(-150)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-b" transform="translate(104 292) rotate(-45)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-a" transform="translate(84 232) rotate(-165)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-b" transform="translate(112 190) rotate(-70)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-a" transform="translate(104 128) rotate(-130)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-b" transform="translate(116 96) rotate(-85)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-a" transform="translate(58 560) rotate(-20)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/><path class="leaf-b" transform="translate(150 556) rotate(-30)" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
     <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM9.500 11h5M9.500 15h5"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol>
     <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V4M19 20v-9"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M6 3l12 8.500-5.500 1.200L9.800 18z"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.500 2.500C13 7 18.500 9 18.500 14.500a6.500 6.500 0 0 1-13 0c0-2.500 1.200-4.300 2.700-5.800.3 1.600 1 2.500 2 3C9.800 8.500 10.300 5 12.500 2.500z"/></symbol>
@@ -25,7 +29,11 @@
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM5 19c2.500-5 5.500-7.500 9-9"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-look" viewBox="0 0 24 24"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.500"/><circle cx="9" cy="16" r="2.500"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></symbol>
+    <symbol id="i-almost" viewBox="0 0 24 24"><path d="M4 14c3-6 6-4 8-2s5 4 8-2"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol>
     <symbol id="cam" viewBox="0 0 194 172">
       <!-- The m-… parts are the moods. Only chameleon() in app.js shows them. -->
       <g class="m-all">
@@ -35,162 +43,56 @@
         <path class="c-light" d="M64 139C84 147 122 142 130 118C112 130 84 134 64 139Z"/>
         <path class="c-dark" stroke-width="6" d="M54 86C58 96 60 104 60 114M70 76C76 88 78 100 78 112"/>
         <path class="c-line" stroke-width="13" d="M90 130L94 161L108 162"/>
-        <g class="m-head">
-          <path class="m-tongue" fill="none" stroke="#ec6f58" stroke-linecap="round" stroke-width="9" pathLength="1" d="M164 82C196 82 214 62 248 74"/>
+        <g class="m-head"><g class="scarf"><path class="scarf-end" d="M98 118L92 148L110 151L116 122Z"/><path d="M82 104C98 124 124 126 140 108L146 120C128 142 98 140 80 120Z"/><path class="scarf-line" d="M92 114L87 128M110 121L107 136M128 117L133 130M94 138L112 141"/></g>
           <path class="c-fill" d="M90 112C84 86 76 52 74 24C73 13 84 8 94 14C118 30 150 42 174 54C190 62 192 80 178 88C164 98 148 104 134 114C118 126 98 124 90 112Z"/>
           <path class="c-dark" stroke-width="5" d="M86 30C90 48 94 62 100 76M100 32C102 40 104 46 107 52"/>
           <path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4" d="M183 72C168 88 148 94 130 86"/>
-          <g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M183 71C168 82 148 87 130 84C137 102 172 101 183 71Z"/><path fill="#ec6f58" d="M146 96C150 89 164 86 171 89C165 97 155 99 146 96Z"/></g>
+          <g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M183 71C168 82 148 87 130 84C137 102 172 101 183 71Z"/><path class="lick" fill="#ec6f58" d="M146 96C150 89 164 86 171 89C165 97 155 99 146 96Z"/></g>
+          <path class="m-tongue" fill="none" stroke="#ec6f58" stroke-linecap="round" stroke-width="9" pathLength="1" d="M156 93C184 91 214 62 248 74"/>
           <path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4" d="M180 86C170 76 152 80 142 96"/>
           <circle class="c-light" cx="134" cy="56" r="23"/><circle class="c-dark" stroke-width="3" cx="134" cy="56" r="17.500"/><circle fill="#fff" cx="136" cy="56" r="12.500"/>
           <g class="m-look"><circle fill="#1b1d24" cx="139" cy="56" r="7"/><circle fill="#fff" cx="141.500" cy="53" r="2.300"/></g>
           <circle class="c-light m-blink" cx="135" cy="56" r="16"/>
           <g class="m-happy"><circle class="c-light" cx="135" cy="56" r="16"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M125 60C127 49 143 49 145 60"/></g>
-          <path class="c-dark m-sad" stroke-width="7" d="M110 64C113 48 130 32 154 29"/>
+          <path class="c-fill m-sad" d="M112 53A22 22 0 0 1 156 53Z" transform="rotate(-16 134 56)"/>
           <path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M124 80C118 89 117 97 124 97C131 97 130 89 124 80Z"/>
         </g>
       </g>
     </symbol>
+    <!-- The same chameleon on its branch, in four poses. chameleon() puts the one above inside cam-side. -->
+    <symbol id="cam-sit" viewBox="0 0 240 250">
+        <path class="wood" d="M2 195C60 182 150 192 420 172H1800V196H420C150 212 60 198 2 195Z"/><path class="leaf" d="M14 192C2 164 12 146 30 140C40 160 32 180 14 192Z"/><path class="leaf" d="M214 198C226 202 250 220 250 240C226 238 212 220 214 198Z"/><path class="c-line m-tail" stroke-width="12" d="M146 168C176 178 204 196 196 222C188 244 154 240 154 218C155 203 176 202 177 216"/>
+        <g class="m-all"><path class="c-fill" d="M82 186C74 146 92 104 120 104C148 104 166 146 158 186C148 200 92 200 82 186Z"/><path class="c-light" d="M100 186C94 156 104 132 120 132C136 132 146 156 140 186C132 192 108 192 100 186Z"/><g class="m-calm"><path class="c-dark" stroke-width="13" d="M88 140C80 154 78 168 80 182M152 140C160 154 162 168 160 182"/><path class="c-line" stroke-width="13" d="M73 184v13M87 184v13"/><path class="c-line" stroke-width="13" d="M153 184v13M167 184v13"/></g>
+        <g class="m-sad"><path class="c-dark" stroke-width="13" d="M88 144C80 156 78 168 80 182M152 144C160 156 162 168 160 182"/><path class="c-line" stroke-width="13" d="M73 184v13M87 184v13"/><path class="c-line" stroke-width="13" d="M153 184v13M167 184v13"/></g>
+        <g class="m-happy arms"><path class="c-dark" stroke-width="13" d="M90 146C66 144 46 134 36 116M150 146C174 144 194 134 204 116"/><path class="c-line" stroke-width="12" d="M36 116L26 106M36 116L40 101M204 116L214 106M204 116L200 101"/></g>
+        <g class="m-head"><g class="scarf"><path class="scarf-end" d="M138 132L152 166L132 170L124 136Z"/><path d="M76 112C92 132 148 132 164 112L170 128C150 150 90 150 70 128Z"/><path class="scarf-line" d="M90 123L85 138M112 129L110 144M134 127L138 142M155 119L161 133M132 156L147 152"/></g><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M94 102C106 113 134 113 146 102"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 99H148C144 122 96 122 92 99Z"/><path fill="#ec6f58" d="M107 113C113 108 127 108 133 113C126 118 114 118 107 113Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 112C110 101 130 101 140 112"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 74c2 -11 18 -11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 74c2 -11 18 -11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 66A21 21 0 0 1 95 66Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 66A21 21 0 0 1 187 66Z" transform="rotate(16 166 70)"/></g><path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M62 92C56 101 55 109 62 109C69 109 68 101 62 92Z"/></g></g><path class="c-line" stroke-width="13" d="M95 188v13M109 188v13"/><path class="c-line" stroke-width="13" d="M131 188v13M145 188v13"/>
+    </symbol>
+    <symbol id="cam-hang" viewBox="0 0 240 250">
+        <g class="m-all"><g transform="rotate(180 120 124)"><path class="c-fill" d="M84 178C76 146 94 104 120 104C146 104 164 146 156 178C148 194 92 194 84 178Z"/><path class="c-light" d="M101 176C96 152 106 132 120 132C134 132 144 152 139 176C132 184 108 184 101 176Z"/><path class="c-dark" stroke-width="12" d="M90 142C72 140 58 130 52 116M150 142C168 140 182 130 188 116"/><path class="c-line" stroke-width="11" d="M52 116L42 109M52 116L54 103M188 116L198 109M188 116L186 103"/>
+        <g class="m-head"><g class="scarf"><path class="scarf-end" d="M138 132L152 166L132 170L124 136Z"/><path d="M76 112C92 132 148 132 164 112L170 128C150 150 90 150 70 128Z"/><path class="scarf-line" d="M90 123L85 138M112 129L110 144M134 127L138 142M155 119L161 133M132 156L147 152"/></g><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M98 108C108 99 132 99 142 108"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 114H148C144 92 96 92 92 114Z"/><path fill="#ec6f58" d="M107 101C113 106 127 106 133 101C126 97 114 97 107 101Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 101C110 111 130 111 140 101"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 66c2 11 18 11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 66c2 11 18 11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 72A21 21 0 0 0 95 72Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 72A21 21 0 0 0 187 72Z" transform="rotate(16 166 70)"/></g></g></g><path class="c-line" stroke-width="13" d="M120 66C118 50 108 40 104 24"/></g><path class="wood" d="M2 27C60 14 150 24 420 4H1800V28H420C150 44 60 30 2 27Z"/><path class="c-line" stroke-width="12" d="M104 40C92 34 92 8 106 8C120 8 120 34 108 42"/><path class="leaf" d="M196 22C186 46 194 62 210 70C222 52 216 32 196 22Z"/>
+    </symbol>
+    <symbol id="cam-lie" viewBox="0 0 240 250">
+        <path class="wood" d="M2 159C60 146 150 156 420 136H1800V160H420C150 176 60 162 2 159Z"/><path class="leaf" d="M228 164C240 168 262 184 264 204C240 202 226 186 228 164Z"/><path class="c-line m-tail" stroke-width="12" d="M196 150C214 160 220 184 208 204C196 222 170 214 176 196C181 184 197 188 194 199"/><path class="c-fill" d="M112 160C112 112 150 92 180 106C206 118 212 140 206 160Z"/><path class="c-dark" stroke-width="6" d="M172 116C178 122 181 130 181 138M190 122C195 128 197 134 197 141"/>
+        <g class="m-all">
+        <g class="m-calm limp"><path class="c-dark" stroke-width="13" d="M66 146C58 160 58 176 62 192"/><path class="c-dark" stroke-width="13" d="M146 146C154 160 154 176 150 192"/><path class="c-line" stroke-width="11" d="M62 192L55 203M62 192L69 203M150 192L143 203M150 192L157 203"/></g>
+        <g class="m-sad limp"><path class="c-dark" stroke-width="13" d="M66 146C58 162 57 182 60 202"/><path class="c-dark" stroke-width="13" d="M146 146C154 162 155 182 152 202"/><path class="c-line" stroke-width="11" d="M60 202L53 213M60 202L67 213M152 202L145 213M152 202L159 213"/></g>
+        <g class="m-happy arms"><path class="c-dark" stroke-width="13" d="M62 140C38 136 20 120 13 96M150 140C174 136 192 120 199 96"/><path class="c-line" stroke-width="12" d="M13 96L4 86M13 96L19 82M199 96L208 86M199 96L193 82"/></g><g transform="translate(-14 34)">
+        <g class="m-head"><g class="scarf"><path class="scarf-end" d="M138 132L152 166L132 170L124 136Z"/><path d="M76 112C92 132 148 132 164 112L170 128C150 150 90 150 70 128Z"/><path class="scarf-line" d="M90 123L85 138M112 129L110 144M134 127L138 142M155 119L161 133M132 156L147 152"/></g><path class="c-fill" d="M120 8C133 8 144 28 154 50C178 56 186 78 178 98C169 119 146 128 120 128C94 128 71 119 62 98C54 78 62 56 86 50C96 28 107 8 120 8Z"/><path class="c-dark" stroke-width="6" d="M120 24V46M106 38L102 52M134 38L138 52"/><circle class="c-shade" cx="113" cy="88" r="2.600"/><circle class="c-shade" cx="127" cy="88" r="2.600"/><path class="m-calm" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M94 102C106 113 134 113 146 102"/><g class="m-happy"><path fill="#1b1d24" stroke="#1b1d24" stroke-linejoin="round" stroke-width="4" d="M92 99H148C144 122 96 122 92 99Z"/><path fill="#ec6f58" d="M107 113C113 108 127 108 133 113C126 118 114 118 107 113Z"/></g><path class="m-sad" fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.500" d="M100 112C110 101 130 101 140 112"/><circle class="c-light" cx="74" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="74" cy="70" r="19"/><circle fill="#fff" cx="74" cy="70" r="14"/><g class="m-look"><circle fill="#1b1d24" cx="74" cy="70" r="7.500"/><circle fill="#fff" cx="76.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="74" cy="70" r="17.500"/><circle class="c-light" cx="166" cy="70" r="25"/><circle class="c-dark" stroke-width="3" cx="166" cy="70" r="19"/><circle fill="#fff" cx="166" cy="70" r="14"/><g class="m-look roam"><circle fill="#1b1d24" cx="166" cy="70" r="7.500"/><circle fill="#fff" cx="168.5" cy="67" r="2.400"/></g><circle class="c-light m-blink" cx="166" cy="70" r="17.500"/><g class="m-happy"><circle class="c-light" cx="74" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M64 74c2 -11 18 -11 20 0"/></g><g class="m-happy"><circle class="c-light" cx="166" cy="70" r="17.500"/><path fill="none" stroke="#1b1d24" stroke-linecap="round" stroke-width="4.800" d="M156 74c2 -11 18 -11 20 0"/></g>
+        <g class="m-sad"><path class="c-fill" d="M53 66A21 21 0 0 1 95 66Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 66A21 21 0 0 1 187 66Z" transform="rotate(16 166 70)"/></g><path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M62 92C56 101 55 109 62 109C69 109 68 101 62 92Z"/></g></g></g>
+    </symbol>
+    <symbol id="cam-side" viewBox="0 0 240 250">
+        <path class="wood" d="M2 195C60 182 150 192 420 172H1800V196H420C150 212 60 198 2 195Z"/><path class="leaf" d="M14 192C2 164 12 146 30 140C40 160 32 180 14 192Z"/><path class="leaf" d="M214 198C226 202 250 220 250 240C226 238 212 220 214 198Z"/><g class="m-side" transform="translate(16 26)"></g>
+    </symbol>
   </svg>
 
-  <template id="landing">
-    <div class="land">
-      <header class="wide top">
-        <p class="brand"><img src="logo.svg" alt="">TrialQuest</p>
-        <a href="#how">How it works</a>
-        <a href="#kinds">Kinds of question</a>
-        <a href="#questions">Questions</a>
-        <button class="icon" type="button" data-go="look" aria-label="Appearance"><svg aria-hidden="true"><use href="#i-look"/></svg></button>
-        <button class="secondary" type="button" data-go="home">Open the app</button>
-      </header>
-
-      <div class="wide hero">
-        <div>
-          <h1 tabindex="-1">Don't just know the answer. Know why.</h1>
-          <p class="lead">Add your notes and get questions made from them. Each one asks for the answer, and then for the reason.</p>
-          <p class="actions">
-            <button class="primary" type="button" data-go="notes">Add your notes</button>
-            <button class="secondary" type="button" data-go="example">Try an example</button>
-          </p>
-          <p class="alert" role="alert"></p>
-          <p class="small">Free, and no account needed.</p>
-        </div>
-        <div class="demo">
-          <div class="up">
-            <svg class="cam" aria-hidden="true"><use href="#cam"/></svg>
-            <p aria-live="polite"><strong>True or false?</strong><span>Then tell me why.</span></p>
-          </div>
-          <p class="claim">Summer comes when the Earth is closest to the Sun.</p>
-          <ul class="answers pair">
-            <li><button type="button"><i></i><span>True</span></button></li>
-            <li><button type="button" data-right><i></i><span>False</span></button></li>
-          </ul>
-          <ul class="answers" hidden>
-            <li><button type="button"><i></i><span>The Earth is at the same distance all year.</span></button></li>
-            <li><button type="button" data-right><i></i><span>The tilt of the Earth makes the seasons.</span></button></li>
-            <li><button type="button"><i></i><span>The Sun shines with less power in winter.</span></button></li>
-          </ul>
-        </div>
-      </div>
-
-      <section class="wide alt" id="how">
-        <h2>From your notes to a game in seconds</h2>
-        <ol class="steps">
-          <li>
-            <div class="pic"><p class="sheet">The seasons come from the tilt of the Earth's axis, not from its distance to the Sun. The Moon has no light of its own: it reflects light from the Sun.</p></div>
-            <h3>1. Add your notes</h3>
-            <p>Paste them or upload a PDF. You can also start with a ready-made topic.</p>
-          </li>
-          <li>
-            <div class="pic" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h3>2. Answer, and say why</h3>
-            <p>A lucky guess is not enough: the reason is worth double. If you miss the answer, you still work out why.</p>
-          </li>
-          <li>
-            <div class="pic"><small>Your notes say:</small><q>The seasons come from the <mark>tilt</mark> of the Earth's axis, not from its distance to the Sun.</q></div>
-            <h3>3. See the proof</h3>
-            <p>After each question, you see the exact sentence of your notes that decides it.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="wide mistakes kinds" id="kinds">
-        <div>
-          <h2>Five ways to ask, and always a why</h2>
-          <p class="lead">In the last question of each game, you write the reason yourself. The AI tells you what you got and what was missing.</p>
-        </div>
-        <dl>
-          <div><dt>True or false</dt><dd>Is this sentence right? Both answers are possible.</dd></div>
-          <div><dt>The right answer</dt><dd>Three answers that look alike, and one that your notes prove.</dd></div>
-          <div><dt>The false sentence</dt><dd>Three sentences, and one of them does not match your notes.</dd></div>
-          <div><dt>The mistake</dt><dd>A false sentence in pieces. Find the one that has to change.</dd></div>
-          <div><dt>What if</dt><dd>A new situation where you have to use what you know.</dd></div>
-        </dl>
-      </section>
-
-      <section class="wide alt mistakes" id="mistakes">
-        <div>
-          <h2>Seven ways to be almost right</h2>
-          <p class="lead">Every false sentence hides one of these. Once you have said why, you see which one it was.</p>
-          <svg class="cam" aria-hidden="true"><use href="#cam"/></svg>
-        </div>
-        <dl>
-          <div><dt>Wrong fact</dt><dd>HTTPS uses port <s>80</s> <mark>443</mark>.</dd></div>
-          <div><dt>Mixed-up terms</dt><dd><s>Veins</s> <mark>Arteries</mark> carry blood away from the heart.</dd></div>
-          <div><dt>Reversed order</dt><dd>Thunder comes <s>before</s> <mark>after</mark> lightning.</dd></div>
-          <div><dt>Missing condition</dt><dd>Water boils at 100 °C <s>everywhere</s> <mark>at sea level</mark>.</dd></div>
-          <div><dt>Overgeneralized</dt><dd><s>All</s> <mark>Some</mark> bacteria cause disease.</dd></div>
-          <div><dt>False comparison</dt><dd>Sound travels <s>faster</s> <mark>slower</mark> in air than in water.</dd></div>
-          <div><dt>Coincidence, not cause</dt><dd>Ice cream sales <s>cause</s> <mark>rise at the same time as</mark> sunburn.</dd></div>
-        </dl>
-      </section>
-
-      <section class="wide checked">
-        <div>
-          <h2>Checked before you see it</h2>
-          <h3>One writes, another checks</h3>
-          <p>A second AI answers every question without seeing the solution, or the first one does it if the second is busy. If the answers do not match, the question is thrown out.</p>
-          <h3>The proof is never made up</h3>
-          <p>The AI only points to a sentence. The quote you see is copied from your notes.</p>
-        </div>
-        <table>
-          <thead><tr><th scope="col">Sentence</th><th scope="col">Writer</th><th scope="col">Checker</th></tr></thead>
-          <tbody>
-            <tr><td>The Moon reflects light from the Sun.</td><td>True</td><td>True</td></tr>
-            <tr><td>Winter means the Earth is far from the Sun.</td><td>False</td><td>False</td></tr>
-            <tr><td><s>Stars only shine at night.</s><small>Thrown out</small></td><td>False</td><td>Not sure</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="wide alt questions" id="questions">
-        <h2>Before you start</h2>
-        <div>
-          <details open><summary>What can I use as notes?</summary><p>Paste text in English, up to 5,000 characters, or upload a PDF of up to 2 MB and 10 pages. You need at least 8 full sentences. Scanned pages do not work.</p></details>
-          <details><summary>Do I need an account?</summary><p>No, and it is free. You can make up to 5 games a day from your own notes, and play the ready-made topics as often as you like.</p></details>
-          <details><summary>What happens to my notes?</summary><p>They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. TrialQuest has no database and forgets each game after an hour at most. Your notes, points and streak are saved only in your browser, and you can delete them there. Leave out anything personal.</p></details>
-          <details><summary>Can the AI get it wrong?</summary><p>Yes, sometimes. Checking makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</p></details>
-        </div>
-      </section>
-
-      <section class="wide end">
-        <div>
-          <h2>Can you say why?</h2>
-          <p>Find out with your own notes.</p>
-          <button class="secondary" type="button" data-go="notes">Add your notes</button>
-        </div>
-        <svg class="cam" aria-hidden="true"><use href="#cam"/></svg>
-      </section>
-
-      <footer class="wide">
-        <span>TrialQuest, made by a student for ForgeHacks 2026</span>
-        <a href="https://github.com/NormalGuy749/trialquest">Code on GitHub</a>
-      </footer>
-    </div>
-  </template>
-
+  <svg class="vine" aria-hidden="true" viewBox="0 0 200 600" preserveAspectRatio="xMinYMax meet"><use href="#vine"/></svg>
+  <svg class="vine right" aria-hidden="true" viewBox="0 0 200 600" preserveAspectRatio="xMinYMax meet"><use href="#vine"/></svg>
+  <button type="button" id="side-toggle" class="icon" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-side"/></svg></button>
   <aside id="side"></aside>
   <main id="view"></main>
+  <nav id="tabs" aria-label="Main"></nav>
 
   <dialog id="menu" aria-label="Menu"></dialog>
 

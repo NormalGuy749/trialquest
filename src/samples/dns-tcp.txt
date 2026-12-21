@@ -11,3 +11,13 @@ Standard unencrypted HTTP traffic listens on TCP port 80, whereas encrypted HTTP
 Unlike TCP, UDP does not perform a handshake and does not retransmit lost packets automatically.
 Because UDP skips acknowledgments, applications like live voice calls and online gaming use it to reduce latency, accepting occasional packet loss.
 However, critical transfers like loading web pages or sending emails rely on TCP because missing packets must arrive intact and in order.
+An IP address identifies a device on a network, so that data can be sent to the right place.
+A DNS resolver is the server that your computer asks when the answer is not in its local cache.
+If the resolver does not know the answer, it asks other DNS servers, starting with a root server.
+An A record maps a name to an IPv4 address, while an AAAA record maps it to an IPv6 address.
+A port number tells the computer which program or service should receive the data.
+TCP numbers its segments, so that the receiver can put them back in the right order.
+When a TCP segment is not acknowledged in time, the sender transmits it again.
+HTTPS adds TLS encryption to HTTP, so that others on the network cannot read the content.
+To close a TCP connection, each side sends a FIN packet and the other side acknowledges it.
+DHCP gives a device its IP address automatically when it joins a network.

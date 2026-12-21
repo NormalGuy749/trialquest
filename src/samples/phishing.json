@@ -11,12 +11,97 @@
       ],
       "right_option": 1,
       "reasons": [
-        "The padlock shows that the website has no viruses",
-        "The padlock shows that the connection is encrypted, and nothing else",
-        "The padlock shows that you have logged in before"
+        "The padlock is there to show that the website has no viruses",
+        "It only shows that the connection is encrypted",
+        "The padlock is there to show that you have logged in there before"
       ],
       "right_reason": 1,
       "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "The sender name shown on an email proves who wrote it.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Email programs delete every message that carries a false name",
+        "The name shown is very easy to fake, so you have to check the full address too",
+        "The name is checked for you by the padlock shown in your browser"
+      ],
+      "right_reason": 1,
+      "error_type": "FALSE_ANALOGY"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "Phishing can reach you by text message or phone call.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Attackers use any channel where someone may trust them",
+        "Only real banks send text messages",
+        "Phones turn every email that they get into a spoken call for the owner"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "It is safer to put off software updates for months.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Old software is unknown to most attackers, so they usually skip over it",
+        "Updates remove your passwords and force you to choose brand new ones",
+        "Updates fix security holes that attackers could use"
+      ],
+      "right_reason": 2,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Reporting a phishing message can protect other people.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Your school or company can then warn the other people who got the same message",
+        "The report deletes the attacker and all their accounts from the internet",
+        "A message that has been reported can no longer carry any working links"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 11,
+      "prompt": "With two-factor authentication, a stolen password is usually enough to get in.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "The password only works one time",
+        "The website asks the attacker to think of a much longer password first",
+        "The attacker would still need the second proof"
+      ],
+      "right_reason": 2,
+      "error_type": "MISSING_CONDITION"
     },
     {
       "kind": "BEST_ANSWER",
@@ -30,10 +115,82 @@
       "right_option": 2,
       "reasons": [
         "Length makes it harder to crack than a few symbols do",
-        "Words are harder to read than symbols for a computer",
-        "Websites protect passwords without symbols better"
+        "Symbols are much easier for a computer to read than whole words are",
+        "Websites protect the passwords without symbols in a safer place"
       ],
       "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 1,
+      "prompt": "What is phishing?",
+      "options": [
+        "Blocking a website so that absolutely nobody can visit it",
+        "Pretending to be someone trusted to steal information",
+        "Copying a program in order to sell it"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "It works because the software the attacker copies is very expensive",
+        "It works because the victim trusts the person or company that seems to be asking",
+        "It works because the website stops answering anyone who visits it"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "How can you see where a link really leads?",
+      "options": [
+        "Check the name shown as the sender",
+        "Hover over it before you click",
+        "Read the blue text of the link"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Email programs check every link",
+        "The text of a link can differ from its real address",
+        "The sender name always matches the real address behind the link"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 10,
+      "prompt": "What does two-factor authentication ask for?",
+      "options": [
+        "A much longer and unusual user name",
+        "Your password written twice",
+        "A second proof after your password"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Something like a code shows that it is really you",
+        "Typing the same password twice makes it much harder to steal",
+        "A long user name hides the whole account from any attacker"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 15,
+      "prompt": "What makes spear phishing different?",
+      "options": [
+        "It targets one person using details about them",
+        "It arrives as a paper letter",
+        "It is sent to millions of people with the same text"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Sending exactly the same text to many people makes it feel personal",
+        "Details about the person make the message look far more believable to them",
+        "A letter on paper is much harder to fake than an email is"
+      ],
+      "right_reason": 1,
       "error_type": null
     },
     {
@@ -47,12 +204,48 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Codes by text message are worse than no second factor",
+        "Text codes are worse than nothing",
         "Codes from an app are the safer option of the two",
-        "Both kinds of code protect the account equally well"
+        "Both kinds of code protect your account in exactly the same way"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 17,
+      "prompt": "",
+      "options": [
+        "A passkey signs you in with your device.",
+        "Phishing messages often try to make you hurry, so you do not think.",
+        "An address with one changed character is still the real one."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Your browser corrects the changed character before it opens the page",
+        "A lookalike address can belong to an attacker",
+        "Companies own every address on the internet that looks like theirs"
+      ],
+      "right_reason": 1,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 20,
+      "prompt": "",
+      "options": [
+        "A password manager keeps a different password for each account.",
+        "Hovering over a link shows its real address.",
+        "A passkey is a short password that you type on any website."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "It signs you in with your own device, so there is no password that could be stolen",
+        "It is a password that stops working one minute after you have typed it",
+        "It is a secret code that your bank sends to you by email every month"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -66,11 +259,51 @@
       ],
       "right_option": 2,
       "reasons": [
-        "It creates a different one for each account and remembers it for you",
-        "It deletes each password after you use it once",
-        "It asks each website to choose the password"
+        "It creates a different one for each account",
+        "It deletes each password after use",
+        "It asks each website to choose a password and keep it for you"
       ],
       "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 2,
+      "prompt": "Phishing messages often try to make you wait calmly before you act.",
+      "options": [
+        "Phishing messages",
+        "often try to",
+        "make you",
+        "wait calmly",
+        "before you act."
+      ],
+      "right_option": 3,
+      "reasons": [
+        "Waiting gives the attacker more time to send you many other emails",
+        "Urgency pushes you to act without thinking",
+        "Readers who stay calm are easier to fool than those in a hurry"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "A bank will often ask you to send your password by email.",
+      "options": [
+        "A bank",
+        "will often ask",
+        "you to send",
+        "your password",
+        "by email."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Banks do ask for them by email, but only while your account is still new",
+        "Banks do ask for them by email once a year, in order to renew them",
+        "A real bank will never ask you to send your password or your card PIN in an email"
+      ],
+      "right_reason": 2,
       "error_type": "WRONG_FACT"
     },
     {
@@ -84,11 +317,47 @@
       ],
       "right_option": 1,
       "reasons": [
-        "A leak also breaks the encryption of other websites",
-        "Email accounts are connected to the forums you visit",
-        "One leaked password opens every account that shares it"
+        "A leak on one website also breaks the encryption of all the others",
+        "Email accounts are linked to forums",
+        "One leaked password opens every account using it"
       ],
       "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 16,
+      "prompt": "A classmate you know sends a file you did not expect. What should you do?",
+      "options": [
+        "Forward it to a friend to test it",
+        "Open it, because you know the name",
+        "Check with them before you open it"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "An attachment can install harmful software",
+        "A file sent under a name that you already know is always a clean one",
+        "A friend can open any harmful file without running a risk at all"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 22,
+      "prompt": "A message says you won a phone in a contest you never entered. What is it likely to be?",
+      "options": [
+        "Bait to get you to give data or click",
+        "A real prize that you forgot about",
+        "A software update from your phone"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "A prize from a contest you never entered is a very common bait used in phishing",
+        "Software updates are often handed out as prizes through an email",
+        "Contests like to choose winners among people who never entered"
+      ],
+      "right_reason": 0,
       "error_type": null
     }
   ]

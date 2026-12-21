@@ -1,0 +1,24 @@
+# TrialQuest on your computer. Start it with dev.ps1, which also starts the local Supabase and fills in its key.
+name: trialquest
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./src:/app/src:ro"] # reload the page to see a change in src/static
+    command: uvicorn app:app --app-dir src --host 0.0.0.0 --port 8000 --reload --reload-dir src
+    env_file: [{ path: .env, required: false }]
+    environment:
+      SUPABASE_URL: ${LOCAL_SUPABASE_URL:-}
+      SUPABASE_PUBLISHABLE_KEY: ${LOCAL_SUPABASE_KEY:-}
+      SUPABASE_SERVER_URL: http://host.docker.internal:56321
+      PYTHONDONTWRITEBYTECODE: "1"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  landing:
+    image: nginx:1.29-alpine
+    ports: ["127.0.0.1:8080:80"]
+    volumes: ["./landing:/usr/share/nginx/html:ro"]

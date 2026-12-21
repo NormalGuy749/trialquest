@@ -10,3 +10,14 @@ Respiration uses oxygen and releases carbon dioxide, which is the opposite gas e
 At night, plants stop producing oxygen through photosynthesis but keep using small amounts of it for respiration.
 A common mistake is to think that plants only respire at night, when in fact they respire day and night.
 Underground roots do not normally carry out photosynthesis, because they have no light and no chlorophyll.
+Chlorophyll absorbs mostly red and blue light and reflects green light, which is why leaves look green.
+The Calvin cycle takes place in the stroma, the fluid inside the chloroplast.
+The light-dependent reactions take place in the thylakoid membranes of the chloroplast.
+During the Calvin cycle, carbon dioxide is used to build sugar.
+Stomata can close on hot, dry days to save water, which also limits the carbon dioxide that enters.
+More light increases the rate of photosynthesis until another factor, such as carbon dioxide, becomes the limit.
+Very high temperatures damage the enzymes of photosynthesis, so the rate drops.
+Plants store extra glucose as starch, mainly in leaves, stems and roots.
+Algae and some bacteria also carry out photosynthesis and produce a large share of the oxygen on Earth.
+Glucose made in the leaves travels to the rest of the plant through tubes called the phloem.
+Xylem tubes carry water from the roots up to the leaves.

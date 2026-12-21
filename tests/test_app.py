@@ -2,6 +2,7 @@
 import json
 import time
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -10,7 +11,9 @@ import app as server
 from schemas import Feedback
 
 NOTES = (server.HERE / "samples" / "dns-tcp.txt").read_text(encoding="utf-8")
-SENTENCES, PACK = server.SAMPLES["dns-tcp"]
+SENTENCES, TOPIC = server.SAMPLES["dns-tcp"]
+# A game of five, one of each kind: what the AI writes in one go.
+PACK = TOPIC.model_copy(update={"questions": [next(q for q in TOPIC.questions if q.kind is kind) for kind in server.Kind]})
 LAST = len(PACK.questions) - 1
 SECRETS = ("right_option", "right_reason", "reasons", "source_sentence_id", "error_type", "quote")
 FEEDBACK = Feedback(understood="You saw the main idea.", missing="", verdict="GOT_IT")
@@ -19,8 +22,11 @@ FEEDBACK = Feedback(understood="You saw the main idea.", missing="", verdict="GO
 @pytest.fixture
 def client(monkeypatch):
     server.SESSIONS.clear()
-    server.quota.update(used=0, visitors=server.Counter(), explained=0, explainers=server.Counter())
-    monkeypatch.setattr(server, "build_quest", lambda sentences: PACK)
+    server.quota.update(server.fresh_quota())
+    monkeypatch.setattr(server, "ACCOUNTS", False)
+    monkeypatch.setitem(server.SAMPLES, "dns-tcp", (SENTENCES, PACK))
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", server.MAX_QUESTS_PER_VISITOR)
+    monkeypatch.setattr(server, "build_quest", lambda sentences, fewest=3: PACK)
     monkeypatch.setattr(server, "grade_reason", lambda *_: FEEDBACK)
     return TestClient(server.app)
 
@@ -52,20 +58,37 @@ def wrong(right):
     return (right + 1) % 3
 
 
-def test_every_sample_can_be_played_without_ai(client):
+def test_every_sample_can_be_played_without_ai(client, monkeypatch):
+    monkeypatch.setitem(server.SAMPLES, "dns-tcp", (SENTENCES, TOPIC))
+    order = list(server.Kind)
     listed = client.get("/api/samples").json()
     assert [s["title"] for s in listed] == ["DNS and TCP", "Phishing and passwords", "Photosynthesis"]
     for sample in listed:
-        response = client.post(f"/api/samples/{sample['id']}")
-        assert [q["kind"] for q in response.json()["questions"]] == [kind.value for kind in server.Kind]
+        assert sample["cards"] == server.MAX_QUESTIONS
+        for count in (server.MIN_QUESTIONS, 11, server.MAX_QUESTIONS):
+            response = client.post(f"/api/samples/{sample['id']}?count={count}")
+            places = [order.index(server.Kind(q["kind"])) for q in response.json()["questions"]]
+            assert len(places) == response.json()["planned"] == count and places == sorted(places)
         assert not any(secret in response.text for secret in SECRETS)
     assert server.quota["used"] == 0
     assert client.post("/api/samples/nope").status_code == 404
 
 
+def test_the_tutorial_game_is_hidden_and_never_asks_for_a_written_reason(client):
+    assert "first-steps" not in [s["id"] for s in client.get("/api/samples").json()]
+    sentences, pack = server.SAMPLES["first-steps"]
+    quest = client.post("/api/samples/first-steps?count=3").json()
+    assert len(quest["questions"]) == len(pack.questions) == 3
+    for i, question in enumerate(pack.questions):
+        reply = client.post(f"/api/quest/{quest['quest_id']}/answer", json={"index": i, "step": "answer", "choice": question.right_option}).json()
+        assert reply["reasons"] == question.reasons
+        client.post(f"/api/quest/{quest['quest_id']}/answer", json={"index": i, "step": "why", "choice": question.right_reason})
+    assert server.quota["explained"] == 0
+
+
 def test_short_games_have_three_questions_in_the_same_order(client):
     prompts = [(q.kind.value, q.prompt) for q in PACK.questions]
-    for start in (lambda: client.post("/api/samples/dns-tcp?short=true"), lambda: client.post("/api/quest", data={"text": NOTES, "short": "true"})):
+    for start in (lambda: client.post("/api/samples/dns-tcp?count=3"), lambda: client.post("/api/quest", data={"text": NOTES, "count": "3"})):
         places = [prompts.index((q["kind"], q["prompt"])) for q in start().json()["questions"]]
         assert len(places) == 3 and places == sorted(places)
     assert len(PACK.questions) == 5
@@ -183,7 +206,7 @@ def test_invalid_answers_are_rejected(game, body):
 
 def test_short_games_end_at_the_third_question(client):
     game = Game(client)
-    game.url = f"/api/quest/{client.post('/api/samples/dns-tcp?short=true').json()['quest_id']}"
+    game.url = f"/api/quest/{client.post('/api/samples/dns-tcp?count=3').json()['quest_id']}"
     assert game.send(3, "answer", 0).status_code == 422
 
 
@@ -192,9 +215,10 @@ def test_sessions_expire_and_are_limited(client, game, monkeypatch):
     monkeypatch.setattr(server.time, "monotonic", lambda: start + server.SESSION_SECONDS + 10)
     response = game.send(0, "answer", 0)
     assert (response.status_code, response.json()["detail"]) == (404, server.EXPIRED)
-    for _ in range(server.MAX_SESSIONS + 5):
-        client.post("/api/samples/dns-tcp")
-    assert len(server.SESSIONS) == server.MAX_SESSIONS
+    monkeypatch.setattr(server, "MAX_SESSIONS", 3)
+    for i in range(8):
+        client.post("/api/samples/dns-tcp", headers={"cf-connecting-ip": f"7.7.7.{i}"})
+    assert len(server.SESSIONS) == 3
 
 
 def test_own_notes(client):
@@ -222,7 +246,7 @@ def test_one_visitor_cannot_use_up_the_day(client):
 
     left = [ask("1.1.1.1").headers["ratelimit-remaining"] for _ in range(server.MAX_QUESTS_PER_VISITOR)]
     assert left == ["4", "3", "2", "1", "0"]
-    assert ask("1.1.1.1").json()["detail"] == server.NO_QUOTA_LEFT
+    assert ask("1.1.1.1").json()["detail"] == server.NO_QUOTA_LEFT.format(5, "")
     assert ask("2.2.2.2").status_code == 200
 
 
@@ -260,3 +284,224 @@ def test_pages_are_protected(client):
     response = client.get("/")
     assert response.status_code == 200 and "default-src 'self'" in response.headers["content-security-policy"]
     assert client.get("/health").json() == {"status": "ok"}
+
+
+@pytest.fixture
+def accounts(client, monkeypatch):
+    """Supabase with one good token, and a list of what the server asked it."""
+    asked = []
+
+    def supabase(request):
+        asked.append(request)
+        if request.headers["authorization"] == "Bearer offline":
+            raise httpx.ConnectError("down")
+        good = request.headers["authorization"] == "Bearer good"
+        return httpx.Response(200, json={"id": "ana"}) if good else httpx.Response(403, json={"code": "bad_jwt"})
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(server.httpx, "AsyncClient", lambda **options: real(transport=httpx.MockTransport(supabase), **options))
+    monkeypatch.setattr(server, "ACCOUNTS", True)
+    monkeypatch.setattr(server, "SUPABASE_FROM_SERVER", "http://supabase.test")
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", 2)
+    return asked
+
+
+def play_own(client, token=None, ip="1.1.1.1"):
+    headers = {"cf-connecting-ip": ip} | ({"Authorization": token} if token else {})
+    return client.post("/api/quest", data={"text": NOTES}, headers=headers)
+
+
+def test_an_account_gives_more_games_a_day(client, accounts):
+    assert [play_own(client).status_code for _ in range(3)] == [200, 200, 429]
+    assert "5 a day with a free account" in play_own(client).json()["detail"]
+    assert accounts == []  # a guest never waits for Supabase
+    # The account counts by itself, whatever the address it plays from.
+    codes = [play_own(client, "Bearer good", f"2.2.2.{i}").status_code for i in range(6)]
+    assert codes == [200] * 5 + [429]
+
+
+@pytest.mark.parametrize("token", ["Bearer fake", "Basic good", "good", "Bearer "])
+def test_a_bad_token_is_only_a_guest(client, accounts, token):
+    assert [play_own(client, token).status_code for _ in range(3)] == [200, 200, 429]
+
+
+def test_the_game_goes_on_without_supabase(client, accounts):
+    assert play_own(client, "Bearer offline").status_code == 200
+
+
+def test_the_browser_only_gets_the_public_key(client, monkeypatch):
+    assert client.get("/api/config").json() == {}
+    monkeypatch.setattr(server, "ACCOUNTS", True)
+    monkeypatch.setattr(server, "SUPABASE_URL", "https://x.supabase.co")
+    monkeypatch.setattr(server, "SUPABASE_KEY", "sb_publishable_x")
+    assert client.get("/api/config").json() == {"url": "https://x.supabase.co", "key": "sb_publishable_x"}
+
+
+@pytest.mark.parametrize("count", [2, 21, "many"])
+def test_a_game_has_from_three_to_twenty_questions(client, count):
+    assert client.post(f"/api/samples/dns-tcp?count={count}").status_code == 422
+    assert client.post("/api/quest", data={"text": NOTES, "count": count}).status_code == 422
+    assert server.quota["used"] == 0
+
+
+def part(sentences, fewest=3):
+    """Like the AI: one question for each of the first five sentences it is given."""
+    questions = [PACK.questions[0].model_copy(update={"source_sentence_id": i + 1, "prompt": sentences[i]}) for i in range(min(5, len(sentences)))]
+    return PACK.model_copy(update={"questions": questions})
+
+
+def test_a_long_game_is_written_in_parts_from_unused_sentences(client, monkeypatch):
+    monkeypatch.setattr(server, "build_quest", part)
+    quest = client.post("/api/quest", data={"text": NOTES, "count": 12}).json()
+    url = f"/api/quest/{quest['quest_id']}"
+    assert (len(quest["questions"]), quest["planned"]) == (5, 12)
+    asked = [q["prompt"] for q in quest["questions"]]
+    for expected in (5, 2, 0):
+        more = client.post(f"{url}/more", json={})
+        assert len(more.json()["questions"]) == expected and not any(secret in more.text for secret in SECRETS)
+        asked += [q["prompt"] for q in more.json()["questions"]]
+    assert asked == SENTENCES[:12]
+    session = server.SESSIONS[quest["quest_id"]]
+    assert [q.source_sentence_id for q in session.pack.questions] == list(range(1, 13))
+    assert server.quota["used"] == 3 and server.quota["visitors"]["testclient"] == 1  # one game for the student
+
+
+def test_only_the_last_question_of_a_long_game_is_written(client, monkeypatch):
+    monkeypatch.setattr(server, "build_quest", part)
+    game = Game(client)
+    quest = client.post("/api/quest", data={"text": NOTES, "count": 6}).json()
+    game.url = f"/api/quest/{quest['quest_id']}"
+    right = PACK.questions[0]
+    for i in range(6):
+        if i == 5:
+            assert client.post(f"{game.url}/more", json={}).status_code == 200
+        reply = game.send(i, "answer", right.right_option).json()
+        assert (reply["reasons"] is None) == (i == 5)
+        if i < 5:
+            game.send(i, "why", right.right_reason)
+
+
+def test_notes_set_the_length_of_a_long_game(client, monkeypatch):
+    monkeypatch.setattr(server, "build_quest", part)
+    notes = "\n".join(SENTENCES[:9])
+    assert client.post("/api/quest", data={"text": notes, "count": 20}).json()["planned"] == 9
+
+
+@pytest.mark.parametrize("error, status", [(server.QuotaError(), 429), (server.GenerationError(), 502)])
+def test_a_part_that_fails_can_be_asked_again_and_costs_nothing(client, monkeypatch, error, status):
+    monkeypatch.setattr(server, "build_quest", part)
+    url = f"/api/quest/{client.post('/api/quest', data={'text': NOTES, 'count': 10}).json()['quest_id']}"
+
+    def fail(*_):
+        raise error
+
+    monkeypatch.setattr(server, "build_quest", fail)
+    assert client.post(f"{url}/more", json={}).status_code == status
+    assert server.quota["used"] == 1
+    monkeypatch.setattr(server, "build_quest", part)
+    assert len(client.post(f"{url}/more", json={}).json()["questions"]) == 5
+
+
+def test_a_long_game_ends_early_when_the_day_is_used_up(client, monkeypatch):
+    monkeypatch.setattr(server, "build_quest", part)
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_DAY", 1)
+    url = f"/api/quest/{client.post('/api/quest', data={'text': NOTES, 'count': 10}).json()['quest_id']}"
+    assert client.post(f"{url}/more", json={}).json() == {"questions": [], "planned": 5}
+
+
+def test_any_reason_can_be_written_if_the_student_asks(game):
+    question = PACK.questions[0]
+    reply = game.client.post(f"{game.url}/answer", json={"index": 0, "step": "answer", "choice": question.right_option, "write": True})
+    assert reply.json()["reasons"] is None
+    assert game.explain("Because.", index=0).json()["verdict"] == "GOT_IT"
+    assert game.send(1, "answer", 0).json()["reasons"]  # the next one is picked again
+
+
+def test_without_written_reasons_left_the_reason_is_picked(game, monkeypatch):
+    monkeypatch.setattr(server, "MAX_REASONS_PER_DAY", 0)
+    reply = game.client.post(f"{game.url}/answer", json={"index": 0, "step": "answer", "choice": 0, "write": True})
+    assert reply.json()["reasons"]
+
+
+def test_browsers_always_ask_for_new_files(client):
+    assert client.get("/store.js").headers["cache-control"] == "no-cache"
+    # Two addresses for one module would give the page two copies of the progress.
+    scripts = "".join((server.HERE / "static" / name).read_text(encoding="utf-8") for name in ("app.js", "account.js"))
+    assert scripts.count('from "./store.js?v=3"') == 2 and 'from "./store.js"' not in scripts
+
+
+def test_failures_are_limited_per_visitor(client, monkeypatch):
+    def fail(*_args, **_options):
+        raise ai_engine.GenerationError("simulated")
+
+    monkeypatch.setattr(server, "build_quest", fail)
+    one = {"cf-connecting-ip": "1.1.1.1"}
+    codes = [client.post("/api/quest", data={"text": NOTES}, headers=one).status_code for _ in range(10)]
+    assert codes == [502] * server.MAX_FAILURES_PER_VISITOR + [429] * (10 - server.MAX_FAILURES_PER_VISITOR)
+    assert server.quota["used"] == server.MAX_FAILURES_PER_VISITOR
+    monkeypatch.setattr(server, "build_quest", lambda *_args: PACK)
+    assert client.post("/api/quest", data={"text": NOTES}, headers={"cf-connecting-ip": "2.2.2.2"}).status_code == 200
+
+
+def test_next_parts_are_limited_per_visitor(client, monkeypatch):
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", 2)  # so 4 next parts a day
+    long_notes = " ".join(f"Fact number {i} is that the sun is a star in the sky." for i in range(60))
+
+    def part(sentences, fewest=3):
+        return PACK
+
+    monkeypatch.setattr(server, "build_quest", part)
+    one = {"cf-connecting-ip": "1.1.1.1"}
+    first = client.post("/api/quest", data={"text": long_notes, "count": 20}, headers=one).json()
+    second = client.post("/api/quest", data={"text": long_notes, "count": 20}, headers=one).json()
+    assert first["planned"] == second["planned"] == 20
+    for _ in range(3):
+        assert client.post(f"/api/quest/{first['quest_id']}/more").json()["questions"]
+    assert client.post(f"/api/quest/{second['quest_id']}/more").json()["questions"]
+    assert client.post(f"/api/quest/{second['quest_id']}/more").json() == {"questions": [], "planned": 10}
+    assert server.quota["parts"]["1.1.1.1"] == 4
+
+
+def test_a_spent_visitor_is_told_the_real_length_from_the_start(client, monkeypatch):
+    server.quota["parts"]["testclient"] = server.MAX_QUESTS_PER_GUEST + 2
+    long_notes = " ".join(f"Fact number {i} is that the sun is a star in the sky." for i in range(30))
+    assert client.post("/api/quest", data={"text": long_notes, "count": 20}).json()["planned"] == 5
+
+
+def test_one_visitor_cannot_push_out_the_games_of_others(client, monkeypatch):
+    monkeypatch.setattr(server, "MAX_SESSIONS", 30)
+    theirs = client.post("/api/samples/dns-tcp", headers={"cf-connecting-ip": "1.1.1.1"}).json()["quest_id"]
+    for _ in range(100):
+        client.post("/api/samples/dns-tcp", headers={"cf-connecting-ip": "6.6.6.6"})
+    assert theirs in server.SESSIONS
+    assert len(server.SESSIONS) == 1 + server.MAX_SESSIONS_PER_VISITOR
+
+
+def test_without_the_header_the_address_is_counted(client, monkeypatch):
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", 2)
+    codes = [client.post("/api/quest", data={"text": NOTES}).status_code for _ in range(4)]
+    assert codes == [200, 200, 429, 429]
+
+
+def test_pdfs_are_limited_before_they_are_read(client, monkeypatch):
+    read = []
+    monkeypatch.setattr(server, "load_pdf", lambda data: read.append(data) or SENTENCES)
+    monkeypatch.setattr(server, "MAX_PDFS_PER_VISITOR", 2)
+    pdf = {"file": ("notes.pdf", b"%PDF", "application/pdf")}
+    codes = [client.post("/api/quest", files=pdf).status_code for _ in range(3)]
+    assert codes == [200, 200, 429] and len(read) == 2
+
+
+def test_the_connection_stays_encrypted(client):
+    assert client.get("/health").headers["strict-transport-security"] == "max-age=31536000"
+
+
+def test_a_part_the_browser_missed_is_sent_again_and_costs_nothing(client):
+    long_notes = " ".join(f"Fact number {i} is that the sun is a star in the sky." for i in range(30))
+    quest = client.post("/api/quest", data={"text": long_notes, "count": 10}).json()
+    url = f"/api/quest/{quest['quest_id']}/more"
+    written = client.post(f"{url}?have=5").json()
+    used = server.quota["used"]
+    again = client.post(f"{url}?have=5").json()
+    assert again["questions"] == written["questions"] and len(again["questions"]) == 5
+    assert server.quota["used"] == used

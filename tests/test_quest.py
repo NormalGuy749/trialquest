@@ -3,6 +3,7 @@ import json
 import random
 import re
 import textwrap
+import time
 from pathlib import Path
 
 import httpx
@@ -13,6 +14,7 @@ from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 import ai_engine
+import text_loader
 from prompts import grader_request, questions_request, statements_request, writer_request
 from schemas import Draft, Feedback, Kind, QuestionCheck, QuestPack, QuestPublic, StatementCheck, Verdict
 from text_loader import NotesError, load_notes, load_pdf, split_sentences
@@ -130,6 +132,26 @@ def pdf_bytes(pages):
         writer.add_blank_page(200, 200)
     writer.write(buffer)
     return buffer.getvalue()
+
+
+def test_a_pdf_that_takes_too_long_is_stopped(monkeypatch):
+    monkeypatch.setattr(text_loader, "PDF_SECONDS", 0.001)
+    with pytest.raises(NotesError, match="can't read"):
+        load_pdf(pdf_bytes(1))
+
+
+def test_a_small_pdf_with_a_huge_page_is_rejected_at_once():
+    writer = PdfWriter()
+    page = writer.add_blank_page(9, 9)
+    stream = DecodedStreamObject()
+    stream.set_data(b"BT " + b"(a) Tj " * 300_000 + b"ET")
+    page[NameObject("/Contents")] = writer._add_object(stream.flate_encode())
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    start = time.perf_counter()
+    with pytest.raises(NotesError, match="can't read"):
+        load_pdf(buffer.getvalue())
+    assert time.perf_counter() - start < 10
 
 
 def test_pdf_text_is_read_and_wrapped_lines_are_joined():
@@ -277,8 +299,8 @@ def test_broken_games_are_rejected(break_it):
 
 
 def test_public_view_does_not_leak_answers():
-    public = QuestPublic.from_pack("abc", make_pack()).model_dump()
-    assert set(public) == {"quest_id", "topic", "questions", "notes"} and public["notes"] is None
+    public = QuestPublic.from_pack("abc", make_pack(), 5).model_dump()
+    assert set(public) == {"quest_id", "topic", "questions", "planned", "notes"} and public["notes"] is None
     assert all(set(q) == {"kind", "prompt", "options"} for q in public["questions"])
     assert "right reason" not in str(public)
 
@@ -546,3 +568,19 @@ def test_unchecked_material_is_never_used(monkeypatch, problem):
     run_build(monkeypatch, {("check", "big"): problem, ("check", "small"): problem})
     with pytest.raises(ai_engine.GenerationError):
         ai_engine.build_quest(SENTENCES)
+
+
+@pytest.mark.parametrize("path", SAMPLES, ids=lambda p: p.stem)
+def test_the_length_of_a_card_does_not_give_the_answer_away(path):
+    questions = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))["questions"]
+    lengths = [([len(r) for r in q["reasons"]], q["right_reason"]) for q in questions]
+    for pick in (max, min):
+        assert sum(row[right] == pick(row) for row, right in lengths) <= 0.67 * len(lengths)
+
+
+def test_a_reason_that_only_repeats_the_question_is_not_asked():
+    assert ai_engine.repeats("It is called lava once it reaches the surface", "What is magma called once it reaches the surface? Lava")
+    assert not ai_engine.repeats("It is less dense than the solid rock around it", "Why does magma move upward? It rises")
+    assert ai_engine.GIVES_THE_WHY.search("Magma moves upward because it is lighter than rock.")
+    assert ai_engine.stands_out("A much longer right reason than the others", ["Short one", "Short two"])
+    assert not ai_engine.stands_out("Short one", ["A much longer wrong reason than that", "Short two"])

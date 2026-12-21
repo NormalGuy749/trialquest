@@ -1,4 +1,4 @@
-# Render reads this file to create the web service. The free plan sleeps after 15 minutes without visits.
+# Render reads this file to create both sites. The game sleeps after 15 minutes without visits, and the website never does.
 services:
   - type: web
     name: trialquest
@@ -11,3 +11,25 @@ services:
     envVars:
       - key: GROQ_API_KEY
         sync: false # Render asks for it: the key is never in the repo
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+
+  - type: web
+    name: trialquest-home
+    runtime: static
+    staticPublishPath: ./landing
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000

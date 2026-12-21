@@ -1,0 +1,56 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // The local copy that runs in Docker. What is not here keeps the default value of the Supabase CLI.
+  // The ports are not the usual ones, so that other Supabase projects can run at the same time.
+  "project_id": "trialquest",
+
+  "api": {
+    "port": 56321,
+    "schemas": ["public"],
+    "max_rows": 10
+  },
+
+  "db": {
+    "port": 56322,
+    "shadow_port": 56320,
+    "major_version": 17,
+    "seed": { "enabled": false }
+  },
+
+  // A page to look at the tables and the users: http://localhost:56323
+  "studio": { "enabled": true, "port": 56323 },
+  // No email leaves the computer. They are all here: http://localhost:56324
+  "local_smtp": { "enabled": true, "port": 56324 },
+
+  "auth": {
+    "site_url": "http://localhost:8000",
+    "additional_redirect_urls": ["http://localhost:8000/"],
+    "minimum_password_length": 10,
+    "rate_limit": { "email_sent": 30, "sign_in_sign_ups": 30, "token_verifications": 30 },
+    "email": {
+      "enable_confirmations": true,
+      "secure_password_change": true,
+      "max_frequency": "5s",
+      "otp_length": 6,
+      "otp_expiry": 600,
+      "template": {
+        "confirmation": { "subject": "Your TrialQuest code", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Your code for a new password", "content_path": "./supabase/templates/recovery.html" }
+      }
+    },
+    // To try Google here too: create the keys, set them in .env and change this to true.
+    "external": {
+      "google": {
+        "enabled": false,
+        "client_id": "env(GOOGLE_CLIENT_ID)",
+        "secret": "env(GOOGLE_CLIENT_SECRET)"
+      }
+    }
+  },
+
+  // TrialQuest does not use these.
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

@@ -1,0 +1,5 @@
+# Only what the game needs goes into the image. Above all, never the keys.
+*
+!requirements.txt
+!src
+**/__pycache__

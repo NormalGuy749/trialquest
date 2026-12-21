@@ -1,0 +1,229 @@
+/* The same brand as the app (src/static/styles.css), but laid out like a poster. It is a website of its own. */
+
+@property --p { syntax: "<color>"; inherits: true; initial-value: #8e959b; }
+
+:root {
+  --green: #149a67;
+  --green-edge: #0b6a46;
+  --red: #ec6f58;
+  --on-color: #03170f;
+  --camo: #8e959b;
+  --bg: #e8eaec;
+  --card: #fafbfb;
+  --dark: #1d2023;
+  --on-dark: #f3f4f5;
+  --hole: #cfd3d7;
+  --ink: #1d2023;
+  --soft: #4b5157;
+  --side: max(22px, calc(50vw - 620px));
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #25282b; --card: #3a3f44; --dark: #121415; --hole: #1d2022; --ink: #f3f4f5; --soft: #c2c7cb; }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.5 Gabarito, system-ui, sans-serif; }
+h1, h2, h3, p, ol, li { margin: 0; padding: 0; list-style: none; }
+h1, h2 { font-weight: 900; letter-spacing: -0.02em; line-height: 0.95; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
+a { color: inherit; }
+svg, img { display: block; }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+
+.button, .hand button, .again { border: 0; font: inherit; cursor: pointer; }
+.button { display: inline-block; padding: 1.1rem 2.4rem; border-radius: 18px; background: var(--dark); color: var(--on-dark); font-size: 1.5rem; font-weight: 800; line-height: 1.1; text-decoration: none; }
+.button:hover { translate: 0 -3px; }
+.button:focus-visible { outline-color: var(--ink); }
+
+/* A card with two faces. It moves only in the gaps between the texts (travel.js), and it never changes its shape. */
+.flip { position: relative; z-index: 3; display: grid; transform-style: preserve-3d; }
+.flip > .card, .turn > .card { grid-area: 1 / 1; backface-visibility: hidden; }
+.back { transform: rotateY(180deg); }
+.back img { width: 46%; margin: auto; }
+.flip > .back:not(.why) { display: grid; }
+.why { padding: 0.28em 0.32em; font-size: calc(var(--w) * 0.3); font-weight: 900; line-height: 1; white-space: nowrap; }
+.travels #hand-card { visibility: hidden; }
+
+.card { display: block; border-radius: 26px; background: var(--card); color: var(--ink); overflow-wrap: anywhere; }
+.card.dark { background: var(--dark); color: var(--on-dark); }
+.card.green { background: var(--green); color: var(--on-color); }
+
+/* The poster */
+
+.poster { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: min(100svh, 62rem); padding-inline: var(--side); overflow: clip; background: var(--green); color: var(--on-color); }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.6rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; font-weight: 800; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 3px var(--on-color); }
+.top a { padding: 0.6rem 0; font-size: 1.1875rem; font-weight: 700; }
+.title { position: relative; z-index: 1; align-self: center; width: min(100%, 43rem); padding-block: 1rem 4.5rem; }
+.title h1 { font-size: clamp(3.4rem, 7.6vw, 6.9rem); }
+.title p { max-width: 27rem; margin: 1.6rem 0 2rem; font-size: 1.375rem; font-weight: 500; line-height: 1.35; }
+.title small { display: block; margin-top: 1rem; font-size: 1.0625rem; font-weight: 500; }
+
+.spread { position: absolute; right: max(4.5rem, calc(50vw - 660px)); bottom: -7rem; width: 31rem; height: 33rem; }
+.spread .card { position: absolute; left: 7.5rem; bottom: 0; width: 18.5rem; height: 25.5rem; padding: 1.6rem 1.8rem; font-size: 3.25rem; font-weight: 900; line-height: 1; transform-origin: 50% 120%; }
+.spread .card:nth-of-type(1) { rotate: -21deg; animation: deal 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+.spread .card:nth-of-type(2) { rotate: 17deg; animation: deal 0.7s 0.08s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+.spread .card:nth-of-type(2) { text-align: right; }
+.spread .card:nth-of-type(3) { rotate: -3deg; font-size: 5.6rem; }
+@keyframes deal { from { rotate: -3deg; } }
+.spread .cam { position: absolute; left: 9.6rem; bottom: 14.6rem; width: 13.5rem; overflow: visible; animation: peek 0.6s 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+@keyframes peek { from { translate: 0 9rem; } }
+
+/* The round you can play */
+
+section { padding: clamp(4.5rem, 9vw, 8rem) var(--side); }
+.try { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding-top: 17rem; }
+.ask { --w: 17rem; display: flex; align-items: end; gap: 1rem; }
+.ask .cam { width: 12rem; overflow: visible; }
+.question { width: var(--w); aspect-ratio: 18.5 / 25.5; }
+.question p { display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; font-size: 1.75rem; font-weight: 700; line-height: 1.25; }
+.question small { font-size: 1.0625rem; font-weight: 500; }
+.say { margin-top: 1rem; font-size: 1.5rem; font-weight: 500; }
+.table { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 2rem; }
+.table .card { display: flex; min-height: 10rem; padding: 1.3rem; font-size: 1.3125rem; font-weight: 700; line-height: 1.25; }
+.table .slot { align-items: center; justify-content: center; background: var(--hole); color: var(--soft); font-size: 1.125rem; font-weight: 500; }
+.table .arrive { align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; animation: arrive 0.45s cubic-bezier(0.2, 1.1, 0.4, 1); }
+@keyframes arrive { from { translate: 0 14rem; rotate: 6deg; } }
+.hand { display: flex; justify-content: center; gap: 1rem; min-height: 13rem; margin-top: 2.2rem; }
+.hand > button { flex: 0 1 16rem; padding: 1.4rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; text-align: left; transition: translate 0.2s, rotate 0.2s; }
+.hand > button:first-child { rotate: -3deg; translate: 0 6px; }
+.hand > button:last-child { rotate: 3deg; translate: 0 6px; }
+.hand > button:hover { rotate: 0deg; translate: 0 -12px; }
+.hand .ending { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
+.again { padding: 0.6rem 0; background: none; color: inherit; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 4px; }
+
+/* How it works: three cards on a dark table */
+
+.how { position: relative; background: var(--hole); }
+.how > .cam { position: absolute; top: 0; right: var(--side); width: 15rem; overflow: visible; }
+.how h2 { max-width: 11ch; }
+.gap { position: relative; height: 21rem; }
+.gap i { position: absolute; top: 50%; left: 50%; width: 11rem; height: 1px; translate: -50% 0; }
+#pile-1 { margin-left: -14rem; rotate: -8deg; }
+#pile-3 { margin-left: 14rem; rotate: 8deg; }
+.how ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.how li { min-height: 25rem; }
+.step { padding: 1.8rem; }
+.how li:nth-child(1) { rotate: -2.5deg; }
+.how li:nth-child(2) { margin-top: 1.6rem; }
+.how li:nth-child(3) { rotate: 2.5deg; }
+.step b { display: block; font-size: 7.5rem; font-weight: 900; letter-spacing: -0.04em; line-height: 0.8; }
+.step h3 { margin: 2.4rem 0 0.7rem; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+
+/* Questions: cards that you turn over */
+
+.faq > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 3rem; }
+.turn { display: grid; padding: 0; border: 0; border-radius: 26px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1400px; }
+.turn > .card { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.6rem; transition: transform 0.5s, visibility 0s 0.25s; }
+.turn > .back { justify-content: center; font-size: 1.125rem; }
+.turn small { color: var(--soft); font-size: 1.0625rem; }
+.turn b { font-size: 1.875rem; font-weight: 800; line-height: 1.1; }
+.turn[aria-expanded="false"] > .back, .turn[aria-expanded="true"] > :first-child { visibility: hidden; }
+.turn[aria-expanded="true"] > :first-child { transform: rotateY(-180deg); }
+.turn[aria-expanded="true"] > .back { transform: none; }
+@media (scripting: none) { .turn > .card { grid-area: auto; transform: none !important; visibility: visible !important; } }
+
+/* The end: one card comes back to the deck */
+
+.end { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 3rem; padding-top: 24rem; overflow: clip; background: var(--hole); }
+.end .title { align-self: center; padding: 0; }
+.end .button { margin-top: 2.2rem; }
+.deck { --w: 16rem; position: relative; width: var(--w); height: 21.5rem; margin-inline: auto; }
+.deck > .card { position: absolute; z-index: 1; inset: 0; rotate: -11deg; }
+.deck > .green { rotate: 8deg; }
+.deck > .flip { height: 100%; rotate: -3deg; }
+.deck > i { position: absolute; top: -10.5rem; left: 15%; width: 70%; height: 1px; rotate: 9deg; }
+.deck .cam { position: absolute; left: 12%; bottom: 46%; width: 76%; overflow: visible; transition: --p 0.5s, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.deck .ducked { transform: translateY(42%); }
+
+footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 1.8rem var(--side); background: var(--green); color: var(--on-color); font-weight: 500; }
+footer span { margin-right: auto; }
+
+/* The chameleon */
+
+.cam { --p: var(--camo); transition: --p 0.5s; }
+.cam[data-mood="happy"] { --p: var(--green); }
+.cam[data-mood="sad"] { --p: var(--red); }
+:is(.m-happy, .m-sad, .m-tear) { display: none; }
+[data-mood="happy"] .m-happy, [data-mood="sad"] :is(.m-sad, .m-tear) { display: inline; }
+:is([data-mood="happy"], [data-mood="sad"]) .m-calm { display: none; }
+[data-mood] :is(.m-all, .m-head, .m-tail, .m-look, .m-blink, .arms) { transform-box: view-box; }
+.m-blink { display: none; }
+[data-mood="idle"] .m-blink { display: inline; opacity: 0; animation: blink 4.6s infinite; }
+@keyframes blink { 0%, 94% { opacity: 0; } 95.5%, 98% { opacity: 1; } 100% { opacity: 0; } }
+[data-mood="idle"] .m-look { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.15s; }
+.cam[data-pose="hang"] > .m-all { transform: rotate(var(--swing, 0deg)); transform-box: view-box; transform-origin: 106px 24px; }
+[data-mood="happy"] .m-all { transform-origin: 120px 188px; animation: cheer 0.5s 3; }
+@keyframes cheer { 35% { transform: scale(1.05, 0.93); } 70% { transform: scale(0.97, 1.05); } }
+[data-mood="sad"] .m-head { transform: translateY(7px) rotate(8deg); transform-origin: 120px 124px; transition: transform 0.5s; }
+.c-fill { fill: var(--p); }
+.c-line, .c-dark { fill: none; stroke: var(--p); stroke-linecap: round; stroke-linejoin: round; }
+.c-dark { stroke: color-mix(in srgb, var(--p) 74%, #000); }
+.c-light { fill: color-mix(in srgb, var(--p) 55%, #fff); }
+.c-shade { fill: color-mix(in srgb, var(--p) 60%, #000); }
+.leaf { fill: color-mix(in srgb, var(--p) 70%, #000); }
+.wood { fill: #70777d; }
+
+/* Small screens */
+
+@media (max-width: 1080px) {
+  .poster { min-height: 0; }
+  .try { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .ask { order: -1; }
+  .gap { height: 17rem; }
+  .gap i { margin-left: 0 !important; }
+  .title { padding-bottom: 27rem; }
+  .spread { right: calc(50% - 15.5rem); bottom: -11rem; }
+  .how ol { grid-template-columns: 1fr; max-width: 34rem; }
+  .how li { min-height: 0; }
+  .how > .cam { width: 12rem; }
+  .end { grid-template-columns: 1fr; min-height: 0; }
+  .how li:nth-child(2) { margin-top: 0; }
+  .end { gap: 2.5rem; padding-top: 22rem; }
+  .deck { order: -1; }
+}
+
+@media (max-width: 760px) {
+  .title { padding-bottom: 20.5rem; }
+  .title p { font-size: 1.1875rem; }
+  .spread { scale: 0.74; transform-origin: 50% 100%; bottom: -9rem; }
+  .try { padding-top: 15rem; }
+  .ask { --w: min(13.5rem, 62%); justify-content: space-between; gap: 0.5rem; }
+  .ask .why { font-size: 4rem; }
+  .ask .cam { width: 34%; }
+  .question p { padding: 1.1rem; font-size: 1.375rem; }
+  .table { gap: 0.7rem; margin-top: 1.4rem; }
+  .table .card { min-height: 7.5rem; padding: 1rem; font-size: 1.125rem; }
+  .hand { gap: 0.5rem; min-height: 11rem; margin-top: 1.4rem; }
+  .hand > button { padding: 0.9rem 0.8rem; border-radius: 18px; font-size: 1rem; }
+  .how > .cam { right: 0; width: 8.6rem; }
+  .how h2 { max-width: 62%; }
+  .step { padding: 1.4rem; }
+  .step b { font-size: 5rem; }
+  .step h3 { margin-top: 1.4rem; }
+  .end { padding-bottom: 4rem; }
+  .faq > div { grid-template-columns: 1fr; gap: 0.8rem; margin-top: 2rem; }
+  .turn > .card { padding: 1.3rem; }
+  .turn b { font-size: 1.625rem; }
+  .turn > .back { font-size: 1.0625rem; line-height: 1.45; }
+  .deck { --w: 13rem; height: 17.5rem; }
+}
+
+@media (max-width: 430px) {
+  .spread { scale: 0.62; }
+  .title { padding-bottom: 18rem; }
+}
+
+@media (max-width: 360px) {
+  .spread { scale: 0.52; }
+  .title { padding-bottom: 15.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

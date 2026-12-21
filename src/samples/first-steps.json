@@ -1,0 +1,58 @@
+{
+  "topic": "Water and clouds",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Water boils at 0 degrees Celsius at sea level.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Water boils at 100 degrees and freezes at 0",
+        "Water never really boils, it only evaporates very slowly",
+        "Boiling and freezing both happen at exactly the same temperature"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "What are clouds made of?",
+      "options": [
+        "Smoke from fires",
+        "Tiny drops of water or ice",
+        "Dust from the wind"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Smoke is lighter than the air around it, so it floats up and stays there",
+        "Vapor cools high up and condenses",
+        "Wind lifts dust very high, and all that dust slowly gathers together"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "When water is heated, it evaporates and turns into water vapor.",
+        "When water vapor cools down, it condenses into tiny drops of liquid water.",
+        "Rain falls when the drops in a cloud become too light for the air."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Drops fall when they are too heavy for the air",
+        "Rain falls because the Sun heats the clouds and pushes them down",
+        "Drops fall as soon as they form, however small they are"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    }
+  ]
+}

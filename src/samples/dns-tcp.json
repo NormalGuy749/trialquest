@@ -11,12 +11,97 @@
       ],
       "right_option": 0,
       "reasons": [
-        "The external server has to give permission first",
+        "The outside server has to give permission first",
         "It saves time when the address is already there",
-        "The cache is the one place that stores IP addresses"
+        "That cache is the only place that stores addresses"
       ],
       "right_reason": 1,
       "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 2,
+      "prompt": "DNS turns domain names into IP addresses.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Websites change their names every time that you visit them",
+        "People read names easily, while computers connect to each other using numbers",
+        "Browsers must scramble every name before sending it over the network"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 6,
+      "prompt": "A TCP connection is ready after a single message from the client.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "It takes two, one SYN from each side",
+        "The server starts the connection, so the client only has to listen",
+        "The handshake takes three messages: SYN, SYN-ACK and ACK"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 11,
+      "prompt": "UDP sends a lost packet again on its own.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "UDP asks the DNS server to send the missing packet to the receiver again",
+        "UDP waits for an ACK first, and then it sends the same packet again",
+        "UDP has no handshake and does not resend what gets lost"
+      ],
+      "right_reason": 2,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "A port number tells which service should receive the data.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "One computer runs several programs that use the network, and the port picks one",
+        "Each device needs a port number before it can be given an IP address",
+        "The port number decides how long a DNS record stays valid in the cache"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 23,
+      "prompt": "DNS gives your device its IP address when you join a network.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "DHCP assigns addresses, while DNS translates names",
+        "The browser assigns it after the handshake",
+        "The DNS root server assigns the address when you first open a page"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "BEST_ANSWER",
@@ -24,16 +109,88 @@
       "prompt": "Which port does encrypted web traffic use?",
       "options": [
         "Port 80",
-        "Port 53",
+        "Port 8080",
         "Port 443"
       ],
       "right_option": 2,
       "reasons": [
-        "HTTPS listens on 443, and 80 is for unencrypted HTTP",
-        "HTTP and HTTPS share a port, and the browser encrypts it",
-        "The server picks a free port for each encrypted visit"
+        "HTTPS listens on 443, and 80 is for plain HTTP",
+        "HTTP and HTTPS share one port, and the browser encrypts the pages",
+        "The server picks a new free port for every encrypted visit it gets"
       ],
       "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 14,
+      "prompt": "What is an IP address for?",
+      "options": [
+        "To store how long a DNS record stays valid in the cache",
+        "To identify a device so that data reaches it",
+        "To encrypt every page that a device downloads"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "It hides the content of each message from the other devices",
+        "Data has to know which of all the devices on the network it should go to",
+        "It counts the packets that each device has lost along the way"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 15,
+      "prompt": "What does your computer ask when its cache has no answer?",
+      "options": [
+        "The DHCP server",
+        "A web server on port 443",
+        "A DNS resolver"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "It sends the page before it has the address",
+        "It hands out a new IP address to each device that joins the network",
+        "It is the server in charge of finding the address for you"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 17,
+      "prompt": "Which DNS record gives an IPv6 address?",
+      "options": [
+        "A CNAME record",
+        "An A record",
+        "An AAAA record"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "The A record is the one that maps names to IPv4",
+        "AAAA records store how long an answer stays valid in the cache",
+        "The A record is already the one that maps names to IPv6"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 9,
+      "prompt": "Which message completes the TCP handshake?",
+      "options": [
+        "An ACK from the client",
+        "A SYN from the server",
+        "A FIN from the client"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The ACK encrypts all the data before any of it is sent to the server",
+        "The server needs that ACK to learn the domain name the client typed",
+        "Data can only start to flow once the client confirms the reply of the server"
+      ],
+      "right_reason": 2,
       "error_type": null
     },
     {
@@ -47,12 +204,48 @@
       ],
       "right_option": 1,
       "reasons": [
-        "Cached records stay valid until the computer restarts",
-        "The TTL counts the visits to a website, not the time",
-        "Each record has its own TTL, so the time can be different"
+        "Records last until a restart",
+        "The TTL counts the visits to a website, and not the seconds that pass",
+        "Each record has its own TTL, so the time can differ"
       ],
       "right_reason": 2,
       "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 19,
+      "prompt": "",
+      "options": [
+        "DNS translates human-readable names into IP addresses.",
+        "UDP does not perform a handshake before it sends data.",
+        "TCP segments carry no numbers, so order is lost."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "The DNS cache on your computer puts all the segments in order for TCP",
+        "TCP numbers its segments to put them back in order",
+        "TCP sends a single segment a day, so their order does not matter"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "",
+      "options": [
+        "TCP uses a three-way handshake to connect.",
+        "HTTPS sends pages that anyone on the network can read.",
+        "A port number points to the program that gets the data."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "HTTPS adds TLS encryption, which hides the content from others on the way",
+        "HTTPS deletes each page as soon as the first person has read it",
+        "HTTPS travels over UDP, so the content gets lost on the way there"
+      ],
+      "right_reason": 0,
+      "error_type": "INVERTED_DIRECTION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -67,12 +260,52 @@
       ],
       "right_option": 1,
       "reasons": [
-        "DNS sends the first SYN, before the IP address is known",
+        "DNS sends the first SYN, before the address is known",
         "The client asks for the connection, so it sends the first SYN",
-        "Both sides send a SYN at once, and the fastest one wins"
+        "Both sides send a SYN at the same time, and the fastest one wins it"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 13,
+      "prompt": "Web pages and emails rely on UDP so that their packets arrive in order.",
+      "options": [
+        "Web pages and emails",
+        "rely on",
+        "UDP so that",
+        "their packets",
+        "arrive in order."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "TCP is the one that delivers data intact and in order",
+        "UDP is slower than TCP, so emails prefer to use a different port",
+        "The packets that make up an email do not need to arrive at all"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 20,
+      "prompt": "When a TCP segment is not acknowledged, the sender drops it for good.",
+      "options": [
+        "When a TCP segment",
+        "is not acknowledged,",
+        "the sender",
+        "drops it",
+        "for good."
+      ],
+      "right_option": 3,
+      "reasons": [
+        "TCP sends the segment again, so that no part of the data ends up missing",
+        "The receiver invents the missing part by looking at the other segments",
+        "The DNS server keeps a copy of the segment and delivers it later"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",
@@ -80,14 +313,50 @@
       "prompt": "You are on a live voice call over UDP and a few packets get lost. What happens?",
       "options": [
         "The call goes on, with a small gap in the sound",
-        "The call waits until the packets arrive again",
-        "The call closes and has to connect again"
+        "The call stops and waits until the packets arrive again",
+        "The call closes, and you both have to connect again"
       ],
       "right_option": 0,
       "reasons": [
-        "UDP asks for the lost packets again after the call",
-        "UDP sends every packet twice, in case one gets lost",
-        "UDP skips acknowledgments to be fast, and accepts some loss"
+        "UDP asks for all of the lost packets again once the call has ended",
+        "UDP sends every packet twice",
+        "UDP skips acknowledgments and accepts some loss"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 16,
+      "prompt": "Your resolver does not know the address of a new website. What does it do?",
+      "options": [
+        "It asks the DHCP server to invent an address for that site",
+        "It asks other DNS servers, starting with a root one",
+        "It opens a TCP connection to the name it does not know"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "DNS is a chain of servers that lead to the answer",
+        "TCP can open a connection without knowing any address at all",
+        "DHCP keeps the full list of all the websites on the internet"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 22,
+      "prompt": "You finish downloading and TCP closes the connection. What is sent?",
+      "options": [
+        "A FIN from each side, and each one is acknowledged",
+        "One new DNS request, sent by the server to the client",
+        "One SYN from the client, and nothing else from the server"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "SYN is the message that both sides use to end a connection",
+        "DNS is the service in charge of closing connections that are open",
+        "Each side has to say, on its own, that it has nothing at all left to send"
       ],
       "right_reason": 2,
       "error_type": null

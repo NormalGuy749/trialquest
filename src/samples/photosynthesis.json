@@ -11,12 +11,97 @@
       ],
       "right_option": 0,
       "reasons": [
-        "They use all their energy to take in water",
+        "They use up all of their energy in taking in water from soil",
         "They have no light and no chlorophyll",
-        "They take in oxygen instead of carbon dioxide"
+        "They take in oxygen from the soil instead of carbon dioxide"
       ],
       "right_reason": 1,
       "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 1,
+      "prompt": "Photosynthesis turns light energy into chemical energy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The energy from the light ends up stored in glucose, which the plant can use later",
+        "The plant sends all of that energy back to the Sun again as light",
+        "The energy ends up stored as plain heat in the soil around the roots"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 13,
+      "prompt": "Leaves look green because chlorophyll absorbs green light best.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "It turns green light into colour",
+        "It reflects green light and absorbs red and blue",
+        "The green colour comes from the water that is held inside the leaf"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Plants carry out cellular respiration during the day too.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Sunlight is the thing that drives respiration inside every plant",
+        "Respiration makes all the glucose that the plant needs by day",
+        "They need energy at every hour, light or not"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "Adding more light raises the rate of photosynthesis without any limit.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "After a point another factor, such as the carbon dioxide available, limits it",
+        "The plant turns all of the extra light into extra water for itself",
+        "Light stops reaching the inside of the leaf after just a few minutes"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Plants are the only living things that carry out photosynthesis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Algae and some bacteria do it too and give much oxygen",
+        "Fungi also do it, but at night",
+        "Animals also do it whenever they stay long enough in the sunlight"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
     },
     {
       "kind": "BEST_ANSWER",
@@ -29,11 +114,83 @@
       ],
       "right_option": 0,
       "reasons": [
-        "Carbon dioxide loses its oxygen inside the stomata",
-        "Glucose is broken down to release it",
-        "Energy from the sun splits water and sets the oxygen free"
+        "Carbon dioxide loses all of its oxygen inside the stomata of the leaf",
+        "Glucose is broken back down again in order to release that oxygen",
+        "Light splits water and sets the oxygen free"
       ],
       "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 2,
+      "prompt": "Where does photosynthesis mainly happen?",
+      "options": [
+        "In the stomata of the stem",
+        "In the mitochondria of the roots",
+        "In the chloroplasts of the leaves"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Stomata are the only place where all of the glucose gets built",
+        "Mitochondria can capture light much better than other parts can",
+        "They hold chlorophyll, the green pigment that captures the light of the sun"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 8,
+      "prompt": "Where does most cellular respiration take place?",
+      "options": [
+        "In the phloem tubes",
+        "In the mitochondria",
+        "In the chloroplasts"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Chlorophyll there makes oxygen",
+        "Glucose is broken down there to release energy",
+        "The tubes there burn the sugar while they are carrying it along"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 20,
+      "prompt": "How does a plant store extra glucose?",
+      "options": [
+        "As starch",
+        "As chlorophyll",
+        "As carbon dioxide"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Chlorophyll is where a plant stores its sugar to get through winter",
+        "Starch keeps the sugar for later use",
+        "The gas is kept deep inside the roots until spring comes back"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 23,
+      "prompt": "Which tubes carry water up to the leaves?",
+      "options": [
+        "Stomata",
+        "Phloem",
+        "Xylem"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Stomata are the long tubes that pump water up from the soil",
+        "Phloem is the tube that carries the glucose made in the leaves, not the water",
+        "Phloem is what carries the water, while xylem carries the sugar"
+      ],
+      "right_reason": 1,
       "error_type": null
     },
     {
@@ -47,12 +204,48 @@
       ],
       "right_option": 0,
       "reasons": [
-        "Respiration takes in both gases and releases water",
-        "Respiration uses oxygen and releases carbon dioxide",
-        "Respiration exchanges gases during the day, not at night"
+        "It releases nothing but water",
+        "It uses oxygen and releases carbon dioxide",
+        "Respiration only swaps gases during the day, and never at night"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "",
+      "options": [
+        "The Calvin cycle takes place in the thylakoid membranes.",
+        "Plants take in carbon dioxide through small pores called stomata.",
+        "Plants store extra glucose as starch."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "It takes place in the roots, at the point where the water gets in",
+        "It happens in the stroma of the chloroplast",
+        "It takes place in the mitochondria, right next to respiration"
+      ],
+      "right_reason": 2,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 15,
+      "prompt": "",
+      "options": [
+        "Algae can carry out photosynthesis.",
+        "Photosynthesis stores energy in glucose.",
+        "The light reactions happen inside the roots."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "They happen in the thylakoid membranes, inside the chloroplasts of the leaf cells",
+        "They happen in the stroma of the chloroplast, where no light arrives",
+        "They happen inside the xylem tubes, together with all of the water"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -66,27 +259,103 @@
       ],
       "right_option": 1,
       "reasons": [
-        "They respire day and night, not at one moment of the day",
-        "They respire during the day, when they have light",
-        "They respire in spring, when the leaves grow"
+        "They respire day and night, not only at one time",
+        "They respire only when there is light",
+        "They respire only in spring, when all of the new leaves are growing"
       ],
       "right_reason": 0,
       "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 16,
+      "prompt": "During the Calvin cycle, oxygen is used to build sugar.",
+      "options": [
+        "During the Calvin cycle,",
+        "oxygen",
+        "is used",
+        "to build",
+        "sugar."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Oxygen is the gas that each leaf turns into light during that cycle",
+        "The sugar is built using carbon dioxide",
+        "Nitrogen taken from the air is what actually builds up the sugar"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "Very high temperatures damage enzymes, so the rate rises.",
+      "options": [
+        "Very high",
+        "temperatures",
+        "damage enzymes,",
+        "so the rate",
+        "rises."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Extra heat simply gives all of the enzymes much more light to use",
+        "Enzymes damaged by the heat can no longer do their part of photosynthesis well",
+        "Damaged enzymes work even faster so that they can repair the leaf"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
     },
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 6,
       "prompt": "You leave a plant in a dark cupboard for a week. What happens to its photosynthesis?",
       "options": [
-        "It goes on, because the Calvin cycle does not use light",
-        "It goes faster, to make up for the lack of light",
+        "It goes on, since the Calvin cycle never uses light",
+        "It goes much faster, to make up for the lost light",
         "It stops after a while"
       ],
       "right_option": 2,
       "reasons": [
-        "The stomata close in the dark and no water can enter",
-        "The energy-carrying molecules made with light run out",
-        "Respiration uses up the chlorophyll of the leaves"
+        "No water can get in at night",
+        "The molecules made with light run out",
+        "Respiration slowly uses up all of the chlorophyll in the leaves"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 17,
+      "prompt": "A hot, dry afternoon makes a plant close its stomata. What happens?",
+      "options": [
+        "It saves water, but less carbon dioxide gets in",
+        "It gets more carbon dioxide and loses more water",
+        "It stops needing water for the rest of the day"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The same pores let water out and gas in",
+        "Closing the pores is what makes new water out of the sunlight",
+        "Closed pores pull much more gas up through all of the roots"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 10,
+      "prompt": "It is midnight and a plant is in the dark. What does it do with oxygen?",
+      "options": [
+        "It makes much more oxygen than it does by day",
+        "It neither uses nor makes any",
+        "It uses some for respiration and makes none"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Darkness speeds up the photosynthesis going on inside each leaf",
+        "Without light photosynthesis stops, but the plant goes on respiring",
+        "A plant stops every one of its processes as soon as the Sun sets"
       ],
       "right_reason": 1,
       "error_type": null

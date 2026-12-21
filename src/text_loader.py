@@ -1,17 +1,22 @@
 """Turns pasted notes or a PDF into a clean list of sentences."""
 import io
 import re
+import subprocess
+import sys
 import textwrap
 
 import pysbd
 from pypdf import PdfReader
-from pypdf.errors import PyPdfError
 
 MAX_CHARS = 5_000
 MIN_SENTENCES = 8
 MAX_SENTENCE_CHARS = 240
 MAX_PDF_BYTES = 2 * 1024 * 1024
 MAX_PDF_PAGES = 10
+PDF_SECONDS = 20  # notes are read in a second or two; a crafted PDF can keep the CPU busy for minutes
+PDF_MEMORY = 512 * 1024 * 1024
+MAX_PDF_CONTENT = 1_000_000  # drawing instructions of all the pages, unpacked: pages of notes need far less
+TOO_MANY_PAGES = 3  # exit code of the process that reads the PDF
 
 BULLET = re.compile(r"^\s*(?:[•●▪◦*–-]|\d{1,2}[.)])\s+")
 WORD = re.compile(r"[^\W\d_]+")
@@ -71,18 +76,44 @@ def load_notes(text: str) -> list[str]:
 
 
 def load_pdf(data: bytes) -> list[str]:
-    if len(data) > MAX_PDF_BYTES:
-        raise NotesError("This PDF is too big. Use one up to 2 MB and 10 pages.")
+    """Reads the PDF in another process, because only a process can be stopped halfway."""
+    too_big = "This PDF is too big. Use one up to 2 MB and 10 pages."
     unreadable = "We can't read any text in this PDF. Paste your notes instead."
+    if len(data) > MAX_PDF_BYTES:
+        raise NotesError(too_big)
     try:
-        reader = PdfReader(io.BytesIO(data))
-        if len(reader.pages) > MAX_PDF_PAGES:
-            raise NotesError("This PDF is too big. Use one up to 2 MB and 10 pages.")
-        text = "\n".join(page.extract_text() for page in reader.pages)
-    except NotesError:
-        raise
-    except (PyPdfError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as error:
+        done = subprocess.run([sys.executable, __file__], input=data, capture_output=True, timeout=PDF_SECONDS)
+    except subprocess.TimeoutExpired as error:
         raise NotesError(unreadable) from error
-    if not text.strip():
+    if done.returncode == TOO_MANY_PAGES:
+        raise NotesError(too_big)
+    text = done.stdout.decode("utf-8", "replace")
+    if done.returncode != 0 or not text.strip():
         raise NotesError(unreadable)
     return load_notes(text)
+
+
+def _read_pdf() -> None:
+    """The other process: a PDF comes in through stdin and its text goes out through stdout."""
+    try:
+        import resource  # not on Windows
+
+        resource.setrlimit(resource.RLIMIT_AS, (PDF_MEMORY, PDF_MEMORY))
+    except ImportError:
+        pass
+    reader = PdfReader(io.BytesIO(sys.stdin.buffer.read()))
+    if len(reader.pages) > MAX_PDF_PAGES:
+        sys.exit(TOO_MANY_PAGES)
+    contents = [page.get_contents() for page in reader.pages]
+    if sum(len(c.get_data()) for c in contents if c is not None) > MAX_PDF_CONTENT:
+        sys.exit(1)  # a few KB can unpack into minutes of work
+    text = ""
+    for page in reader.pages:
+        text += page.extract_text() + "\n"
+        if len(text) > 4 * MAX_CHARS:  # already too long for load_notes: no need to read the rest
+            break
+    sys.stdout.buffer.write(text[: 4 * MAX_CHARS].encode("utf-8", "replace"))
+
+
+if __name__ == "__main__":
+    _read_pdf()

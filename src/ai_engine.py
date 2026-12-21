@@ -22,7 +22,7 @@ from prompts import (
     writer_request,
 )
 from schemas import (
-    MAX_QUESTIONS,
+    BATCH,
     MIN_QUESTIONS,
     TRUE_OR_FALSE,
     Draft,
@@ -48,6 +48,8 @@ MAX_OUTPUT_TOKENS = 4_000
 TIMEOUT_SECONDS = 20
 MAX_WAIT_SECONDS = 20  # for the minute of quota to renew
 ITEMS = ("true_statements", "false_statements", "questions", "what_ifs")
+GIVES_THE_WHY = re.compile(r"\b(because|since|therefore|due to|so that)\b|, so ", re.IGNORECASE)
+COMMON_WORDS = frozenset("the and that are for with from this they their when its into than can has have does not".split())
 
 Answer = TypeVar("Answer", bound=BaseModel)
 
@@ -109,6 +111,21 @@ def _hide_sentence_numbers(text: str, notes: str) -> str:
     return re.sub(r"\s*[(\[][^()\[\]]*\b(S\d{1,2})[)\]]", lambda m: m[0] if m[1] in notes else "", text)
 
 
+def _words(text: str) -> set[str]:
+    return {word.rstrip("s") for word in re.findall(r"[a-z0-9]{3,}", text.lower()) if word not in COMMON_WORDS}
+
+
+def repeats(reason: str, said: str) -> bool:
+    """A reason made of the words the student has just read asks for no thinking."""
+    words = _words(reason)
+    return bool(words) and len(words & _words(said)) >= 0.75 * len(words)
+
+
+def stands_out(right: str, wrong: list[str]) -> bool:
+    """Clearly the longest card: a student can pick it without knowing anything."""
+    return bool(wrong) and len(right) > 1.1 * max(map(len, wrong))
+
+
 def clean(draft: Draft, sentences: list[str]) -> Draft:
     """Keeps only the items that are well formed."""
     notes = " ".join(sentences)
@@ -132,6 +149,8 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
         if isinstance(item, DraftQuestion):
             if not item.question.strip() or not three_different([item.right_answer, *item.wrong_answers]):
                 return "needs a question and 3 different answers"
+            if repeats(item.right_reason, f"{item.question} {item.right_answer}"):
+                return "the reason only repeats the answer"
         elif not item.text.strip():
             return "empty text"
         return None
@@ -252,15 +271,30 @@ def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Rand
     return kept
 
 
-def assemble(draft: Draft, sentences: list[str], rng: random.Random) -> QuestPack:
+def assemble(draft: Draft, sentences: list[str], rng: random.Random, fewest: int = MIN_QUESTIONS) -> QuestPack:
     """Makes one question of each kind if it can, and never two about the same sentence."""
     # Variety first: false statements that repeat an error type go last.
     seen, fresh, repeated = set(), [], []
     for item in draft.false_statements:
         (repeated if item.error_type in seen else fresh).append(item)
         seen.add(item.error_type)
-    false = fresh + repeated
-    true = [s for s in draft.true_statements if s.wrong_reasons]
+    # Among equals, the items whose right card does not stand out by its length go first.
+    def plain(item: Explained) -> bool:
+        answers = item.wrong_answers if isinstance(item, DraftQuestion) else []
+        return stands_out(item.right_reason, item.wrong_reasons) or (
+            bool(answers) and stands_out(item.right_answer, answers)
+        )
+
+    false = sorted(fresh + repeated, key=plain)
+    # A true sentence that already says why can sit next to a false one, but it cannot be asked about.
+    true = sorted(
+        (
+            s for s in draft.true_statements
+            if s.wrong_reasons and not GIVES_THE_WHY.search(s.text) and not repeats(s.right_reason, s.text)
+        ),
+        key=plain,
+    )
+    draft = draft.model_copy(update={name: sorted(getattr(draft, name), key=plain) for name in ("questions", "what_ifs")})
     used: set[int] = set()
     made: list[dict] = []
 
@@ -308,18 +342,18 @@ def assemble(draft: Draft, sentences: list[str], rng: random.Random) -> QuestPac
             add(Kind.FIND_FALSE, item, "", *mix(item.text, [pool[source].text for source in near], rng))
         else:
             used.remove(item.source_sentence_id)
-    while len(made) < MAX_QUESTIONS:
+    while len(made) < BATCH:
         before = len(made)
         add_true_or_false()
-        if len(made) < MAX_QUESTIONS:
+        if len(made) < BATCH:
             add_question(Kind.BEST_ANSWER, draft.questions)
-        if len(made) < MAX_QUESTIONS:
+        if len(made) < BATCH:
             add_question(Kind.WHAT_IF, draft.what_ifs)
         if len(made) == before:
             break  # nothing left: a shorter game is better than a repeated question
     order = list(Kind)
     made.sort(key=lambda q: order.index(q["kind"]))
-    return QuestPack.model_validate({"topic": draft.topic, "questions": made}, context={"sentences": sentences})
+    return QuestPack.model_validate({"topic": draft.topic, "questions": made}, context={"sentences": sentences, "fewest": fewest})
 
 
 def _log_failure(step: str, model: str, error: Exception) -> None:
@@ -328,7 +362,7 @@ def _log_failure(step: str, model: str, error: Exception) -> None:
     log.warning("%s failed with %s: %s", step, model, reason)
 
 
-def build_quest(sentences: list[str]) -> QuestPack:
+def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
     rng = random.Random()
     out_of_quota = False
     # The small model checks first because it has its own quota. If it is not available or rejects
@@ -341,12 +375,12 @@ def build_quest(sentences: list[str]) -> QuestPack:
             _log_failure("writing", writer, error)
             out_of_quota |= isinstance(error, RateLimitError)
             continue
-        if sum(len(getattr(draft, name)) for name in ITEMS) < MIN_QUESTIONS:
+        if sum(len(getattr(draft, name)) for name in ITEMS) < fewest:
             log.warning("writing with %s left too little material", writer)
             continue
         for checker in checkers:
             try:
-                return assemble(check_facts(draft, sentences, checker, rng), sentences, rng)
+                return assemble(check_facts(draft, sentences, checker, rng), sentences, rng, fewest)
             except (GroqError, ValueError) as error:
                 _log_failure("checking", checker, error)
                 out_of_quota |= isinstance(error, RateLimitError)

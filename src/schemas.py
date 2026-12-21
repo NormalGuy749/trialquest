@@ -124,7 +124,8 @@ class Kind(str, Enum):
 
 
 TRUE_OR_FALSE = ["True", "False"]
-MIN_QUESTIONS, MAX_QUESTIONS = 3, 5
+MIN_QUESTIONS, MAX_QUESTIONS = 3, 20
+BATCH = 5  # what the AI writes in one go: a longer game is written in several
 
 
 def three_different(texts: list[str]) -> bool:
@@ -159,15 +160,16 @@ class Question(Strict):
 
 
 class QuestPack(Strict):
-    """Validate with context={"sentences": [...]}."""
+    """Validate with context={"sentences": [...]}, and "fewest" when a part of a game may be shorter."""
 
     topic: str
     questions: list[Question]
 
     @model_validator(mode="after")
     def check_rules(self, info: ValidationInfo) -> "QuestPack":
-        if not MIN_QUESTIONS <= len(self.questions) <= MAX_QUESTIONS:
-            raise ValueError("expected 3 to 5 questions")
+        fewest = info.context.get("fewest", MIN_QUESTIONS)
+        if not fewest <= len(self.questions) <= MAX_QUESTIONS:
+            raise ValueError(f"expected {fewest} to {MAX_QUESTIONS} questions")
         sources = [q.source_sentence_id for q in self.questions]
         if len(set(sources)) != len(sources):
             raise ValueError("two questions about the same sentence")
@@ -188,9 +190,20 @@ class QuestPublic(Strict):
     quest_id: str
     topic: str
     questions: list[PublicQuestion]
+    planned: int  # how long the game will be; more questions may still be on their way
     notes: str | None = None  # the text read from a PDF, so that the browser can save it
 
     @classmethod
-    def from_pack(cls, quest_id: str, pack: QuestPack) -> "QuestPublic":
-        shown = [PublicQuestion(kind=q.kind, prompt=q.prompt, options=q.options) for q in pack.questions]
-        return cls(quest_id=quest_id, topic=pack.topic, questions=shown)
+    def from_pack(cls, quest_id: str, pack: QuestPack, planned: int) -> "QuestPublic":
+        return cls(quest_id=quest_id, topic=pack.topic, questions=public(pack.questions), planned=planned)
+
+
+def public(questions: list[Question]) -> list[PublicQuestion]:
+    return [PublicQuestion(kind=q.kind, prompt=q.prompt, options=q.options) for q in questions]
+
+
+class More(Strict):
+    """The next part of a long game."""
+
+    questions: list[PublicQuestion]
+    planned: int
