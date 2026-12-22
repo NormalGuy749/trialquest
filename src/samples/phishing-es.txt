@@ -1,0 +1,22 @@
+El phishing es un ataque en el que alguien se hace pasar por una persona o empresa de confianza para robar información.
+Los mensajes de phishing suelen crear urgencia, como un aviso de que tu cuenta se cerrará hoy, para que actúes sin pensar.
+El nombre que aparece como remitente es fácil de falsificar, así que comprueba también la dirección de correo completa.
+Antes de hacer clic en un enlace, pon el ratón encima para ver la dirección real a la que lleva.
+El icono del candado significa que la conexión está cifrada, pero no demuestra que la web sea honesta.
+Si un mensaje te pide la contraseña, no respondas; abre tú la web oficial.
+Una contraseña larga hecha con varias palabras al azar suele ser más difícil de descifrar que una corta con símbolos.
+Usar la misma contraseña en varias webs es arriesgado, porque una sola filtración puede abrir todas esas cuentas.
+Un gestor de contraseñas crea y guarda una contraseña distinta para cada cuenta, así que solo tienes que recordar una principal.
+La autenticación en dos pasos pide una segunda prueba, como un código de una aplicación, después de escribir la contraseña.
+Con la autenticación en dos pasos, una contraseña robada no suele bastar por sí sola para entrar en tu cuenta.
+Los códigos enviados por SMS son mejores que no tener segundo paso, pero los de una aplicación son más seguros, porque un SMS se puede interceptar.
+Si escribiste tu contraseña en una web falsa, cámbiala enseguida y activa la autenticación en dos pasos.
+Los atacantes pueden enviar phishing por SMS o por llamada telefónica, no solo por correo.
+El spear phishing va dirigido a una sola persona y usa detalles sobre ella para parecer más creíble.
+Un archivo adjunto inesperado puede instalar software dañino, así que no lo abras antes de preguntar a quien lo envía.
+Una dirección web como paypa1.com puede imitar a una real cambiando un solo carácter.
+Las actualizaciones de software arreglan fallos de seguridad, así que instálalas poco después de que salgan.
+Un banco no te pedirá que envíes tu contraseña ni el PIN de tu tarjeta por correo, porque no los necesita para ayudarte.
+Una clave de acceso te identifica con tu dispositivo, así que no hay ninguna contraseña que una web falsa pueda robar.
+Avisar de un mensaje de phishing ayuda a tu centro o a tu empresa a alertar a otras personas.
+Un premio de un concurso en el que nunca participaste es un cebo habitual del phishing, porque la emoción hace que la gente haga clic sin comprobar.

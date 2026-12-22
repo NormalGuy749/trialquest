@@ -1,0 +1,301 @@
+{
+ "notes": "en-volcanoes",
+ "sentences": [
+  "Magma is molten rock that forms deep below the surface of the Earth.",
+  "Magma rises because it is less dense than the solid rock around it.",
+  "When magma reaches the surface, it is called lava.",
+  "Gas trapped in thick magma cannot escape easily, so the pressure grows until the volcano explodes.",
+  "Thin, runny magma lets the gas escape, so its eruptions are calm and the lava flows a long way.",
+  "Shield volcanoes have gentle slopes because runny lava travels far before it cools.",
+  "Most volcanoes are found where two tectonic plates meet.",
+  "Hawaii is different: its volcanoes sit over a hot spot in the middle of a plate.",
+  "Volcanic ash can stop plane engines, so airports close when ash clouds are near.",
+  "Over many years, volcanic ash breaks down and makes the soil fertile.",
+  "Scientists watch small earthquakes near a volcano, because they often come before an eruption."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "It is described as molten rock that forms deep below the surface.",
+   "wrong_reasons": [
+    "It solidifies at great depth",
+    "It is a type of sediment",
+    "It forms only after eruptions"
+   ],
+   "text": "Magma is molten rock deep below Earth's surface.",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Its lower density makes it buoyant compared to solid rock.",
+   "wrong_reasons": [
+    "It rises due to higher temperature only",
+    "It is pushed by tectonic plates",
+    "It moves because of magnetic fields"
+   ],
+   "text": "Magma rises because it is less dense than surrounding rock.",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Runny lava spreads before cooling, creating gentle slopes.",
+   "wrong_reasons": [
+    "They are built by frequent explosions",
+    "Erosion flattens their sides",
+    "Their slopes are shaped by wind"
+   ],
+   "text": "Shield volcanoes have gentle slopes due to runny lava traveling far.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Ash can stop plane engines, prompting closures when clouds are near.",
+   "wrong_reasons": [
+    "Ash improves engine performance",
+    "Airports close because ash blocks runways",
+    "Ash makes navigation lights fail"
+   ],
+   "text": "Volcanic ash can cause airport closures.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Small quakes often occur before an eruption, so they are watched.",
+   "wrong_reasons": [
+    "Earthquakes happen after eruptions",
+    "Only large earthquakes matter",
+    "Quakes are unrelated to volcanoes"
+   ],
+   "text": "Scientists monitor small earthquakes as possible eruption precursors.",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Thin, runny magma lets gas escape, leading to calm eruptions.",
+   "wrong_reasons": [
+    "Thin magma traps gas",
+    "Thin magma cools quickly",
+    "Thin magma builds pressure"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Thin magma causes explosive eruptions.",
+   "wrong_part": "explosive",
+   "fixed_part": "calm",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Most volcanoes are at plate boundaries, but some, like Hawaii, are not.",
+   "wrong_reasons": [
+    "Every volcano is on a fault line",
+    "Only underwater volcanoes are at boundaries",
+    "Plate boundaries host no volcanoes"
+   ],
+   "error_type": "OVER_SCOPE",
+   "text": "All volcanoes are located where tectonic plates meet.",
+   "wrong_part": "All",
+   "fixed_part": "Most",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Ash breaks down over years, enriching soil and making it fertile.",
+   "wrong_reasons": [
+    "Ash removes nutrients",
+    "Ash creates toxic compounds",
+    "Ash prevents water absorption"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Volcanic ash makes soil infertile over time.",
+   "wrong_part": "infertile",
+   "fixed_part": "fertile",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Thin, runny lava travels long distances before cooling.",
+   "wrong_reasons": [
+    "Thick lava moves quickly",
+    "Viscous lava spreads widely",
+    "Thick lava cools slowly"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Lava flows far because it is thick and viscous.",
+   "wrong_part": "thick and viscous",
+   "fixed_part": "thin and runny",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "Lower density makes it buoyant compared to solid rock",
+   "wrong_reasons": [
+    "Heat alone pushes magma upward",
+    "Gas pressure always forces magma up"
+   ],
+   "question": "Why does magma rise toward the surface?",
+   "right_answer": "It is less dense than surrounding rock",
+   "wrong_answers": [
+    "It is hotter than surrounding rock",
+    "It contains more gas than solid rock"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 6,
+   "right_reason": "Runny lava travels far before cooling, forming gentle slopes",
+   "wrong_reasons": [
+    "Stratovolcanoes have thin lava",
+    "Cinder cones produce runny lava"
+   ],
+   "question": "What type of volcano has gentle slopes?",
+   "right_answer": "Shield volcano",
+   "wrong_answers": [
+    "Stratovolcano",
+    "Cinder cone"
+   ],
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 9,
+   "right_reason": "Ash can stop plane engines, so closures happen near ash clouds",
+   "wrong_reasons": [
+    "Lava damages runways directly",
+    "Earthquakes always disrupt flights"
+   ],
+   "question": "When do airports close because of volcanic activity?",
+   "right_answer": "When ash clouds are near",
+   "wrong_answers": [
+    "When lava flows nearby",
+    "When earthquakes occur"
+   ],
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 5,
+   "right_reason": "Thick magma still lets some gas out, reducing explosiveness",
+   "wrong_reasons": [
+    "Thick magma always traps all gas",
+    "Runny magma prevents eruptions"
+   ],
+   "question": "What happens if a volcano erupts with thick, runny magma?",
+   "right_answer": "Gas escapes slowly, causing moderate eruptions",
+   "wrong_answers": [
+    "The eruption becomes extremely violent",
+    "No eruption occurs"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 8,
+   "right_reason": "Hotspot volcanoes sit in the middle of a plate",
+   "wrong_reasons": [
+    "Hotspots occur only at boundaries",
+    "Continental crust blocks volcanoes"
+   ],
+   "question": "Someone lives on a hotspot island; what should they expect about volcano locations?",
+   "right_answer": "Volcanoes are away from plate boundaries",
+   "wrong_answers": [
+    "All volcanoes are at plate edges",
+    "Volcanoes only form on continents"
+   ],
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Scientists monitor small earthquakes as possible eruption precursors.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Small quakes often occur before an eruption, so they are watched.",
+    "Only large earthquakes matter",
+    "Earthquakes happen after eruptions"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 11,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "When do airports close because of volcanic activity?",
+   "options": [
+    "When earthquakes occur",
+    "When ash clouds are near",
+    "When lava flows nearby"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Ash can stop plane engines, so closures happen near ash clouds",
+    "Earthquakes always disrupt flights",
+    "Lava damages runways directly"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 9,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Someone lives on a hotspot island; what should they expect about volcano locations?",
+   "options": [
+    "Volcanoes only form on continents",
+    "Volcanoes are away from plate boundaries",
+    "All volcanoes are at plate edges"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Hotspot volcanoes sit in the middle of a plate",
+    "Continental crust blocks volcanoes",
+    "Hotspots occur only at boundaries"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 8,
+   "error_type": null
+  }
+ ]
+}

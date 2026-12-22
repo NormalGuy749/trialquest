@@ -1,0 +1,364 @@
+{
+  "topic": "La fotosíntesis",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 12,
+      "prompt": "Las raíces subterráneas normalmente no hacen la fotosíntesis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Gastan toda su energía en tomar agua del suelo",
+        "No tienen luz ni clorofila",
+        "Toman oxígeno del suelo en vez de dióxido de carbono"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 1,
+      "prompt": "La fotosíntesis convierte la energía de la luz en energía química.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La energía de la luz acaba guardada en la glucosa, que la planta puede usar después",
+        "Toda la energía de la luz se gasta en subir el agua hasta las hojas",
+        "La energía acaba guardada como calor en el suelo que rodea las raíces"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 13,
+      "prompt": "Las hojas se ven verdes porque la clorofila absorbe mejor la luz verde.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Convierte la luz verde en color",
+        "Refleja la luz verde y absorbe la roja y la azul",
+        "El color verde viene del agua que hay dentro de la hoja"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Las plantas también hacen la respiración celular durante el día.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La luz del Sol es lo que mueve la respiración dentro de cada planta",
+        "La respiración fabrica toda la glucosa que la planta necesita de día",
+        "Necesitan energía a todas horas, con luz o sin ella"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "Añadir más luz aumenta el ritmo de la fotosíntesis sin ningún límite.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "A partir de un punto la limita otro factor, como el dióxido de carbono disponible",
+        "La planta convierte toda la luz de más en agua para ella",
+        "La luz deja de llegar al interior de la hoja a los pocos minutos"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Las plantas son los únicos seres vivos que hacen la fotosíntesis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Las algas y algunas bacterias también la hacen y dan mucho oxígeno",
+        "Los hongos también la hacen, pero de noche",
+        "Los animales también la hacen cuando pasan bastante tiempo al sol"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "¿De dónde sale el oxígeno que se libera en la fotosíntesis?",
+      "options": [
+        "De las moléculas de agua",
+        "Del dióxido de carbono",
+        "De la glucosa"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "El dióxido de carbono pierde todo su oxígeno dentro de los estomas de la hoja",
+        "La glucosa se vuelve a descomponer para liberar ese oxígeno",
+        "La luz rompe el agua y deja libre el oxígeno"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 2,
+      "prompt": "¿Dónde ocurre sobre todo la fotosíntesis?",
+      "options": [
+        "En los estomas del tallo",
+        "En las mitocondrias de las raíces",
+        "En los cloroplastos de las hojas"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Los estomas son el único sitio donde se construye toda la glucosa",
+        "Las mitocondrias capturan la luz mucho mejor que otras partes",
+        "Tienen clorofila, el pigmento verde que captura la luz del Sol"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 8,
+      "prompt": "¿Dónde ocurre la mayor parte de la respiración celular?",
+      "options": [
+        "En los tubos del floema",
+        "En las mitocondrias",
+        "En los cloroplastos"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Allí la clorofila fabrica oxígeno",
+        "Allí se descompone la glucosa para liberar energía",
+        "Allí los tubos queman el azúcar mientras lo transportan"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 20,
+      "prompt": "¿Cómo guarda una planta la glucosa que le sobra?",
+      "options": [
+        "Como almidón",
+        "Como clorofila",
+        "Como dióxido de carbono"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La clorofila es donde la planta guarda el azúcar para pasar el invierno",
+        "El almidón no se disuelve en agua, así que se queda en su sitio hasta que hace falta",
+        "El dióxido de carbono ocupa menos espacio que el azúcar en las raíces de la planta"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 23,
+      "prompt": "¿Qué tubos llevan el agua hasta las hojas?",
+      "options": [
+        "Estomas",
+        "Floema",
+        "Xilema"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Los estomas son los tubos largos que bombean el agua desde el suelo",
+        "El floema es el tubo que lleva la glucosa fabricada en las hojas, no el agua",
+        "El floema es el que lleva el agua, y el xilema lleva el azúcar"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 9,
+      "prompt": "",
+      "options": [
+        "La respiración toma dióxido de carbono y libera oxígeno.",
+        "Las células descomponen la glucosa en las mitocondrias para liberar energía útil.",
+        "Las plantas siguen usando pequeñas cantidades de oxígeno de noche."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Solo libera agua",
+        "Ese es el intercambio de gases de la fotosíntesis, y la respiración hace el contrario",
+        "La respiración solo intercambia gases de día, y nunca de noche"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "",
+      "options": [
+        "El ciclo de Calvin ocurre en las membranas de los tilacoides.",
+        "Las plantas toman dióxido de carbono por unos poros pequeños llamados estomas.",
+        "Las plantas guardan la glucosa sobrante como almidón."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Ocurre en las raíces, en el punto por donde entra el agua",
+        "Las enzimas que construyen el azúcar están en el estroma",
+        "Ocurre en las mitocondrias, justo al lado de la respiración"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 15,
+      "prompt": "",
+      "options": [
+        "Las algas pueden hacer la fotosíntesis.",
+        "La fotosíntesis guarda energía en la glucosa.",
+        "Las reacciones de la luz ocurren dentro de las raíces."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Necesitan clorofila, que está en las membranas de los tilacoides",
+        "Ocurren en el estroma del cloroplasto, donde no llega la luz",
+        "Ocurren dentro de los tubos del xilema, junto con toda el agua"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 11,
+      "prompt": "Las plantas respiran solo de noche para liberar energía útil.",
+      "options": [
+        "Las plantas respiran",
+        "solo de noche",
+        "para liberar",
+        "energía útil."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Sus células necesitan energía tanto de día como de noche",
+        "Solo respiran cuando hay luz",
+        "Solo respiran en primavera, cuando crecen todas las hojas nuevas"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 16,
+      "prompt": "Durante el ciclo de Calvin, el oxígeno se usa para construir azúcar.",
+      "options": [
+        "Durante el ciclo de Calvin,",
+        "el oxígeno",
+        "se usa",
+        "para construir",
+        "azúcar."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "El oxígeno entra por los estomas y se guarda dentro del azúcar",
+        "El azúcar necesita carbono, y el dióxido de carbono es el que lo aporta",
+        "El nitrógeno que se toma del aire es lo que forma el azúcar"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "Las temperaturas muy altas dañan las enzimas, así que el ritmo sube.",
+      "options": [
+        "Las temperaturas",
+        "muy altas",
+        "dañan las enzimas,",
+        "así que el ritmo",
+        "sube."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "El calor hace que las enzimas trabajen más rápido, por mucho que suba la temperatura",
+        "Las enzimas dañadas por el calor ya no pueden hacer bien su parte de la fotosíntesis",
+        "Las enzimas dañadas trabajan aún más rápido para poder reparar la hoja"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 6,
+      "prompt": "Dejas una planta en un armario oscuro una semana. ¿Qué le pasa a su fotosíntesis?",
+      "options": [
+        "Sigue, porque el ciclo de Calvin nunca usa la luz",
+        "Va mucho más rápido, para compensar la luz perdida",
+        "Se detiene al cabo de un tiempo"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "De noche no puede entrar agua",
+        "Se agotan las moléculas que se fabrican con luz",
+        "La respiración gasta poco a poco toda la clorofila de las hojas"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 17,
+      "prompt": "Una tarde calurosa y seca hace que una planta cierre los estomas. ¿Qué pasa?",
+      "options": [
+        "Ahorra agua, pero entra menos dióxido de carbono",
+        "Recibe más dióxido de carbono y pierde más agua",
+        "Deja de necesitar agua para el resto del día"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Los mismos poros dejan salir agua y entrar gas",
+        "Cerrar los poros es lo que fabrica agua nueva con la luz del Sol",
+        "Los poros cerrados hacen subir mucho más gas por todas las raíces"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 10,
+      "prompt": "Es medianoche y una planta está a oscuras. ¿Qué hace con el oxígeno?",
+      "options": [
+        "Fabrica mucho más oxígeno que de día",
+        "Ni lo usa ni lo fabrica",
+        "Usa un poco para respirar y no fabrica nada"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "La oscuridad acelera la fotosíntesis que ocurre dentro de cada hoja",
+        "Sin luz la fotosíntesis se detiene, pero la planta sigue respirando",
+        "Una planta detiene todos sus procesos en cuanto se pone el Sol"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    }
+  ]
+}

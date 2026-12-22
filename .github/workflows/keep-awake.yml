@@ -1,0 +1,14 @@
+# The free server of the game sleeps after 15 minutes without visits. This keeps it awake while the judges look at it.
+name: Keep awake
+
+on:
+  schedule:
+    - cron: "*/10 * 27-31 12 *"
+    - cron: "*/10 * 1-2 1 *"
+  workflow_dispatch:
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --show-error --max-time 120 --retry 2 https://trialquest.onrender.com/health

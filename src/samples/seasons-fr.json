@@ -1,0 +1,222 @@
+{
+  "topic": "Pourquoi il y a des saisons",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 6,
+      "prompt": "La Terre est au plus près du Soleil pendant l'été du nord.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Elle en est au plus près en juin, quand le nord a son jour le plus long de l'année",
+        "Elle est à la même distance du Soleil pendant toute l'année",
+        "Elle en est au plus près en janvier, quand c'est l'hiver au nord"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 10,
+      "prompt": "Les endroits proches de l'équateur changent peu pendant l'année.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Les nuages près de l'équateur arrêtent presque toute la chaleur qui vient du Soleil",
+        "L'équateur est plus près du Soleil que le reste de la planète",
+        "La lumière du Soleil y arrive presque à la verticale toute l'année"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "Quand c'est l'été au nord, c'est aussi l'été au sud.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Le sud est plus loin du Soleil pendant toute l'année",
+        "Le sud penche du côté opposé au Soleil pendant que le nord penche vers lui",
+        "Le sud reçoit la même lumière que le nord, mais quelques semaines plus tard"
+      ],
+      "right_reason": 1,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 12,
+      "prompt": "Comment sont les saisons sur la côte ?",
+      "options": [
+        "Plus froides que loin dans les terres",
+        "Les mêmes que loin dans les terres",
+        "Plus douces que loin dans les terres"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "L'eau de l'océan réfléchit presque toute la lumière qui arrive sur la côte",
+        "Le vent de la mer emporte toute la chaleur de l'été",
+        "L'océan se réchauffe et se refroidit lentement"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 9,
+      "prompt": "Quel jour est le plus long de l'année dans la moitié nord ?",
+      "options": [
+        "Le solstice de juin",
+        "L'équinoxe de mars",
+        "Le solstice de décembre"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La Terre tourne plus lentement autour du Soleil pendant cette semaine de juin",
+        "La Terre est plus près du Soleil que tout autre jour de l'année",
+        "Le nord penche vers le Soleil plus que tout autre jour"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 7,
+      "prompt": "Quel rôle joue la distance au Soleil dans les saisons ?",
+      "options": [
+        "Elle change trop peu pour les causer",
+        "Elle cause l'été dans les deux moitiés",
+        "Elle décide combien de temps dure chaque saison"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Le Soleil donne moins de chaleur quand la Terre s'en approche",
+        "La distance change très peu pendant l'année",
+        "La distance change si vite que le sol n'a pas le temps de se réchauffer"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Les jours sont plus longs en été qu'en hiver.",
+        "L'axe de la Terre est incliné d'environ 23 degrés.",
+        "En hiver, la lumière du Soleil tombe sur une zone plus petite."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Le Soleil est haut, donc la lumière arrive en un seul point du sol",
+        "Les jours sont courts, donc la lumière n'a pas le temps d'atteindre le sol",
+        "Le Soleil est bas, donc la même lumière s'étale sur plus de sol"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 8,
+      "prompt": "",
+      "options": [
+        "Aux équinoxes, la nuit dure deux fois plus longtemps que le jour.",
+        "Près des pôles, le Soleil peut rester levé pendant des mois en été.",
+        "Les côtes ont des saisons plus douces que les endroits loin dans les terres."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La Terre tourne plus lentement en mars et en septembre qu'en juin",
+        "Aucune moitié de la planète ne penche vers le Soleil, donc les deux durent autant",
+        "Les deux moitiés de la planète s'éloignent du Soleil pendant ces deux jours"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 1,
+      "prompt": "L'axe de la Terre change de direction pendant qu'elle tourne autour du Soleil.",
+      "options": [
+        "L'axe",
+        "de la Terre",
+        "change de direction",
+        "pendant qu'elle tourne",
+        "autour du Soleil."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Il est droit en été et ne penche que lorsque l'hiver arrive",
+        "Il fait un tour par jour, et c'est ce qui fait le jour et la nuit",
+        "Il pointe toujours du même côté, et c'est pourquoi chaque moitié penche vers le Soleil à son tour"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 4,
+      "prompt": "En été, le sol se réchauffe parce que les jours sont plus courts.",
+      "options": [
+        "En été,",
+        "le sol se réchauffe",
+        "parce que les jours",
+        "sont plus",
+        "courts."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Des jours longs et une lumière presque verticale donnent plus de chaleur au sol",
+        "Le Soleil est plus près en été, donc la longueur du jour ne compte pas",
+        "Les jours courts laissent le sol garder la chaleur de la nuit"
+      ],
+      "right_reason": 0,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 2,
+      "prompt": "La moitié nord commence à pencher vers le Soleil. Quelle saison y arrive ?",
+      "options": [
+        "La même saison qu'au sud",
+        "L'hiver",
+        "L'été"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Pencher vers le Soleil apporte plus de lumière et de chaleur",
+        "Pencher vers le Soleil rend les jours plus courts et les nuits plus longues",
+        "Les deux moitiés de la planète reçoivent la même lumière en même temps"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 11,
+      "prompt": "Tu voyages près du pôle Nord en plein été. Que verras-tu à minuit ?",
+      "options": [
+        "Un ciel noir plein d'étoiles",
+        "Le Soleil au-dessus de l'horizon",
+        "Le Soleil qui se lève quelques minutes"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "La glace réfléchit la lumière du jour pendant toute la nuit",
+        "Le pôle est l'endroit de la Terre le plus proche du Soleil",
+        "Le pôle penche vers le Soleil, donc le Soleil ne se couche pas pendant des mois"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    }
+  ]
+}

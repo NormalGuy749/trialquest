@@ -18,8 +18,8 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 import ai_engine
 import text_loader
 from prompts import grader_request, questions_request, statements_request, writer_request
-from schemas import Draft, Feedback, Kind, QuestionCheck, QuestPack, QuestPublic, StatementCheck, Verdict
-from text_loader import NotesError, detect_language, load_file, load_notes, load_pdf, split_sentences
+from schemas import Draft, Feedback, Kind, QuestionCheck, QuestPack, QuestPublic, ReasonCheck, StatementCheck, Verdict, public
+from text_loader import NotesError, detect_language, load_file, load_notes, split_sentences
 
 SAMPLES = sorted((Path(__file__).parent.parent / "src" / "samples").glob("*.txt"))
 SENTENCES = [f"This is the note sentence number {i}." for i in range(1, 15)]
@@ -48,6 +48,7 @@ def raw_draft():
                 "error_type": error_type,
                 "text": f"False {i} says that the right part is here.",
                 "wrong_part": "right part",
+                "fixed_part": "other part",
                 **why,
             }
             for i, error_type in enumerate(types, 6)
@@ -64,14 +65,18 @@ def make_pack(draft=None, seed=1):
 def honest_checker(request, shape):
     """Answers like a perfect checker, reading only the text it receives."""
     if shape is StatementCheck:
-        ids = re.findall(r"id (\d+)\n  statement: (\w+)", request)
         checked = [
-            {"id": i, "both_can_be_true": w == "True", "verdict": "SUPPORTED" if w == "True" else "CONTRADICTED"}
-            for i, w in ids
+            {"id": i, "both_can_be_true": is_true, "verdict": "SUPPORTED" if is_true else "CONTRADICTED"}
+            for i, text in re.findall(r"id (\d+)\n  statement: (.*)", request)
+            for is_true in [text.startswith("True") or "other part" in text]
         ]
         return StatementCheck.model_validate({"statements": checked})
+    if shape is ReasonCheck:
+        return ReasonCheck.model_validate({"reasons": [{"id": i, "teaches": "CAUSE"} for i in re.findall(r"id (\d+)", request)]})
     options = re.findall(r"id (\d+)\n  question: .*\n  options: (.*)", request)
-    answers = [{"id": i, "answer": int(re.search(r"\((\d)\) right", text)[1])} for i, text in options]
+    answers = [
+        {"id": i, "answer": int(re.search(r"\((\d)\) right", text)[1]), "proven": True} for i, text in options
+    ]
     return QuestionCheck.model_validate({"questions": answers})
 
 
@@ -109,18 +114,40 @@ def test_wrapped_lines_join_but_bullets_and_headings_do_not():
     ]
 
 
-def test_very_long_sentence_is_capped():
-    assert all(len(s) <= 240 for s in split_sentences("word " * 200))
+def test_only_a_text_without_full_stops_is_cut():
+    whole = "The water of the sea " + "goes up and comes down again " * 14 + "every day."
+    assert 400 < len(whole) < 500 and split_sentences(whole) == [whole]
+    assert all(len(s) <= 500 for s in split_sentences("word " * 400))
+
+
+def test_notes_made_to_be_slow_are_still_quick():
+    start = time.perf_counter()
+    split_sentences("a. b. " * 8_000)
+    assert time.perf_counter() - start < 10
+    paragraph = " ".join(f"Dr. Lee wrote the fact number {n} about the sun." for n in range(300))
+    assert len(split_sentences(paragraph)) == 300
+
+
+def test_short_bullets_stay_with_their_heading():
+    text = "Parts of a cell:\n- Nucleus\n- Membrane\n- Cytoplasm.\nThe nucleus controls the whole cell."
+    assert split_sentences(text) == ["Parts of a cell: Nucleus, Membrane, Cytoplasm", "The nucleus controls the whole cell."]
+    assert split_sentences("Kinds of rock\n- Igneous\n- Metamorphic") == ["Kinds of rock: Igneous, Metamorphic"]
+
+
+def test_technical_notes_with_few_common_words_are_read():
+    text = "\n".join(f"- Router R{n} forwards packets between networks" for n in range(9))
+    assert len(load_notes(text)) == 9
 
 
 @pytest.mark.parametrize(
     "text, message",
     [
-        ("", "short"),
-        ("Only one sentence is written here.", "short"),
-        ("Растения используют свет солнца для роста.\n" * 10, "reads notes in"),
-        ("2024 1 2 3 4\n" * 10, "reads notes in"),
-        ("a" * 5001, "too long"),
+        ("", "at least 8 full sentences"),
+        ("Only one sentence is written here.", "at least 8 full sentences"),
+        ("Растения используют свет солнца для роста.\n" * 10, "can't read this language"),
+        ("Rośliny wykorzystują światło słoneczne, żeby rosnąć każdego dnia.\n" * 10, "can't read this language"),
+        ("2024 1 2 3 4\n" * 10, "can't read this language"),
+        ("a" * 50_001, "too long"),
     ],
 )
 def test_bad_notes_are_rejected(text, message):
@@ -143,7 +170,7 @@ def test_a_pdf_that_takes_too_long_is_stopped(monkeypatch):
 
     monkeypatch.setattr(text_loader.subprocess, "run", too_slow)
     with pytest.raises(NotesError, match="can't read"):
-        load_pdf(pdf_bytes(1))
+        load_file(pdf_bytes(1), "notes.pdf")
 
 
 def test_a_small_pdf_with_a_huge_page_is_rejected_at_once():
@@ -156,12 +183,12 @@ def test_a_small_pdf_with_a_huge_page_is_rejected_at_once():
     writer.write(buffer)
     start = time.perf_counter()
     with pytest.raises(NotesError, match="can't read"):
-        load_pdf(buffer.getvalue())
+        load_file(buffer.getvalue(), "notes.pdf")
     assert time.perf_counter() - start < 10
 
 
 def test_pdf_text_is_read_and_wrapped_lines_are_joined():
-    sentences = load_notes(SAMPLES[0].read_text(encoding="utf-8"))
+    sentences = load_notes(SAMPLES[[p.stem for p in SAMPLES].index("dns-tcp")].read_text(encoding="utf-8"))
     lines = [line for s in sentences for line in textwrap.wrap(s, 80)]
     writer = PdfWriter()
     page = writer.add_blank_page(600, 800)
@@ -179,7 +206,7 @@ def test_pdf_text_is_read_and_wrapped_lines_are_joined():
     page[NameObject("/Contents")] = writer._add_object(stream)
     buffer = io.BytesIO()
     writer.write(buffer)
-    assert load_pdf(buffer.getvalue()) == sentences
+    assert load_file(buffer.getvalue(), "notes.PDF") == sentences
 
 
 @pytest.mark.parametrize(
@@ -195,7 +222,7 @@ def test_pdf_text_is_read_and_wrapped_lines_are_joined():
 )
 def test_bad_pdfs_are_rejected(data, message):
     with pytest.raises(NotesError, match=message):
-        load_pdf(data)
+        load_file(data, "notes.pdf")
 
 
 LANGUAGES = {
@@ -267,11 +294,11 @@ def test_other_kinds_of_file_are_refused(name):
         load_file(b"hello", name)
 
 
-def test_an_account_can_send_longer_notes():
-    long = "The sun is a star that warms the Earth and the plants. " * 200
+def test_a_long_file_is_refused_and_never_cut_without_a_word():
+    long = ["The sun is a star that warms the Earth and the plants."] * 1_000
     with pytest.raises(NotesError, match="too long"):
-        load_notes(long)
-    assert len(load_notes(long, 20_000)) >= 8
+        load_file(word_file("docx", long), "notes.docx")
+    assert len(load_file(word_file("docx", long[:800]), "notes.docx")) == 800
 
 
 # --- Building games ------------------------------------------------------
@@ -381,10 +408,9 @@ def test_broken_games_are_rejected(break_it):
 
 
 def test_public_view_does_not_leak_answers():
-    public = QuestPublic.from_pack("abc", make_pack(), 5).model_dump()
-    assert set(public) == {"quest_id", "topic", "questions", "planned", "notes"} and public["notes"] is None
-    assert all(set(q) == {"kind", "prompt", "options"} for q in public["questions"])
-    assert "right reason" not in str(public)
+    shown = [q.model_dump() for q in public(make_pack().questions)]
+    assert all(set(q) == {"kind", "prompt", "options"} for q in shown) and "right reason" not in str(shown)
+    assert not {"right_option", "right_reason", "reasons", "source_sentence_id", "error_type"} & set(QuestPublic.model_fields)
 
 
 # --- Cleaning ------------------------------------------------------------
@@ -397,8 +423,32 @@ def test_malformed_items_are_dropped():
     draft["false_statements"][0]["wrong_reasons"] = ["same", "Same "]
     draft["questions"][0]["wrong_answers"] = ["only one"]
     draft["what_ifs"][0]["question"] = " "
+    draft["true_statements"][2]["right_reason"] = "It is described like that in the notes"
     cleaned = ai_engine.clean(Draft.model_validate(draft), SENTENCES)
-    assert [len(getattr(cleaned, name)) for name in ai_engine.ITEMS] == [3, 3, 2, 1]
+    assert [len(getattr(cleaned, name)) for name in ai_engine.ITEMS] == [2, 3, 2, 1]
+
+
+@pytest.mark.parametrize("question", ["Why does magma rise?", "¿Por qué sube el magma?", "Pourquoi le magma monte ?", "Warum steigt Magma auf?"])
+def test_questions_that_ask_why_are_dropped_because_that_comes_after(question):
+    draft = raw_draft()
+    draft["questions"][0]["question"] = question
+    assert len(ai_engine.clean(Draft.model_validate(draft), SENTENCES).questions) == 2
+
+
+def test_english_questions_about_notes_in_another_language_are_dropped():
+    spanish = ["El servidor DHCP reparte direcciones IP de forma automática en la red."] * len(SENTENCES)
+    draft = raw_draft()
+    texts = {"text": "Una frase", "question": "¿Qué servidor reparte direcciones?", "right_answer": "Servidor DHCP", "right_reason": "Evita conflictos"}
+    for i, item in enumerate(item for name in ai_engine.ITEMS for item in draft[name]):
+        item.update({key: f"{text} {i}" for key, text in texts.items() if key in item})
+        item["wrong_reasons"] = ["Gasta menos", "Va por cable"]
+        if "wrong_answers" in item:
+            item["wrong_answers"] = ["Un router", "Un switch"]
+    draft["questions"][0]["question"] = "Which device distributes IP addresses automatically?"
+    draft["what_ifs"][0]["question"] = "Someone disables the DHCP server. What should they expect?"
+    cleaned = ai_engine.clean(Draft.model_validate(draft), spanish)
+    assert [len(getattr(cleaned, name)) for name in ai_engine.ITEMS] == [5, 4, 2, 1]
+    assert "Write every text in Spanish." in writer_request(spanish)
 
 
 def test_extra_wrong_options_are_ignored():
@@ -422,7 +472,7 @@ def test_internal_references_are_removed_but_real_ones_stay():
 # --- Fact check ----------------------------------------------------------
 
 
-def check_with(monkeypatch, change=lambda result, request: None):
+def check_with(monkeypatch, change=lambda result, request: None, good=True):
     def fake(model, system, user, shape, effort="low"):
         result = honest_checker(user, shape)
         change(result, user)
@@ -430,7 +480,7 @@ def check_with(monkeypatch, change=lambda result, request: None):
 
     monkeypatch.setattr(ai_engine, "ask", fake)
     draft = Draft.model_validate(raw_draft())
-    return ai_engine.check_facts(draft, SENTENCES, "checker", random.Random(1))
+    return ai_engine.check_facts(draft, SENTENCES, "checker", random.Random(1))[0 if good else 1]
 
 
 def refuse(*questions):
@@ -485,6 +535,55 @@ def test_answers_the_checker_does_not_accept_are_dropped(monkeypatch):
     assert [s.text[:7] for s in kept.false_statements if not s.wrong_part] == ["False 8"]
 
 
+
+
+def test_a_reason_that_only_repeats_the_answer_goes_last(monkeypatch):
+    def repeated(result, request):
+        for number, known in re.findall(r"id (\d+)\n  known: (.*)", request):
+            if any(text in known for text in ("True 1", "False 7", "Question 13?")):
+                result.reasons[int(number)].teaches = "REPEATS"
+
+    kept = check_with(monkeypatch, repeated)
+    assert counts(kept) == [5, 3, 3, 1] and not any(s.text.startswith("False 7") for s in kept.false_statements)
+    assert [s.text for s in kept.true_statements if not s.wrong_reasons] == ["True 1"]
+    # They are right, so they are still there for notes that give nothing better.
+    kept = check_with(monkeypatch, repeated, good=False)
+    assert counts(kept) == [5, 4, 3, 2] and kept.false_statements[-1].text.startswith("False 7")
+
+
+def test_notes_without_reasons_still_give_a_game(monkeypatch):
+    def fake(model, system, user, shape, effort="low"):
+        if shape is Draft:
+            return Draft.model_validate(raw_draft())
+        result = honest_checker(user, shape)
+        for reason in getattr(result, "reasons", []):
+            reason.teaches = "REPEATS"
+        return result
+
+    monkeypatch.setattr(ai_engine, "ask", fake)
+    assert len(ai_engine.build_quest(SENTENCES).questions) == 5
+
+
+def test_an_answer_the_notes_do_not_prove_is_dropped(monkeypatch):
+    def not_proven(result, request):
+        for question in getattr(result, "questions", []):
+            question.proven = False
+
+    assert counts(check_with(monkeypatch, not_proven)) == [5, 4, 0, 0]
+
+
+def test_a_false_statement_with_two_mistakes_is_never_split_to_find_one(monkeypatch):
+    def still_false(result, request):
+        for number, text in re.findall(r"id (\d+)\n  statement: (.*)", request):
+            if "other part" in text and text.startswith("False 7"):
+                result.statements[int(number)].verdict = Verdict.CONTRADICTED
+                result.statements[int(number)].both_can_be_true = False
+
+    kept = check_with(monkeypatch, still_false)
+    assert counts(kept) == [5, 4, 3, 2]
+    assert [s.text[:7] for s in kept.false_statements if not s.wrong_part] == ["False 7"]
+
+
 def test_missing_verdicts_count_as_failures(monkeypatch):
     def forget(result, request):
         getattr(result, "statements", []).clear()
@@ -496,7 +595,8 @@ def test_missing_verdicts_count_as_failures(monkeypatch):
 def test_checker_request_does_not_contain_our_answers(monkeypatch):
     seen = []
     check_with(monkeypatch, lambda result, request: seen.append(request))
-    statements, questions = seen
+    statements = seen.pop(0)
+    questions = next(request for request in seen if "options:" in request)
     assert not re.search("correct|error_type|WRONG_FACT|wrong_part|right_reason", statements + questions)
     # The questions reveal which statements are meant to be false, so they go apart.
     assert "Why is this false" not in statements and "Why is this false" in questions
@@ -514,7 +614,7 @@ def test_an_item_with_a_missing_field_does_not_spoil_the_draft():
     assert kept.true_statements == complete.true_statements and kept.what_ifs == []
 
 
-@pytest.mark.parametrize("shape", [Draft, StatementCheck, QuestionCheck, Feedback])
+@pytest.mark.parametrize("shape", [Draft, StatementCheck, QuestionCheck, ReasonCheck, Feedback])
 def test_schemas_are_strict_enough_for_groq(shape):
     def check(node):
         if isinstance(node, dict):
@@ -580,6 +680,15 @@ def test_a_short_wait_for_quota_is_worth_it(monkeypatch, wait, calls):
     assert len(made) == calls and slept == [4.0] * (calls - 1)
 
 
+def test_nobody_waits_for_ever(monkeypatch):
+    calls = run_build(monkeypatch, {("check", "small"): "network"})
+    clock = iter([0, 1, 2, ai_engine.MAX_BUILD_SECONDS + 1, ai_engine.MAX_BUILD_SECONDS + 2])
+    monkeypatch.setattr(ai_engine.time, "monotonic", lambda: next(clock))
+    with pytest.raises(ai_engine.GenerationError):
+        ai_engine.build_quest(SENTENCES)
+    assert calls == [("write", "big"), ("check", "judge"), ("check", "small")]
+
+
 def test_reasons_are_read_by_the_second_model_if_the_first_fails(monkeypatch):
     good, asked = Feedback(understood="You got it.", missing="", verdict="GOT_IT"), []
 
@@ -590,15 +699,23 @@ def test_reasons_are_read_by_the_second_model_if_the_first_fails(monkeypatch):
         asked.append(model)
         if len(asked) == 1:
             raise ValueError("not json")
-        return good
+        return good.model_copy()
 
     monkeypatch.setattr(ai_engine, "ask", fake)
-    assert ai_engine.grade_reason("q", "a", "r", "e", "s") is good and len(set(asked)) == 2
+    assert ai_engine.grade_reason("q", "a", "r", "e", "s") == good and asked == [ai_engine.READER_MODEL, ai_engine.BACKUP_MODEL]
     good.missing = "The student did not say it."
     assert ai_engine.grade_reason("q", "a", "The fact.", "e", "s").missing == "The fact."
     monkeypatch.setattr(ai_engine, "ask", broken)
     with pytest.raises(ai_engine.GenerationError):
         ai_engine.grade_reason("q", "a", "r", "e", "s")
+
+    def busy(model, system, user, shape, effort, patient):
+        if not patient:
+            raise ValueError("no quota this minute")
+        return good.model_copy()
+
+    monkeypatch.setattr(ai_engine, "ask", busy)
+    assert ai_engine.grade_reason("q", "a", "r", "e", "s").verdict == "GOT_IT"
 
 
 def run_build(monkeypatch, fail):
@@ -606,8 +723,9 @@ def run_build(monkeypatch, fail):
     calls = []
 
     def fake(model, system, user, shape, effort="low"):
-        step = ("write" if shape is Draft else "check", model)
-        calls.append(step)
+        step = ("write" if shape is Draft else "reasons" if shape is ReasonCheck else "check", model)
+        if shape is not ReasonCheck:  # it runs at the same time as another check, so its place changes
+            calls.append(step)
         problem = fail.get(step)
         if problem == "network":
             raise APIConnectionError(request=None)
@@ -624,6 +742,7 @@ def run_build(monkeypatch, fail):
 
     monkeypatch.setattr(ai_engine, "MAIN_MODEL", "big")
     monkeypatch.setattr(ai_engine, "BACKUP_MODEL", "small")
+    monkeypatch.setattr(ai_engine, "READER_MODEL", "judge")
     monkeypatch.setattr(ai_engine, "ask", fake)
     return calls
 
@@ -631,12 +750,14 @@ def run_build(monkeypatch, fail):
 @pytest.mark.parametrize(
     "fail, expected",
     [
-        ({}, "write big, check small, check small"),
-        ({("write", "big"): "network"}, "write big, write small, check big, check big"),
-        ({("write", "big"): "garbage"}, "write big, write small, check big, check big"),
-        ({("check", "small"): "network"}, "write big, check small, check big, check big"),
-        ({("check", "small"): "rejects"}, "write big, check small, check small, check big, check big"),
-        ({("write", "big"): "useless"}, "write big, write small, check big, check big"),
+        ({}, "write big, check judge, check small"),
+        ({("reasons", "judge"): "network"}, "write big, check judge, check small"),
+        ({("write", "big"): "network"}, "write big, write small, check judge, check big"),
+        ({("write", "big"): "garbage"}, "write big, write small, check judge, check big"),
+        ({("check", "judge"): "network"}, "write big, check judge, check small, check small"),
+        ({("check", "small"): "network"}, "write big, check judge, check small, check judge, check big"),
+        ({("check", "small"): "rejects"}, "write big, check judge, check small, check judge, check big"),
+        ({("write", "big"): "useless"}, "write big, write small, check judge, check big"),
     ],
 )
 def test_each_model_covers_for_the_other(monkeypatch, fail, expected):
@@ -647,7 +768,7 @@ def test_each_model_covers_for_the_other(monkeypatch, fail, expected):
 
 @pytest.mark.parametrize("problem", ["network", "rejects"])
 def test_unchecked_material_is_never_used(monkeypatch, problem):
-    run_build(monkeypatch, {("check", "big"): problem, ("check", "small"): problem})
+    run_build(monkeypatch, {("check", model): problem for model in ("judge", "big", "small")})
     with pytest.raises(ai_engine.GenerationError):
         ai_engine.build_quest(SENTENCES)
 

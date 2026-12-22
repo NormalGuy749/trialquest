@@ -1,0 +1,58 @@
+{
+  "topic": "El agua y las nubes",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "El agua hierve a 0 grados al nivel del mar.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "El agua hierve a 100 grados y se congela a 0",
+        "El agua nunca hierve, solo se evapora",
+        "Hervir y congelarse ocurren justo a la misma temperatura"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "¿De qué están hechas las nubes?",
+      "options": [
+        "Humo de los incendios",
+        "Gotas diminutas de agua o hielo",
+        "Polvo que levanta el viento"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "El humo pesa menos que el aire que lo rodea, así que sube y se queda allí",
+        "El vapor se enfría en lo alto y se condensa",
+        "El viento sube el polvo muy alto, y allí se va juntando poco a poco"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Cuando el agua se calienta, se evapora y se convierte en vapor.",
+        "Cuando el vapor de agua se enfría, se condensa en gotas diminutas.",
+        "La lluvia cae cuando las gotas de una nube son demasiado ligeras."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Las gotas caen cuando pesan demasiado para el aire",
+        "La lluvia cae porque el Sol calienta las nubes y las empuja hacia abajo",
+        "Las gotas caen en cuanto se forman, por pequeñas que sean"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    }
+  ]
+}

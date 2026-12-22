@@ -1,0 +1,327 @@
+{
+ "notes": "de-energie",
+ "sentences": [
+  "Ein Generator wandelt Bewegung in elektrischen Strom um.",
+  "In einem Wasserkraftwerk treibt fallendes Wasser eine Turbine an, die mit dem Generator verbunden ist.",
+  "Der Staudamm speichert Wasser, damit das Kraftwerk auch in trockenen Wochen Strom liefern kann.",
+  "Windräder stehen oft auf dem Meer, weil der Wind dort stärker und gleichmäßiger weht.",
+  "Solarzellen erzeugen nachts keinen Strom, denn sie brauchen Licht.",
+  "Batterien speichern den Strom vom Tag für die Nacht, sind aber für große Mengen teuer.",
+  "Strom wird mit hoher Spannung transportiert, weil so weniger Energie in den Leitungen verloren geht.",
+  "Ein Transformator senkt die Spannung, bevor der Strom in die Häuser kommt.",
+  "Kohlekraftwerke stoßen viel Kohlendioxid aus und erwärmen damit das Klima.",
+  "Ein Kernkraftwerk stößt im Betrieb kaum Kohlendioxid aus, hinterlässt aber radioaktiven Abfall."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Bewegung wird in elektrische Energie umgewandelt",
+   "wrong_reasons": [
+    "Elektrischer Strom wird in mechanische Bewegung umgewandelt",
+    "Der Generator speichert die Energie für später"
+   ],
+   "text": "Ein Generator wandelt mechanische Bewegung in elektrischen Strom um.",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Stärkere, gleichmäßige Winde erhöhen die Energieausbeute",
+   "wrong_reasons": [
+    "Meerwasser erhöht die Effizienz der Rotorblätter",
+    "Die Nähe zum Stromnetz reduziert Transportverluste"
+   ],
+   "text": "Windräder werden häufig auf dem Meer installiert, weil dort stärkere und gleichmäßigere Winde wehen.",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Licht liefert die Energie für die Photovoltaik",
+   "wrong_reasons": [
+    "Solarzellen wandeln Wärme in Strom um",
+    "Sie benötigen nachts zusätzliche Energiequellen"
+   ],
+   "text": "Solarzellen benötigen Licht, um Strom zu erzeugen.",
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Hohe Spannung reduziert den Stromfluss und damit Verluste",
+   "wrong_reasons": [
+    "Hohe Spannung erhöht die Leitungswärme",
+    "Niedrige Spannung ist effizienter für lange Strecken"
+   ],
+   "text": "Strom wird mit hoher Spannung transportiert, um Leitungsverluste zu minimieren.",
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Niedrigere Spannung ist für den Hausgebrauch sicherer",
+   "wrong_reasons": [
+    "Der Transformator erhöht die Spannung für Häuser",
+    "Spannungsreduktion findet erst im Kraftwerk statt"
+   ],
+   "text": "Ein Transformator senkt die Spannung, bevor der Strom in Haushalte gelangt.",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Der Damm speichert Wasser, damit das Kraftwerk später Strom erzeugen kann",
+   "wrong_reasons": [
+    "Der Damm wandelt das gespeicherte Wasser sofort in Strom um",
+    "Ohne Damm könnte das Kraftwerk keinen Strom produzieren"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Ein Staudamm erzeugt Strom, weil er das Wasser in Strom umwandelt.",
+   "wrong_part": "erzeugt Strom",
+   "fixed_part": "speichert Wasser",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Kohlekraftwerke stoßen viel Kohlendioxid aus und erwärmen das Klima",
+   "wrong_reasons": [
+    "Der Ausstoß ist gering dank moderner Filter",
+    "Kohlendioxid entsteht nur bei Notbetrieb"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Kohlekraftwerke geben kaum Kohlendioxid ab, weil sie sauber verbrennen.",
+   "wrong_part": "kaum Kohlendioxid",
+   "fixed_part": "viel Kohlendioxid",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Batterien sind für große Mengen teuer",
+   "wrong_reasons": [
+    "Batterien sind die billigste Speicherlösung für jedes Volumen",
+    "Sie können Energie unbegrenzt lange halten"
+   ],
+   "error_type": "OVER_SCOPE",
+   "text": "Batterien können unbegrenzt große Energiemengen günstig speichern.",
+   "wrong_part": "unbegrenzt große Energiemengen",
+   "fixed_part": "große Energiemengen",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Im Betrieb stößt ein Kernkraftwerk kaum Kohlendioxid aus",
+   "wrong_reasons": [
+    "Der Hauptausstoß kommt von Uranverbrennung",
+    "Kernkraftwerke verbrennen Kohle zur Stromerzeugung"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Ein Kernkraftwerk verursacht im Betrieb viel Kohlendioxid, weil es fossile Brennstoffe nutzt.",
+   "wrong_part": "viel Kohlendioxid",
+   "fixed_part": "kaum Kohlendioxid",
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "Fallendes Wasser treibt die Turbine an, die mit dem Generator verbunden ist",
+   "wrong_reasons": [
+    "Solarzellen benötigen keinen mechanischen Antrieb",
+    "Batterien geben nur gespeicherte Energie ab"
+   ],
+   "question": "Wie wird in einem Wasserkraftwerk Strom erzeugt?",
+   "right_answer": "Durch Turbinen, die von fallendem Wasser angetrieben werden",
+   "wrong_answers": [
+    "Durch Solarzellen, die Licht in Strom umwandeln",
+    "Durch Batterien, die gespeicherte Energie abgeben"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 8,
+   "right_reason": "Niedrigere Spannung ist für Haushalte sicherer",
+   "wrong_reasons": [
+    "Erhöhte Spannung verbessert die Sicherheit",
+    "Spannungsumwandlung ist nicht notwendig für Häuser"
+   ],
+   "question": "Warum werden Transformatoren vor dem Haus eingesetzt?",
+   "right_answer": "Sie reduzieren die Spannung für den Hausgebrauch",
+   "wrong_answers": [
+    "Sie erhöhen die Spannung für bessere Beleuchtung",
+    "Sie wandeln Wechselstrom in Gleichstrom"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "Solarzellen benötigen Licht, das nachts fehlt",
+   "wrong_reasons": [
+    "Windräder funktionieren nur bei Tageslicht",
+    "Kohlekraftwerke benötigen Sonnenenergie"
+   ],
+   "question": "Welche Energiequelle liefert nachts keinen Strom?",
+   "right_answer": "Solarzellen",
+   "wrong_answers": [
+    "Windräder",
+    "Kohlekraftwerke"
+   ],
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 8,
+   "right_reason": "Der Transformator senkt die Spannung, bevor Strom ins Haus kommt",
+   "wrong_reasons": [
+    "Ohne Transformator steigt die Spannung automatisch",
+    "Spannung wird durch Leitungen selbst reduziert"
+   ],
+   "question": "Was passiert, wenn ein Transformator ausfällt, bevor die Spannung reduziert wird?",
+   "right_answer": "Häuser erhalten zu hohe Spannung und Gefahr von Schäden",
+   "wrong_answers": [
+    "Spannung wird weiter gesenkt und Geräte funktionieren besser",
+    "Stromfluss stoppt komplett"
+   ],
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 3,
+   "right_reason": "Der Staudamm speichert Wasser, damit das Kraftwerk auch in trockenen Wochen Strom liefern kann",
+   "wrong_reasons": [
+    "Speicherung von Wasser erhöht den Strombedarf",
+    "Trockene Luft verbessert Turbinenleistung"
+   ],
+   "question": "Was sollte man erwarten, wenn ein Staudamm in einer Trockenperiode kein Wasser speichert?",
+   "right_answer": "Das Kraftwerk kann nicht genug Strom liefern",
+   "wrong_answers": [
+    "Der Strom wird durch höhere Spannung kompensiert",
+    "Das Kraftwerk erzeugt mehr Strom dank trockener Luft"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Kohlekraftwerke geben kaum Kohlendioxid ab, weil sie sauber verbrennen.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Der Ausstoß ist gering dank moderner Filter",
+    "Kohlekraftwerke stoßen viel Kohlendioxid aus und erwärmen das Klima",
+    "Kohlendioxid entsteht nur bei Notbetrieb"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 9,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Welche Energiequelle liefert nachts keinen Strom?",
+   "options": [
+    "Solarzellen",
+    "Windräder",
+    "Kohlekraftwerke"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Solarzellen benötigen Licht, das nachts fehlt",
+    "Kohlekraftwerke benötigen Sonnenenergie",
+    "Windräder funktionieren nur bei Tageslicht"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 5,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Wie wird in einem Wasserkraftwerk Strom erzeugt?",
+   "options": [
+    "Durch Batterien, die gespeicherte Energie abgeben",
+    "Durch Solarzellen, die Licht in Strom umwandeln",
+    "Durch Turbinen, die von fallendem Wasser angetrieben werden"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Solarzellen benötigen keinen mechanischen Antrieb",
+    "Batterien geben nur gespeicherte Energie ab",
+    "Fallendes Wasser treibt die Turbine an, die mit dem Generator verbunden ist"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Windräder werden häufig auf dem Meer installiert, weil dort stärkere und gleichmäßigere Winde wehen.",
+    "Strom wird mit hoher Spannung transportiert, um Leitungsverluste zu minimieren.",
+    "Batterien können unbegrenzt große Energiemengen günstig speichern."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Batterien sind für große Mengen teuer",
+    "Sie können Energie unbegrenzt lange halten",
+    "Batterien sind die billigste Speicherlösung für jedes Volumen"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 6,
+   "error_type": "OVER_SCOPE"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Was passiert, wenn ein Transformator ausfällt, bevor die Spannung reduziert wird?",
+   "options": [
+    "Spannung wird weiter gesenkt und Geräte funktionieren besser",
+    "Häuser erhalten zu hohe Spannung und Gefahr von Schäden",
+    "Stromfluss stoppt komplett"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Ohne Transformator steigt die Spannung automatisch",
+    "Spannung wird durch Leitungen selbst reduziert",
+    "Der Transformator senkt die Spannung, bevor Strom ins Haus kommt"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 8,
+   "error_type": null
+  }
+ ]
+}

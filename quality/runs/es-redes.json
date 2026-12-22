@@ -1,0 +1,303 @@
+{
+ "notes": "es-redes",
+ "sentences": [
+  "Un switch conecta los equipos de una misma red local y envía cada trama solo al puerto de destino.",
+  "Para saber a qué puerto enviarla, el switch guarda una tabla con las direcciones MAC de los equipos.",
+  "Un router une redes distintas y elige el camino de los paquetes según la dirección IP.",
+  "La dirección MAC viene grabada en la tarjeta de red, mientras que la dirección IP puede cambiar.",
+  "El servidor DHCP reparte direcciones IP de forma automática para evitar que dos equipos usen la misma.",
+  "Si el servidor DHCP no responde, Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet.",
+  "La máscara de subred indica qué parte de la dirección IP identifica la red y qué parte identifica el equipo.",
+  "La puerta de enlace es la dirección del router a la que se envían los paquetes que van fuera de la red.",
+  "Una VLAN separa equipos conectados al mismo switch como si estuvieran en redes diferentes.",
+  "Las VLAN mejoran la seguridad porque un equipo no puede ver el tráfico de las otras VLAN.",
+  "El cable de par trenzado no debe pasar de 100 metros, porque la señal pierde fuerza con la distancia."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Envía cada trama solo al puerto de destino",
+   "wrong_reasons": [
+    "Envía la trama a todos los puertos del switch",
+    "Descarta la trama sin enviarla",
+    "Envía la trama al router conectado"
+   ],
+   "text": "Un switch envía cada trama únicamente al puerto de destino.",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Reparte direcciones IP de forma automática",
+   "wrong_reasons": [
+    "Asigna direcciones MAC a los equipos",
+    "Configura la máscara de subred manualmente",
+    "Controla el tráfico de la VLAN"
+   ],
+   "text": "El servidor DHCP reparte direcciones IP automáticamente.",
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Separa equipos como si estuvieran en redes diferentes",
+   "wrong_reasons": [
+    "Une equipos de distintas redes en un mismo dominio",
+    "Reduce la velocidad del switch",
+    "Cambia la dirección MAC de los equipos"
+   ],
+   "text": "Una VLAN separa equipos conectados al mismo switch.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Un equipo no puede ver el tráfico de otras VLAN",
+   "wrong_reasons": [
+    "Permiten que todos los equipos vean el mismo tráfico",
+    "Desactivan el firewall interno",
+    "Obligan a usar direcciones IP estáticas"
+   ],
+   "text": "Las VLAN aumentan la seguridad de la red.",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 11,
+   "right_reason": "La señal pierde fuerza con la distancia",
+   "wrong_reasons": [
+    "La señal se amplifica después de cien metros",
+    "El cable se vuelve inalámbrico tras esa longitud",
+    "La velocidad del enlace aumenta con la distancia"
+   ],
+   "text": "El cable de par trenzado pierde señal después de cien metros.",
+   "result": "weak reason",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet",
+   "wrong_reasons": [
+    "La dirección 192.168 permite acceso a Internet",
+    "Windows usa 10.0.0.x cuando falla DHCP",
+    "La dirección 192.168 se asigna solo a servidores"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Cuando el servidor DHCP no responde, Windows asigna una dirección que empieza por 192.168.",
+   "wrong_part": "192.168",
+   "fixed_part": "169.254",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Elige el camino de los paquetes según la dirección IP",
+   "wrong_reasons": [
+    "El router basa la ruta en la dirección física del cable",
+    "Utiliza la máscara de subred para decidir la ruta",
+    "Escoge la ruta según la dirección de broadcast"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Un router elige el camino de los paquetes según la dirección MAC.",
+   "wrong_part": "dirección MAC",
+   "fixed_part": "dirección IP",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Guarda una tabla con las direcciones MAC de los equipos",
+   "wrong_reasons": [
+    "Almacena la máscara de subred de cada equipo",
+    "Guarda la puerta de enlace predeterminada",
+    "Registra la velocidad de cada puerto"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "El switch guarda una tabla con las direcciones IP de los equipos.",
+   "wrong_part": "direcciones IP",
+   "fixed_part": "direcciones MAC",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Es la dirección del router a la que se envían los paquetes que van fuera de la red",
+   "wrong_reasons": [
+    "La puerta de enlace es la dirección del firewall",
+    "Se trata de la dirección del servidor DNS",
+    "Es la dirección del cliente que inicia la comunicación"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La puerta de enlace es la dirección del switch a la que se envían los paquetes internos.",
+   "wrong_part": "switch",
+   "fixed_part": "router",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 1,
+   "right_reason": "Envía cada trama solo al puerto de destino",
+   "wrong_reasons": [
+    "Envía la trama a todos los puertos del switch",
+    "Descarta la trama sin enviarla"
+   ],
+   "question": "What does a switch do with a received frame?",
+   "right_answer": "Send it only to the destination port",
+   "wrong_answers": [
+    "Broadcast it to all ports",
+    "Drop the frame",
+    "Forward it to the router"
+   ],
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "Reparte direcciones IP de forma automática",
+   "wrong_reasons": [
+    "Asigna direcciones MAC a los equipos",
+    "Configura la máscara de subred manualmente"
+   ],
+   "question": "Which device distributes IP addresses automatically?",
+   "right_answer": "DHCP server",
+   "wrong_answers": [
+    "Switch",
+    "Router",
+    "Firewall"
+   ],
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 11,
+   "right_reason": "La señal pierde fuerza con la distancia",
+   "wrong_reasons": [
+    "La señal se amplifica después de cien metros",
+    "El cable se vuelve inalámbrico tras esa longitud"
+   ],
+   "question": "What limits the maximum length of twisted‑pair cable?",
+   "right_answer": "Signal loss over distance",
+   "wrong_answers": [
+    "Interference from Wi‑Fi",
+    "Power consumption of devices",
+    "Cable color"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "La máscara de subred indica qué parte identifica la red",
+   "wrong_reasons": [
+    "El switch elimina la tabla MAC",
+    "El servidor DHCP asigna una nueva dirección"
+   ],
+   "question": "What happens if the subnet mask is configured incorrectly?",
+   "right_answer": "The network part of the IP is identified wrongly",
+   "wrong_answers": [
+    "The MAC address changes automatically",
+    "The router stops forwarding packets"
+   ],
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 6,
+   "right_reason": "Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet",
+   "wrong_reasons": [
+    "Los equipos siguen usando direcciones estáticas",
+    "El router asigna direcciones aleatorias"
+   ],
+   "question": "Someone disables the DHCP server. What should they expect?",
+   "right_answer": "Windows will assign a 169.254 address",
+   "wrong_answers": [
+    "All devices will keep their previous IPs",
+    "The network will switch to static routing"
+   ],
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Una VLAN separa equipos conectados al mismo switch.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Une equipos de distintas redes en un mismo dominio",
+    "Separa equipos como si estuvieran en redes diferentes",
+    "Reduce la velocidad del switch"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 9,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Las VLAN aumentan la seguridad de la red.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Un equipo no puede ver el tráfico de otras VLAN",
+    "Desactivan el firewall interno",
+    "Permiten que todos los equipos vean el mismo tráfico"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 10,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Someone disables the DHCP server. What should they expect?",
+   "options": [
+    "The network will switch to static routing",
+    "All devices will keep their previous IPs",
+    "Windows will assign a 169.254 address"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Los equipos siguen usando direcciones estáticas",
+    "El router asigna direcciones aleatorias",
+    "Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 6,
+   "error_type": null
+  }
+ ]
+}

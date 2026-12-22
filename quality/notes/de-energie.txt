@@ -1,0 +1,10 @@
+Ein Generator wandelt Bewegung in elektrischen Strom um.
+In einem Wasserkraftwerk treibt fallendes Wasser eine Turbine an, die mit dem Generator verbunden ist.
+Der Staudamm speichert Wasser, damit das Kraftwerk auch in trockenen Wochen Strom liefern kann.
+Windräder stehen oft auf dem Meer, weil der Wind dort stärker und gleichmäßiger weht.
+Solarzellen erzeugen nachts keinen Strom, denn sie brauchen Licht.
+Batterien speichern den Strom vom Tag für die Nacht, sind aber für große Mengen teuer.
+Strom wird mit hoher Spannung transportiert, weil so weniger Energie in den Leitungen verloren geht.
+Ein Transformator senkt die Spannung, bevor der Strom in die Häuser kommt.
+Kohlekraftwerke stoßen viel Kohlendioxid aus und erwärmen damit das Klima.
+Ein Kernkraftwerk stößt im Betrieb kaum Kohlendioxid aus, hinterlässt aber radioaktiven Abfall.

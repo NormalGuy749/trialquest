@@ -10,6 +10,7 @@ import ai_engine
 import app as server
 from schemas import Feedback
 
+LANGUAGES = ["en", "es", "fr", "it", "pt", "de"]
 NOTES = (server.HERE / "samples" / "dns-tcp.txt").read_text(encoding="utf-8")
 SENTENCES, TOPIC = server.SAMPLES["dns-tcp"]
 # A game of five, one of each kind: what the AI writes in one go.
@@ -46,11 +47,18 @@ class Game:
         for i, question in enumerate(PACK.questions):
             self.send(i, "answer", question.right_option)
             if i < LAST:
-                self.send(i, "why", question.right_reason)
+                self.explain("Because it is like that.", index=i)
 
 
 @pytest.fixture
 def game(client):
+    return Game(client)
+
+
+@pytest.fixture
+def picked(client, monkeypatch):
+    """A game on a day without written reasons left: every reason is picked from three cards."""
+    monkeypatch.setattr(server, "MAX_REASONS_PER_DAY", 0)
     return Game(client)
 
 
@@ -62,7 +70,8 @@ def test_every_sample_can_be_played_without_ai(client, monkeypatch):
     monkeypatch.setitem(server.SAMPLES, "dns-tcp", (SENTENCES, TOPIC))
     order = list(server.Kind)
     listed = client.get("/api/samples").json()
-    assert [s["title"] for s in listed] == ["DNS and TCP", "Phishing and passwords", "Photosynthesis"]
+    for language in LANGUAGES:
+        assert [s["base"] for s in listed if s["language"] == language] == ["dns-tcp", "phishing", "photosynthesis"]
     for sample in listed:
         assert sample["cards"] == server.MAX_QUESTIONS
         for count in (server.MIN_QUESTIONS, 11, server.MAX_QUESTIONS):
@@ -74,11 +83,13 @@ def test_every_sample_can_be_played_without_ai(client, monkeypatch):
     assert client.post("/api/samples/nope").status_code == 404
 
 
-def test_the_tutorial_game_is_hidden_and_never_asks_for_a_written_reason(client):
-    assert "first-steps" not in [s["id"] for s in client.get("/api/samples").json()]
-    sentences, pack = server.SAMPLES["first-steps"]
-    quest = client.post("/api/samples/first-steps?count=3").json()
-    assert len(quest["questions"]) == len(pack.questions) == 3
+@pytest.mark.parametrize("language", ["", "-es", "-fr", "-it", "-pt", "-de"])
+def test_the_tutorial_game_is_hidden_and_never_asks_for_a_written_reason(client, language):
+    assert not any(s["id"].startswith("first-steps") for s in client.get("/api/samples").json())
+    sentences, pack = server.SAMPLES[f"first-steps{language}"]
+    quest = client.post(f"/api/samples/first-steps{language}?count=3").json()
+    assert len(quest["questions"]) == len(pack.questions) == 3 and quest["language"] == (language[1:] or "en")
+    assert [q.right_option for q in pack.questions] == [q.right_option for q in server.SAMPLES["first-steps"][1].questions]
     for i, question in enumerate(pack.questions):
         reply = client.post(f"/api/quest/{quest['quest_id']}/answer", json={"index": i, "step": "answer", "choice": question.right_option}).json()
         assert reply["reasons"] == question.reasons
@@ -103,7 +114,8 @@ def test_the_landing_page_does_not_spoil_a_sample():
                 assert len(text) < 20 or text not in page
 
 
-def test_a_right_answer_asks_why_before_showing_the_proof(game):
+def test_a_right_answer_asks_why_before_showing_the_proof(picked):
+    game = picked
     question = PACK.questions[0]
     first = game.send(0, "answer", question.right_option)
     assert first.json() == {"correct": True, "right": question.right_option, "reasons": question.reasons}
@@ -113,7 +125,8 @@ def test_a_right_answer_asks_why_before_showing_the_proof(game):
     assert game.send(1, "answer", 0).status_code == 200
 
 
-def test_a_wrong_answer_still_asks_why(game):
+def test_a_wrong_answer_still_asks_why(picked):
+    game = picked
     question = PACK.questions[0]
     reply = game.send(0, "answer", 1 - question.right_option).json()
     assert (reply["correct"], reply["right"], reply["reasons"]) == (False, question.right_option, question.reasons)
@@ -123,7 +136,24 @@ def test_a_wrong_answer_still_asks_why(game):
     assert game.send(1, "answer", 0).status_code == 200
 
 
-def test_the_last_reason_is_written(game, monkeypatch):
+def test_every_reason_is_written(game):
+    for i, question in enumerate(PACK.questions):
+        assert game.send(i, "answer", 0).json()["reasons"] is None
+        assert game.send(i, "why", 0).status_code == 409
+        assert game.explain("Because it is like that.", index=i).json()["verdict"] == "GOT_IT"
+    assert server.quota["explained"] == len(PACK.questions)
+
+
+def test_saying_i_dont_know_shows_the_reason_without_the_ai(game, monkeypatch):
+    monkeypatch.setattr(server, "grade_reason", lambda *_: pytest.fail("called"))
+    question = PACK.questions[0]
+    game.send(0, "answer", 0)
+    reply = game.client.post(f"{game.url}/explain", json={"index": 0, "text": "", "skip": True}).json()
+    assert (reply["verdict"], reply["reason"]) == ("NOT_YET", question.reasons[question.right_reason])
+    assert server.quota["explained"] == 0 and game.send(1, "answer", 0).status_code == 200
+
+
+def test_the_reason_the_ai_reads_and_what_comes_back(game, monkeypatch):
     seen = []
     monkeypatch.setattr(server, "grade_reason", lambda *given: seen.append(given) or FEEDBACK)
     game.to_the_last_reason()
@@ -136,10 +166,10 @@ def test_the_last_reason_is_written(game, monkeypatch):
     around = {"before": SENTENCES[at - 1], "after": SENTENCES[at + 1] if at + 1 < len(SENTENCES) else ""}
     told = {"reason": reason, "quote": proof, **around, "error_type": None, "reasons": question.reasons, "right": question.right_reason}
     assert reply.json() == {**FEEDBACK.model_dump(), **told}
-    assert seen == [(question.prompt, question.options[question.right_option], reason, proof, "Because UDP does not wait.")]
-    # A retry gets the same reply without using the AI again. Another text is a second try.
-    assert game.explain("Because UDP does not wait.").json() == reply.json() and len(seen) == 1
-    assert game.explain("Another reason").status_code == 409
+    assert seen[LAST:] == [(question.prompt, question.options[question.right_option], reason, proof, "Because UDP does not wait.")]
+    # A second try gets the first reply, with the text that counted, and does not use the AI again.
+    first = {**reply.json(), "given": "Because UDP does not wait."}
+    assert game.explain("Another reason").json() == first and len(seen) == LAST + 1
 
 
 def test_the_text_of_a_pdf_comes_back_to_be_saved(client, monkeypatch):
@@ -153,9 +183,20 @@ def fail(*_):
     raise ai_engine.GenerationError
 
 
-def test_without_ai_the_last_reason_is_picked(game, monkeypatch):
+@pytest.mark.parametrize("error", [ai_engine.GenerationError, ai_engine.QuotaError])
+def test_a_reason_the_ai_could_not_read_does_not_count(game, monkeypatch, error):
+    def fail(*_):
+        raise error
+
     monkeypatch.setattr(server, "grade_reason", fail)
+    game.send(0, "answer", 0)
+    assert game.explain("Because it is fast.", index=0).json() == {"reasons": PACK.questions[0].reasons}
+    assert server.quota["explained"] == 0 and server.quota["explainers"]["testclient"] == 0
+
+
+def test_without_ai_the_last_reason_is_picked(game, monkeypatch):
     game.to_the_last_reason()
+    monkeypatch.setattr(server, "grade_reason", fail)
     question = PACK.questions[LAST]
     assert game.explain("Because it is fast.").json() == {"reasons": question.reasons}
     assert game.send(LAST, "why", question.right_reason).json()["correct"]
@@ -163,15 +204,18 @@ def test_without_ai_the_last_reason_is_picked(game, monkeypatch):
 
 def test_written_reasons_have_their_own_limit(client, monkeypatch):
     monkeypatch.setattr(server, "MAX_REASONS_PER_VISITOR", 1)
-    for ip, read in (("1.1.1.1", True), ("1.1.1.1", False), ("2.2.2.2", True)):
+
+    def written(ip):
         game = Game(client)
-        game.to_the_last_reason()
-        reply = game.explain("Because it is fast.", headers={"CF-Connecting-IP": ip}).json()
-        assert ("verdict" in reply) == read
+        headers = {"CF-Connecting-IP": ip}
+        body = {"index": 0, "step": "answer", "choice": 0}
+        if client.post(f"{game.url}/answer", json=body, headers=headers).json()["reasons"]:
+            return False  # picked, and not written
+        return "verdict" in game.explain("Because it is fast.", index=0, headers=headers).json()
+
+    assert [written(ip) for ip in ("1.1.1.1", "1.1.1.1", "2.2.2.2")] == [True, False, True]
     monkeypatch.setattr(server, "MAX_REASONS_PER_DAY", 2)
-    game = Game(client)
-    game.to_the_last_reason()
-    assert "verdict" not in game.explain("Because it is fast.").json()
+    assert not written("3.3.3.3")
 
 
 @pytest.mark.parametrize("text", ["", "   ", "a" * 401])
@@ -184,14 +228,20 @@ def test_empty_or_endless_reasons_are_rejected(game, text):
 def test_reasons_cannot_be_written_early(game):
     assert game.explain("Because.", index=0).status_code == 409
     game.send(0, "answer", 0)
-    assert game.explain("Because.", index=0).status_code == 409
     assert game.explain("Because.").status_code == 409
 
 
-def test_no_second_tries_but_lost_replies_can_be_asked_again(game):
-    first = game.send(0, "answer", 1)
-    assert game.send(0, "answer", 0).status_code == 409
-    assert game.send(0, "answer", 1).json() == first.json()
+def test_a_second_try_gets_the_reply_to_the_first_one(game):
+    first = game.send(0, "answer", 1).json()
+    assert game.send(0, "answer", 0).json() == {**first, "given": 1}
+    assert game.send(0, "answer", 1).json() == {**first, "given": 1}
+
+
+def test_a_reason_that_is_being_read_asks_to_wait(game):
+    game.send(0, "answer", 0)
+    next(iter(server.SESSIONS.values())).turns[0].step = "reading"
+    reply = game.explain("Because.", index=0)
+    assert reply.status_code == 409 and "still reading" in reply.json()["detail"]
 
 
 def test_steps_and_questions_cannot_be_skipped(game):
@@ -247,9 +297,60 @@ def test_one_visitor_cannot_use_up_the_day(client):
         return client.post("/api/quest", data={"text": NOTES}, headers={"CF-Connecting-IP": ip})
 
     left = [ask("1.1.1.1").headers["ratelimit-remaining"] for _ in range(server.MAX_QUESTS_PER_VISITOR)]
-    assert left == ["4", "3", "2", "1", "0"]
-    assert ask("1.1.1.1").json()["detail"] == server.NO_QUOTA_LEFT.format(5, "")
+    assert left == [str(n) for n in reversed(range(server.MAX_QUESTS_PER_VISITOR))]
+    assert ask("1.1.1.1").json()["detail"] == server.NO_QUOTA_LEFT
     assert ask("2.2.2.2").status_code == 200
+
+
+def test_one_home_counts_once_however_many_addresses_it_has(client, monkeypatch):
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", 2)
+    ips = ["2a0c:5a80:1::1", "2a0c:5a80:1:0:ffff::9", "2a0c:5a80:1::3", "2a0c:5a80:2::1"]
+    codes = [client.post("/api/quest", data={"text": NOTES}, headers={"CF-Connecting-IP": ip}).status_code for ip in ips]
+    assert codes == [200, 200, 429, 200]
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_the_example_is_ready_and_uses_no_ai(client, monkeypatch, language):
+    monkeypatch.setattr(server, "build_quest", lambda *_: pytest.fail("called"))
+    text = client.get(f"/api/example?language={language}").json()["text"]
+    quest = client.post("/api/quest", data={"text": text, "count": 5}).json()
+    assert len(quest["questions"]) == quest["planned"] == 5 and len({q["kind"] for q in quest["questions"]}) == 5
+    assert server.quota["used"] == 0 and quest["language"] == language
+    assert server.EXAMPLE not in [s["base"] for s in client.get("/api/samples").json()]
+
+
+def test_an_example_without_translation_comes_in_english(client):
+    assert client.get("/api/example?language=xx").json()["title"] == "Why we have seasons"
+
+
+@pytest.mark.parametrize("name", [key for key in server.SAMPLES if server.in_language(key)[1] != "en"])
+def test_a_translated_deck_asks_the_same_as_the_english_one(name):
+    base, language = server.in_language(name)
+    ours, theirs = server.SAMPLES[name], server.SAMPLES[base]
+    same = [[(q.kind, q.source_sentence_id, q.right_option, q.right_reason, q.error_type) for q in pack.questions] for _, pack in (ours, theirs)]
+    assert same[0] == same[1] and len(ours[0]) == len(theirs[0]) and server.language_of(ours[0]) == language
+
+
+def test_a_topic_starts_with_the_cards_that_are_new(client, monkeypatch):
+    monkeypatch.setitem(server.SAMPLES, "dns-tcp", (SENTENCES, TOPIC))
+    first = client.post("/api/samples/dns-tcp?count=15").json()["numbers"]
+    assert len(set(first)) == 15 and first == sorted(first)
+    seen = ",".join(map(str, first))
+    second = client.post(f"/api/samples/dns-tcp?count=7&seen={seen}").json()["numbers"]
+    new = set(range(20)) - set(first)
+    assert new < set(second) and set(second) - new == set(first[:2])  # what the browser puts first comes back first
+    assert client.post("/api/samples/dns-tcp?seen=99,x,,3").status_code == 200
+
+
+@pytest.mark.parametrize("count", [40, 60, 300])
+def test_long_notes_are_read_all_over(count):
+    sentences = [f"Fact number {i} is about the sun and the sky." for i in range(count)]
+    free = list(range(1, count + 1))
+    chosen = server.spread(free, sentences)
+    assert chosen == sorted(set(chosen)) and len(chosen) <= server.WINDOW
+    assert max(b - a for a, b in zip([0, *chosen], [*chosen, count + 1])) <= count / 2.5 + server.RUN
+    long = [s * 10 for s in sentences]
+    assert sum(len(long[i - 1]) for i in server.spread(free, long)) <= server.MAX_WINDOW_CHARS * 1.05  # about
 
 
 def test_our_failures_do_not_count_for_the_visitor(client, monkeypatch):
@@ -260,12 +361,14 @@ def test_our_failures_do_not_count_for_the_visitor(client, monkeypatch):
 
 @pytest.mark.parametrize("error, status", [(ai_engine.QuotaError, 429), (ai_engine.GenerationError, 502)])
 def test_ai_failures_have_a_clear_message(client, monkeypatch, error, status):
-    def fail(sentences):
+    def fail(sentences, fewest):
         raise error("internal detail")
 
     monkeypatch.setattr(server, "build_quest", fail)
     response = client.post("/api/quest", data={"text": NOTES})
     assert response.status_code == status and "internal" not in response.text
+    # A busy AI is nobody's fault: it does not count as a game, nor as a failure.
+    assert server.quota["used"] == server.quota["failed"]["testclient"] == (status == 502)
 
 
 def test_huge_requests_are_rejected_before_reading_them(client):
@@ -313,13 +416,14 @@ def play_own(client, token=None, ip="1.1.1.1"):
     return client.post("/api/quest", data={"text": NOTES}, headers=headers)
 
 
-def test_an_account_gives_more_games_a_day(client, accounts):
+def test_an_account_gives_more_games_a_day(client, accounts, monkeypatch):
     assert [play_own(client).status_code for _ in range(3)] == [200, 200, 429]
-    assert "5 a day with a free account" in play_own(client).json()["detail"]
+    assert play_own(client).json()["detail"] == server.NO_QUOTA_LEFT
     assert accounts == []  # a guest never waits for Supabase
     # The account counts by itself, whatever the address it plays from.
-    codes = [play_own(client, "Bearer good", f"2.2.2.{i}").status_code for i in range(6)]
-    assert codes == [200] * 5 + [429]
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_VISITOR", 3)
+    codes = [play_own(client, "Bearer good", f"2.2.2.{i}").status_code for i in range(4)]
+    assert codes == [200] * 3 + [429]
 
 
 @pytest.mark.parametrize("token", ["Bearer fake", "Basic good", "good", "Bearer "])
@@ -368,25 +472,24 @@ def test_a_long_game_is_written_in_parts_from_unused_sentences(client, monkeypat
     assert server.quota["used"] == 3 and server.quota["visitors"]["testclient"] == 1  # one game for the student
 
 
-def test_only_the_last_question_of_a_long_game_is_written(client, monkeypatch):
-    monkeypatch.setattr(server, "build_quest", part)
-    game = Game(client)
-    quest = client.post("/api/quest", data={"text": NOTES, "count": 6}).json()
-    game.url = f"/api/quest/{quest['quest_id']}"
-    right = PACK.questions[0]
-    for i in range(6):
-        if i == 5:
-            assert client.post(f"{game.url}/more", json={}).status_code == 200
-        reply = game.send(i, "answer", right.right_option).json()
-        assert (reply["reasons"] is None) == (i == 5)
-        if i < 5:
-            game.send(i, "why", right.right_reason)
+def test_short_notes_still_give_the_questions_that_were_asked_for(client, monkeypatch):
+    """With every sentence used, the same ones are asked in another way, and never twice in the same one."""
+    kinds = iter([kind for kind in server.Kind for _ in range(2)])
 
+    def build(sentences, fewest=3):
+        kind = next(kinds)
+        questions = [PACK.questions[0].model_copy(update={"source_sentence_id": i + 1, "kind": kind}) for i in range(5)]
+        return PACK.model_copy(update={"questions": questions})
 
-def test_notes_set_the_length_of_a_long_game(client, monkeypatch):
-    monkeypatch.setattr(server, "build_quest", part)
-    notes = "\n".join(SENTENCES[:9])
-    assert client.post("/api/quest", data={"text": notes, "count": 20}).json()["planned"] == 9
+    monkeypatch.setattr(server, "build_quest", build)
+    quest = client.post("/api/quest", data={"text": "\n".join(SENTENCES[:9]), "count": 20}).json()
+    assert quest["planned"] == 20
+    url = f"/api/quest/{quest['quest_id']}/more"
+    for _ in range(12):
+        client.post(url)
+    session = server.SESSIONS[quest["quest_id"]]
+    asked = [(q.kind, q.source_sentence_id) for q in session.pack.questions]
+    assert len(asked) == len(set(asked)) == 20
 
 
 @pytest.mark.parametrize("error, status", [(server.QuotaError(), 429), (server.GenerationError(), 502)])
@@ -411,25 +514,16 @@ def test_a_long_game_ends_early_when_the_day_is_used_up(client, monkeypatch):
     assert client.post(f"{url}/more", json={}).json() == {"questions": [], "planned": 5}
 
 
-def test_any_reason_can_be_written_if_the_student_asks(game):
-    question = PACK.questions[0]
-    reply = game.client.post(f"{game.url}/answer", json={"index": 0, "step": "answer", "choice": question.right_option, "write": True})
-    assert reply.json()["reasons"] is None
-    assert game.explain("Because.", index=0).json()["verdict"] == "GOT_IT"
-    assert game.send(1, "answer", 0).json()["reasons"]  # the next one is picked again
-
-
 def test_without_written_reasons_left_the_reason_is_picked(game, monkeypatch):
     monkeypatch.setattr(server, "MAX_REASONS_PER_DAY", 0)
-    reply = game.client.post(f"{game.url}/answer", json={"index": 0, "step": "answer", "choice": 0, "write": True})
-    assert reply.json()["reasons"]
+    assert game.send(0, "answer", 0).json()["reasons"]
 
 
 def test_browsers_always_ask_for_new_files(client):
     assert client.get("/store.js").headers["cache-control"] == "no-cache"
     # Two addresses for one module would give the page two copies of the progress.
     scripts = "".join((server.HERE / "static" / name).read_text(encoding="utf-8") for name in ("app.js", "account.js"))
-    assert scripts.count('from "./store.js?v=8"') == 2 and 'from "./store.js"' not in scripts
+    assert scripts.count('from "./store.js?v=9"') == 2 and 'from "./store.js"' not in scripts
 
 
 def test_failures_are_limited_per_visitor(client, monkeypatch):
@@ -516,9 +610,7 @@ def finish(game, wrong_first=False):
     for i, question in enumerate(PACK.questions):
         first = wrong(question.right_option) if wrong_first and i == 0 else question.right_option
         game.send(i, "answer", first)
-        if i < LAST:
-            game.send(i, "why", question.right_reason)
-    game.explain("Because that is how it works.")
+        game.explain("Because that is how it works.", index=i)
 
 
 def test_the_tutor_explains_a_wrong_answer_only_after_it(client, game, monkeypatch):
@@ -528,7 +620,7 @@ def test_the_tutor_explains_a_wrong_answer_only_after_it(client, game, monkeypat
     assert client.post(url, json={"index": 0}).status_code == 409  # still open: it would be a hint
     game.send(0, "answer", wrong(PACK.questions[0].right_option))
     assert client.post(url, json={"index": 0}).status_code == 409
-    game.send(0, "why", PACK.questions[0].right_reason)
+    game.explain("Because.", index=0)
     first = client.post(url, json={"index": 0})
     assert first.json() == {"explanation": "Port 443 is for HTTPS."}
     assert client.post(url, json={"index": 0}).json() == first.json() and len(asked) == 1  # the repeat is free
@@ -539,7 +631,7 @@ def test_the_tutor_explains_a_wrong_answer_only_after_it(client, game, monkeypat
 def test_the_tutor_has_nothing_to_say_about_a_right_answer(client, game, monkeypatch):
     monkeypatch.setattr(server, "explain_mistake", lambda *_: pytest.fail("called"))
     game.send(0, "answer", PACK.questions[0].right_option)
-    game.send(0, "why", PACK.questions[0].right_reason)
+    game.explain("Because.", index=0)
     assert client.post(f"{game.url}/tutor", json={"index": 0}).status_code == 409
 
 
@@ -577,4 +669,14 @@ def test_a_chat_question_is_short_and_has_a_short_past(client, accounts):
     finish(game)
     send = lambda **body: client.post(f"{game.url}/chat", json=body, headers={"Authorization": "Bearer good"}).status_code
     assert send(question="x" * 301) == 422 and send(question="") == 422
-    assert send(question="Why?", earlier=["a"] * 7) == 422 and send(question="Why?", earlier=["a" * 601]) == 422
+    assert send(question="Why?", earlier=["a"] * 7) == 422
+
+
+def test_a_long_past_answer_is_cut_and_never_refused(client, accounts, monkeypatch):
+    seen = []
+    monkeypatch.setattr(server, "answer_from_notes", lambda _, earlier, __: seen.append(earlier) or ("Yes.", [1]))
+    game = Game(client)
+    finish(game)
+    body = {"question": "Why?", "earlier": ["a" * 2_000]}
+    assert client.post(f"{game.url}/chat", json=body, headers={"Authorization": "Bearer good"}).status_code == 200
+    assert seen == [["a" * 600]]

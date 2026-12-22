@@ -1,0 +1,222 @@
+{
+  "topic": "Por qué hay estaciones",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 6,
+      "prompt": "La Tierra está más cerca del Sol en el verano del norte.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Está más cerca en junio, cuando el norte tiene su día más largo del año",
+        "Está a la misma distancia del Sol durante todo el año",
+        "Está más cerca en enero, cuando en el norte es invierno"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 10,
+      "prompt": "Los lugares cercanos al ecuador cambian poco durante el año.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Las nubes cercanas al ecuador paran casi todo el calor que viene del Sol",
+        "El ecuador está más cerca del Sol que el resto del planeta",
+        "Allí la luz del Sol llega casi vertical todo el año"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "Cuando es verano en el norte, también es verano en el sur.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "El sur está más lejos del Sol durante todo el año",
+        "El sur se inclina hacia el lado contrario mientras el norte se inclina hacia el Sol",
+        "El sur recibe la misma luz que el norte, pero unas semanas más tarde"
+      ],
+      "right_reason": 1,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 12,
+      "prompt": "¿Cómo son las estaciones en la costa?",
+      "options": [
+        "Más frías que en el interior",
+        "Iguales que en el interior",
+        "Más suaves que en el interior"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "El agua del océano refleja casi toda la luz que llega a la costa",
+        "El viento del mar se lleva todo el calor del verano",
+        "El océano se calienta y se enfría despacio"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 9,
+      "prompt": "¿Qué día es el más largo del año en la mitad norte?",
+      "options": [
+        "El solsticio de junio",
+        "El equinoccio de marzo",
+        "El solsticio de diciembre"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La Tierra se mueve más despacio alrededor del Sol durante esa semana de junio",
+        "La Tierra está más cerca del Sol que cualquier otro día del año",
+        "El norte se inclina hacia el Sol más que cualquier otro día"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 7,
+      "prompt": "¿Qué papel tiene la distancia al Sol en las estaciones?",
+      "options": [
+        "Cambia demasiado poco para causarlas",
+        "Causa el verano en las dos mitades",
+        "Decide cuánto dura cada estación"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "El Sol da menos calor cuando la Tierra se le acerca",
+        "La distancia cambia muy poco durante el año",
+        "La distancia cambia tan rápido que el suelo no tiene tiempo de calentarse"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Los días son más largos en verano que en invierno.",
+        "El eje de la Tierra está inclinado unos 23 grados.",
+        "En invierno, la luz del Sol cae sobre una zona más pequeña."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "El Sol está alto, así que la luz llega a un único punto del suelo",
+        "Los días son cortos, así que la luz no tiene tiempo de llegar al suelo",
+        "El Sol está bajo, así que la misma luz se reparte por más suelo"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 8,
+      "prompt": "",
+      "options": [
+        "En los equinoccios, la noche dura el doble que el día.",
+        "Cerca de los polos, el Sol puede no ponerse durante meses en verano.",
+        "Las costas tienen estaciones más suaves que los lugares del interior."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La Tierra gira más despacio en marzo y en septiembre que en junio",
+        "Ninguna mitad del planeta se inclina hacia el Sol, así que los dos duran lo mismo",
+        "Las dos mitades del planeta se alejan del Sol durante esos dos días"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 1,
+      "prompt": "El eje de la Tierra cambia de dirección mientras gira alrededor del Sol.",
+      "options": [
+        "El eje",
+        "de la Tierra",
+        "cambia de dirección",
+        "mientras gira",
+        "alrededor del Sol."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Está recto en verano y solo se inclina cuando llega el invierno",
+        "Da una vuelta al día, y eso es lo que hace el día y la noche",
+        "Sigue apuntando al mismo lado, y por eso cada mitad se inclina hacia el Sol por turnos"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 4,
+      "prompt": "En verano, el suelo se calienta porque los días son más cortos.",
+      "options": [
+        "En verano,",
+        "el suelo se calienta",
+        "porque los días",
+        "son más",
+        "cortos."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Los días largos y la luz casi vertical dan más calor al suelo",
+        "El Sol está más cerca en verano, así que no importa cuánto dure el día",
+        "Los días cortos dejan que el suelo guarde el calor de la noche"
+      ],
+      "right_reason": 0,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 2,
+      "prompt": "La mitad norte empieza a inclinarse hacia el Sol. ¿Qué estación llega allí?",
+      "options": [
+        "La misma que en el sur",
+        "El invierno",
+        "El verano"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Inclinarse hacia el Sol trae más luz y más calor",
+        "Inclinarse hacia el Sol hace los días más cortos y las noches más largas",
+        "Las dos mitades del planeta reciben la misma luz a la vez"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 11,
+      "prompt": "Viajas cerca del polo norte en pleno verano. ¿Qué verás a medianoche?",
+      "options": [
+        "Un cielo oscuro lleno de estrellas",
+        "El Sol por encima del horizonte",
+        "El Sol saliendo unos minutos"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "El hielo refleja la luz del día durante toda la noche",
+        "El polo es el lugar de la Tierra que está más cerca del Sol",
+        "El polo se inclina hacia el Sol, así que no se pone durante meses"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    }
+  ]
+}

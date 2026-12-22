@@ -1,0 +1,22 @@
+Phishing ist ein Angriff, bei dem sich jemand als vertrauenswürdige Person oder Firma ausgibt, um Informationen zu stehlen.
+Phishing-Nachrichten machen oft Druck, zum Beispiel mit der Warnung, dass dein Konto heute geschlossen wird, damit du handelst, ohne nachzudenken.
+Der angezeigte Absendername ist leicht zu fälschen, also prüfe auch die vollständige E-Mail-Adresse.
+Bevor du auf einen Link klickst, fahre mit der Maus darüber, um die echte Adresse zu sehen, zu der er führt.
+Das Schloss-Symbol bedeutet, dass die Verbindung verschlüsselt ist, aber es beweist nicht, dass die Website ehrlich ist.
+Wenn eine Nachricht nach deinem Passwort fragt, antworte nicht; öffne stattdessen selbst die offizielle Website.
+Ein langes Passwort aus mehreren zufälligen Wörtern ist meist schwerer zu knacken als ein kurzes mit Symbolen.
+Dasselbe Passwort auf mehreren Websites zu nutzen ist riskant, weil ein einziges Datenleck alle diese Konten öffnen kann.
+Ein Passwort-Manager erstellt und speichert für jedes Konto ein anderes Passwort, also musst du dir nur ein Hauptpasswort merken.
+Die Zwei-Faktor-Authentifizierung verlangt nach deinem Passwort einen zweiten Nachweis, zum Beispiel einen Code aus einer App.
+Mit der Zwei-Faktor-Authentifizierung reicht ein gestohlenes Passwort allein meist nicht aus, um in dein Konto zu kommen.
+Codes per SMS sind besser als gar kein zweiter Faktor, aber Codes aus einer App sind sicherer, weil eine SMS abgefangen werden kann.
+Wenn du dein Passwort auf einer falschen Website eingegeben hast, ändere es sofort und schalte die Zwei-Faktor-Authentifizierung ein.
+Angreifer können Phishing auch per SMS oder per Telefonanruf betreiben, nicht nur per E-Mail.
+Spear-Phishing zielt auf eine einzelne Person und nutzt Details über sie, um glaubwürdiger zu wirken.
+Ein unerwarteter Anhang kann schädliche Software installieren, also öffne ihn nicht, bevor du beim Absender nachgefragt hast.
+Eine Webadresse wie paypa1.com kann eine echte nachahmen, indem sie ein einziges Zeichen ändert.
+Software-Updates schließen Sicherheitslücken, also installiere sie bald nach ihrem Erscheinen.
+Eine Bank wird dich nicht bitten, dein Passwort oder deine Karten-PIN per E-Mail zu schicken, weil sie beides nicht braucht, um dir zu helfen.
+Ein Passkey meldet dich mit deinem Gerät an, also gibt es kein Passwort, das eine falsche Website stehlen könnte.
+Wenn du eine Phishing-Nachricht meldest, hilfst du deiner Schule oder Firma, andere zu warnen.
+Ein Gewinn aus einem Wettbewerb, an dem du nie teilgenommen hast, ist ein häufiger Köder beim Phishing, weil Menschen vor Freude klicken, ohne zu prüfen.

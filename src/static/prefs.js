@@ -1,6 +1,6 @@
 // Loaded before the page is painted, so that the chosen theme never flashes.
 const prefs = (() => {
-  const defaults = { theme: "auto", size: "normal", font: "standard", motion: "on", sound: "on", focus: "off", count: 5, side: "on", write: "off" };
+  const defaults = { theme: "auto", size: "normal", font: "standard", motion: "on", sound: "on", focus: "off", count: 5, side: "on", lang: "auto" };
   const deviceIsDark = matchMedia("(prefers-color-scheme: dark)");
   let saved = {};
   try {

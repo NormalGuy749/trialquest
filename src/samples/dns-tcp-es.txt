@@ -1,0 +1,23 @@
+Cuando escribes un nombre de dominio como example.org en el navegador, tu ordenador necesita primero su dirección IP numérica.
+El sistema de nombres de dominio (DNS) traduce los nombres que leen las personas a direcciones IP, los números que usan los ordenadores para conectarse.
+Antes de preguntar a un servidor DNS externo, el sistema operativo mira en su caché DNS local para ahorrar tiempo.
+Cada registro DNS guardado en la caché incluye un valor de tiempo de vida (TTL) que define cuántos segundos es válido antes de caducar.
+Cuando el navegador ya tiene la dirección IP, normalmente abre una conexión TCP para intercambiar los datos de la web de forma fiable.
+TCP establece la conexión con un saludo de tres pasos (SYN, SYN-ACK y ACK), para que cada lado confirme que el otro puede oírlo.
+Primero, el cliente envía un paquete SYN al servidor para pedir una conexión.
+Segundo, el servidor responde con un paquete SYN-ACK si el puerto de destino está abierto y listo.
+Tercero, el cliente devuelve un paquete ACK para confirmar, y solo entonces pueden circular los datos de la aplicación.
+El tráfico HTTP normal, sin cifrar, escucha en el puerto TCP 80, mientras que el tráfico HTTPS cifrado usa el puerto TCP 443.
+A diferencia de TCP, UDP no hace ningún saludo y no reenvía automáticamente los paquetes perdidos.
+Como UDP se salta las confirmaciones, las llamadas de voz en directo y los juegos en línea lo usan para reducir la latencia, y aceptan que se pierda algún paquete.
+En cambio, las transferencias críticas, como cargar páginas web o enviar correos, dependen de TCP, porque los paquetes tienen que llegar intactos y en orden.
+Una dirección IP identifica a un dispositivo en una red, para que los datos se puedan enviar al sitio correcto.
+Un resolutor DNS es el servidor al que pregunta tu ordenador cuando la respuesta no está en su caché local.
+Si el resolutor no sabe la respuesta, pregunta a otros servidores DNS, empezando por un servidor raíz.
+Un registro A asocia un nombre a una dirección IPv4, mientras que un registro AAAA lo asocia a una dirección IPv6.
+Un número de puerto le dice al ordenador qué programa o servicio debe recibir los datos.
+TCP numera sus segmentos, para que el receptor pueda volver a ponerlos en el orden correcto.
+Cuando un segmento TCP no se confirma a tiempo, el emisor lo transmite otra vez.
+HTTPS añade cifrado TLS a HTTP, para que otros en la red no puedan leer el contenido.
+Para cerrar una conexión TCP, cada lado envía un paquete FIN y el otro lado lo confirma.
+DHCP le da a un dispositivo su dirección IP automáticamente cuando se une a una red.

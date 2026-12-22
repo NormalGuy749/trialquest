@@ -47,7 +47,7 @@
       "reasons": [
         "Attackers use any channel where someone may trust them",
         "Only real banks send text messages",
-        "Phones turn every email that they get into a spoken call for the owner"
+        "Email filters stop all the phishing, so attackers had to leave email"
       ],
       "right_reason": 0,
       "error_type": null
@@ -63,11 +63,11 @@
       "right_option": 1,
       "reasons": [
         "Old software is unknown to most attackers, so they usually skip over it",
-        "Updates remove your passwords and force you to choose brand new ones",
+        "New versions bring more viruses than the old ones that everybody has tested",
         "Updates fix security holes that attackers could use"
       ],
       "right_reason": 2,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
@@ -80,7 +80,7 @@
       "right_option": 0,
       "reasons": [
         "Your school or company can then warn the other people who got the same message",
-        "The report deletes the attacker and all their accounts from the internet",
+        "The report blocks the account of the attacker for everyone at once",
         "A message that has been reported can no longer carry any working links"
       ],
       "right_reason": 0,
@@ -97,7 +97,7 @@
       "right_option": 1,
       "reasons": [
         "The password only works one time",
-        "The website asks the attacker to think of a much longer password first",
+        "The password stops working as soon as another person tries to use it",
         "The attacker would still need the second proof"
       ],
       "right_reason": 2,
@@ -132,7 +132,7 @@
       ],
       "right_option": 1,
       "reasons": [
-        "It works because the software the attacker copies is very expensive",
+        "It works because attackers guess passwords faster than people change them",
         "It works because the victim trusts the person or company that seems to be asking",
         "It works because the website stops answering anyone who visits it"
       ],
@@ -181,14 +181,14 @@
       "prompt": "What makes spear phishing different?",
       "options": [
         "It targets one person using details about them",
-        "It arrives as a paper letter",
+        "It comes by phone instead of by email",
         "It is sent to millions of people with the same text"
       ],
       "right_option": 0,
       "reasons": [
         "Sending exactly the same text to many people makes it feel personal",
         "Details about the person make the message look far more believable to them",
-        "A letter on paper is much harder to fake than an email is"
+        "A phone call is much harder to fake than an email is"
       ],
       "right_reason": 1,
       "error_type": null
@@ -205,7 +205,7 @@
       "right_option": 2,
       "reasons": [
         "Text codes are worse than nothing",
-        "Codes from an app are the safer option of the two",
+        "A text message can be intercepted on its way to you",
         "Both kinds of code protect your account in exactly the same way"
       ],
       "right_reason": 1,
@@ -242,7 +242,7 @@
       "reasons": [
         "It signs you in with your own device, so there is no password that could be stolen",
         "It is a password that stops working one minute after you have typed it",
-        "It is a secret code that your bank sends to you by email every month"
+        "It is a code that a website sends you by text message each time you enter"
       ],
       "right_reason": 0,
       "error_type": "TERM_CONFUSION"
@@ -259,7 +259,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "It creates a different one for each account",
+        "It remembers them all for you, so each account can have its own",
         "It deletes each password after use",
         "It asks each website to choose a password and keep it for you"
       ],
@@ -284,7 +284,7 @@
         "Readers who stay calm are easier to fool than those in a hurry"
       ],
       "right_reason": 1,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -300,8 +300,8 @@
       "right_option": 1,
       "reasons": [
         "Banks do ask for them by email, but only while your account is still new",
-        "Banks do ask for them by email once a year, in order to renew them",
-        "A real bank will never ask you to send your password or your card PIN in an email"
+        "Banks ask for them only by phone, where nobody can make a copy of them",
+        "The bank does not need to know them in order to help you"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
@@ -353,9 +353,9 @@
       ],
       "right_option": 0,
       "reasons": [
-        "A prize from a contest you never entered is a very common bait used in phishing",
-        "Software updates are often handed out as prizes through an email",
-        "Contests like to choose winners among people who never entered"
+        "Excitement makes people click without checking",
+        "Shops often send prizes to people who only visited their website",
+        "Contests often choose the winners from a list of phone numbers"
       ],
       "right_reason": 0,
       "error_type": null

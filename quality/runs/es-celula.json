@@ -1,0 +1,292 @@
+{
+ "notes": "es-celula",
+ "sentences": [
+  "La célula es la unidad más pequeña de los seres vivos que puede realizar todas las funciones vitales.",
+  "Las células procariotas no tienen núcleo, así que su ADN está suelto en el citoplasma.",
+  "Las células eucariotas guardan el ADN dentro del núcleo, que lo protege.",
+  "Las mitocondrias producen la energía de la célula a partir de los nutrientes y el oxígeno.",
+  "Las células de los músculos tienen muchas mitocondrias porque gastan mucha energía.",
+  "Los ribosomas fabrican las proteínas siguiendo las instrucciones que llegan del núcleo.",
+  "La membrana plasmática decide qué sustancias entran y salen de la célula.",
+  "Las células vegetales tienen una pared rígida que les da forma y las sostiene.",
+  "Los cloroplastos solo aparecen en las células que hacen la fotosíntesis, por eso las raíces no son verdes.",
+  "Si una célula animal se mete en agua muy salada, pierde agua y se arruga.",
+  "Las bacterias son procariotas y se reproducen dividiéndose en dos."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Producen la energía a partir de esos compuestos",
+   "wrong_reasons": [
+    "Los nutrientes se convierten en proteínas",
+    "El oxígeno se usa para la fotosíntesis"
+   ],
+   "text": "Las mitocondrias convierten nutrientes y oxígeno en energía.",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "La pared les da forma y soporte",
+   "wrong_reasons": [
+    "La pared ayuda a la fotosíntesis",
+    "La pared regula el paso de moléculas"
+   ],
+   "text": "Las células vegetales poseen una pared rígida que las sostiene.",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Siguen las instrucciones que llegan del núcleo",
+   "wrong_reasons": [
+    "Usan el ADN libre en el citoplasma",
+    "Producen lípidos en la membrana"
+   ],
+   "text": "Los ribosomas crean proteínas según instrucciones nucleares.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Se dividen en dos células hijas",
+   "wrong_reasons": [
+    "Forman esporas mediante meiosis",
+    "Requieren fertilización externa"
+   ],
+   "text": "Las bacterias se reproducen por división binaria.",
+   "result": "weak reason",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "El entorno hiperosmótico extrae agua de la célula",
+   "wrong_reasons": [
+    "La célula absorbe agua y se hincha",
+    "El exceso de sal rompe la membrana"
+   ],
+   "text": "En agua muy salada, la célula animal pierde agua y se arruga.",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Su ADN está suelto en el citoplasma",
+   "wrong_reasons": [
+    "El núcleo protege el ADN en procariotas",
+    "El ADN se encuentra en mitocondrias"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Las células procariotas guardan su ADN dentro del núcleo.",
+   "wrong_part": "guardan",
+   "fixed_part": "no guardan",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Solo aparecen donde ocurre fotosíntesis",
+   "wrong_reasons": [
+    "Todas las células necesitan cloroplastos",
+    "Los cloroplastos están en raíces por fotosíntesis"
+   ],
+   "error_type": "OVER_SCOPE",
+   "text": "Los cloroplastos aparecen en todas las células vegetales.",
+   "wrong_part": "todas",
+   "fixed_part": "solo en las que hacen fotosíntesis",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Controla el paso de sustancias",
+   "wrong_reasons": [
+    "Genera ATP mediante transporte activo",
+    "Almacena glucosa para energía"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La membrana plasmática produce energía para la célula.",
+   "wrong_part": "produce energía",
+   "fixed_part": "decide qué sustancias entran y salen",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Necesitan muchas para alto gasto energético",
+   "wrong_reasons": [
+    "Tienen pocas por bajo consumo",
+    "No necesitan mitocondrias en músculo"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Las células musculares tienen pocas mitocondrias porque gastan poca energía.",
+   "wrong_part": "pocas",
+   "fixed_part": "muchas",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "Guarda el ADN dentro de él",
+   "wrong_reasons": [
+    "La membrana controla sustancias",
+    "Los ribosomas fabrican proteínas"
+   ],
+   "question": "¿Qué estructura protege el ADN en las células eucariotas?",
+   "right_answer": "El núcleo",
+   "wrong_answers": [
+    "La membrana plasmática",
+    "Los ribosomas"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "Gastan mucha energía durante la contracción",
+   "wrong_reasons": [
+    "El calcio se guarda en el retículo",
+    "La glucosa se hace en cloroplastos"
+   ],
+   "question": "¿Cuál es la razón por la que las células musculares poseen muchas mitocondrias?",
+   "right_answer": "Alto consumo de energía",
+   "wrong_answers": [
+    "Necesitan almacenar calcio",
+    "Producen glucosa rápidamente"
+   ],
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 10,
+   "right_reason": "El medio hiperosmótico extrae agua de la célula",
+   "wrong_reasons": [
+    "El agua entra por ósmosis inversa",
+    "La membrana evita cualquier cambio"
+   ],
+   "question": "¿Qué ocurre cuando una célula animal entra en agua muy salada?",
+   "right_answer": "Pierde agua y se arruga",
+   "wrong_answers": [
+    "Absorbe agua y se hincha",
+    "No cambia su forma"
+   ],
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 9,
+   "right_reason": "Cloroplastos solo funcionan con luz para fotosíntesis",
+   "wrong_reasons": [
+    "La luz no afecta a los cloroplastos",
+    "Las raíces se vuelven verdes"
+   ],
+   "question": "¿Qué debería esperar una célula vegetal si se coloca en la oscuridad?",
+   "right_answer": "Dejará de producir energía en cloroplastos",
+   "wrong_answers": [
+    "Aumentará su crecimiento",
+    "Producirá más cloroplastos"
+   ],
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 8,
+   "right_reason": "La pared da forma y soporte a la célula",
+   "wrong_reasons": [
+    "La pared solo protege contra virus",
+    "El ADN se protege en el núcleo"
+   ],
+   "question": "¿Qué sucederá si una bacteria pierde su pared celular?",
+   "right_answer": "No podrá mantener su forma y morirá",
+   "wrong_answers": [
+    "Se convertirá en eucariota",
+    "Duplicará su ADN rápidamente"
+   ],
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "En agua muy salada, la célula animal pierde agua y se arruga.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "La célula absorbe agua y se hincha",
+    "El exceso de sal rompe la membrana",
+    "El entorno hiperosmótico extrae agua de la célula"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 10,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "¿Cuál es la razón por la que las células musculares poseen muchas mitocondrias?",
+   "options": [
+    "Producen glucosa rápidamente",
+    "Alto consumo de energía",
+    "Necesitan almacenar calcio"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "El calcio se guarda en el retículo",
+    "La glucosa se hace en cloroplastos",
+    "Gastan mucha energía durante la contracción"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 5,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "¿Qué debería esperar una célula vegetal si se coloca en la oscuridad?",
+   "options": [
+    "Producirá más cloroplastos",
+    "Dejará de producir energía en cloroplastos",
+    "Aumentará su crecimiento"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "La luz no afecta a los cloroplastos",
+    "Las raíces se vuelven verdes",
+    "Cloroplastos solo funcionan con luz para fotosíntesis"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 9,
+   "error_type": null
+  }
+ ]
+}

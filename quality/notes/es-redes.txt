@@ -1,0 +1,11 @@
+Un switch conecta los equipos de una misma red local y envía cada trama solo al puerto de destino.
+Para saber a qué puerto enviarla, el switch guarda una tabla con las direcciones MAC de los equipos.
+Un router une redes distintas y elige el camino de los paquetes según la dirección IP.
+La dirección MAC viene grabada en la tarjeta de red, mientras que la dirección IP puede cambiar.
+El servidor DHCP reparte direcciones IP de forma automática para evitar que dos equipos usen la misma.
+Si el servidor DHCP no responde, Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet.
+La máscara de subred indica qué parte de la dirección IP identifica la red y qué parte identifica el equipo.
+La puerta de enlace es la dirección del router a la que se envían los paquetes que van fuera de la red.
+Una VLAN separa equipos conectados al mismo switch como si estuvieran en redes diferentes.
+Las VLAN mejoran la seguridad porque un equipo no puede ver el tráfico de las otras VLAN.
+El cable de par trenzado no debe pasar de 100 metros, porque la señal pierde fuerza con la distancia.

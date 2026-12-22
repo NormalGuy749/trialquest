@@ -6,7 +6,8 @@ import os
 import random
 import re
 import time
-from typing import TypeVar
+from concurrent.futures import ThreadPoolExecutor
+from typing import Callable, TypeVar
 
 from dotenv import load_dotenv
 from groq import BadRequestError, Groq, GroqError, RateLimitError
@@ -16,11 +17,13 @@ from prompts import (
     CHECKER_PROMPT,
     CHAT_PROMPT,
     GRADER_PROMPT,
+    REASONS_PROMPT,
     TUTOR_PROMPT,
     WRITER_PROMPT,
     chat_request,
     grader_request,
     questions_request,
+    reasons_request,
     statements_request,
     tutor_request,
     writer_request,
@@ -38,24 +41,38 @@ from schemas import (
     Kind,
     QuestionCheck,
     QuestPack,
+    ReasonCheck,
     StatementCheck,
     Tutor,
     Verdict,
     three_different,
 )
+from text_loader import STOPWORDS, language_name
 
 load_dotenv()
 log = logging.getLogger("trialquest")
 
 MAIN_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 BACKUP_MODEL = "openai/gpt-oss-20b"
+# Reads what students write. Every model has its own free quota, so reading reasons does not use up the one for games.
+READER_MODEL = "qwen/qwen3.8-27b"
+# Who reads a reason: the model, how much it thinks, and whether it waits for the minute of quota to renew.
+READERS = ((READER_MODEL, "none", False), (BACKUP_MODEL, "low", False), (READER_MODEL, "none", True))
 # The free tier allows 8,000 tokens a minute per model, prompt included.
 MAX_OUTPUT_TOKENS = 4_000
 TIMEOUT_SECONDS = 20
 MAX_WAIT_SECONDS = 20  # for the minute of quota to renew
+MAX_BUILD_SECONDS = 75  # nobody waits longer for a game: no new attempt starts after this
 ITEMS = ("true_statements", "false_statements", "questions", "what_ifs")
-GIVES_THE_WHY = re.compile(r"\b(because|since|therefore|due to|so that)\b|, so ", re.IGNORECASE)
-COMMON_WORDS = frozenset("the and that are for with from this they their when its into than can has have does not".split())
+# In the six languages of the notes. Words with another meaning in one of them, such as "car" or "da", are left out.
+GIVES_THE_WHY = re.compile(
+    r"\b(because|since|therefore|due to|so that|porque|ya que|debido a|por eso|parce que|puisque|afin de|grâce à"
+    r"|perché|poiché|affinché|quindi|devido a|portanto|weil|deshalb|damit|aufgrund)\b|, so ",
+    re.IGNORECASE,
+)
+NAMES_THE_NOTES = re.compile(r"\b(the notes|the text|los apuntes|el texto|le texte|gli appunti|il testo|o texto|der text)\b", re.IGNORECASE)
+ASKS_WHY = re.compile(r"^\W*(why|por qué|por que|porque|pourquoi|perché|warum|weshalb|wieso)\b", re.IGNORECASE)
+COMMON_WORDS = frozenset("their they into than has have does".split()).union(*STOPWORDS.values())
 
 Answer = TypeVar("Answer", bound=BaseModel)
 
@@ -132,6 +149,11 @@ def stands_out(right: str, wrong: list[str]) -> bool:
     return bool(wrong) and len(right) > 1.1 * max(map(len, wrong))
 
 
+# None of these is a word of the other five languages.
+# shortcut: it only finds English, which is what the models slip into. Look for the other languages if one ever appears.
+ENGLISH = re.compile(r"\b(?:the|what|which|who|how|does|should|they|someone)\b")
+
+
 def clean(draft: Draft, sentences: list[str]) -> Draft:
     """Keeps only the items that are well formed."""
     notes = " ".join(sentences)
@@ -145,20 +167,30 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
 
     draft = Draft.model_validate(tidy(draft.model_dump(mode="json")))
 
+    in_english = language_name(sentences) in ("English", None)
+
     def problem(item: Explained) -> str | None:
+        if not in_english and set(ENGLISH.findall(item.model_dump_json().lower())) - set(ENGLISH.findall(notes.lower())):
+            return "in English, and the notes are not"
         if not 1 <= item.source_sentence_id <= len(sentences):
             return "unknown sentence"
         if any(label not in notes for label in re.findall(r"\bS\d{1,2}\b", item.model_dump_json())):
             return "mentions a sentence number"
         if not three_different([item.right_reason, *item.wrong_reasons]):
             return "needs 3 different reasons"
+        if NAMES_THE_NOTES.search(item.right_reason):
+            return "talks about the notes"
         if isinstance(item, DraftQuestion):
             if not item.question.strip() or not three_different([item.right_answer, *item.wrong_answers]):
                 return "needs a question and 3 different answers"
+            if ASKS_WHY.match(item.question):
+                return "asks why, and that comes after"
             if repeats(item.right_reason, f"{item.question} {item.right_answer}"):
                 return "the reason only repeats the answer"
         elif not item.text.strip():
             return "empty text"
+        elif isinstance(item, FalseStatement) and repeats(item.right_reason, f"{item.text} {item.fixed_part}"):
+            return "the reason only fixes the mistake"
         return None
 
     for name in ITEMS:
@@ -205,29 +237,56 @@ def split_around(text: str, part: str) -> tuple[list[str], int]:
     return (parts, len(before)) if 3 <= len(parts) <= 8 else ([], -1)
 
 
-def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Random) -> Draft:
-    """The checker never sees our answers. Anything it disagrees with is dropped."""
+def judge(request: str, model: str) -> StatementCheck:
+    """Says which statements are true. In our tests, the model that reads reasons is the strictest one here.
+    It writes 1,000 tokens a minute at most, so when it is busy the other checker takes its place."""
+    try:
+        return ask(READER_MODEL, CHECKER_PROMPT, request, StatementCheck, "none")
+    except (GroqError, ValueError) as error:
+        _log_failure("judging", READER_MODEL, error)
+    # These ones need more thought to judge than to write: with "low" they accept statements that could be true.
+    return ask(model, CHECKER_PROMPT, request, StatementCheck, "medium")
+
+
+def empty_reasons(reasons: list[tuple[str, str]]) -> set[int]:
+    """The places of the reasons that only repeat what the student has just read.
+    It is a request of its own: asked together with the questions, the small model never found any."""
+    try:
+        result = ask(READER_MODEL, REASONS_PROMPT, reasons_request(reasons), ReasonCheck, "none")
+    except (GroqError, ValueError) as error:
+        _log_failure("judging the reasons", READER_MODEL, error)
+        return set()
+    return {r.id for r in result.reasons if r.teaches == "REPEATS"}
+
+
+def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Random) -> tuple[Draft, Draft]:
+    """The checker never sees our answers. Anything it disagrees with is dropped.
+    Returns the items whose reason teaches something, and then all that is right, with those first."""
 
     def proof(item: Explained) -> str:
         return sentences[item.source_sentence_id - 1]
 
-    items = [*draft.true_statements, *draft.false_statements]
+    def fixed(item: FalseStatement) -> str:
+        """The false statement with its mistake fixed. If it is still false, it had a second mistake."""
+        return item.text.replace(item.wrong_part, item.fixed_part, 1)
+
+    items = [(s, s.text) for s in (*draft.true_statements, *draft.false_statements)]
+    items += [(s, fixed(s)) for s in draft.false_statements if s.wrong_part and s.fixed_part.strip() and fixed(s) != s.text]
     rng.shuffle(items)
     # Two requests: the questions say which statements are meant to be false, and the small model
     # trusts that hint. In our tests, it then accepted as false 22 of 30 that could be true, not 6.
-    request = statements_request([(item.text, proof(item)) for item in items])
-    # Judging needs more thought than writing: with "low" it accepts statements that could be true.
-    result = ask(model, CHECKER_PROMPT, request, StatementCheck, effort="medium")
+    result = judge(statements_request([(text, proof(item)) for item, text in items]), model)
     verdicts = {
         s.id: Verdict.UNCLEAR if s.both_can_be_true == (s.verdict is Verdict.CONTRADICTED) else s.verdict
         for s in result.statements
     }
-    judged = {id(item): verdicts.get(i) for i, item in enumerate(items)}
+    judged = {(id(item), text == item.text): verdicts.get(i) for i, (item, text) in enumerate(items)}
     kept = draft.model_copy()
-    kept.true_statements = [s for s in draft.true_statements if judged[id(s)] is Verdict.SUPPORTED]
-    kept.false_statements = [s for s in draft.false_statements if judged[id(s)] is Verdict.CONTRADICTED]
+    kept.true_statements = [s for s in draft.true_statements if judged[id(s), True] is Verdict.SUPPORTED]
+    kept.false_statements = [s for s in draft.false_statements if judged[id(s), True] is Verdict.CONTRADICTED]
 
     questions, expected = [], []
+    reasons: dict[int, tuple[str, str]] = {}  # by the number of their question
 
     def question(text: str, item: Explained, options: list[str], position: int) -> int:
         questions.append((text, proof(item), options))
@@ -235,14 +294,16 @@ def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Rand
         return len(expected) - 1
 
     def why(text: str, item: Explained) -> int:
-        return question(text, item, *mix(item.right_reason, item.wrong_reasons, rng))
+        number = question(text, item, *mix(item.right_reason, item.wrong_reasons, rng))
+        reasons[number] = (text, item.right_reason)
+        return number
 
     trues = [(s, why(f'Why is this true: "{s.text}"', s)) for s in kept.true_statements]
     falses, parts = [], []
     for item in kept.false_statements:
         falses.append((item, why(f'Why is this false: "{item.text}"', item)))
         pieces, position = split_around(item.text, item.wrong_part)
-        if pieces:
+        if pieces and judged.get((id(item), False)) is Verdict.SUPPORTED:
             parts.append((item, question(f'Which part must change to make this true: "{item.text}"', item, pieces, position)))
     asked = {
         name: [
@@ -257,24 +318,37 @@ def check_facts(draft: Draft, sentences: list[str], model: str, rng: random.Rand
     }
 
     # "low" keeps both checks within the tokens the free tier allows each minute.
-    result = ask(model, CHECKER_PROMPT, questions_request(questions), QuestionCheck)
-    answers = {q.id: q.answer for q in result.questions}
+    with ThreadPoolExecutor(1) as another:  # two models at the same time, so that nobody waits longer
+        empty = another.submit(empty_reasons, list(reasons.values()))
+        result = ask(model, CHECKER_PROMPT, questions_request(questions), QuestionCheck)
+        repeated = {number for place, number in enumerate(reasons) if place in empty.result()}
+    answers = {q.id: q for q in result.questions}
 
     def agrees(*numbers: int) -> bool:
-        return all(answers.get(n) == expected[n] for n in numbers)
+        return all(n in answers and answers[n].answer == expected[n] for n in numbers)
 
-    # A true statement without a good reason can still go next to a false one.
-    kept.true_statements = [s if agrees(n) else s.model_copy(update={"wrong_reasons": []}) for s, n in trues]
+    for group in (trues, falses, *asked.values()):
+        group.sort(key=lambda row: row[-1] in repeated)  # the number of the reason is the last thing in each row
     with_part = {id(item) for item, n in parts if agrees(n)}
-    kept.false_statements = [
-        s if id(s) in with_part else s.model_copy(update={"wrong_part": ""}) for s, n in falses if agrees(n)
-    ]
-    kept.questions = [q for q, *numbers in asked["questions"] if agrees(*numbers)]
-    kept.what_ifs = [q for q, *numbers in asked["what_ifs"] if agrees(*numbers)]
-    log.info(
-        "checker=%s kept %s", model, " ".join(f"{n}={len(getattr(kept, n))}/{len(getattr(draft, n))}" for n in ITEMS)
-    )
-    return kept
+
+    def only(explains: Callable[[int], bool]) -> Draft:
+        """The items whose reason passes."""
+        solid = {
+            name: [q for q, answer, reason in asked[name] if agrees(answer) and answers[answer].proven and explains(reason)]
+            for name in asked
+        }
+        picked = kept.model_copy(update=solid)
+        # A true statement without a good reason can still go next to a false one.
+        picked.true_statements = [s if explains(n) else s.model_copy(update={"wrong_reasons": []}) for s, n in trues]
+        picked.false_statements = [
+            s if id(s) in with_part else s.model_copy(update={"wrong_part": ""}) for s, n in falses if explains(n)
+        ]
+        log.info(
+            "checker=%s kept %s", model, " ".join(f"{n}={len(getattr(picked, n))}/{len(getattr(draft, n))}" for n in ITEMS)
+        )
+        return picked
+
+    return only(lambda n: agrees(n) and n not in repeated), only(agrees)
 
 
 def assemble(draft: Draft, sentences: list[str], rng: random.Random, fewest: int = MIN_QUESTIONS) -> QuestPack:
@@ -362,6 +436,14 @@ def assemble(draft: Draft, sentences: list[str], rng: random.Random, fewest: int
     return QuestPack.model_validate({"topic": draft.topic, "questions": made}, context={"sentences": sentences, "fewest": fewest})
 
 
+def best_pack(good: Draft, right: Draft, sentences: list[str], rng: random.Random, fewest: int = MIN_QUESTIONS) -> QuestPack:
+    """Weak reasons only come in when there are not enough good ones: they are better than no game."""
+    try:
+        return assemble(good, sentences, rng)
+    except ValueError:
+        return assemble(right, sentences, rng, fewest)
+
+
 def _log_failure(step: str, model: str, error: Exception) -> None:
     # Validation errors quote their input, and the input is the student's notes.
     reason = [e["msg"] for e in error.errors()] if isinstance(error, ValidationError) else type(error).__name__
@@ -371,10 +453,13 @@ def _log_failure(step: str, model: str, error: Exception) -> None:
 def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
     rng = random.Random()
     out_of_quota = False
+    deadline = time.monotonic() + MAX_BUILD_SECONDS
     # The small model checks first because it has its own quota. If it is not available or rejects
     # too much, the big one gives a second opinion, without seeing which answers were meant to be
     # right. The small model never checks itself: in our tests it approved its own mistakes.
     for writer, checkers in ((MAIN_MODEL, (BACKUP_MODEL, MAIN_MODEL)), (BACKUP_MODEL, (MAIN_MODEL,))):
+        if time.monotonic() > deadline:
+            break
         try:
             draft = clean(ask(writer, WRITER_PROMPT, writer_request(sentences), Draft), sentences)
         except (GroqError, ValueError) as error:
@@ -385,8 +470,10 @@ def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
             log.warning("writing with %s left too little material", writer)
             continue
         for checker in checkers:
+            if time.monotonic() > deadline:
+                break
             try:
-                return assemble(check_facts(draft, sentences, checker, rng), sentences, rng, fewest)
+                return best_pack(*check_facts(draft, sentences, checker, rng), sentences, rng, fewest)
             except (GroqError, ValueError) as error:
                 _log_failure("checking", checker, error)
                 out_of_quota |= isinstance(error, RateLimitError)
@@ -396,9 +483,9 @@ def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
 def grade_reason(question: str, answer: str, reason: str, evidence: str, student: str) -> Feedback:
     """Compares what the student wrote with the reason that was already checked."""
     request = grader_request(question, answer, reason, evidence, student)
-    for model in (BACKUP_MODEL, MAIN_MODEL):
+    for model, effort, patient in READERS:
         try:
-            feedback = ask(model, GRADER_PROMPT, request, Feedback, patient=False)
+            feedback = ask(model, GRADER_PROMPT, request, Feedback, effort, patient)
             # The models often describe the student here instead of giving the missing fact.
             if re.match(r"(the student|they|you)\b", feedback.missing, re.IGNORECASE):
                 feedback.missing = reason
@@ -411,9 +498,9 @@ def grade_reason(question: str, answer: str, reason: str, evidence: str, student
 def explain_mistake(question: str, chosen: str, right: str, evidence: str) -> str:
     """Two sentences on why the choice was wrong. It runs only after the student has answered."""
     request = tutor_request(question, chosen, right, evidence)
-    for model in (BACKUP_MODEL, MAIN_MODEL):
+    for model, effort, patient in READERS:
         try:
-            text = " ".join(ask(model, TUTOR_PROMPT, request, Tutor, patient=False).explanation.split())
+            text = " ".join(ask(model, TUTOR_PROMPT, request, Tutor, effort, patient).explanation.split())
             if text:
                 return text[:400]
         except (GroqError, ValueError) as error:
@@ -437,9 +524,9 @@ def answer_from_notes(sentences: list[str], earlier: list[str], question: str) -
     shown = closest_sentences(sentences, question)
     allowed = {n for n, _ in shown}
     request = chat_request(shown, earlier, question)
-    for model in (BACKUP_MODEL, MAIN_MODEL):
+    for model, effort, patient in READERS:
         try:
-            reply = ask(model, CHAT_PROMPT, request, ChatAnswer, patient=False)
+            reply = ask(model, CHAT_PROMPT, request, ChatAnswer, effort, patient)
         except (GroqError, ValueError) as error:
             _log_failure("chat", model, error)
             continue

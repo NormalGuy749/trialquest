@@ -1,0 +1,327 @@
+{
+ "notes": "en-heart",
+ "sentences": [
+  "The heart is a muscle that pumps blood through the whole body.",
+  "The right side of the heart sends blood to the lungs, where it picks up oxygen.",
+  "The left side pumps the blood with oxygen to the rest of the body.",
+  "The wall of the left ventricle is thicker because it has to push blood much further.",
+  "Valves between the chambers close after each beat to stop blood from flowing backwards.",
+  "Arteries carry blood away from the heart, and veins bring it back.",
+  "Arteries have thick, elastic walls because the blood inside them is under high pressure.",
+  "Veins have small valves, since the blood in them moves slowly and could fall back.",
+  "Capillaries are one cell thick, so oxygen and food can pass through their walls.",
+  "Red blood cells carry oxygen thanks to a protein called haemoglobin.",
+  "During exercise the heart beats faster, because the muscles need more oxygen."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "It is a muscle that moves blood through the body.",
+   "wrong_reasons": [
+    "It stores blood for later use.",
+    "It produces blood cells."
+   ],
+   "text": "The heart works as a pump for blood.",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Lungs add oxygen to the blood there.",
+   "wrong_reasons": [
+    "It sends oxygen‑rich blood to the body.",
+    "It filters waste from the blood."
+   ],
+   "text": "The right side of the heart delivers blood to the lungs.",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "They carry blood outward from the heart.",
+   "wrong_reasons": [
+    "They return blood to the heart.",
+    "They store blood during rest."
+   ],
+   "text": "Arteries transport blood away from the heart.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Blood moves slowly and could fall back without them.",
+   "wrong_reasons": [
+    "Valves increase blood pressure.",
+    "Valves filter out impurities."
+   ],
+   "text": "Veins contain valves that help prevent backflow.",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "This allows oxygen and nutrients to pass through easily.",
+   "wrong_reasons": [
+    "The thin walls store extra blood.",
+    "They protect against infection."
+   ],
+   "text": "Capillary walls are only one cell thick.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "The wall is thicker because it has to push blood much further.",
+   "wrong_reasons": [
+    "It needs less muscle to move blood.",
+    "It pumps at a lower pressure."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The left ventricle wall is thinner because it only pumps to the lungs.",
+   "wrong_part": "thinner",
+   "fixed_part": "thicker",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Arteries have thick, elastic walls because the blood inside them is under high pressure.",
+   "wrong_reasons": [
+    "Valves keep blood from leaking out.",
+    "Small valves regulate pressure."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Arteries have small valves because blood moves slowly.",
+   "wrong_part": "small valves",
+   "fixed_part": "thick, elastic walls",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Capillaries are one cell thick, so oxygen and food can pass through their walls.",
+   "wrong_reasons": [
+    "Their thickness stores extra oxygen.",
+    "Thick walls protect against pathogens."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Capillaries are thick, preventing oxygen exchange.",
+   "wrong_part": "thick",
+   "fixed_part": "one cell thick",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "During exercise the heart beats faster, because the muscles need more oxygen.",
+   "wrong_reasons": [
+    "A slower beat saves energy.",
+    "Muscles relax during intense activity."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "During exercise the heart beats slower because muscles need less oxygen.",
+   "wrong_part": "slower",
+   "fixed_part": "faster",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "It sends blood where oxygen is added.",
+   "wrong_reasons": [
+    "The left side pumps oxygenated blood to the lungs.",
+    "Both sides exchange gases simultaneously."
+   ],
+   "question": "Which side of the heart sends blood to the lungs?",
+   "right_answer": "right side",
+   "wrong_answers": [
+    "left side",
+    "both sides"
+   ],
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "It has to push blood much further.",
+   "wrong_reasons": [
+    "It has to pump against lower pressure.",
+    "It contains more muscle fibers for storage."
+   ],
+   "question": "Why is the wall of the left ventricle thicker than the right?",
+   "right_answer": "It must push blood farther",
+   "wrong_answers": [
+    "It works slower",
+    "It has more valves"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 6,
+   "right_reason": "They bring blood back to the heart.",
+   "wrong_reasons": [
+    "They transport oxygenated blood to the heart.",
+    "They connect directly to the heart chambers."
+   ],
+   "question": "What type of vessels carry blood back to the heart?",
+   "right_answer": "veins",
+   "wrong_answers": [
+    "arteries",
+    "capillaries"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 11,
+   "right_reason": "Muscles need more oxygen, so the heart beats faster.",
+   "wrong_reasons": [
+    "Exercise lowers oxygen demand.",
+    "The heart rests during activity."
+   ],
+   "question": "Someone exercises intensely. What should happen to the heart rate?",
+   "right_answer": "It increases",
+   "wrong_answers": [
+    "It stays the same",
+    "It decreases"
+   ],
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 8,
+   "right_reason": "Blood moves slowly and could fall back without the valves.",
+   "wrong_reasons": [
+    "Thin walls stop the flow.",
+    "High pressure pushes blood forward."
+   ],
+   "question": "A vein is cut and blood flows slowly. What helps prevent backflow?",
+   "right_answer": "Its valves",
+   "wrong_answers": [
+    "Its thick walls",
+    "Its high pressure"
+   ],
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Veins contain valves that help prevent backflow.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Valves filter out impurities.",
+    "Blood moves slowly and could fall back without them.",
+    "Valves increase blood pressure."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 8,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Capillary walls are only one cell thick.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "The thin walls store extra blood.",
+    "This allows oxygen and nutrients to pass through easily.",
+    "They protect against infection."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 9,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Which side of the heart sends blood to the lungs?",
+   "options": [
+    "right side",
+    "both sides",
+    "left side"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "It sends blood where oxygen is added.",
+    "Both sides exchange gases simultaneously.",
+    "The left side pumps oxygenated blood to the lungs."
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "The heart works as a pump for blood.",
+    "The left ventricle wall is thinner because it only pumps to the lungs.",
+    "Arteries transport blood away from the heart."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "The wall is thicker because it has to push blood much further.",
+    "It needs less muscle to move blood.",
+    "It pumps at a lower pressure."
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 4,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Someone exercises intensely. What should happen to the heart rate?",
+   "options": [
+    "It increases",
+    "It stays the same",
+    "It decreases"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Muscles need more oxygen, so the heart beats faster.",
+    "Exercise lowers oxygen demand.",
+    "The heart rests during activity."
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 11,
+   "error_type": null
+  }
+ ]
+}

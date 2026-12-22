@@ -1,0 +1,364 @@
+{
+  "topic": "Phishing e palavras-passe",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "O ícone do cadeado significa que o site é honesto.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "O cadeado serve para mostrar que o site não tem vírus",
+        "Só mostra que a ligação está cifrada",
+        "O cadeado serve para mostrar que já iniciaste sessão ali antes"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "O nome do remetente que aparece num e-mail prova quem o escreveu.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Os programas de e-mail apagam todas as mensagens que trazem um nome falso",
+        "O nome que aparece é muito fácil de falsificar, por isso há que verificar também o endereço completo",
+        "O nome é verificado por ti pelo cadeado que aparece no navegador"
+      ],
+      "right_reason": 1,
+      "error_type": "FALSE_ANALOGY"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "O phishing pode chegar-te por SMS ou por chamada telefónica.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Os atacantes usam qualquer canal em que alguém possa confiar neles",
+        "Só os bancos verdadeiros enviam SMS",
+        "Os filtros de e-mail travam todo o phishing, por isso os atacantes deixaram-no"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "É mais seguro adiar durante meses as atualizações de software.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "A maioria dos atacantes não conhece o software antigo, por isso ignora-o",
+        "As versões novas trazem mais vírus do que as antigas que toda a gente já testou",
+        "As atualizações corrigem falhas de segurança que os atacantes poderiam usar"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Denunciar uma mensagem de phishing pode proteger outras pessoas.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "A tua escola ou empresa pode avisar as outras pessoas que receberam a mesma mensagem",
+        "A denúncia bloqueia logo a conta do atacante para toda a gente",
+        "Uma mensagem denunciada já não pode trazer links que funcionem"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 11,
+      "prompt": "Com a autenticação de dois fatores, uma palavra-passe roubada costuma bastar para entrar.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "A palavra-passe só funciona uma vez",
+        "A palavra-passe deixa de funcionar mal outra pessoa a tente usar",
+        "Ao atacante ainda faltaria a segunda prova"
+      ],
+      "right_reason": 2,
+      "error_type": "MISSING_CONDITION"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 7,
+      "prompt": "Que palavra-passe costuma ser mais difícil de descobrir?",
+      "options": [
+        "Seis caracteres, dois deles símbolos",
+        "O nome de um animal e um símbolo",
+        "Cinco palavras ao acaso juntas"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "O comprimento torna-a mais difícil de descobrir do que uns poucos símbolos",
+        "Um computador lê os símbolos com muito mais facilidade do que palavras inteiras",
+        "Os sites protegem num sítio mais seguro as palavras-passe sem símbolos"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 1,
+      "prompt": "O que é o phishing?",
+      "options": [
+        "Bloquear um site para que ninguém o possa visitar",
+        "Fazer-se passar por alguém de confiança para roubar informação",
+        "Copiar um programa para o vender"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Funciona porque os atacantes adivinham palavras-passe mais depressa do que as pessoas as mudam",
+        "Funciona porque a vítima confia na pessoa ou na empresa que parece estar a pedir",
+        "Funciona porque o site deixa de responder a quem o visita"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "Como podes ver para onde vai mesmo um link?",
+      "options": [
+        "Ver o nome do remetente",
+        "Passar o rato por cima antes de clicar",
+        "Ler o texto azul do link"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Os programas de e-mail verificam todos os links",
+        "O texto de um link pode ser diferente do seu endereço verdadeiro",
+        "O nome do remetente coincide sempre com o endereço verdadeiro do link"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 10,
+      "prompt": "O que pede a autenticação de dois fatores?",
+      "options": [
+        "Um nome de utilizador muito mais longo e invulgar",
+        "A tua palavra-passe escrita duas vezes",
+        "Uma segunda prova depois da palavra-passe"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Algo como um código mostra que és mesmo tu",
+        "Escrever duas vezes a mesma palavra-passe torna-a muito mais difícil de roubar",
+        "Um nome de utilizador longo esconde toda a conta de qualquer atacante"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 15,
+      "prompt": "O que torna diferente o spear phishing?",
+      "options": [
+        "Visa uma pessoa usando pormenores sobre ela",
+        "Chega por telefone em vez de por e-mail",
+        "É enviado a milhões de pessoas com o mesmo texto"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Enviar exatamente o mesmo texto a muitas pessoas fá-lo parecer pessoal",
+        "Os pormenores sobre a pessoa tornam a mensagem muito mais credível para ela",
+        "Uma chamada telefónica é muito mais difícil de falsificar do que um e-mail"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 12,
+      "prompt": "",
+      "options": [
+        "A autenticação de dois fatores pede uma segunda prova depois da palavra-passe.",
+        "O nome de um remetente é fácil de falsificar, por isso verifica também o endereço completo.",
+        "Os códigos enviados por SMS são mais seguros do que os de uma aplicação."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Os códigos por SMS são piores do que nada",
+        "Um SMS pode ser intercetado pelo caminho",
+        "Os dois tipos de código protegem a tua conta exatamente da mesma forma"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 17,
+      "prompt": "",
+      "options": [
+        "Uma chave de acesso identifica-te com o teu dispositivo.",
+        "As mensagens de phishing tentam muitas vezes apressar-te, para que não penses.",
+        "Um endereço com um carácter mudado continua a ser o verdadeiro."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "O navegador corrige o carácter mudado antes de abrir a página",
+        "Um endereço parecido pode pertencer a um atacante",
+        "As empresas são donas de todos os endereços da internet parecidos com o seu"
+      ],
+      "right_reason": 1,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 20,
+      "prompt": "",
+      "options": [
+        "Um gestor de palavras-passe guarda uma palavra-passe diferente para cada conta.",
+        "Passar o rato por cima de um link mostra o seu endereço verdadeiro.",
+        "Uma chave de acesso é uma palavra-passe curta que escreves em qualquer site."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Identifica-te com o teu próprio dispositivo, por isso não há palavra-passe para roubar",
+        "É uma palavra-passe que deixa de funcionar um minuto depois de a escreveres",
+        "É um código que um site te envia por SMS de cada vez que entras"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 9,
+      "prompt": "Um gestor de palavras-passe usa a mesma palavra-passe para cada conta.",
+      "options": [
+        "Um gestor de palavras-passe",
+        "usa",
+        "a mesma palavra-passe",
+        "para cada conta."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Lembra-se de todas por ti, por isso cada conta pode ter a sua",
+        "Apaga cada palavra-passe depois de a usar",
+        "Pede a cada site que escolha uma palavra-passe e a guarde por ti"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 2,
+      "prompt": "As mensagens de phishing tentam muitas vezes que esperes com calma antes de agires.",
+      "options": [
+        "As mensagens de phishing",
+        "tentam muitas vezes",
+        "que esperes",
+        "com calma",
+        "antes de agires."
+      ],
+      "right_option": 3,
+      "reasons": [
+        "Esperar dá ao atacante mais tempo para te enviar muitos outros e-mails",
+        "A urgência leva-te a agir sem pensar",
+        "É mais fácil enganar quem lê com calma do que quem tem pressa"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "Um banco vai pedir-te muitas vezes que envies a tua palavra-passe por e-mail.",
+      "options": [
+        "Um banco",
+        "vai pedir-te muitas vezes",
+        "que envies",
+        "a tua palavra-passe",
+        "por e-mail."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Os bancos pedem-nas por e-mail, mas só enquanto a tua conta é nova",
+        "Os bancos só as pedem por telefone, onde ninguém pode fazer uma cópia",
+        "O banco não precisa de as saber para te poder ajudar"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 8,
+      "prompt": "Um pequeno fórum deixa escapar a tua palavra-passe, e usas a mesma no e-mail. O que deves esperar?",
+      "options": [
+        "O teu e-mail está seguro, porque é outro site",
+        "Alguém também poderia entrar no teu e-mail",
+        "O fórum vai mudar as duas palavras-passe por ti"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Uma fuga num site também quebra a cifra de todos os outros",
+        "As contas de e-mail estão ligadas aos fóruns",
+        "Uma palavra-passe divulgada abre todas as contas que a usam"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 16,
+      "prompt": "Alguém da tua turma envia-te um ficheiro que não esperavas. O que deves fazer?",
+      "options": [
+        "Reenviá-lo a outra pessoa para o testar",
+        "Abri-lo, porque conheces o nome",
+        "Perguntar a quem o enviou antes de o abrir"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Um anexo pode instalar software malicioso",
+        "Um ficheiro enviado com um nome que já conheces está sempre limpo",
+        "Os teus amigos podem abrir qualquer ficheiro perigoso sem correr nenhum risco"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 22,
+      "prompt": "Uma mensagem diz que ganhaste um telemóvel num concurso em que nunca participaste. O que será?",
+      "options": [
+        "Um isco para dares dados ou clicares",
+        "Um prémio verdadeiro de que te esqueceste",
+        "Uma atualização do teu telemóvel"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "O entusiasmo faz as pessoas clicarem sem verificar",
+        "As lojas enviam muitas vezes prémios a quem só visitou o site delas",
+        "Os concursos escolhem muitas vezes os vencedores numa lista de números de telefone"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    }
+  ]
+}

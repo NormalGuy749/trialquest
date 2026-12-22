@@ -1,0 +1,222 @@
+{
+  "topic": "Porque há estações do ano",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 6,
+      "prompt": "A Terra está mais perto do Sol no verão do norte.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Está mais perto em junho, quando o norte tem o seu dia mais longo do ano",
+        "Está à mesma distância do Sol durante todo o ano",
+        "Está mais perto em janeiro, quando no norte é inverno"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 10,
+      "prompt": "Os lugares perto do equador mudam pouco durante o ano.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "As nuvens perto do equador travam quase todo o calor que vem do Sol",
+        "O equador está mais perto do Sol do que o resto do planeta",
+        "Lá a luz do Sol chega quase na vertical todo o ano"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "Quando é verão no norte, também é verão no sul.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "O sul está mais longe do Sol durante todo o ano",
+        "O sul inclina-se para o lado contrário ao Sol enquanto o norte se inclina para ele",
+        "O sul recebe a mesma luz que o norte, mas algumas semanas mais tarde"
+      ],
+      "right_reason": 1,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 12,
+      "prompt": "Como são as estações na costa?",
+      "options": [
+        "Mais frias do que no interior",
+        "Iguais às do interior",
+        "Mais suaves do que no interior"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "A água do oceano reflete quase toda a luz que chega à costa",
+        "O vento do mar leva consigo todo o calor do verão",
+        "O oceano aquece e arrefece devagar"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 9,
+      "prompt": "Que dia é o mais longo do ano na metade norte?",
+      "options": [
+        "O solstício de junho",
+        "O equinócio de março",
+        "O solstício de dezembro"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "A Terra move-se mais devagar à volta do Sol durante essa semana de junho",
+        "A Terra está mais perto do Sol do que em qualquer outro dia do ano",
+        "O norte inclina-se para o Sol mais do que em qualquer outro dia"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 7,
+      "prompt": "Que papel tem a distância ao Sol nas estações?",
+      "options": [
+        "Muda demasiado pouco para as causar",
+        "Causa o verão nas duas metades",
+        "Decide quanto dura cada estação"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "O Sol dá menos calor quando a Terra se aproxima dele",
+        "A distância muda muito pouco durante o ano",
+        "A distância muda tão depressa que o solo não tem tempo de aquecer"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Os dias são mais longos no verão do que no inverno.",
+        "O eixo da Terra está inclinado cerca de 23 graus.",
+        "No inverno, a luz do Sol cai sobre uma zona mais pequena."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "O Sol está alto, por isso a luz chega a um único ponto do solo",
+        "Os dias são curtos, por isso a luz não tem tempo de chegar ao solo",
+        "O Sol está baixo, por isso a mesma luz espalha-se por mais solo"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 8,
+      "prompt": "",
+      "options": [
+        "Nos equinócios, a noite dura o dobro do dia.",
+        "Perto dos polos, o Sol pode não se pôr durante meses no verão.",
+        "As costas têm estações mais suaves do que os lugares do interior."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "A Terra gira mais devagar em março e em setembro do que em junho",
+        "Nenhuma metade do planeta se inclina para o Sol, por isso os dois duram o mesmo",
+        "As duas metades do planeta afastam-se do Sol durante esses dois dias"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 1,
+      "prompt": "O eixo da Terra muda de direção enquanto ela gira à volta do Sol.",
+      "options": [
+        "O eixo",
+        "da Terra",
+        "muda de direção",
+        "enquanto ela gira",
+        "à volta do Sol."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Está direito no verão e só se inclina quando chega o inverno",
+        "Dá uma volta por dia, e é isso que faz o dia e a noite",
+        "Aponta sempre para o mesmo lado, e é por isso que cada metade se inclina para o Sol à vez"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 4,
+      "prompt": "No verão, o solo aquece porque os dias são mais curtos.",
+      "options": [
+        "No verão,",
+        "o solo aquece",
+        "porque os dias",
+        "são mais",
+        "curtos."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Os dias longos e a luz quase vertical dão mais calor ao solo",
+        "O Sol está mais perto no verão, por isso não importa quanto dura o dia",
+        "Os dias curtos deixam o solo guardar o calor da noite"
+      ],
+      "right_reason": 0,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 2,
+      "prompt": "A metade norte começa a inclinar-se para o Sol. Que estação está a chegar lá?",
+      "options": [
+        "A mesma que no sul",
+        "O inverno",
+        "O verão"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Inclinar-se para o Sol traz mais luz e mais calor",
+        "Inclinar-se para o Sol torna os dias mais curtos e as noites mais longas",
+        "As duas metades do planeta recebem a mesma luz ao mesmo tempo"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 11,
+      "prompt": "Viajas para perto do polo norte em pleno verão. O que vais ver à meia-noite?",
+      "options": [
+        "Um céu escuro cheio de estrelas",
+        "O Sol acima do horizonte",
+        "O Sol a nascer durante uns minutos"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "O gelo reflete a luz do dia durante toda a noite",
+        "O polo é o lugar da Terra que está mais perto do Sol",
+        "O polo inclina-se para o Sol, por isso o Sol não se põe durante meses"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    }
+  ]
+}

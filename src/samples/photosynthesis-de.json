@@ -1,0 +1,364 @@
+{
+  "topic": "Fotosynthese",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 12,
+      "prompt": "Unterirdische Wurzeln betreiben normalerweise keine Fotosynthese.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Sie verbrauchen ihre ganze Energie, um Wasser aus dem Boden zu holen",
+        "Sie haben kein Licht und kein Chlorophyll",
+        "Sie nehmen Sauerstoff statt Kohlendioxid aus dem Boden auf"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 1,
+      "prompt": "Fotosynthese wandelt Lichtenergie in chemische Energie um.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Die Energie des Lichts wird in Glukose gespeichert, die die Pflanze später nutzen kann",
+        "Die ganze Energie des Lichts wird verbraucht, um Wasser in die Blätter zu heben",
+        "Die Energie wird als einfache Wärme im Boden rund um die Wurzeln gespeichert"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 13,
+      "prompt": "Blätter sehen grün aus, weil Chlorophyll grünes Licht am besten aufnimmt.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Es macht aus grünem Licht Farbe",
+        "Es wirft grünes Licht zurück und nimmt rotes und blaues auf",
+        "Die grüne Farbe kommt von dem Wasser, das im Blatt gespeichert ist"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Pflanzen betreiben auch tagsüber Zellatmung.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Das Sonnenlicht treibt die Atmung in jeder Pflanze an",
+        "Die Atmung stellt die ganze Glukose her, die die Pflanze am Tag braucht",
+        "Sie brauchen zu jeder Stunde Energie, mit oder ohne Licht"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "Mehr Licht steigert die Geschwindigkeit der Fotosynthese ohne jede Grenze.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Ab einem Punkt begrenzt sie ein anderer Faktor, etwa das verfügbare Kohlendioxid",
+        "Die Pflanze macht aus dem ganzen zusätzlichen Licht zusätzliches Wasser",
+        "Das Licht erreicht das Innere des Blattes schon nach wenigen Minuten nicht mehr"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Pflanzen sind die einzigen Lebewesen, die Fotosynthese betreiben.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Algen und einige Bakterien tun es auch und liefern viel Sauerstoff",
+        "Pilze tun es auch, aber nachts",
+        "Tiere tun es auch, wenn sie lange genug in der Sonne bleiben"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "Woher kommt der Sauerstoff, der bei der Fotosynthese frei wird?",
+      "options": [
+        "Aus Wassermolekülen",
+        "Aus Kohlendioxid",
+        "Aus Glukose"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Kohlendioxid verliert seinen ganzen Sauerstoff in den Spaltöffnungen des Blattes",
+        "Glukose wird wieder abgebaut, um diesen Sauerstoff freizusetzen",
+        "Licht spaltet Wasser und setzt den Sauerstoff frei"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 2,
+      "prompt": "Wo findet Fotosynthese hauptsächlich statt?",
+      "options": [
+        "In den Spaltöffnungen des Stängels",
+        "In den Mitochondrien der Wurzeln",
+        "In den Chloroplasten der Blätter"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Spaltöffnungen sind der einzige Ort, an dem Glukose aufgebaut wird",
+        "Mitochondrien können Licht viel besser einfangen als andere Teile",
+        "Sie enthalten Chlorophyll, den grünen Farbstoff, der das Sonnenlicht einfängt"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 8,
+      "prompt": "Wo findet der größte Teil der Zellatmung statt?",
+      "options": [
+        "In den Röhren des Phloems",
+        "In den Mitochondrien",
+        "In den Chloroplasten"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Dort stellt Chlorophyll Sauerstoff her",
+        "Dort wird Glukose abgebaut, um Energie freizusetzen",
+        "Dort verbrennen die Röhren den Zucker, während sie ihn leiten"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 20,
+      "prompt": "Wie speichert eine Pflanze überschüssige Glukose?",
+      "options": [
+        "Als Stärke",
+        "Als Chlorophyll",
+        "Als Kohlendioxid"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Im Chlorophyll lagert die Pflanze ihren Zucker, um durch den Winter zu kommen",
+        "Stärke löst sich nicht in Wasser, also bleibt sie an ihrem Platz, bis sie gebraucht wird",
+        "Kohlendioxid braucht in den Wurzeln der Pflanze weniger Platz als Zucker"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 23,
+      "prompt": "Welche Röhren leiten Wasser zu den Blättern?",
+      "options": [
+        "Spaltöffnungen",
+        "Phloem",
+        "Xylem"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Spaltöffnungen sind die langen Röhren, die Wasser aus dem Boden pumpen",
+        "Das Phloem leitet die in den Blättern hergestellte Glukose, nicht das Wasser",
+        "Das Phloem leitet das Wasser, während das Xylem den Zucker leitet"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 9,
+      "prompt": "",
+      "options": [
+        "Die Atmung nimmt Kohlendioxid auf und setzt Sauerstoff frei.",
+        "Zellen bauen Glukose in den Mitochondrien ab, um nutzbare Energie freizusetzen.",
+        "Pflanzen verbrauchen auch nachts kleine Mengen Sauerstoff."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Sie setzt nur Wasser frei",
+        "Das ist der Gasaustausch der Fotosynthese, und die Atmung macht das Gegenteil",
+        "Die Atmung tauscht Gase nur am Tag aus und niemals in der Nacht"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "",
+      "options": [
+        "Der Calvin-Zyklus findet in den Thylakoidmembranen statt.",
+        "Pflanzen nehmen Kohlendioxid durch kleine Poren auf, die Spaltöffnungen heißen.",
+        "Pflanzen speichern überschüssige Glukose als Stärke."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Er findet in den Wurzeln statt, dort, wo das Wasser hineinkommt",
+        "Die Enzyme, die Zucker aufbauen, sind im Stroma",
+        "Er findet in den Mitochondrien statt, gleich neben der Atmung"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 15,
+      "prompt": "",
+      "options": [
+        "Algen können Fotosynthese betreiben.",
+        "Fotosynthese speichert Energie in Glukose.",
+        "Die Lichtreaktionen finden in den Wurzeln statt."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Sie brauchen Chlorophyll, und das ist in den Thylakoidmembranen",
+        "Sie finden im Stroma des Chloroplasten statt, wo kein Licht hinkommt",
+        "Sie finden in den Röhren des Xylems statt, zusammen mit dem ganzen Wasser"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 11,
+      "prompt": "Pflanzen atmen nur nachts, um nutzbare Energie freizusetzen.",
+      "options": [
+        "Pflanzen atmen",
+        "nur nachts,",
+        "um nutzbare Energie",
+        "freizusetzen."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Ihre Zellen brauchen am Tag genauso Energie wie in der Nacht",
+        "Sie atmen nur, wenn Licht da ist",
+        "Sie atmen nur im Frühling, wenn alle neuen Blätter wachsen"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 16,
+      "prompt": "Im Calvin-Zyklus wird Sauerstoff genutzt, um Zucker aufzubauen.",
+      "options": [
+        "Im Calvin-Zyklus wird",
+        "Sauerstoff",
+        "genutzt,",
+        "um Zucker",
+        "aufzubauen."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Sauerstoff kommt durch die Spaltöffnungen und wird im Zucker gespeichert",
+        "Zucker braucht Kohlenstoff, und den liefert Kohlendioxid",
+        "Stickstoff aus der Luft ist das, was den Zucker in Wahrheit aufbaut"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "Sehr hohe Temperaturen schädigen Enzyme, also wird die Fotosynthese schneller.",
+      "options": [
+        "Sehr hohe Temperaturen",
+        "schädigen Enzyme,",
+        "also wird",
+        "die Fotosynthese",
+        "schneller."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Wärme lässt Enzyme schneller arbeiten, egal wie hoch die Temperatur steigt",
+        "Durch Hitze geschädigte Enzyme können ihren Teil der Fotosynthese nicht mehr gut erledigen",
+        "Geschädigte Enzyme arbeiten noch schneller, um das Blatt reparieren zu können"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 6,
+      "prompt": "Du lässt eine Pflanze eine Woche lang in einem dunklen Schrank. Was passiert mit ihrer Fotosynthese?",
+      "options": [
+        "Sie läuft weiter, weil der Calvin-Zyklus nie Licht nutzt",
+        "Sie wird viel schneller, um das fehlende Licht auszugleichen",
+        "Sie hört nach einer Weile auf"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Nachts kann kein Wasser hinein",
+        "Die mit Licht hergestellten Moleküle gehen zur Neige",
+        "Die Atmung verbraucht langsam das ganze Chlorophyll der Blätter"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 17,
+      "prompt": "An einem heißen, trockenen Nachmittag schließt eine Pflanze ihre Spaltöffnungen. Was passiert?",
+      "options": [
+        "Sie spart Wasser, aber weniger Kohlendioxid kommt hinein",
+        "Sie bekommt mehr Kohlendioxid und verliert mehr Wasser",
+        "Sie braucht für den Rest des Tages kein Wasser mehr"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Dieselben Poren lassen Wasser hinaus und Gas hinein",
+        "Das Schließen der Poren stellt aus dem Sonnenlicht neues Wasser her",
+        "Geschlossene Poren ziehen viel mehr Gas durch alle Wurzeln nach oben"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 10,
+      "prompt": "Es ist Mitternacht, und eine Pflanze steht im Dunkeln. Was macht sie mit Sauerstoff?",
+      "options": [
+        "Sie stellt viel mehr davon her als am Tag",
+        "Sie verbraucht keinen und stellt keinen her",
+        "Sie verbraucht etwas für die Atmung und stellt keinen her"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Dunkelheit beschleunigt die Fotosynthese, die in jedem Blatt abläuft",
+        "Ohne Licht hört die Fotosynthese auf, aber die Pflanze atmet weiter",
+        "Eine Pflanze stoppt alle ihre Vorgänge, sobald die Sonne untergeht"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    }
+  ]
+}

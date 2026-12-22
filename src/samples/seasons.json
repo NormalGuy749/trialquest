@@ -1,0 +1,222 @@
+{
+  "topic": "Why we have seasons",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 6,
+      "prompt": "The Earth is closest to the Sun in the northern summer.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "It is closest in June, when the north has its longest day of the year",
+        "It is at the same distance from the Sun during the whole year",
+        "It is closest in January, when the north has its winter"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 10,
+      "prompt": "Places near the equator change little during the year.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The clouds near the equator stop most of the heat that comes from the Sun",
+        "The equator is closer to the Sun than the rest of the planet is",
+        "The sunlight there arrives at a steep angle all year"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "When it is summer in the north, it is summer in the south too.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "The south is farther from the Sun during the whole year",
+        "The south leans away from the Sun while the north leans toward it",
+        "The south gets the same light as the north, but some weeks later than it"
+      ],
+      "right_reason": 1,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 12,
+      "prompt": "How are the seasons on the coast?",
+      "options": [
+        "Colder than far inland",
+        "The same as far inland",
+        "Milder than far inland"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "The water of the ocean reflects most of the light that reaches the coast",
+        "The wind from the sea takes away all of the heat of the summer",
+        "The ocean heats up and cools down slowly"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 9,
+      "prompt": "Which day is the longest of the year in the northern half?",
+      "options": [
+        "The June solstice",
+        "The March equinox",
+        "The December solstice"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The Earth moves more slowly around the Sun during that week of June",
+        "The Earth is closer to the Sun than on any other day of the year",
+        "The north leans toward the Sun more than on any other day"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 7,
+      "prompt": "What role does the distance to the Sun play in the seasons?",
+      "options": [
+        "It is too small a change to cause them",
+        "It causes summer in both halves",
+        "It decides how long each season lasts"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The Sun gives out less heat when the Earth comes closer to it",
+        "The distance changes very little during the year",
+        "The distance changes so fast that the ground has no time to heat up"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Days are longer in summer than in winter.",
+        "The Earth's axis is tilted by about 23 degrees.",
+        "In winter, sunlight falls on a smaller area."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "The Sun is high, so the light arrives at one single point of the ground",
+        "The days are short, so the light has no time to reach the ground",
+        "The Sun is low, so the same light spreads over more ground"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 8,
+      "prompt": "",
+      "options": [
+        "At the equinoxes, the night lasts twice as long as the day.",
+        "Near the poles, the Sun can stay up for months in summer.",
+        "Coasts have milder seasons than places far inland."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "The Earth turns more slowly in March and in September than in June",
+        "Neither half of the planet leans toward the Sun, so both last the same",
+        "Both halves of the planet lean away from the Sun during those two days"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 1,
+      "prompt": "The axis of the Earth changes direction while it circles the Sun.",
+      "options": [
+        "The axis",
+        "of the Earth",
+        "changes direction",
+        "while it",
+        "circles the Sun."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "It stands straight up in summer and leans over only when winter comes",
+        "It turns once a day, and that is what makes the day and the night",
+        "It keeps pointing the same way, and that is why each half leans toward the Sun in turn"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 4,
+      "prompt": "In summer, the ground heats up because the days are shorter.",
+      "options": [
+        "In summer,",
+        "the ground heats",
+        "up because the",
+        "days are",
+        "shorter."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Long days and steep sunlight give the ground more heat",
+        "The Sun is closer in summer, so the length of the day does not matter",
+        "Short days let the ground keep the heat of the night"
+      ],
+      "right_reason": 0,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 2,
+      "prompt": "The northern half starts to lean toward the Sun. What season is coming there?",
+      "options": [
+        "The same season as in the south",
+        "Winter",
+        "Summer"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Leaning toward the Sun brings more light and heat",
+        "Leaning toward the Sun makes the days shorter and the nights longer",
+        "Both halves of the planet get the same light at the same time"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 11,
+      "prompt": "You travel close to the North Pole in the middle of its summer. What will you see at midnight?",
+      "options": [
+        "A dark sky full of stars",
+        "The Sun above the horizon",
+        "The Sun rising for a few minutes"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "The ice reflects the light of the day during the whole night",
+        "The pole is the place of the Earth that is closest to the Sun",
+        "The pole leans toward the Sun, so it does not set for months"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    }
+  ]
+}

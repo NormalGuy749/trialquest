@@ -1,0 +1,23 @@
+Quando scrivi un nome di dominio come example.org nel browser, il tuo computer ha prima bisogno del suo indirizzo IP numerico.
+Il sistema dei nomi di dominio (DNS) traduce i nomi leggibili dalle persone in indirizzi IP, i numeri che i computer usano per connettersi.
+Prima di chiedere a un server DNS esterno, il sistema operativo guarda nella sua cache DNS locale per risparmiare tempo.
+Ogni record DNS nella cache contiene un valore di durata (TTL) che stabilisce per quanti secondi resta valido prima di scadere.
+Quando il browser ha l'indirizzo IP, di solito apre una connessione TCP per scambiare i dati del web in modo affidabile.
+TCP stabilisce la connessione con una stretta di mano in tre passi (SYN, SYN-ACK e ACK), così ogni lato conferma che l'altro può sentirlo.
+Per prima cosa, il client invia un pacchetto SYN al server per chiedere una connessione.
+Poi il server risponde con un pacchetto SYN-ACK se la porta richiesta è aperta e pronta.
+Infine il client rimanda un pacchetto ACK per confermare, e solo allora i dati dell'applicazione possono circolare.
+Il traffico HTTP normale, non cifrato, ascolta sulla porta TCP 80, mentre il traffico HTTPS cifrato usa la porta TCP 443.
+A differenza di TCP, UDP non fa nessuna stretta di mano e non rispedisce automaticamente i pacchetti persi.
+Poiché UDP salta le conferme, le chiamate vocali dal vivo e i giochi online lo usano per ridurre la latenza, accettando di perdere qualche pacchetto.
+Invece i trasferimenti critici, come caricare pagine web o inviare email, si affidano a TCP, perché i pacchetti devono arrivare intatti e in ordine.
+Un indirizzo IP identifica un dispositivo in una rete, così i dati possono essere inviati al posto giusto.
+Un resolver DNS è il server a cui chiede il tuo computer quando la risposta non è nella sua cache locale.
+Se il resolver non sa la risposta, chiede ad altri server DNS, cominciando da un server radice.
+Un record A associa un nome a un indirizzo IPv4, mentre un record AAAA lo associa a un indirizzo IPv6.
+Un numero di porta dice al computer quale programma o servizio deve ricevere i dati.
+TCP numera i suoi segmenti, così il destinatario può rimetterli nell'ordine giusto.
+Quando un segmento TCP non viene confermato in tempo, il mittente lo trasmette di nuovo.
+HTTPS aggiunge la cifratura TLS a HTTP, così gli altri nella rete non possono leggere il contenuto.
+Per chiudere una connessione TCP, ogni lato invia un pacchetto FIN e l'altro lato lo conferma.
+DHCP dà automaticamente a un dispositivo il suo indirizzo IP quando entra in una rete.

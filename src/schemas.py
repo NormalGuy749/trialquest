@@ -40,6 +40,7 @@ class FalseStatement(Explained):
     error_type: ErrorType
     text: str
     wrong_part: str
+    fixed_part: str  # what makes the whole statement true when it takes the place of wrong_part
 
 
 class DraftQuestion(Explained):
@@ -89,6 +90,7 @@ class CheckedStatement(Strict):
 class CheckedQuestion(Strict):
     id: int
     answer: int
+    proven: bool  # the evidence is about the same case, and not only about the opposite one
 
 
 # Two shapes: with a single one, the big model sometimes filled in the part that was not asked.
@@ -100,6 +102,15 @@ class StatementCheck(Strict):
 
 class QuestionCheck(Strict):
     questions: list[CheckedQuestion]
+
+
+class CheckedReason(Strict):
+    id: int
+    teaches: Literal["CAUSE", "PURPOSE", "CONDITION", "DETAIL", "REPEATS"]  # a reason that only repeats the answer asks for no thinking
+
+
+class ReasonCheck(Strict):
+    reasons: list[CheckedReason]
 
 
 class Feedback(Strict):
@@ -204,11 +215,9 @@ class QuestPublic(Strict):
     topic: str
     questions: list[PublicQuestion]
     planned: int  # how long the game will be; more questions may still be on their way
-    notes: str | None = None  # the text read from a PDF, so that the browser can save it
-
-    @classmethod
-    def from_pack(cls, quest_id: str, pack: QuestPack, planned: int) -> "QuestPublic":
-        return cls(quest_id=quest_id, topic=pack.topic, questions=public(pack.questions), planned=planned)
+    language: str  # of the notes, to read them aloud with the right voice
+    numbers: list[int] | None = None  # the place of each question in a ready-made topic, so that the browser knows which ones are new
+    notes: str | None = None  # the text read from a file, so that the browser can save it
 
 
 def public(questions: list[Question]) -> list[PublicQuestion]:

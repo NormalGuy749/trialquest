@@ -6,11 +6,11 @@
   <title>TrialQuest</title>
   <meta name="description" content="Questions from your own notes that ask for the answer, and then for the reason.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Gabarito:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <!-- ?v=8: browsers that saved the files before the server sent "no-cache" must not reuse them. -->
-  <script src="prefs.js?v=8"></script>
-  <script src="app.js?v=8" type="module"></script>
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <!-- ?v=9: browsers that saved the files before the server sent "no-cache" must not reuse them. -->
+  <script src="prefs.js?v=9"></script>
+  <script src="app.js?v=9" type="module"></script>
 </head>
 <body data-menu="none">
   <svg hidden>
@@ -100,11 +100,23 @@
     <form method="dialog">
       <h2 id="look-title">Appearance</h2>
       <fieldset class="pills">
+        <legend>Language</legend>
+        <label><input type="radio" name="lang" value="auto">Same as my device</label>
+        <label lang="en"><input type="radio" name="lang" value="en">English</label>
+        <label lang="es"><input type="radio" name="lang" value="es">Español</label>
+        <label lang="fr"><input type="radio" name="lang" value="fr">Français</label>
+        <label lang="it"><input type="radio" name="lang" value="it">Italiano</label>
+        <label lang="pt"><input type="radio" name="lang" value="pt">Português</label>
+        <label lang="de"><input type="radio" name="lang" value="de">Deutsch</label>
+        <p>Your notes and their questions stay in their own language.</p>
+      </fieldset>
+      <fieldset class="pills">
         <legend>Theme</legend>
         <label><input type="radio" name="theme" value="light">Light</label>
         <label><input type="radio" name="theme" value="dark">Dark</label>
         <label><input type="radio" name="theme" value="auto">Same as my device</label>
       </fieldset>
+      <div id="outfit"></div>
       <fieldset class="pills">
         <legend>Focus mode</legend>
         <label><input type="radio" name="focus" value="off">Off</label>

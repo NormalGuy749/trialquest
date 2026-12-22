@@ -1,0 +1,325 @@
+{
+ "notes": "en-backups",
+ "sentences": [
+  "A backup is a copy of data kept in case the original is lost.",
+  "A full backup copies everything, so it takes a lot of time and space.",
+  "An incremental backup copies only what has changed since the last backup of any kind.",
+  "A differential backup copies what has changed since the last full backup.",
+  "Restoring from incremental backups is slow because every copy since the full one is needed.",
+  "The 3-2-1 rule says to keep three copies, on two kinds of storage, with one of them in another place.",
+  "The copy in another place protects the data if there is a fire or a theft in the office.",
+  "RAID is not a backup, because a deleted file disappears from all the disks at once.",
+  "A backup that is always connected can be encrypted by ransomware together with the original.",
+  "A backup must be tested regularly, since a damaged copy is only discovered when you try to restore it.",
+  "Companies often run backups at night so that they do not slow down the work of the day."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "It is kept in case the original is lost",
+   "wrong_reasons": [
+    "It reduces storage costs",
+    "It speeds up data processing"
+   ],
+   "text": "A backup is a copy kept for data loss protection.",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "They copy everything",
+   "wrong_reasons": [
+    "They skip unchanged files",
+    "They only copy new files"
+   ],
+   "text": "Full backups need much storage space.",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Every copy since the full one is needed",
+   "wrong_reasons": [
+    "Only the last incremental is required",
+    "The full backup is optional"
+   ],
+   "text": "Incremental backups need the full backup to restore.",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "A deleted file disappears from all disks at once",
+   "wrong_reasons": [
+    "RAID stores data on separate sites",
+    "RAID encrypts files automatically"
+   ],
+   "text": "RAID does not replace a backup.",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "A damaged copy is discovered when you try to restore it",
+   "wrong_reasons": [
+    "Testing makes backups faster",
+    "Testing removes old versions"
+   ],
+   "text": "Testing backups reveals damage before it is needed.",
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "It copies what has changed since the last full backup",
+   "wrong_reasons": [
+    "It copies everything each time",
+    "It only saves unchanged files"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "A differential backup copies only what changed since the last incremental backup.",
+   "wrong_part": "last incremental backup",
+   "fixed_part": "last full backup",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "A backup that is always connected can be encrypted together with the original",
+   "wrong_reasons": [
+    "Connected backups are immune to malware",
+    "Only offline backups are vulnerable"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Ransomware cannot affect a backup that is always connected.",
+   "wrong_part": "cannot affect",
+   "fixed_part": "can affect",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "It says to keep three copies, on two kinds of storage",
+   "wrong_reasons": [
+    "It recommends four copies total",
+    "It suggests one copy on one storage type"
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "The 3-2-1 rule requires two copies on three kinds of storage.",
+   "wrong_part": "two copies on three kinds",
+   "fixed_part": "three copies on two kinds",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Companies often run backups at night so they do not slow down the work of the day",
+   "wrong_reasons": [
+    "Night backups increase CPU load",
+    "Daytime backups improve network speed"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Backups are run during the day to speed up work.",
+   "wrong_part": "during the day",
+   "fixed_part": "at night",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "It copies what has changed since the last full backup",
+   "wrong_reasons": [
+    "Full backup copies everything",
+    "Incremental backup copies changes since the last backup of any kind"
+   ],
+   "question": "Which backup type copies only the changes since the last full backup?",
+   "right_answer": "Differential backup",
+   "wrong_answers": [
+    "Full backup",
+    "Incremental backup"
+   ],
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "Restoring from incremental backups is slow because every copy since the full one is needed",
+   "wrong_reasons": [
+    "Incremental backups store data in compressed form",
+    "The process waits for network traffic"
+   ],
+   "question": "Why is restoring from incremental backups slow?",
+   "right_answer": "Every copy since the full backup is needed",
+   "wrong_answers": [
+    "Only the latest copy is required",
+    "The full backup contains all data"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 10,
+   "right_reason": "A damaged copy is only discovered when you try to restore it",
+   "wrong_reasons": [
+    "Testing reduces backup size",
+    "Testing speeds up restoration"
+   ],
+   "question": "When should a company test its backups?",
+   "right_answer": "Regularly, before a restore is needed",
+   "wrong_answers": [
+    "Only after a disaster occurs",
+    "Never, if RAID is used"
+   ],
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "The copy in another place protects the data if there is a fire or a theft in the office",
+   "wrong_reasons": [
+    "Local copies prevent ransomware",
+    "Same‑site storage eliminates latency"
+   ],
+   "question": "What happens if a company only stores backups on the same office network?",
+   "right_answer": "A fire or theft could destroy all copies",
+   "wrong_answers": [
+    "Backups become faster",
+    "Data is automatically encrypted"
+   ],
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 9,
+   "right_reason": "A backup that is always connected can be encrypted by ransomware together with the original",
+   "wrong_reasons": [
+    "Constant connection makes backups read‑only",
+    "Connected backups are immune to malware"
+   ],
+   "question": "What should a user expect if they keep a backup constantly connected to the computer?",
+   "right_answer": "Ransomware could encrypt the backup together with the original",
+   "wrong_answers": [
+    "The backup will stay safe from any attack",
+    "The backup will never need updating"
+   ],
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "The 3-2-1 rule requires two copies on three kinds of storage.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "It suggests one copy on one storage type",
+    "It recommends four copies total",
+    "It says to keep three copies, on two kinds of storage"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 6,
+   "error_type": "INVERTED_DIRECTION"
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Full backups need much storage space.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "They skip unchanged files",
+    "They only copy new files",
+    "They copy everything"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Backups are run during the day to speed up work.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Daytime backups improve network speed",
+    "Night backups increase CPU load",
+    "Companies often run backups at night so they do not slow down the work of the day"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 11,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Incremental backups need the full backup to restore.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Every copy since the full one is needed",
+    "Only the last incremental is required",
+    "The full backup is optional"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 5,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Testing backups reveals damage before it is needed.",
+    "Ransomware cannot affect a backup that is always connected.",
+    "RAID does not replace a backup."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Connected backups are immune to malware",
+    "Only offline backups are vulnerable",
+    "A backup that is always connected can be encrypted together with the original"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 9,
+   "error_type": "WRONG_FACT"
+  }
+ ]
+}

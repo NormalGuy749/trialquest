@@ -1,0 +1,58 @@
+{
+  "topic": "L'eau et les nuages",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "L'eau bout à 0 degré au niveau de la mer.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "L'eau bout à 100 degrés et gèle à 0",
+        "L'eau ne bout jamais sur Terre",
+        "Bouillir et geler se produisent exactement à la même température"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "De quoi sont faits les nuages ?",
+      "options": [
+        "De la fumée des incendies",
+        "De minuscules gouttes d'eau ou de glace",
+        "De la poussière portée par le vent"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "La fumée est plus légère que l'air autour d'elle, alors elle monte et y reste",
+        "La vapeur se refroidit en altitude et se condense",
+        "Le vent soulève la poussière très haut, et elle s'y rassemble peu à peu"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Quand l'eau est chauffée, elle s'évapore et devient de la vapeur.",
+        "Quand la vapeur d'eau se refroidit, elle se condense en gouttes.",
+        "La pluie tombe quand les gouttes d'un nuage deviennent trop légères."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Les gouttes tombent quand elles sont trop lourdes pour l'air",
+        "La pluie tombe parce que le Soleil chauffe les nuages et les pousse vers le bas",
+        "Les gouttes tombent dès qu'elles se forment, même très petites"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    }
+  ]
+}

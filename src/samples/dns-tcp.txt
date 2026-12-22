@@ -1,9 +1,9 @@
 When you type a domain name like example.org into a browser, your computer first needs its numerical IP address.
-The Domain Name System (DNS) translates human-readable domain names into IP addresses.
+The Domain Name System (DNS) translates human-readable domain names into IP addresses, the numbers that computers use to connect.
 Before asking an external DNS server, your operating system checks its local DNS cache to save time.
 Each cached DNS record includes a Time To Live (TTL) value that defines how many seconds it stays valid before expiring.
 Once the browser has the IP address, it usually opens a TCP connection to exchange web data reliably.
-TCP establishes a connection using a three-way handshake: SYN, SYN-ACK, and ACK.
+TCP establishes a connection using a three-way handshake (SYN, SYN-ACK, and ACK), so that each side confirms that the other one can hear it.
 First, the client sends a SYN packet to the server to request a connection.
 Second, the server replies with a SYN-ACK packet if the target port is open and ready.
 Third, the client sends an ACK packet back to confirm, and only then can application data flow.

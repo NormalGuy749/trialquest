@@ -9,14 +9,14 @@ Using the same password on several websites is risky, because one leak can open 
 A password manager creates and stores a different password for each account, so you only need to remember one main password.
 Two-factor authentication asks for a second proof, such as a code from an app, after you enter your password.
 With two-factor authentication, a stolen password alone is usually not enough to enter your account.
-Codes sent by text message are better than no second factor, but codes from an app are safer.
+Codes sent by text message are better than no second factor, but codes from an app are safer, because a text message can be intercepted.
 If you typed your password on a fake website, change it at once and turn on two-factor authentication.
 Attackers can send phishing by text message or by phone call, not just by email.
 Spear phishing targets one person and uses details about them to look more believable.
 An unexpected attachment can install harmful software, so do not open it before you check with the sender.
 A web address such as paypa1.com can imitate a real one by changing a single character.
 Software updates fix security holes, so install them soon after they appear.
-A bank will not ask you to send your password or your card PIN by email.
+A bank will not ask you to send your password or your card PIN by email, because it does not need them to help you.
 A passkey signs you in with your device, so there is no password that a fake website could steal.
 Reporting a phishing message helps your school or company warn other people.
-A prize that you did not enter to win is a common bait in phishing messages.
+A prize in a contest that you never entered is a common bait in phishing messages, because excitement makes people click without checking.

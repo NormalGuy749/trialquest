@@ -1,0 +1,330 @@
+{
+ "notes": "en-vaccines",
+ "sentences": [
+  "A vaccine trains the immune system to recognise a germ without causing the disease.",
+  "It contains a weakened germ, a piece of it, or the instructions to make that piece.",
+  "After the vaccine, white blood cells produce antibodies that fit that germ.",
+  "Some of those cells stay in the body for years as memory cells.",
+  "If the real germ arrives later, memory cells answer in hours instead of days.",
+  "Some vaccines need a second dose because the first one leaves few memory cells.",
+  "The flu vaccine changes every year because the virus changes its surface very often.",
+  "A mild fever after a vaccine is a sign that the immune system is working.",
+  "Antibiotics do not cure the flu, because they act on bacteria and not on viruses.",
+  "When most people are vaccinated, the germ finds few people to infect and it spreads less.",
+  "That protects babies who are too young to be vaccinated."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "They expose the body to a harmless version of the germ.",
+   "wrong_reasons": [
+    "They replace the germ entirely.",
+    "They boost red blood cell count."
+   ],
+   "text": "Vaccines train the immune system without causing disease.",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Some white blood cells become long‑term memory cells.",
+   "wrong_reasons": [
+    "Memory cells only last a few weeks.",
+    "Memory cells are produced only after infection."
+   ],
+   "text": "Memory cells can stay in the body for years.",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Fever indicates the body is responding to the vaccine.",
+   "wrong_reasons": [
+    "Fever means the vaccine caused the disease.",
+    "Fever signals the vaccine failed."
+   ],
+   "text": "A mild fever after vaccination shows the immune system is active.",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Antibiotics target bacteria, not viruses.",
+   "wrong_reasons": [
+    "Antibiotics are ineffective against any germ.",
+    "Antibiotics work only on fungal infections."
+   ],
+   "text": "Antibiotics do not treat the flu because it is caused by a virus.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Few people are available for the germ to infect.",
+   "wrong_reasons": [
+    "Vaccination makes germs disappear.",
+    "Vaccination kills all germs instantly."
+   ],
+   "text": "Widespread vaccination reduces the spread of the germ.",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Vaccines use weakened germs, parts, or instructions, not fully active ones.",
+   "wrong_reasons": [
+    "Vaccines always use dead germs.",
+    "Vaccines never contain any germ material."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "All vaccines contain a live, fully active germ.",
+   "wrong_part": "live, fully active",
+   "fixed_part": "weakened or a piece of",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Memory cells react within hours, not days.",
+   "wrong_reasons": [
+    "Memory cells take weeks to respond.",
+    "Memory cells need a second vaccine dose."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Memory cells answer in days when the real germ arrives.",
+   "wrong_part": "days",
+   "fixed_part": "hours",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "The flu virus alters its surface frequently, requiring yearly updates.",
+   "wrong_reasons": [
+    "The flu virus is stable, so the vaccine never updates.",
+    "The vaccine changes for marketing reasons."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The flu vaccine stays the same each year because the virus never changes.",
+   "wrong_part": "never changes",
+   "fixed_part": "changes its surface very often",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Few susceptible hosts limit the germ’s transmission.",
+   "wrong_reasons": [
+    "Vaccination increases germ reproduction.",
+    "Vaccination eliminates all germs immediately."
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "When most people are vaccinated, the germ spreads faster.",
+   "wrong_part": "spreads faster",
+   "fixed_part": "spreads less",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": true
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "White blood cells generate antibodies that match the germ.",
+   "wrong_reasons": [
+    "Red blood cells carry oxygen, not antibodies.",
+    "Platelets are involved in clotting, not immunity."
+   ],
+   "question": "Which part of the immune system produces antibodies after vaccination?",
+   "right_answer": "White blood cells",
+   "wrong_answers": [
+    "Red blood cells",
+    "Platelets"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 6,
+   "right_reason": "Insufficient memory cells are produced initially, needing a booster.",
+   "wrong_reasons": [
+    "Side effects force a repeat dose.",
+    "Different germ needed for full protection."
+   ],
+   "question": "Why do some vaccines require a second dose?",
+   "right_answer": "First dose leaves few memory cells",
+   "wrong_answers": [
+    "First dose causes severe side effects",
+    "Second dose contains a different germ"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 8,
+   "right_reason": "Fever appears soon as the body reacts to the vaccine.",
+   "wrong_reasons": [
+    "Fever appears long after immune response.",
+    "Fever always signals a failure."
+   ],
+   "question": "When does a mild fever after a vaccine indicate the immune system is working?",
+   "right_answer": "Immediately after the shot",
+   "wrong_answers": [
+    "Only weeks later",
+    "Never, fever means a problem"
+   ],
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 6,
+   "right_reason": "Few memory cells mean a second dose helps build protection.",
+   "wrong_reasons": [
+    "Memory cells are not needed for immunity.",
+    "Lack of memory cells causes infection."
+   ],
+   "question": "What happens if a child receives a vaccine but does not develop many memory cells?",
+   "right_answer": "A booster dose may be needed",
+   "wrong_answers": [
+    "The child becomes immune forever",
+    "The vaccine will cause disease"
+   ],
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "The flu vaccine is reformulated each year to follow viral changes.",
+   "wrong_reasons": [
+    "Flu virus is static, so updates are unnecessary.",
+    "Vaccine effectiveness is unrelated to virus changes."
+   ],
+   "question": "Someone worries that the flu vaccine will not protect them because the virus changes. What should they expect?",
+   "right_answer": "The yearly updated vaccine matches the current virus",
+   "wrong_answers": [
+    "The vaccine never works",
+    "The virus is unchanged each year"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Widespread vaccination reduces the spread of the germ.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Vaccination kills all germs instantly.",
+    "Few people are available for the germ to infect.",
+    "Vaccination makes germs disappear."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 10,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Vaccines train the immune system without causing disease.",
+    "All vaccines contain a live, fully active germ.",
+    "Memory cells can stay in the body for years."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Vaccines always use dead germs.",
+    "Vaccines use weakened germs, parts, or instructions, not fully active ones.",
+    "Vaccines never contain any germ material."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 2,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "Memory cells answer in days when the real germ arrives.",
+   "options": [
+    "Memory cells",
+    "answer in",
+    "days",
+    "when the",
+    "real germ arrives."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Memory cells take weeks to respond.",
+    "Memory cells react within hours, not days.",
+    "Memory cells need a second vaccine dose."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 5,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "What happens if a child receives a vaccine but does not develop many memory cells?",
+   "options": [
+    "The vaccine will cause disease",
+    "A booster dose may be needed",
+    "The child becomes immune forever"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Lack of memory cells causes infection.",
+    "Few memory cells mean a second dose helps build protection.",
+    "Memory cells are not needed for immunity."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 6,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Someone worries that the flu vaccine will not protect them because the virus changes. What should they expect?",
+   "options": [
+    "The vaccine never works",
+    "The yearly updated vaccine matches the current virus",
+    "The virus is unchanged each year"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Flu virus is static, so updates are unnecessary.",
+    "Vaccine effectiveness is unrelated to virus changes.",
+    "The flu vaccine is reformulated each year to follow viral changes."
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 7,
+   "error_type": null
+  }
+ ]
+}

@@ -12,7 +12,7 @@
       "right_option": 1,
       "reasons": [
         "Water boils at 100 degrees and freezes at 0",
-        "Water never really boils, it only evaporates very slowly",
+        "Water never boils, it only evaporates",
         "Boiling and freezing both happen at exactly the same temperature"
       ],
       "right_reason": 0,
@@ -33,8 +33,8 @@
         "Vapor cools high up and condenses",
         "Wind lifts dust very high, and all that dust slowly gathers together"
       ],
-      "right_reason": 0,
-      "error_type": "TERM_CONFUSION"
+      "right_reason": 1,
+      "error_type": null
     },
     {
       "kind": "FIND_FALSE",

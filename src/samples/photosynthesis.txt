@@ -1,23 +1,23 @@
 Photosynthesis is the process in which plants turn light energy into chemical energy stored in glucose.
-It happens mainly in the chloroplasts of the leaves, thanks to a pigment called chlorophyll.
+It happens mainly in the chloroplasts of the leaves, thanks to a pigment called chlorophyll, which captures the light.
 To make glucose, a plant takes in carbon dioxide from the air through small pores called stomata, and water through its roots.
 During the light-dependent reactions, energy from the sun splits water molecules and releases oxygen as a by-product.
 The Calvin cycle does not use light directly, but it depends on the energy-carrying molecules made in the light-dependent reactions.
 If a plant stays in total darkness for days, photosynthesis stops because those molecules run out.
-As well as photosynthesis, plants carry out cellular respiration twenty-four hours a day.
+As well as photosynthesis, plants carry out cellular respiration twenty-four hours a day, because their cells need energy at every hour.
 Cellular respiration takes place mostly in the mitochondria, where glucose is broken down with oxygen to release usable energy (ATP).
 Respiration uses oxygen and releases carbon dioxide, which is the opposite gas exchange to photosynthesis.
 At night, plants stop producing oxygen through photosynthesis but keep using small amounts of it for respiration.
-A common mistake is to think that plants only respire at night, when in fact they respire day and night.
+A common mistake is to think that plants only respire at night, when in fact their cells need energy, and respire, day and night.
 Underground roots do not normally carry out photosynthesis, because they have no light and no chlorophyll.
 Chlorophyll absorbs mostly red and blue light and reflects green light, which is why leaves look green.
-The Calvin cycle takes place in the stroma, the fluid inside the chloroplast.
-The light-dependent reactions take place in the thylakoid membranes of the chloroplast.
-During the Calvin cycle, carbon dioxide is used to build sugar.
+The Calvin cycle takes place in the stroma, the fluid inside the chloroplast, because the enzymes that build sugar are there.
+The light-dependent reactions take place in the thylakoid membranes of the chloroplast, because the chlorophyll is there.
+During the Calvin cycle, carbon dioxide is used to build sugar, because it gives the carbon that sugar is made of.
 Stomata can close on hot, dry days to save water, which also limits the carbon dioxide that enters.
 More light increases the rate of photosynthesis until another factor, such as carbon dioxide, becomes the limit.
 Very high temperatures damage the enzymes of photosynthesis, so the rate drops.
-Plants store extra glucose as starch, mainly in leaves, stems and roots.
+Plants store extra glucose as starch, which does not dissolve in water and stays where it is until the plant needs it.
 Algae and some bacteria also carry out photosynthesis and produce a large share of the oxygen on Earth.
 Glucose made in the leaves travels to the rest of the plant through tubes called the phloem.
-Xylem tubes carry water from the roots up to the leaves.
+Xylem tubes carry water from the roots up to the leaves, while phloem tubes carry the glucose made in the leaves.

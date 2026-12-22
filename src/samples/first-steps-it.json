@@ -1,0 +1,58 @@
+{
+  "topic": "L'acqua e le nuvole",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "L'acqua bolle a 0 gradi al livello del mare.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "L'acqua bolle a 100 gradi e si congela a 0",
+        "L'acqua non bolle mai, evapora soltanto",
+        "Bollire e congelarsi avvengono proprio alla stessa temperatura"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "Di che cosa sono fatte le nuvole?",
+      "options": [
+        "Fumo degli incendi",
+        "Minuscole gocce di acqua o di ghiaccio",
+        "Polvere portata dal vento"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Il fumo è più leggero dell'aria che lo circonda, quindi sale e resta lì",
+        "Il vapore si raffredda in alto e si condensa",
+        "Il vento solleva la polvere molto in alto, e lì si raccoglie piano piano"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Quando l'acqua viene riscaldata, evapora e diventa vapore.",
+        "Quando il vapore acqueo si raffredda, si condensa in gocce.",
+        "La pioggia cade quando le gocce di una nuvola diventano troppo leggere."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Le gocce cadono quando sono troppo pesanti per l'aria",
+        "La pioggia cade perché il Sole scalda le nuvole e le spinge verso il basso",
+        "Le gocce cadono appena si formano, per quanto siano piccole"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    }
+  ]
+}

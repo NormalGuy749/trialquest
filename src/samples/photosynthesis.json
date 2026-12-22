@@ -29,7 +29,7 @@
       "right_option": 0,
       "reasons": [
         "The energy from the light ends up stored in glucose, which the plant can use later",
-        "The plant sends all of that energy back to the Sun again as light",
+        "All the energy of the light is used up in moving water up to the leaves",
         "The energy ends up stored as plain heat in the soil around the roots"
       ],
       "right_reason": 0,
@@ -50,7 +50,7 @@
         "The green colour comes from the water that is held inside the leaf"
       ],
       "right_reason": 1,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
@@ -169,8 +169,8 @@
       "right_option": 0,
       "reasons": [
         "Chlorophyll is where a plant stores its sugar to get through winter",
-        "Starch keeps the sugar for later use",
-        "The gas is kept deep inside the roots until spring comes back"
+        "Starch does not dissolve in water, so it stays where it is until it is needed",
+        "Carbon dioxide takes up less space than sugar inside the roots of the plant"
       ],
       "right_reason": 1,
       "error_type": null
@@ -205,7 +205,7 @@
       "right_option": 0,
       "reasons": [
         "It releases nothing but water",
-        "It uses oxygen and releases carbon dioxide",
+        "That is the gas exchange of photosynthesis, and respiration does the opposite",
         "Respiration only swaps gases during the day, and never at night"
       ],
       "right_reason": 1,
@@ -223,7 +223,7 @@
       "right_option": 0,
       "reasons": [
         "It takes place in the roots, at the point where the water gets in",
-        "It happens in the stroma of the chloroplast",
+        "The enzymes that build the sugar are in the stroma",
         "It takes place in the mitochondria, right next to respiration"
       ],
       "right_reason": 1,
@@ -240,7 +240,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "They happen in the thylakoid membranes, inside the chloroplasts of the leaf cells",
+        "They need chlorophyll, which is in the thylakoid membranes",
         "They happen in the stroma of the chloroplast, where no light arrives",
         "They happen inside the xylem tubes, together with all of the water"
       ],
@@ -259,7 +259,7 @@
       ],
       "right_option": 1,
       "reasons": [
-        "They respire day and night, not only at one time",
+        "Their cells need energy by day as well as by night",
         "They respire only when there is light",
         "They respire only in spring, when all of the new leaves are growing"
       ],
@@ -279,8 +279,8 @@
       ],
       "right_option": 1,
       "reasons": [
-        "Oxygen is the gas that each leaf turns into light during that cycle",
-        "The sugar is built using carbon dioxide",
+        "Oxygen enters through the stomata and is stored inside the sugar",
+        "Sugar needs carbon, and carbon dioxide is what gives it",
         "Nitrogen taken from the air is what actually builds up the sugar"
       ],
       "right_reason": 1,
@@ -299,12 +299,12 @@
       ],
       "right_option": 4,
       "reasons": [
-        "Extra heat simply gives all of the enzymes much more light to use",
+        "Heat makes enzymes work faster, however high the temperature gets",
         "Enzymes damaged by the heat can no longer do their part of photosynthesis well",
         "Damaged enzymes work even faster so that they can repair the leaf"
       ],
       "right_reason": 1,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",

@@ -47,6 +47,9 @@
   color-scheme: dark;
 }
 
+/* Kept here, so that no visitor's address goes to Google. Their licences are in the same folder. */
+@font-face { font-family: Gabarito; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 /* Big screens make everything bigger; the chosen letter size multiplies it. */
 html { --zoom: 1; --letters: 1; font-size: calc(100% * var(--zoom) * var(--letters)); }
 [data-size="large"] { --letters: 1.15; }
@@ -63,7 +66,7 @@ html { --zoom: 1; --letters: 1; font-size: calc(100% * var(--zoom) * var(--lette
 body {
   display: grid;
   grid-template-columns: var(--side-width) minmax(0, 1fr);
-  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -240,7 +243,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
 
 /* Menu */
 
-aside { position: sticky; top: 0; align-self: start; height: 100vh; background: var(--band); }
+aside { position: sticky; top: 0; align-self: start; height: 100svh; background: var(--band); }
 body[data-menu="none"] aside { display: none; }
 nav { display: flex; flex-direction: column; min-height: 100%; padding: var(--s5) var(--s4) var(--s4); }
 nav .brand { align-self: flex-start; margin-bottom: var(--s5); padding: 0 var(--s2); }
@@ -311,7 +314,7 @@ nav li button[aria-current] { background: var(--card); color: var(--ink); }
 :is(.back, .deck:not(.new) .fan i:nth-child(-n + 2)) { background-image: var(--back); }
 .deck:not(.new) .fan i:nth-child(2), .back { background-color: var(--night); }
 .backs { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--s3); margin-top: var(--s5); }
-.backs legend, .member .pills legend { margin-bottom: var(--s2); font-size: var(--t3); font-weight: 700; }
+.member :is(.backs, .pills) legend { margin-bottom: var(--s2); font-size: var(--t3); font-weight: 700; }
 .backs label { display: grid; justify-items: center; align-content: start; padding: var(--s4) var(--s2) var(--s3); border-radius: var(--r-control); background: var(--card); line-height: 1.3; text-align: center; cursor: pointer; }
 .backs label:has(:checked) { box-shadow: inset 0 0 0 3px var(--ink); }
 .backs label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; }
@@ -361,7 +364,7 @@ summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margi
 .bars small { color: var(--soft); font-size: var(--t1); font-weight: 400; }
 .bars + .link { margin-top: var(--s6); }
 .fooled .progress i { background: var(--red); }
-.tutorial { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: var(--s3); min-height: 100vh; }
+.tutorial { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: var(--s3); min-height: 100svh; }
 .tutorial .bar-top { align-self: stretch; margin-bottom: auto; }
 .tutorial .cam { width: 240px; margin: var(--s7) 0 var(--s4); }
 .tutorial > p:not(.steps-left) { max-width: 44rem; font-size: var(--t3); }
@@ -542,7 +545,7 @@ body[data-menu="none"] #side-toggle { display: none; }
 .score.up { animation: pop 0.45s 0.4s 2; }
 @keyframes pop { 45% { transform: scale(1.16); } }
 
-.round { container-type: inline-size; display: flex; flex-direction: column; gap: var(--s4); width: 100%; max-width: 90rem; min-width: 0; min-height: 100vh; margin: 0 auto; padding: var(--s3) var(--edge) var(--s5); }
+.round { container-type: inline-size; display: flex; flex-direction: column; gap: var(--s4); width: 100%; max-width: 90rem; min-width: 0; min-height: 100svh; margin: 0 auto; padding: var(--s3) var(--edge) var(--s5); }
 .table-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s4); min-height: 44px; }
 .table-bar > .link { justify-self: start; font-weight: 600; }
 .table-bar > :last-child { display: flex; align-items: center; justify-self: end; gap: var(--s2); }
@@ -612,16 +615,15 @@ body[data-menu="none"] #side-toggle { display: none; }
 .next { position: sticky; bottom: var(--s4); display: grid; gap: var(--s2); text-align: center; }
 .next strong { font-size: var(--t3); }
 
-.write { display: flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
-.write input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
-.calm .write { justify-content: flex-start; margin-top: var(--s4); }
+.notice { max-width: 60ch; margin: var(--s3) auto 0; color: var(--soft); text-align: center; }
+.calm .notice { margin-inline: 0; text-align: left; }
 .weak { margin: var(--s5) 0 0; padding: var(--inside); border-radius: var(--r-panel); background: var(--band); }
 .weak h2 { margin: 0 0 var(--s2); }
 .weak ul { display: grid; gap: var(--s2); margin: var(--s3) 0 0; padding: 0; list-style: none; font-weight: 600; }
 
 .rest { display: none; }
 @media (min-width: 1600px) and (min-height: 860px) {
-  .page.wide:not(.home) { display: flex; flex-direction: column; min-height: 100vh; }
+  .page.wide:not(.home) { display: flex; flex-direction: column; min-height: 100svh; }
   .page.wide > .link { align-self: start; }
   .rest { display: flex; justify-content: center; margin-top: auto; padding-top: var(--s6); }
   .rest .cam { width: 22rem; }
@@ -677,6 +679,28 @@ body[data-menu="none"] #side-toggle { display: none; }
   .reason textarea { min-height: 4.6rem; }
 }
 
+/* On a phone nothing is left empty: before answering the question fills the room, and then the box for the reason does */
+@media (max-width: 620px) {
+  .board:not(:has(.slot)):has(+ .hand) { flex: 1; grid-template-rows: 1fr; }
+  .board:not(:has(.slot)):has(+ .hand) .first { align-items: stretch; }
+  .board:not(:has(.slot)) + .hand { margin-top: 0; padding-top: 0; }
+  .hand:not(.even) .pc.short > b { font-size: var(--t3); }
+  /* Three narrow cards would break the long words, so they take a row each */
+  .hand:not(.even):has(.pc:not(.short)) button.pc { --h: clamp(56px, 9.5svh, 88px); flex-basis: 100%; max-width: none; padding: var(--s3) var(--s4); font-size: var(--t2); }
+  .hand:is(.many, :not(.even):has(.pc:not(.short))) button.pc:is(:hover, :focus-visible, [aria-disabled]) { translate: 0 -4px; } /* there is a card above */
+  .hand:has(.reason) { flex: 1; margin-top: 0; padding-top: 0; }
+  .hand .reason { display: flex; flex-direction: column; }
+  .hand .reason textarea { flex: 1; }
+}
+/* With height to spare, the chameleon sits over the question */
+@media (max-width: 620px) and (min-height: 700px) {
+  .board:not(:has(.slot)):has(+ .hand) .first { grid-template: auto minmax(0, 1fr) / 1fr; gap: 0; }
+  .board:not(:has(.slot)):has(+ .hand) .perch { order: -1; width: clamp(110px, 18svh, 170px); margin-right: var(--s5); margin-left: auto; }
+  .board:not(:has(.slot)):has(+ .hand) .ask { padding: var(--s4); }
+  .board:not(:has(.slot)):has(+ .hand) .ask .big { font-size: var(--t5); }
+  .board:not(:has(.slot)):has(+ .hand) .ask .hint { min-height: 0; font-size: var(--t2); }
+}
+
 /* On a short phone, the points go beside the button and leave the room for the notes */
 @media (max-width: 620px) and (max-height: 740px) { .next { grid-template-columns: auto 1fr; align-items: center; gap: var(--s4); } }
 
@@ -685,6 +709,11 @@ body[data-menu="none"] #side-toggle { display: none; }
   .table-bar > :nth-child(2) { justify-self: center; min-width: 0; max-width: 100%; }
   .minis { gap: var(--s1); }
   .minis:not(.many) li { flex: 0 1 14px; height: 24px; }
+  /* From six cards on, the marks do not fit next to the score: they get a row of their own */
+  .table-bar:has(.minis li:nth-child(6)) > :last-child { grid-column: 3; }
+  .table-bar > div:has(li:nth-child(6)) { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; }
+  .minis:has(li:nth-child(6)) { display: flex; }
+  .minis:has(li:nth-child(6)) li { flex: 1; width: auto; height: 0.625rem; }
 }
 
 @container (max-width: 350px) { .hand button.pc { font-size: var(--t1); } }
@@ -702,7 +731,7 @@ body[data-menu="none"] #side-toggle { display: none; }
 @media (max-height: 800px) { .reason textarea { min-height: 4.6rem; } .board:has(+ .hand .reason) { --perch: 9rem; } .board:has(+ .hand .reason) .ask { min-height: 0; } } /* so that the button does not cover the note */
 /* Focus mode: one thing at a time */
 
-.calm { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; padding-bottom: var(--s7); font-family: var(--easy); }
+.calm { display: flex; flex-direction: column; min-width: 0; min-height: 100svh; padding-bottom: var(--s7); font-family: var(--easy); }
 .bar { display: flex; justify-content: space-between; padding: var(--s4) var(--edge) 0; }
 .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--s6); width: 100%; max-width: 56rem; margin: 0 auto; padding: var(--s4) var(--edge); }
 .calm h1 { font-size: var(--t4); font-weight: 400; line-height: 1.35; }
@@ -714,12 +743,14 @@ body[data-menu="none"] #side-toggle { display: none; }
 
 dialog { position: fixed; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / 0.45); }
-#menu { inset: 0 auto 0 0; width: min(19rem, 86vw); height: 100vh; background: var(--band); }
-#menu nav { min-height: 100vh; }
-#look { inset: 0 0 0 auto; width: min(27rem, 100vw); height: 100vh; overflow-y: auto; }
+#menu { inset: 0 auto 0 0; width: min(19rem, 86vw); height: 100dvh; background: var(--band); }
+#menu nav { min-height: 100svh; }
+#look { inset: 0 0 0 auto; width: min(27rem, 100vw); height: 100dvh; overflow-y: auto; }
 #look form { padding: var(--s5) var(--s6) var(--s6); }
 #look h2 { font-size: var(--t5); font-weight: 800; }
 #look fieldset { margin-top: var(--s5); }
+#look .backs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#look .backs legend { margin-bottom: var(--s2); font-weight: 700; }
 .pills { display: flex; flex-wrap: wrap; gap: var(--s3); }
 .pills legend { margin-bottom: var(--s2); font-weight: 700; }
 #look fieldset p { flex-basis: 100%; color: var(--soft); }
@@ -763,6 +794,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.45); }
   .decks li { flex: 0 0 8.5rem; scroll-snap-align: start; }
   .fan { width: 108px; height: 142px; }
   .shelf { grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .split dd { font-size: var(--t3); white-space: nowrap; }
   .tutorial .cam { width: 180px; margin-top: var(--s5); }
   .page h1 { font-size: var(--t4); }
 

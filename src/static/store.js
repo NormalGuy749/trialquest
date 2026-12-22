@@ -6,7 +6,7 @@ const MAX_CARDS = 300;
 const MAX_SAVED = 20; // questions kept with each of your notes
 export const WELCOME_POINTS = 20;
 const RECENT = 10; // how many questions decide how well you know a topic
-const empty = () => ({ points: 0, days: [], topics: {}, mistakes: {}, misses: [], cards: [], notes: [], tutorial: false, back: "plain", scarf: true, profile: null, time: null });
+const empty = () => ({ points: 0, days: [], topics: {}, mistakes: {}, misses: [], cards: [], notes: [], tutorial: false, back: "plain", scarf: false, profile: null, time: null, paid: null, gone: [] });
 
 let memory = empty();
 
@@ -89,7 +89,8 @@ export function rebase(local, row, user) {
   if (local.sync && local.sync.version === sync.version) return local;
 
   // Both sides have something new. Counters add up only what is new here since the last time they matched.
-  // shortcut: what was deleted in one of them comes back, until there is a record of deletions.
+  const gone = [...new Set([...saved.gone, ...local.gone])].slice(-200); // the notes deleted in either of them
+  const alive = ({ id, topicKey = id }) => !gone.includes(topicKey);
   const base = (row && local.sync) ?? { points: 0, mistakes: {} };
   const mistakes = structuredClone(saved.mistakes);
   for (const [type, { seen, missed }] of Object.entries(local.mistakes)) {
@@ -99,24 +100,27 @@ export function rebase(local, row, user) {
   }
   const topics = { ...saved.topics };
   for (const [id, topic] of Object.entries(local.topics)) if (!(topics[id]?.when > topic.when)) topics[id] = topic;
+  for (const id of gone) delete topics[id];
   return {
     points: saved.points + Math.max(0, local.points - base.points) + (row ? 0 : WELCOME_POINTS),
     days: [...new Set([...saved.days, ...local.days])].sort((a, b) => a - b).slice(-400),
     topics,
     mistakes,
-    misses: union(saved.misses, local.misses, sameQuestion).slice(-MAX_MISSES),
-    cards: union(saved.cards, local.cards, sameQuestion).slice(-MAX_CARDS),
-    notes: union(local.notes, saved.notes, (a, b) => a.id === b.id),
+    misses: union(saved.misses, local.misses, sameQuestion).filter(alive).slice(-MAX_MISSES),
+    cards: union(saved.cards, local.cards, sameQuestion).filter(alive).slice(-MAX_CARDS),
+    notes: union(local.notes, saved.notes, (a, b) => a.id === b.id).filter(alive),
+    gone,
     tutorial: saved.tutorial || local.tutorial,
-    back: local.sync ? local.back : saved.back,
-    scarf: local.sync ? local.scarf : saved.scarf,
+    back: local.sync || !row ? local.back : saved.back,
+    scarf: local.sync || !row ? local.scarf : saved.scarf,
     profile: local.sync ? local.profile : (saved.profile ?? local.profile),
     time: (local.time?.day ?? 0) >= (saved.time?.day ?? 0) ? local.time : saved.time,
+    paid: local.paid ?? saved.paid,
     sync: { ...sync, dirty: true },
   };
 }
 
-export const reset = () => update((state) => Object.assign(state, empty(), { notes: state.notes, tutorial: true }));
+export const reset = () => update((state) => Object.assign(state, empty(), { notes: state.notes, gone: state.gone, tutorial: true }));
 
 // Days are whole numbers in the student's own time zone.
 export const today = (now = new Date()) => Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
@@ -174,6 +178,7 @@ export function studyPlan({ daily, examIn, seconds, misses, decks }) {
 }
 
 // A shared deck comes from somebody else: only plain text in the right places is kept, and the rest is dropped.
+const LANGUAGES = ["en", "es", "fr", "it", "pt", "de"];
 const KINDS = ["TRUE_FALSE", "BEST_ANSWER", "FIND_FALSE", "FIND_MISTAKE", "WHAT_IF"];
 const words = (value, max) => (typeof value === "string" ? value.slice(0, max) : "");
 const list = (value, max) => (Array.isArray(value) ? value.slice(0, 6).map((item) => words(item, max)) : []);
@@ -181,19 +186,42 @@ export function cleanQuestion(raw, errorTypes = []) {
   if (!raw || typeof raw !== "object" || !KINDS.includes(raw.kind)) return null;
   const options = list(raw.options, 240);
   const reasons = list(raw.reasons, 240);
-  const question = { kind: raw.kind, prompt: words(raw.prompt, 400), options, answer: words(raw.answer, 240), reasons, reason: words(raw.reason, 240), quote: words(raw.quote, 400), before: words(raw.before, 400), after: words(raw.after, 400), error_type: errorTypes.includes(raw.error_type) ? raw.error_type : null };
+  const question = { kind: raw.kind, prompt: words(raw.prompt, 400), options, answer: words(raw.answer, 240), reasons, reason: words(raw.reason, 240), quote: words(raw.quote, 500), before: words(raw.before, 500), after: words(raw.after, 500), error_type: errorTypes.includes(raw.error_type) ? raw.error_type : null, language: LANGUAGES.includes(raw.language) ? raw.language : "en" };
   const valid = options.length >= 2 && options.every(Boolean) && options.includes(question.answer) && reasons.length === 3 && reasons.every(Boolean) && reasons.includes(question.reason) && question.quote;
   return valid ? question : null;
 }
 
-// One solved question. `why` is "got", "partly" or "missed".
+// The cards of a ready-made topic already played: the ones to repeat first are the misses, and then the oldest.
+export const toRepeat = (topicKey) => [...(read().topics[topicKey]?.seen ?? [])].sort(([, a], [, b]) => a - b).map(([number]) => number);
+
+export function missedFirst(questions, topicKey) {
+  const { misses } = read();
+  const missed = (question) => misses.some((miss) => sameQuestion(miss, { ...question, topicKey }));
+  return [...questions].sort((a, b) => missed(b) - missed(a));
+}
+
+// A card gives its points once a day: playing it again only adds what is over its best result of today.
+function pay(state, question, points) {
+  if (state.paid?.day !== today()) state.paid = { day: today(), best: {} };
+  const { best } = state.paid;
+  const key = [question.topicKey, question.prompt, question.answer].join("|");
+  const earned = Math.max(0, points - (best[key] ?? 0));
+  if (earned) best[key] = points;
+  state.points += earned;
+  return earned;
+}
+
+// One solved question. `why` is "got", "partly" or "missed". Returns the points that count for the total.
 export function record(question, { right, why, points }) {
+  let earned = 0;
   update((state) => {
-    state.points += points;
+    earned = pay(state, question, points);
     markToday(state); // the streak counts from the first answer, not only from a finished game
     const before = state.topics[question.topicKey];
     const recent = [...(before?.recent ?? []), why === "got" ? 1 : 0].slice(-RECENT);
-    state.topics[question.topicKey] = { title: question.topic, recent, when: Date.now() };
+    const others = (before?.seen ?? []).filter(([number]) => number !== question.number);
+    const seen = question.number == null ? before?.seen : [...others, [question.number, why === "got" ? 1 : 0]];
+    state.topics[question.topicKey] = { title: question.topic, recent, when: Date.now(), ...(seen && { seen }) };
     if (question.error_type) {
       const type = (state.mistakes[question.error_type] ??= { seen: 0, missed: 0 });
       type.seen += 1;
@@ -211,6 +239,7 @@ export function record(question, { right, why, points }) {
       state.cards = [...state.cards, { topicKey, prompt, options, answer, reason }].slice(-MAX_CARDS);
     }
   });
+  return earned;
 }
 
 const markToday = (state) => {
@@ -224,12 +253,14 @@ export const saveNote = (note) =>
     // Changed notes make the saved questions stale.
     const questions = before?.text === note.text ? before.questions : undefined;
     state.notes = [questions ? { ...note, questions } : note, ...state.notes.filter(({ id }) => id !== note.id)];
+    state.gone = state.gone.filter((id) => id !== note.id);
   });
 
 export const deleteNote = (id) =>
   update((state) => {
     if (savedGame()?.topicKey === id) forgetGame();
     state.notes = state.notes.filter((note) => note.id !== id);
+    state.gone = [...state.gone, id].slice(-200);
     state.misses = state.misses.filter(({ topicKey }) => topicKey !== id);
     state.cards = state.cards.filter(({ topicKey }) => topicKey !== id);
     delete state.topics[id];

@@ -1,0 +1,58 @@
+{
+  "topic": "Wasser und Wolken",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Wasser kocht auf Meereshöhe bei 0 Grad.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Wasser kocht bei 100 Grad und gefriert bei 0",
+        "Wasser kocht nie, es verdunstet nur",
+        "Kochen und Gefrieren passieren genau bei derselben Temperatur"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "Woraus bestehen Wolken?",
+      "options": [
+        "Aus dem Rauch von Bränden",
+        "Aus winzigen Tropfen aus Wasser oder Eis",
+        "Aus Staub, den der Wind trägt"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Rauch ist leichter als die Luft um ihn herum, also steigt er auf und bleibt dort",
+        "Der Dampf kühlt weit oben ab und kondensiert",
+        "Der Wind trägt den Staub sehr hoch, und dort sammelt er sich nach und nach"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Wenn Wasser erhitzt wird, verdunstet es und wird zu Dampf.",
+        "Wenn Wasserdampf abkühlt, kondensiert er zu winzigen Tropfen.",
+        "Regen fällt, wenn die Tropfen einer Wolke zu leicht werden."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Tropfen fallen, wenn sie zu schwer für die Luft sind",
+        "Regen fällt, weil die Sonne die Wolken erwärmt und nach unten drückt",
+        "Tropfen fallen, sobald sie entstehen, auch wenn sie noch so klein sind"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    }
+  ]
+}

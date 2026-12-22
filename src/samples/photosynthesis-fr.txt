@@ -1,0 +1,23 @@
+La photosynthèse est le processus par lequel les plantes transforment l'énergie lumineuse en énergie chimique stockée dans le glucose.
+Elle a lieu surtout dans les chloroplastes des feuilles, grâce à un pigment appelé chlorophylle, qui capte la lumière.
+Pour fabriquer du glucose, la plante prend du dioxyde de carbone dans l'air par de petits pores appelés stomates, et de l'eau par ses racines.
+Pendant les réactions dépendantes de la lumière, l'énergie du soleil casse les molécules d'eau et libère de l'oxygène comme sous-produit.
+Le cycle de Calvin n'utilise pas la lumière directement, mais il dépend des molécules chargées d'énergie fabriquées dans les réactions dépendantes de la lumière.
+Si une plante reste dans le noir complet pendant des jours, la photosynthèse s'arrête parce que ces molécules s'épuisent.
+En plus de la photosynthèse, les plantes font la respiration cellulaire vingt-quatre heures sur vingt-quatre, car leurs cellules ont besoin d'énergie à toute heure.
+La respiration cellulaire a lieu surtout dans les mitochondries, où le glucose est décomposé avec de l'oxygène pour libérer de l'énergie utilisable (ATP).
+La respiration utilise de l'oxygène et libère du dioxyde de carbone, ce qui est l'échange de gaz inverse de celui de la photosynthèse.
+La nuit, les plantes cessent de produire de l'oxygène par la photosynthèse, mais continuent à en utiliser de petites quantités pour respirer.
+Une erreur courante est de croire que les plantes respirent seulement la nuit, alors qu'en fait leurs cellules ont besoin d'énergie, et respirent, jour et nuit.
+Les racines souterraines ne font normalement pas la photosynthèse, car elles n'ont ni lumière ni chlorophylle.
+La chlorophylle absorbe surtout la lumière rouge et la bleue et réfléchit la verte, et c'est pourquoi les feuilles paraissent vertes.
+Le cycle de Calvin a lieu dans le stroma, le liquide à l'intérieur du chloroplaste, car les enzymes qui construisent le sucre s'y trouvent.
+Les réactions dépendantes de la lumière ont lieu dans les membranes des thylakoïdes du chloroplaste, car la chlorophylle s'y trouve.
+Pendant le cycle de Calvin, le dioxyde de carbone sert à construire le sucre, car il donne le carbone dont le sucre est fait.
+Les stomates peuvent se fermer les jours chauds et secs pour économiser l'eau, ce qui limite aussi le dioxyde de carbone qui entre.
+Plus de lumière augmente le rythme de la photosynthèse jusqu'à ce qu'un autre facteur, comme le dioxyde de carbone, devienne la limite.
+Les températures très élevées abîment les enzymes de la photosynthèse, donc le rythme baisse.
+Les plantes stockent le glucose en trop sous forme d'amidon, qui ne se dissout pas dans l'eau et reste en place jusqu'à ce que la plante en ait besoin.
+Les algues et certaines bactéries font aussi la photosynthèse et produisent une grande part de l'oxygène de la Terre.
+Le glucose fabriqué dans les feuilles voyage vers le reste de la plante par des tubes appelés phloème.
+Les tubes du xylème portent l'eau des racines jusqu'aux feuilles, tandis que ceux du phloème portent le glucose fabriqué dans les feuilles.

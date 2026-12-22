@@ -1,0 +1,364 @@
+{
+  "topic": "La fotosintesi",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 12,
+      "prompt": "Le radici sotterranee normalmente non fanno la fotosintesi.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Consumano tutta la loro energia per prendere acqua dal suolo",
+        "Non hanno né luce né clorofilla",
+        "Prendono ossigeno dal suolo invece di anidride carbonica"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 1,
+      "prompt": "La fotosintesi trasforma l'energia della luce in energia chimica.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "L'energia della luce finisce conservata nel glucosio, che la pianta può usare più tardi",
+        "Tutta l'energia della luce si consuma per far salire l'acqua fino alle foglie",
+        "L'energia finisce conservata come calore nel suolo intorno alle radici"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 13,
+      "prompt": "Le foglie sembrano verdi perché la clorofilla assorbe meglio la luce verde.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Trasforma la luce verde in colore",
+        "Riflette la luce verde e assorbe la rossa e la blu",
+        "Il colore verde viene dall'acqua che si trova dentro la foglia"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Le piante fanno la respirazione cellulare anche durante il giorno.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "È la luce del sole a far funzionare la respirazione dentro ogni pianta",
+        "La respirazione produce tutto il glucosio di cui la pianta ha bisogno di giorno",
+        "Hanno bisogno di energia a ogni ora, con o senza luce"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "Aggiungere più luce aumenta il ritmo della fotosintesi senza nessun limite.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Da un certo punto la limita un altro fattore, come l'anidride carbonica disponibile",
+        "La pianta trasforma tutta la luce in più in altra acqua per sé",
+        "La luce smette di arrivare all'interno della foglia dopo pochi minuti"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Le piante sono gli unici esseri viventi che fanno la fotosintesi.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "La fanno anche le alghe e alcuni batteri, e danno molto ossigeno",
+        "La fanno anche i funghi, ma di notte",
+        "La fanno anche gli animali quando restano abbastanza a lungo al sole"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "Da dove viene l'ossigeno liberato nella fotosintesi?",
+      "options": [
+        "Dalle molecole d'acqua",
+        "Dall'anidride carbonica",
+        "Dal glucosio"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "L'anidride carbonica perde tutto il suo ossigeno dentro gli stomi della foglia",
+        "Il glucosio viene scomposto di nuovo per liberare quell'ossigeno",
+        "La luce scinde l'acqua e libera l'ossigeno"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 2,
+      "prompt": "Dove avviene soprattutto la fotosintesi?",
+      "options": [
+        "Negli stomi del fusto",
+        "Nei mitocondri delle radici",
+        "Nei cloroplasti delle foglie"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Gli stomi sono l'unico posto in cui si costruisce tutto il glucosio",
+        "I mitocondri catturano la luce molto meglio delle altre parti",
+        "Contengono clorofilla, il pigmento verde che cattura la luce del sole"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 8,
+      "prompt": "Dove avviene la maggior parte della respirazione cellulare?",
+      "options": [
+        "Nei tubi del floema",
+        "Nei mitocondri",
+        "Nei cloroplasti"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Lì la clorofilla produce ossigeno",
+        "Lì il glucosio viene scomposto per liberare energia",
+        "Lì i tubi bruciano lo zucchero mentre lo trasportano"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 20,
+      "prompt": "Come conserva una pianta il glucosio in più?",
+      "options": [
+        "Come amido",
+        "Come clorofilla",
+        "Come anidride carbonica"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La clorofilla è dove la pianta conserva lo zucchero per passare l'inverno",
+        "L'amido non si scioglie in acqua, quindi resta al suo posto finché serve",
+        "L'anidride carbonica occupa meno spazio dello zucchero nelle radici della pianta"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 23,
+      "prompt": "Quali tubi portano l'acqua fino alle foglie?",
+      "options": [
+        "Gli stomi",
+        "Il floema",
+        "Lo xilema"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Gli stomi sono i lunghi tubi che pompano l'acqua dal suolo",
+        "Il floema è il tubo che porta il glucosio prodotto nelle foglie, non l'acqua",
+        "È il floema a portare l'acqua, mentre lo xilema porta lo zucchero"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 9,
+      "prompt": "",
+      "options": [
+        "La respirazione prende anidride carbonica e libera ossigeno.",
+        "Le cellule scompongono il glucosio nei mitocondri per liberare energia utile.",
+        "Le piante continuano a usare piccole quantità di ossigeno di notte."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Libera soltanto acqua",
+        "Quello è lo scambio di gas della fotosintesi, e la respirazione fa il contrario",
+        "La respirazione scambia gas solo di giorno, e mai di notte"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "",
+      "options": [
+        "Il ciclo di Calvin avviene nelle membrane dei tilacoidi.",
+        "Le piante prendono anidride carbonica attraverso piccoli pori chiamati stomi.",
+        "Le piante conservano il glucosio in più come amido."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Avviene nelle radici, nel punto in cui entra l'acqua",
+        "Gli enzimi che costruiscono lo zucchero sono nello stroma",
+        "Avviene nei mitocondri, proprio accanto alla respirazione"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 15,
+      "prompt": "",
+      "options": [
+        "Le alghe possono fare la fotosintesi.",
+        "La fotosintesi conserva energia nel glucosio.",
+        "Le reazioni della luce avvengono dentro le radici."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Hanno bisogno di clorofilla, che è nelle membrane dei tilacoidi",
+        "Avvengono nello stroma del cloroplasto, dove non arriva la luce",
+        "Avvengono dentro i tubi dello xilema, insieme a tutta l'acqua"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 11,
+      "prompt": "Le piante respirano solo di notte per liberare energia utile.",
+      "options": [
+        "Le piante respirano",
+        "solo di notte",
+        "per liberare",
+        "energia utile."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Le loro cellule hanno bisogno di energia sia di giorno sia di notte",
+        "Respirano solo quando c'è luce",
+        "Respirano solo in primavera, quando crescono tutte le foglie nuove"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 16,
+      "prompt": "Durante il ciclo di Calvin, l'ossigeno viene usato per costruire lo zucchero.",
+      "options": [
+        "Durante il ciclo di Calvin,",
+        "l'ossigeno",
+        "viene usato",
+        "per costruire",
+        "lo zucchero."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "L'ossigeno entra dagli stomi e viene conservato dentro lo zucchero",
+        "Lo zucchero ha bisogno di carbonio, ed è l'anidride carbonica a darlo",
+        "È l'azoto preso dall'aria a formare in realtà lo zucchero"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "Le temperature molto alte danneggiano gli enzimi, quindi il ritmo sale.",
+      "options": [
+        "Le temperature",
+        "molto alte",
+        "danneggiano gli enzimi,",
+        "quindi il ritmo",
+        "sale."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "Il calore fa lavorare più in fretta gli enzimi, per quanto salga la temperatura",
+        "Gli enzimi danneggiati dal calore non possono più fare bene la loro parte della fotosintesi",
+        "Gli enzimi danneggiati lavorano ancora più in fretta per poter riparare la foglia"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 6,
+      "prompt": "Lasci una pianta in un armadio buio per una settimana. Che cosa succede alla sua fotosintesi?",
+      "options": [
+        "Continua, perché il ciclo di Calvin non usa mai la luce",
+        "Va molto più veloce, per compensare la luce persa",
+        "Si ferma dopo un po' di tempo"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Di notte l'acqua non può entrare",
+        "Le molecole prodotte con la luce si esauriscono",
+        "La respirazione consuma a poco a poco tutta la clorofilla delle foglie"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 17,
+      "prompt": "Un pomeriggio caldo e secco fa chiudere gli stomi a una pianta. Che cosa succede?",
+      "options": [
+        "Risparmia acqua, ma entra meno anidride carbonica",
+        "Riceve più anidride carbonica e perde più acqua",
+        "Non ha più bisogno di acqua per il resto della giornata"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Gli stessi pori fanno uscire l'acqua ed entrare il gas",
+        "È la chiusura dei pori a produrre nuova acqua con la luce del sole",
+        "I pori chiusi fanno salire molto più gas attraverso tutte le radici"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 10,
+      "prompt": "È mezzanotte e una pianta è al buio. Che cosa fa con l'ossigeno?",
+      "options": [
+        "Ne produce molto più che di giorno",
+        "Non lo usa e non lo produce",
+        "Ne usa un po' per respirare e non ne produce"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Il buio accelera la fotosintesi che avviene dentro ogni foglia",
+        "Senza luce la fotosintesi si ferma, ma la pianta continua a respirare",
+        "Una pianta ferma tutti i suoi processi appena il sole tramonta"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    }
+  ]
+}

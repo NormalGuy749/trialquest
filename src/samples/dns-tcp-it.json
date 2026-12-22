@@ -1,0 +1,365 @@
+{
+  "topic": "DNS e TCP",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 3,
+      "prompt": "Il tuo computer guarda nella propria cache DNS prima di chiedere a un server esterno.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Il server esterno deve prima dare il permesso",
+        "Fa risparmiare tempo quando l'indirizzo è già lì",
+        "Quella cache è l'unico posto in cui si conservano gli indirizzi"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 2,
+      "prompt": "Il DNS trasforma i nomi di dominio in indirizzi IP.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "I nomi di dominio cambiano ogni settimana, mentre l'indirizzo IP di un sito non cambia mai",
+        "Le persone leggono bene i nomi, e i computer si connettono usando i numeri",
+        "I nomi occupano più spazio dei numeri quando viaggiano nella rete"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 6,
+      "prompt": "Una connessione TCP è pronta dopo un solo messaggio del client.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Ne servono due, un SYN per ogni lato",
+        "È il server ad avviare la connessione, quindi il client deve solo ascoltare",
+        "Ogni lato deve confermare che l'altro può sentirlo"
+      ],
+      "right_reason": 2,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 11,
+      "prompt": "UDP rispedisce da solo un pacchetto perso.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "UDP chiede al server DNS di inviare di nuovo al destinatario il pacchetto mancante",
+        "UDP aspetta prima un ACK, e poi invia un'altra volta lo stesso pacchetto",
+        "UDP non fa la stretta di mano e non rispedisce ciò che si perde"
+      ],
+      "right_reason": 2,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "Un numero di porta dice quale servizio deve ricevere i dati.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Un computer esegue vari programmi che usano la rete, e la porta ne sceglie uno",
+        "Ogni dispositivo ha bisogno di un numero di porta prima di ricevere un indirizzo IP",
+        "Il numero di porta decide per quanto tempo un record DNS resta valido nella cache"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 23,
+      "prompt": "Il DNS dà al tuo dispositivo il suo indirizzo IP quando entri in una rete.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "DHCP assegna gli indirizzi, e il DNS traduce i nomi",
+        "Lo assegna il browser dopo la stretta di mano",
+        "Il server radice del DNS assegna l'indirizzo quando apri la prima pagina"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 10,
+      "prompt": "Quale porta usa il traffico web cifrato?",
+      "options": [
+        "La porta 80",
+        "La porta 8080",
+        "La porta 443"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "HTTPS ascolta sulla 443, e la 80 è per HTTP semplice",
+        "HTTP e HTTPS condividono una porta, e il browser cifra le pagine",
+        "Il server sceglie una nuova porta libera per ogni visita cifrata"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 14,
+      "prompt": "A che cosa serve un indirizzo IP?",
+      "options": [
+        "A conservare per quanto tempo un record DNS resta valido nella cache",
+        "A identificare un dispositivo perché i dati lo raggiungano",
+        "A cifrare ogni pagina che un dispositivo scarica"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Nasconde il contenuto di ogni messaggio agli altri dispositivi",
+        "I dati devono sapere a quale di tutti i dispositivi della rete devono andare",
+        "Conta i pacchetti che ogni dispositivo ha perso lungo la strada"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 15,
+      "prompt": "A chi chiede il tuo computer quando la sua cache non ha la risposta?",
+      "options": [
+        "Al server DHCP",
+        "A un server web sulla porta 443",
+        "A un resolver DNS"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Invia la pagina prima di avere l'indirizzo",
+        "Distribuisce un nuovo indirizzo IP a ogni dispositivo che entra nella rete",
+        "È il server incaricato di trovare l'indirizzo per te"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 17,
+      "prompt": "Quale record DNS dà un indirizzo IPv6?",
+      "options": [
+        "Un record CNAME",
+        "Un record A",
+        "Un record AAAA"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Il record A è quello che associa i nomi a IPv4",
+        "I record AAAA conservano per quanto tempo una risposta è valida nella cache",
+        "Il record A è già quello che associa i nomi a IPv6"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 9,
+      "prompt": "Quale messaggio completa la stretta di mano TCP?",
+      "options": [
+        "Un ACK del client",
+        "Un SYN del server",
+        "Un FIN del client"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "L'ACK cifra tutti i dati prima che il primo venga inviato al server",
+        "Il server ha bisogno di quell'ACK per sapere quale nome di dominio ha scritto il client",
+        "I dati cominciano a circolare solo quando il client conferma la risposta del server"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 4,
+      "prompt": "",
+      "options": [
+        "Il browser di solito apre una connessione TCP quando ha già l'indirizzo IP.",
+        "Tutti i record DNS nella cache restano validi per lo stesso tempo.",
+        "La stretta di mano TCP ha tre messaggi: SYN, SYN-ACK e ACK."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "I record durano fino al riavvio",
+        "Il TTL conta le visite a un sito, e non i secondi che passano",
+        "Ogni record ha il proprio TTL, quindi il tempo può essere diverso"
+      ],
+      "right_reason": 2,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 19,
+      "prompt": "",
+      "options": [
+        "Il DNS traduce nomi leggibili in indirizzi IP.",
+        "UDP non fa nessuna stretta di mano prima di inviare i dati.",
+        "I segmenti TCP non portano numeri, quindi l'ordine si perde."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "La cache DNS del tuo computer rimette in ordine tutti i segmenti per TCP",
+        "TCP numera i suoi segmenti per rimetterli in ordine",
+        "I segmenti seguono un'unica strada, quindi arrivano nell'ordine in cui sono partiti"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "",
+      "options": [
+        "TCP usa una stretta di mano in tre passi per connettersi.",
+        "HTTPS invia pagine che chiunque nella rete può leggere.",
+        "Un numero di porta indica il programma che riceve i dati."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "HTTPS aggiunge la cifratura TLS, che nasconde il contenuto agli altri lungo la strada",
+        "HTTPS nasconde il tuo indirizzo IP, quindi nessuno sa quale pagina hai chiesto",
+        "HTTPS viaggia su UDP, quindi il contenuto si perde lungo la strada"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 7,
+      "prompt": "Nella stretta di mano TCP, il server invia per primo un pacchetto SYN.",
+      "options": [
+        "Nella stretta di mano TCP,",
+        "il server",
+        "invia",
+        "per primo",
+        "un pacchetto SYN."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Il DNS invia il primo SYN, prima che si conosca l'indirizzo",
+        "È il client a chiedere la connessione, quindi invia il primo SYN",
+        "I due lati inviano un SYN nello stesso momento, e vince il più veloce"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 13,
+      "prompt": "Le pagine web e le email si affidano a UDP perché i loro pacchetti arrivino in ordine.",
+      "options": [
+        "Le pagine web e le email",
+        "si affidano a",
+        "UDP perché",
+        "i loro pacchetti",
+        "arrivino in ordine."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "È TCP quello che consegna i dati intatti e in ordine",
+        "UDP è più lento di TCP, quindi le email preferiscono usare un'altra porta",
+        "I pacchetti che formano un'email non hanno affatto bisogno di arrivare"
+      ],
+      "right_reason": 0,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 20,
+      "prompt": "Quando un segmento TCP non viene confermato, il mittente lo scarta per sempre.",
+      "options": [
+        "Quando un segmento TCP",
+        "non viene confermato,",
+        "il mittente",
+        "lo scarta",
+        "per sempre."
+      ],
+      "right_option": 3,
+      "reasons": [
+        "TCP invia di nuovo il segmento, così non manca nessuna parte dei dati",
+        "Il destinatario ricostruisce la parte mancante guardando gli altri segmenti",
+        "Il server DNS conserva una copia del segmento e la consegna più tardi"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 12,
+      "prompt": "Sei in una chiamata vocale dal vivo su UDP e si perdono alcuni pacchetti. Che cosa succede?",
+      "options": [
+        "La chiamata continua, con una piccola interruzione del suono",
+        "La chiamata si ferma e aspetta che i pacchetti arrivino di nuovo",
+        "La chiamata si chiude, e dovete connettervi di nuovo"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "UDP chiede di nuovo tutti i pacchetti persi quando la chiamata è finita",
+        "UDP invia ogni pacchetto due volte",
+        "UDP salta le conferme e accetta qualche perdita"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 16,
+      "prompt": "Il tuo resolver non sa l'indirizzo di un sito nuovo. Che cosa fa?",
+      "options": [
+        "Chiede al server DHCP di inventare un indirizzo per quel sito",
+        "Chiede ad altri server DNS, cominciando da uno radice",
+        "Apre una connessione TCP verso il nome che non conosce"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Il DNS è una catena di server che portano alla risposta",
+        "TCP può aprire una connessione senza sapere nessun indirizzo",
+        "DHCP conserva l'elenco completo di tutti i siti di internet"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 22,
+      "prompt": "Finisci di scaricare e TCP chiude la connessione. Che cosa viene inviato?",
+      "options": [
+        "Un FIN da ogni lato, e ciascuno viene confermato",
+        "Una nuova richiesta DNS, dal server al client",
+        "Un SYN dal client, e nient'altro dal server"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "SYN è il messaggio che i due lati usano per terminare una connessione",
+        "Il DNS è il servizio incaricato di chiudere le connessioni aperte",
+        "Ogni lato deve dire, per conto suo, che non ha più niente da inviare"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    }
+  ]
+}

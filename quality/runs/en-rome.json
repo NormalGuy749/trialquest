@@ -1,0 +1,310 @@
+{
+ "notes": "en-rome",
+ "sentences": [
+  "Rome began as a small town on the river Tiber in the eighth century BC.",
+  "The Romans built straight roads so that the army could move quickly.",
+  "Aqueducts carried clean water to the cities from hills many kilometres away.",
+  "Water moved through the aqueducts by gravity, so they had a slight slope all the way.",
+  "Slaves did much of the work on farms and in mines.",
+  "Augustus became the first emperor in 27 BC, after years of civil war.",
+  "He kept the Senate, but he held the real power because he controlled the army.",
+  "The empire became too large to govern from one city, so Diocletian divided it in two.",
+  "The western empire fell in 476, when Odoacer removed the last emperor.",
+  "The eastern empire lasted almost a thousand years more, with its capital in Constantinople.",
+  "Latin changed over the centuries and became languages such as Spanish, French and Italian."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "It was founded in the eighth century BC",
+   "wrong_reasons": [
+    "The town was on the Nile River",
+    "It began in the fifth century AD"
+   ],
+   "text": "Rome started as a small town on the Tiber.",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Straight roads let soldiers travel faster",
+   "wrong_reasons": [
+    "The roads were meant for trade only",
+    "They were curved to follow terrain"
+   ],
+   "text": "Romans built straight roads for quick army movement.",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Water was brought from high places",
+   "wrong_reasons": [
+    "Aqueducts carried waste away",
+    "They only served nearby farms"
+   ],
+   "text": "Aqueducts supplied cities with clean water from distant hills.",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "His rise followed years of conflict",
+   "wrong_reasons": [
+    "He was elected by popular vote",
+    "He succeeded a peaceful dynasty"
+   ],
+   "text": "Augustus became the first emperor after long civil wars.",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 11,
+   "right_reason": "It changed over many centuries",
+   "wrong_reasons": [
+    "It remained unchanged until today",
+    "It became Germanic languages"
+   ],
+   "text": "Latin evolved into several modern Romance languages.",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Odoacer removed the last emperor, ending the western empire",
+   "wrong_reasons": [
+    "The fall happened because of a plague",
+    "It was caused by a flood"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The western empire fell when Odoacer captured Rome in 476.",
+   "wrong_part": "captured Rome",
+   "fixed_part": "removed the last emperor",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "He split the empire because it was too large to govern from one city",
+   "wrong_reasons": [
+    "He merged it with Persia",
+    "He moved the capital to Alexandria"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Diocletian united the empire into one city.",
+   "wrong_part": "united",
+   "fixed_part": "divided",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "They performed most labor on farms and in mines",
+   "wrong_reasons": [
+    "They served as soldiers only",
+    "They were teachers in schools"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Slaves worked mainly in the Senate chambers.",
+   "wrong_part": "Senate chambers",
+   "fixed_part": "farms and mines",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Water flowed down a gentle slope by gravity",
+   "wrong_reasons": [
+    "They relied on wind power",
+    "They needed manual labor to push water"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Aqueducts moved water uphill using pumps.",
+   "wrong_part": "uphill using pumps",
+   "fixed_part": "by gravity with a slight slope",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "Straight roads let soldiers travel faster",
+   "wrong_reasons": [
+    "They wanted scenic routes",
+    "They needed to avoid hills"
+   ],
+   "question": "Why did the Romans build straight roads?",
+   "right_answer": "To move the army quickly",
+   "wrong_answers": [
+    "To improve city aesthetics",
+    "To reduce construction costs"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "Gravity moved water through a gentle slope",
+   "wrong_reasons": [
+    "They used electric pumps",
+    "They relied on animal power"
+   ],
+   "question": "How did aqueducts keep water flowing over long distances?",
+   "right_answer": "By using a slight downhill slope",
+   "wrong_answers": [
+    "By pumping with engines",
+    "By heating the water"
+   ],
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 9,
+   "right_reason": "His action ended the western empire in 476",
+   "wrong_reasons": [
+    "It fell because of a plague",
+    "It collapsed after a flood"
+   ],
+   "question": "Which event marked the end of the western Roman Empire?",
+   "right_answer": "Odoacer removed the last emperor",
+   "wrong_answers": [
+    "Constantine founded Constantinople",
+    "Diocletian split the empire"
+   ],
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "Straight roads let soldiers travel faster",
+   "wrong_reasons": [
+    "Curves improve speed",
+    "Curved roads reduce travel time"
+   ],
+   "question": "What happens if a new road is built with many curves instead of straight?",
+   "right_answer": "The army will move more slowly",
+   "wrong_answers": [
+    "The army will move faster",
+    "The road will need no maintenance"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 4,
+   "right_reason": "Gravity needs a slight slope to move water",
+   "wrong_reasons": [
+    "Flat aqueduct speeds flow",
+    "No slope creates pressure"
+   ],
+   "question": "Someone builds an aqueduct without any slope. What should they expect?",
+   "right_answer": "Water will not flow to the city",
+   "wrong_answers": [
+    "Water will flow faster",
+    "The aqueduct will generate electricity"
+   ],
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Rome started as a small town on the Tiber.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "It began in the fifth century AD",
+    "The town was on the Nile River",
+    "It was founded in the eighth century BC"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 1,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Which event marked the end of the western Roman Empire?",
+   "options": [
+    "Constantine founded Constantinople",
+    "Odoacer removed the last emperor",
+    "Diocletian split the empire"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "His action ended the western empire in 476",
+    "It fell because of a plague",
+    "It collapsed after a flood"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 9,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Latin evolved into several modern Romance languages.",
+    "Augustus became the first emperor after long civil wars.",
+    "Diocletian united the empire into one city."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "He split the empire because it was too large to govern from one city",
+    "He merged it with Persia",
+    "He moved the capital to Alexandria"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 8,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Someone builds an aqueduct without any slope. What should they expect?",
+   "options": [
+    "Water will flow faster",
+    "Water will not flow to the city",
+    "The aqueduct will generate electricity"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Flat aqueduct speeds flow",
+    "No slope creates pressure",
+    "Gravity needs a slight slope to move water"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 4,
+   "error_type": null
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+Le phishing est une attaque dans laquelle quelqu'un se fait passer pour une personne ou une entreprise de confiance afin de voler des informations.
+Les messages de phishing créent souvent un sentiment d'urgence, comme un avertissement que ton compte fermera aujourd'hui, pour que tu agisses sans réfléchir.
+Le nom affiché comme expéditeur est facile à falsifier, alors vérifie aussi l'adresse e-mail complète.
+Avant de cliquer sur un lien, passe la souris dessus pour voir la vraie adresse où il mène.
+L'icône de cadenas signifie que la connexion est chiffrée, mais elle ne prouve pas que le site est honnête.
+Si un message te demande ton mot de passe, ne réponds pas ; ouvre toi-même le site officiel.
+Un long mot de passe fait de plusieurs mots au hasard est en général plus difficile à casser qu'un mot de passe court avec des symboles.
+Utiliser le même mot de passe sur plusieurs sites est risqué, car une seule fuite peut ouvrir tous ces comptes.
+Un gestionnaire de mots de passe crée et garde un mot de passe différent pour chaque compte, donc tu n'as à en retenir qu'un seul, le principal.
+L'authentification à deux facteurs demande une deuxième preuve, comme un code donné par une application, après ton mot de passe.
+Avec l'authentification à deux facteurs, un mot de passe volé ne suffit en général pas à lui seul pour entrer dans ton compte.
+Les codes envoyés par SMS valent mieux que pas de deuxième facteur, mais les codes d'une application sont plus sûrs, car un SMS peut être intercepté.
+Si tu as tapé ton mot de passe sur un faux site, change-le tout de suite et active l'authentification à deux facteurs.
+Les attaquants peuvent faire du phishing par SMS ou par téléphone, et pas seulement par e-mail.
+Le spear phishing vise une seule personne et utilise des détails sur elle pour paraître plus crédible.
+Une pièce jointe inattendue peut installer un logiciel malveillant, alors ne l'ouvre pas avant de vérifier auprès de l'expéditeur.
+Une adresse web comme paypa1.com peut imiter une vraie adresse en changeant un seul caractère.
+Les mises à jour des logiciels corrigent des failles de sécurité, alors installe-les peu après leur sortie.
+Une banque ne te demandera pas d'envoyer ton mot de passe ou le code de ta carte par e-mail, car elle n'en a pas besoin pour t'aider.
+Une clé d'accès t'identifie avec ton appareil, donc il n'y a aucun mot de passe qu'un faux site pourrait voler.
+Signaler un message de phishing aide ton école ou ton entreprise à prévenir les autres.
+Un prix gagné à un concours auquel tu n'as jamais participé est un appât courant du phishing, car l'excitation pousse les gens à cliquer sans vérifier.

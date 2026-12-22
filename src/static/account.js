@@ -1,6 +1,6 @@
 // The optional account: who you are, and the same progress on every device.
 // Supabase checks the passwords and keeps the data. Its rules only let each person reach their own row.
-import * as store from "./store.js?v=8";
+import * as store from "./store.js?v=9";
 
 const MESSAGES = {
   invalid_credentials: "Wrong email or password.",

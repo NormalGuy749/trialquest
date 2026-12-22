@@ -1,0 +1,364 @@
+{
+  "topic": "La photosynthèse",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 12,
+      "prompt": "Les racines souterraines ne font normalement pas la photosynthèse.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Elles dépensent toute leur énergie à prendre l'eau du sol",
+        "Elles n'ont ni lumière ni chlorophylle",
+        "Elles prennent l'oxygène du sol au lieu du dioxyde de carbone"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 1,
+      "prompt": "La photosynthèse transforme l'énergie lumineuse en énergie chimique.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "L'énergie de la lumière finit stockée dans le glucose, que la plante peut utiliser plus tard",
+        "Toute l'énergie de la lumière est dépensée pour faire monter l'eau jusqu'aux feuilles",
+        "L'énergie finit stockée sous forme de chaleur dans le sol autour des racines"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 13,
+      "prompt": "Les feuilles paraissent vertes parce que la chlorophylle absorbe surtout la lumière verte.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Elle change la lumière verte en couleur",
+        "Elle réfléchit la lumière verte et absorbe la rouge et la bleue",
+        "La couleur verte vient de l'eau contenue dans la feuille"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "Les plantes font aussi la respiration cellulaire pendant la journée.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "C'est la lumière du soleil qui fait marcher la respiration dans chaque plante",
+        "La respiration fabrique tout le glucose dont la plante a besoin le jour",
+        "Elles ont besoin d'énergie à toute heure, avec ou sans lumière"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 18,
+      "prompt": "Ajouter de la lumière augmente le rythme de la photosynthèse sans aucune limite.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "À partir d'un point, un autre facteur la limite, comme le dioxyde de carbone disponible",
+        "La plante transforme toute la lumière en trop en eau pour elle-même",
+        "La lumière cesse d'atteindre l'intérieur de la feuille au bout de quelques minutes"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 21,
+      "prompt": "Les plantes sont les seuls êtres vivants qui font la photosynthèse.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Les algues et certaines bactéries la font aussi et donnent beaucoup d'oxygène",
+        "Les champignons la font aussi, mais la nuit",
+        "Les animaux la font aussi quand ils restent assez longtemps au soleil"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "D'où vient l'oxygène libéré pendant la photosynthèse ?",
+      "options": [
+        "Des molécules d'eau",
+        "Du dioxyde de carbone",
+        "Du glucose"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Le dioxyde de carbone perd tout son oxygène dans les stomates de la feuille",
+        "Le glucose est décomposé de nouveau pour libérer cet oxygène",
+        "La lumière casse l'eau et libère l'oxygène"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 2,
+      "prompt": "Où a lieu surtout la photosynthèse ?",
+      "options": [
+        "Dans les stomates de la tige",
+        "Dans les mitochondries des racines",
+        "Dans les chloroplastes des feuilles"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Les stomates sont le seul endroit où tout le glucose est construit",
+        "Les mitochondries captent la lumière bien mieux que les autres parties",
+        "Ils contiennent la chlorophylle, le pigment vert qui capte la lumière du soleil"
+      ],
+      "right_reason": 2,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 8,
+      "prompt": "Où a lieu la plus grande partie de la respiration cellulaire ?",
+      "options": [
+        "Dans les tubes du phloème",
+        "Dans les mitochondries",
+        "Dans les chloroplastes"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "La chlorophylle y fabrique de l'oxygène",
+        "Le glucose y est décomposé pour libérer de l'énergie",
+        "Les tubes y brûlent le sucre pendant qu'ils le transportent"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 20,
+      "prompt": "Comment une plante stocke-t-elle le glucose en trop ?",
+      "options": [
+        "Sous forme d'amidon",
+        "Sous forme de chlorophylle",
+        "Sous forme de dioxyde de carbone"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "La chlorophylle est l'endroit où la plante garde son sucre pour passer l'hiver",
+        "L'amidon ne se dissout pas dans l'eau, donc il reste en place jusqu'à ce qu'il serve",
+        "Le dioxyde de carbone prend moins de place que le sucre dans les racines de la plante"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 23,
+      "prompt": "Quels tubes portent l'eau jusqu'aux feuilles ?",
+      "options": [
+        "Les stomates",
+        "Le phloème",
+        "Le xylème"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Les stomates sont les longs tubes qui pompent l'eau depuis le sol",
+        "Le phloème est le tube qui porte le glucose fabriqué dans les feuilles, pas l'eau",
+        "C'est le phloème qui porte l'eau, tandis que le xylème porte le sucre"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 9,
+      "prompt": "",
+      "options": [
+        "La respiration prend du dioxyde de carbone et libère de l'oxygène.",
+        "Les cellules décomposent le glucose dans les mitochondries pour libérer de l'énergie utilisable.",
+        "Les plantes continuent à utiliser de petites quantités d'oxygène la nuit."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Elle ne libère que de l'eau",
+        "C'est l'échange de gaz de la photosynthèse, et la respiration fait l'inverse",
+        "La respiration n'échange des gaz que le jour, et jamais la nuit"
+      ],
+      "right_reason": 1,
+      "error_type": "INVERTED_DIRECTION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 14,
+      "prompt": "",
+      "options": [
+        "Le cycle de Calvin a lieu dans les membranes des thylakoïdes.",
+        "Les plantes prennent du dioxyde de carbone par de petits pores appelés stomates.",
+        "Les plantes stockent le glucose en trop sous forme d'amidon."
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Il a lieu dans les racines, à l'endroit où l'eau entre",
+        "Les enzymes qui construisent le sucre sont dans le stroma",
+        "Il a lieu dans les mitochondries, juste à côté de la respiration"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 15,
+      "prompt": "",
+      "options": [
+        "Les algues peuvent faire la photosynthèse.",
+        "La photosynthèse stocke de l'énergie dans le glucose.",
+        "Les réactions de la lumière ont lieu dans les racines."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "Il leur faut de la chlorophylle, qui est dans les membranes des thylakoïdes",
+        "Elles ont lieu dans le stroma du chloroplaste, où aucune lumière n'arrive",
+        "Elles ont lieu dans les tubes du xylème, avec toute l'eau"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 11,
+      "prompt": "Les plantes respirent seulement la nuit pour libérer de l'énergie utilisable.",
+      "options": [
+        "Les plantes respirent",
+        "seulement la nuit",
+        "pour libérer",
+        "de l'énergie utilisable."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "Leurs cellules ont besoin d'énergie le jour comme la nuit",
+        "Elles ne respirent que s'il y a de la lumière",
+        "Elles ne respirent qu'au printemps, quand toutes les nouvelles feuilles poussent"
+      ],
+      "right_reason": 0,
+      "error_type": "OVER_SCOPE"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 16,
+      "prompt": "Pendant le cycle de Calvin, l'oxygène sert à construire le sucre.",
+      "options": [
+        "Pendant le cycle de Calvin,",
+        "l'oxygène",
+        "sert",
+        "à construire",
+        "le sucre."
+      ],
+      "right_option": 1,
+      "reasons": [
+        "L'oxygène entre par les stomates et il est stocké dans le sucre",
+        "Le sucre a besoin de carbone, et c'est le dioxyde de carbone qui le donne",
+        "C'est l'azote pris dans l'air qui forme en réalité le sucre"
+      ],
+      "right_reason": 1,
+      "error_type": "TERM_CONFUSION"
+    },
+    {
+      "kind": "FIND_MISTAKE",
+      "source_sentence_id": 19,
+      "prompt": "Les températures très élevées abîment les enzymes, donc le rythme augmente.",
+      "options": [
+        "Les températures",
+        "très élevées",
+        "abîment les enzymes,",
+        "donc le rythme",
+        "augmente."
+      ],
+      "right_option": 4,
+      "reasons": [
+        "La chaleur fait travailler les enzymes plus vite, quelle que soit la température",
+        "Les enzymes abîmées par la chaleur ne peuvent plus bien faire leur part de la photosynthèse",
+        "Les enzymes abîmées travaillent encore plus vite pour pouvoir réparer la feuille"
+      ],
+      "right_reason": 1,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 6,
+      "prompt": "Tu laisses une plante dans un placard sombre pendant une semaine. Que devient sa photosynthèse ?",
+      "options": [
+        "Elle continue, car le cycle de Calvin n'utilise jamais la lumière",
+        "Elle va beaucoup plus vite, pour compenser la lumière perdue",
+        "Elle s'arrête au bout d'un moment"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "L'eau ne peut pas entrer la nuit",
+        "Les molécules fabriquées avec la lumière s'épuisent",
+        "La respiration use peu à peu toute la chlorophylle des feuilles"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 17,
+      "prompt": "Un après-midi chaud et sec, une plante ferme ses stomates. Que se passe-t-il ?",
+      "options": [
+        "Elle économise l'eau, mais moins de dioxyde de carbone entre",
+        "Elle reçoit plus de dioxyde de carbone et perd plus d'eau",
+        "Elle n'a plus besoin d'eau pour le reste de la journée"
+      ],
+      "right_option": 0,
+      "reasons": [
+        "Les mêmes pores laissent sortir l'eau et entrer le gaz",
+        "C'est la fermeture des pores qui fabrique de l'eau nouvelle avec la lumière du soleil",
+        "Les pores fermés font monter bien plus de gaz par toutes les racines"
+      ],
+      "right_reason": 0,
+      "error_type": null
+    },
+    {
+      "kind": "WHAT_IF",
+      "source_sentence_id": 10,
+      "prompt": "Il est minuit et une plante est dans le noir. Que fait-elle avec l'oxygène ?",
+      "options": [
+        "Elle en fabrique bien plus que le jour",
+        "Elle n'en utilise pas et n'en fabrique pas",
+        "Elle en utilise un peu pour respirer et n'en fabrique pas"
+      ],
+      "right_option": 2,
+      "reasons": [
+        "L'obscurité accélère la photosynthèse qui se fait dans chaque feuille",
+        "Sans lumière la photosynthèse s'arrête, mais la plante continue à respirer",
+        "Une plante arrête tous ses processus dès que le soleil se couche"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    }
+  ]
+}

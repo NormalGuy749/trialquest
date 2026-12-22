@@ -28,9 +28,9 @@
       ],
       "right_option": 0,
       "reasons": [
-        "Websites change their names every time that you visit them",
+        "Domain names change every week, while the IP address of a site stays the same",
         "People read names easily, while computers connect to each other using numbers",
-        "Browsers must scramble every name before sending it over the network"
+        "Names take up more space than numbers when they travel over the network"
       ],
       "right_reason": 1,
       "error_type": null
@@ -47,7 +47,7 @@
       "reasons": [
         "It takes two, one SYN from each side",
         "The server starts the connection, so the client only has to listen",
-        "The handshake takes three messages: SYN, SYN-ACK and ACK"
+        "Each side has to confirm that the other one can hear it"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
@@ -224,7 +224,7 @@
       "reasons": [
         "The DNS cache on your computer puts all the segments in order for TCP",
         "TCP numbers its segments to put them back in order",
-        "TCP sends a single segment a day, so their order does not matter"
+        "Segments follow one single path, so they arrive in the order they left"
       ],
       "right_reason": 1,
       "error_type": "WRONG_FACT"
@@ -241,11 +241,11 @@
       "right_option": 1,
       "reasons": [
         "HTTPS adds TLS encryption, which hides the content from others on the way",
-        "HTTPS deletes each page as soon as the first person has read it",
+        "HTTPS hides your IP address, so nobody knows which page you asked for",
         "HTTPS travels over UDP, so the content gets lost on the way there"
       ],
       "right_reason": 0,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -301,7 +301,7 @@
       "right_option": 3,
       "reasons": [
         "TCP sends the segment again, so that no part of the data ends up missing",
-        "The receiver invents the missing part by looking at the other segments",
+        "The receiver rebuilds the missing part by looking at the other segments",
         "The DNS server keeps a copy of the segment and delivers it later"
       ],
       "right_reason": 0,

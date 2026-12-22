@@ -26,6 +26,7 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 html { overflow-x: clip; scroll-behavior: smooth; }
+@font-face { font-family: Gabarito; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.5 Gabarito, system-ui, sans-serif; }
 h1, h2, h3, p, ol, li { margin: 0; padding: 0; list-style: none; }
 h1, h2 { font-weight: 900; letter-spacing: -0.02em; line-height: 0.95; text-wrap: balance; }

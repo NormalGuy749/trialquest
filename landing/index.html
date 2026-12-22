@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://trialquest.onrender.com http://localhost:8000; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://trialquest.onrender.com http://localhost:8000; base-uri 'none'; form-action 'none'">
   <title>TrialQuest: don't just know the answer, know why</title>
-  <meta name="description" content="A card game made from your own notes. Play your answer, then play the reason.">
+  <meta name="description" content="A card game made from your own notes. Play your answer, then say why in your own words.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&display=swap">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="landing.css">
   <script src="landing.js" type="module"></script>
 </head>
@@ -15,11 +15,11 @@
   <header class="poster">
     <div class="top">
       <p class="brand"><img src="logo.svg" alt="">TrialQuest</p>
-      <a href="https://trialquest.onrender.com/#account">Sign in</a>
+      <a href="https://github.com/NormalGuy749/trialquest">Code</a>
     </div>
     <div class="title">
       <h1>Don't just know the answer. Know why.</h1>
-      <p>A card game made from your own notes. Play your answer, then play the reason.</p>
+      <p>A card game made from your own notes. Play your answer, then say why in your own words.</p>
       <a class="button" href="https://trialquest.onrender.com/#play">Play now</a>
       <small>Free, and no account needed.</small>
     </div>
@@ -84,8 +84,8 @@
         <li class="flip" data-from="#pile-2" data-alone>
           <div class="card dark step">
           <b>2</b>
-          <h3>Play the answer, then the reason</h3>
-          <p>A lucky guess is not enough: the reason is worth double. In the last question you write it yourself, and the AI reads it.</p>
+          <h3>Play the answer, then say why</h3>
+          <p>A lucky guess is not enough. You write the reason in your own words, and the AI tells you what you got and what is missing.</p>
           </div>
           <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
         </li>
@@ -103,10 +103,10 @@
     <section class="faq">
       <h2>Before you start</h2>
       <div>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What can I use as notes?</b></span><span class="card dark back">Text in English, Spanish, French, Italian, Portuguese or German, up to 5,000 characters (20,000 with an account), or a PDF, Word or PowerPoint file of up to 2 MB and 10 pages. You need at least 8 full sentences. Scanned pages do not work.</span></button>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Do I need an account?</b></span><span class="card dark back">No. You can play the ready-made topics as often as you like, and make 2 games a day from your own notes. With a free account you get 5 a day, and your cards and notes on all your devices.</span></button>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What happens to my notes?</b></span><span class="card dark back">They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. Without an account, your notes and your progress are saved only in your browser. With one, Supabase stores them too, and you can delete your account and everything in it at any time. Leave out anything personal.</span></button>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Can the AI get it wrong?</b></span><span class="card dark back">Yes, sometimes. A second AI answers every question before you see it, and if they do not agree, the question is thrown out. That makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What can I use as notes?</b></span><span class="card dark back">Text in English, Spanish, French, Italian, Portuguese or German, up to 50,000 characters, or a PDF, Word or PowerPoint file of up to 2 MB and 10 pages. You need at least 8 full sentences. Scanned pages do not work.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Do I need an account?</b></span><span class="card dark back">No. Everything works without one. You can play the ready-made topics as often as you like, and make up to 10 games a day from your own notes. Playing the same notes again has no limit.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What happens to my notes?</b></span><span class="card dark back">They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. Your notes and your progress are saved only in your browser, and you can delete them at any time. Leave out anything personal.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Can the AI get it wrong?</b></span><span class="card dark back">Yes, sometimes. Other AI models check every sentence and every question before you see them, and anything they do not agree on is thrown out. That makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</span></button>
       </div>
     </section>
 

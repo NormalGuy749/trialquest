@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { isSimple } from "../src/static/account.js";
-import { WELCOME_POINTS, cleanQuestion, clear, deleteNote, studyPlan, forgetGame, saveGame, savedGame, finishGame, forAccount, grade, read, rebase, record, saveNote, streak, today, weakSpot } from "../src/static/store.js";
+import { WELCOME_POINTS, cleanQuestion, clear, deleteNote, studyPlan, forgetGame, saveGame, savedGame, finishGame, forAccount, grade, read, rebase, record, missedFirst, saveNote, streak, toRepeat, today, weakSpot } from "../src/static/store.js";
 
 test("the streak forgives one day a week, and today is never late", () => {
   assert.equal(streak([], 100), 0);
@@ -33,9 +33,44 @@ test("a miss waits in the review until its reason is right", () => {
   record({ ...question, options: ["B", "A"] }, { right: true, why: "got", points: 0 });
   assert.equal(read().misses.length, 0);
   assert.equal(read().cards.length, 1); // the same question gives only one card
-  assert.equal(read().points, 6);
+  assert.equal(read().points, 3); // the best result of the day, and not the sum
   assert.deepEqual(read().topics.n1.recent, [0, 0, 1, 1]);
   assert.deepEqual(read().mistakes.WRONG_FACT, { seen: 4, missed: 2 });
+});
+
+test("a card gives its points once a day", () => {
+  clear();
+  const question = { topicKey: "t", topic: "T", prompt: "Q?", options: ["A", "B"], answer: "A" };
+  const play = (points, other = {}) => record({ ...question, ...other }, { right: true, why: points === 3 ? "got" : "missed", points });
+  assert.deepEqual([play(1), play(1), play(3), play(3), play(0)], [1, 0, 2, 0, 0]);
+  assert.equal(play(3, { prompt: "Another?" }), 3);
+  assert.equal(read().points, 6);
+  read().paid.day -= 1;
+  assert.equal(play(3), 3); // tomorrow it counts again
+});
+
+test("a topic repeats first what was missed, and then what was played longest ago", () => {
+  clear();
+  const play = (number, why) => record({ topicKey: "dns", topic: "DNS", prompt: `Q${number}`, options: ["A"], number }, { right: true, why, points: 0 });
+  for (const [number, why] of [[4, "got"], [7, "missed"], [2, "got"], [9, "partly"]]) play(number, why);
+  assert.deepEqual(toRepeat("dns"), [7, 9, 4, 2]);
+  play(7, "got");
+  record({ topicKey: "dns", topic: "DNS", prompt: "from a review", options: ["A"] }, { right: true, why: "got", points: 0 });
+  assert.deepEqual(toRepeat("dns"), [9, 4, 2, 7]);
+  assert.deepEqual(toRepeat("never played"), []);
+  const saved = [2, 9, 4].map((number) => ({ prompt: `Q${number}`, options: ["A"] }));
+  assert.deepEqual(missedFirst(saved, "dns").map(({ prompt }) => prompt), ["Q9", "Q2", "Q4"]);
+});
+
+test("a note deleted on one device does not come back from the other", () => {
+  clear();
+  saveNote({ id: "n5", title: "Old", text: "x" });
+  record({ topicKey: "n5", topic: "Old", prompt: "?", options: ["A"] }, { right: true, why: "missed", points: 0 });
+  const there = { version: 4, data: forAccount(structuredClone(read())) };
+  deleteNote("n5");
+  const here = { ...read(), sync: { user: "ana", version: 3, dirty: true, points: 0, mistakes: {} } };
+  const state = rebase(here, there, "ana");
+  assert.deepEqual([state.notes, state.misses, state.topics.n5, state.gone], [[], [], undefined, ["n5"]]);
 });
 
 test("a deleted note takes its progress with it", () => {
@@ -161,7 +196,7 @@ test("a password of one repeated character is simple, three words are not", () =
   assert.equal(isSimple("blue horse river"), false);
 });
 
-const SHARED = { kind: "BEST_ANSWER", prompt: "Which one?", options: ["a", "b", "c"], answer: "b", reasons: ["x", "y", "z"], reason: "y", quote: "A sentence.", before: "", after: "Next.", error_type: "WRONG_FACT" };
+const SHARED = { kind: "BEST_ANSWER", prompt: "Which one?", options: ["a", "b", "c"], answer: "b", reasons: ["x", "y", "z"], reason: "y", quote: "A sentence.", before: "", after: "Next.", error_type: "WRONG_FACT", language: "es" };
 
 test("a shared question keeps only what it needs", () => {
   const clean = cleanQuestion({ ...SHARED, extra: "<img src=x onerror=alert(1)>", topicKey: "note-1" }, ["WRONG_FACT"]);

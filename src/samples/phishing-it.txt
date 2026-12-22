@@ -1,0 +1,22 @@
+Il phishing è un attacco in cui qualcuno finge di essere una persona o un'azienda di fiducia per rubare informazioni.
+I messaggi di phishing creano spesso urgenza, come un avviso che il tuo account chiuderà oggi, così agisci senza pensare.
+Il nome mostrato come mittente è facile da falsificare, quindi controlla anche l'indirizzo email completo.
+Prima di fare clic su un link, passaci sopra con il mouse per vedere il vero indirizzo a cui porta.
+L'icona del lucchetto significa che la connessione è cifrata, ma non dimostra che il sito sia onesto.
+Se un messaggio ti chiede la password, non rispondere; apri tu il sito ufficiale.
+Una password lunga fatta di varie parole a caso è di solito più difficile da scoprire di una corta con simboli.
+Usare la stessa password su vari siti è rischioso, perché una sola fuga di dati può aprire tutti quegli account.
+Un gestore di password crea e conserva una password diversa per ogni account, quindi devi ricordarne solo una principale.
+L'autenticazione a due fattori chiede una seconda prova, come un codice di un'app, dopo che hai scritto la password.
+Con l'autenticazione a due fattori, una password rubata di solito non basta da sola per entrare nel tuo account.
+I codici inviati per SMS sono meglio di nessun secondo fattore, ma quelli di un'app sono più sicuri, perché un SMS può essere intercettato.
+Se hai scritto la tua password su un sito falso, cambiala subito e attiva l'autenticazione a due fattori.
+Gli attaccanti possono fare phishing per SMS o per telefono, non solo per email.
+Lo spear phishing prende di mira una sola persona e usa dettagli su di lei per sembrare più credibile.
+Un allegato inatteso può installare software dannoso, quindi non aprirlo prima di aver chiesto a chi lo ha inviato.
+Un indirizzo web come paypa1.com può imitarne uno vero cambiando un solo carattere.
+Gli aggiornamenti del software correggono falle di sicurezza, quindi installali poco dopo la loro uscita.
+Una banca non ti chiederà di inviare la password o il PIN della carta per email, perché non ne ha bisogno per aiutarti.
+Una passkey ti identifica con il tuo dispositivo, quindi non c'è nessuna password che un sito falso possa rubare.
+Segnalare un messaggio di phishing aiuta la tua scuola o la tua azienda ad avvisare altre persone.
+Un premio di un concorso a cui non hai mai partecipato è un'esca comune del phishing, perché l'entusiasmo spinge le persone a fare clic senza controllare.

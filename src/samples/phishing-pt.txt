@@ -1,0 +1,22 @@
+O phishing é um ataque em que alguém se faz passar por uma pessoa ou empresa de confiança para roubar informação.
+As mensagens de phishing criam muitas vezes urgência, como um aviso de que a tua conta vai fechar hoje, para que ajas sem pensar.
+O nome que aparece como remetente é fácil de falsificar, por isso verifica também o endereço de e-mail completo.
+Antes de clicares num link, passa o rato por cima para veres o endereço verdadeiro para onde vai.
+O ícone do cadeado significa que a ligação está cifrada, mas não prova que o site seja honesto.
+Se uma mensagem te pedir a palavra-passe, não respondas; abre tu o site oficial.
+Uma palavra-passe longa feita de várias palavras ao acaso costuma ser mais difícil de descobrir do que uma curta com símbolos.
+Usar a mesma palavra-passe em vários sites é arriscado, porque uma só fuga de dados pode abrir todas essas contas.
+Um gestor de palavras-passe cria e guarda uma palavra-passe diferente para cada conta, por isso só tens de te lembrar de uma principal.
+A autenticação de dois fatores pede uma segunda prova, como um código de uma aplicação, depois de escreveres a palavra-passe.
+Com a autenticação de dois fatores, uma palavra-passe roubada não costuma bastar sozinha para entrar na tua conta.
+Os códigos enviados por SMS são melhores do que não ter segundo fator, mas os de uma aplicação são mais seguros, porque um SMS pode ser intercetado.
+Se escreveste a tua palavra-passe num site falso, muda-a logo e ativa a autenticação de dois fatores.
+Os atacantes podem fazer phishing por SMS ou por telefone, e não só por e-mail.
+O spear phishing visa uma só pessoa e usa pormenores sobre ela para parecer mais credível.
+Um anexo inesperado pode instalar software malicioso, por isso não o abras antes de perguntares a quem o enviou.
+Um endereço web como paypa1.com pode imitar um verdadeiro mudando um só carácter.
+As atualizações de software corrigem falhas de segurança, por isso instala-as pouco depois de saírem.
+Um banco não te vai pedir que envies a palavra-passe ou o PIN do cartão por e-mail, porque não precisa deles para te ajudar.
+Uma chave de acesso identifica-te com o teu dispositivo, por isso não há nenhuma palavra-passe que um site falso possa roubar.
+Denunciar uma mensagem de phishing ajuda a tua escola ou empresa a avisar outras pessoas.
+Um prémio de um concurso em que nunca participaste é um isco comum do phishing, porque o entusiasmo faz as pessoas clicarem sem verificar.

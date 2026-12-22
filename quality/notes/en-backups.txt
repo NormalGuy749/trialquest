@@ -1,0 +1,11 @@
+A backup is a copy of data kept in case the original is lost.
+A full backup copies everything, so it takes a lot of time and space.
+An incremental backup copies only what has changed since the last backup of any kind.
+A differential backup copies what has changed since the last full backup.
+Restoring from incremental backups is slow because every copy since the full one is needed.
+The 3-2-1 rule says to keep three copies, on two kinds of storage, with one of them in another place.
+The copy in another place protects the data if there is a fire or a theft in the office.
+RAID is not a backup, because a deleted file disappears from all the disks at once.
+A backup that is always connected can be encrypted by ransomware together with the original.
+A backup must be tested regularly, since a damaged copy is only discovered when you try to restore it.
+Companies often run backups at night so that they do not slow down the work of the day.

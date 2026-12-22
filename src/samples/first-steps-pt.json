@@ -1,0 +1,58 @@
+{
+  "topic": "A água e as nuvens",
+  "questions": [
+    {
+      "kind": "TRUE_FALSE",
+      "source_sentence_id": 7,
+      "prompt": "A água ferve a 0 graus ao nível do mar.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "A água ferve a 100 graus e congela a 0",
+        "A água nunca ferve, só evapora",
+        "Ferver e congelar acontecem exatamente à mesma temperatura"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    },
+    {
+      "kind": "BEST_ANSWER",
+      "source_sentence_id": 4,
+      "prompt": "De que são feitas as nuvens?",
+      "options": [
+        "Fumo dos incêndios",
+        "Gotas minúsculas de água ou de gelo",
+        "Pó levantado pelo vento"
+      ],
+      "right_option": 1,
+      "reasons": [
+        "O fumo é mais leve do que o ar à sua volta, por isso sobe e fica lá",
+        "O vapor arrefece lá no alto e condensa-se",
+        "O vento leva o pó muito alto, e lá ele vai-se juntando pouco a pouco"
+      ],
+      "right_reason": 1,
+      "error_type": null
+    },
+    {
+      "kind": "FIND_FALSE",
+      "source_sentence_id": 5,
+      "prompt": "",
+      "options": [
+        "Quando a água aquece, evapora e transforma-se em vapor.",
+        "Quando o vapor de água arrefece, condensa-se em gotas minúsculas.",
+        "A chuva cai quando as gotas de uma nuvem ficam leves demais."
+      ],
+      "right_option": 2,
+      "reasons": [
+        "As gotas caem quando são pesadas demais para o ar",
+        "A chuva cai porque o Sol aquece as nuvens e as empurra para baixo",
+        "As gotas caem assim que se formam, por mais pequenas que sejam"
+      ],
+      "right_reason": 0,
+      "error_type": "WRONG_FACT"
+    }
+  ]
+}
