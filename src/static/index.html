@@ -7,10 +7,10 @@
   <meta name="description" content="Questions from your own notes that ask for the answer, and then for the reason.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <!-- ?v=9: browsers that saved the files before the server sent "no-cache" must not reuse them. -->
-  <script src="prefs.js?v=9"></script>
-  <script src="app.js?v=9" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <!-- ?v=10: browsers that saved the files before the server sent "no-cache" must not reuse them. -->
+  <script src="prefs.js?v=10"></script>
+  <script src="app.js?v=10" type="module"></script>
 </head>
 <body data-menu="none">
   <svg hidden>
@@ -98,7 +98,7 @@
 
   <dialog id="look" aria-labelledby="look-title">
     <form method="dialog">
-      <h2 id="look-title">Appearance</h2>
+      <h2 id="look-title">Settings</h2>
       <fieldset class="pills">
         <legend>Language</legend>
         <label><input type="radio" name="lang" value="auto">Same as my device</label>
@@ -106,7 +106,7 @@
         <label lang="es"><input type="radio" name="lang" value="es">Español</label>
         <label lang="fr"><input type="radio" name="lang" value="fr">Français</label>
         <label lang="it"><input type="radio" name="lang" value="it">Italiano</label>
-        <label lang="pt"><input type="radio" name="lang" value="pt">Português</label>
+        <label lang="pt"><input type="radio" name="lang" value="pt">Português (Portugal)</label>
         <label lang="de"><input type="radio" name="lang" value="de">Deutsch</label>
         <p>Your notes and their questions stay in their own language.</p>
       </fieldset>
@@ -121,7 +121,7 @@
         <legend>Focus mode</legend>
         <label><input type="radio" name="focus" value="off">Off</label>
         <label><input type="radio" name="focus" value="on">On</label>
-        <p>One thing at a time and nothing else. It can read it aloud.</p>
+        <p>One thing at a time in a game. It can read it aloud.</p>
       </fieldset>
       <fieldset class="pills">
         <legend>Text size</legend>

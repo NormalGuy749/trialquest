@@ -13,7 +13,7 @@
       "reasons": [
         "El servidor externo tiene que dar permiso primero",
         "Ahorra tiempo cuando la dirección ya está ahí",
-        "Esa caché es el único sitio donde se guardan direcciones"
+        "Esa caché es donde se guardan las direcciones para siempre"
       ],
       "right_reason": 1,
       "error_type": null
@@ -46,28 +46,28 @@
       "right_option": 1,
       "reasons": [
         "Hacen falta dos, un SYN de cada lado",
-        "El servidor inicia la conexión, así que el cliente solo tiene que escuchar",
-        "Cada lado tiene que confirmar que el otro puede oírlo"
+        "El servidor inicia la conexión, así que el cliente se limita a escuchar",
+        "Hacen falta tres, para que cada lado confirme que oye al otro"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 11,
-      "prompt": "UDP vuelve a enviar por su cuenta un paquete perdido.",
+      "source_sentence_id": 8,
+      "prompt": "Un servidor responde con SYN-ACK aunque el puerto pedido esté cerrado.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 1,
       "reasons": [
-        "UDP le pide al servidor DNS que mande otra vez al receptor el paquete que falta",
-        "UDP espera primero un ACK, y luego envía otra vez el mismo paquete",
-        "UDP no hace saludo y no reenvía lo que se pierde"
+        "Con un SYN-ACK el servidor avisa de que el puerto está cerrado",
+        "El servidor contesta antes de mirar qué puerto le han pedido",
+        "Responde así cuando el puerto está abierto y listo"
       ],
       "right_reason": 2,
-      "error_type": "TERM_CONFUSION"
+      "error_type": "OVER_SCOPE"
     },
     {
       "kind": "TRUE_FALSE",
@@ -168,7 +168,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "El registro A es el que asocia nombres a IPv4",
+        "Una dirección IPv6 es cuatro veces más larga que una IPv4, y de ahí las cuatro A",
         "Los registros AAAA guardan cuánto tiempo es válida una respuesta en la caché",
         "El registro A ya es el que asocia nombres a IPv6"
       ],
@@ -241,8 +241,8 @@
       "right_option": 1,
       "reasons": [
         "HTTPS añade cifrado TLS, que oculta el contenido a los demás por el camino",
-        "HTTPS oculta tu dirección IP, así que nadie sabe qué página pediste",
-        "HTTPS viaja sobre UDP, así que el contenido se pierde por el camino"
+        "HTTPS oculta tu dirección IP, así que tu visita es anónima",
+        "HTTPS usa el puerto 80, donde el contenido queda protegido de miradas"
       ],
       "right_reason": 0,
       "error_type": "TERM_CONFUSION"
@@ -250,15 +250,15 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 7,
-      "prompt": "En el saludo de TCP, el servidor envía primero un paquete SYN.",
+      "prompt": "El servidor abre el saludo de TCP enviando un paquete SYN.",
       "options": [
-        "En el saludo de TCP,",
-        "el servidor",
-        "envía",
-        "primero",
+        "El servidor",
+        "abre",
+        "el saludo de TCP",
+        "enviando",
         "un paquete SYN."
       ],
-      "right_option": 1,
+      "right_option": 0,
       "reasons": [
         "El DNS envía el primer SYN, antes de conocer la dirección",
         "El cliente es quien pide la conexión, así que envía el primer SYN",
@@ -270,12 +270,12 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 13,
-      "prompt": "Las webs y los correos dependen de UDP para que sus paquetes lleguen en orden.",
+      "prompt": "Los correos y las copias de archivos dependen de UDP para que sus paquetes lleguen en orden.",
       "options": [
-        "Las webs y los correos",
+        "Los correos y las copias de archivos",
         "dependen de",
-        "UDP para que",
-        "sus paquetes",
+        "UDP",
+        "para que sus paquetes",
         "lleguen en orden."
       ],
       "right_option": 2,
@@ -290,22 +290,21 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 20,
-      "prompt": "Cuando un segmento TCP no se confirma, el emisor lo descarta para siempre.",
+      "prompt": "Cuando un segmento TCP no se confirma a tiempo, el receptor lo envía otra vez.",
       "options": [
         "Cuando un segmento TCP",
-        "no se confirma,",
-        "el emisor",
-        "lo descarta",
-        "para siempre."
+        "no se confirma a tiempo,",
+        "el receptor",
+        "lo envía otra vez."
       ],
-      "right_option": 3,
+      "right_option": 2,
       "reasons": [
-        "TCP envía otra vez el segmento, para que no falte ninguna parte de los datos",
+        "El emisor es quien guarda una copia hasta que se confirma",
         "El receptor reconstruye la parte que falta mirando los demás segmentos",
         "El servidor DNS guarda una copia del segmento y la entrega más tarde"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "WHAT_IF",
@@ -331,14 +330,14 @@
       "prompt": "Tu resolutor no sabe la dirección de una web nueva. ¿Qué hace?",
       "options": [
         "Le pide al servidor DHCP que invente una dirección para esa web",
-        "Pregunta a otros servidores DNS, empezando por uno raíz",
+        "Pregunta a otros servidores DNS, empezando por un servidor raíz",
         "Abre una conexión TCP con el nombre que no conoce"
       ],
       "right_option": 1,
       "reasons": [
-        "El DNS es una cadena de servidores que llevan a la respuesta",
+        "El servidor raíz sabe a quién preguntar por cada terminación, como .com",
         "TCP puede abrir una conexión sin saber ninguna dirección",
-        "DHCP guarda la lista completa de todas las webs de internet"
+        "DHCP guarda una lista de las webs de internet"
       ],
       "right_reason": 0,
       "error_type": null

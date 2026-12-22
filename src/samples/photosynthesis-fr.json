@@ -29,7 +29,7 @@
       "right_option": 0,
       "reasons": [
         "L'énergie de la lumière finit stockée dans le glucose, que la plante peut utiliser plus tard",
-        "Toute l'énergie de la lumière est dépensée pour faire monter l'eau jusqu'aux feuilles",
+        "L'énergie de la lumière est dépensée pour faire monter l'eau jusqu'aux feuilles",
         "L'énergie finit stockée sous forme de chaleur dans le sol autour des racines"
       ],
       "right_reason": 0,
@@ -54,17 +54,17 @@
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 7,
-      "prompt": "Les plantes font aussi la respiration cellulaire pendant la journée.",
+      "source_sentence_id": 3,
+      "prompt": "Une plante obtient l'eau et le dioxyde de carbone par des voies différentes.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 0,
       "reasons": [
-        "C'est la lumière du soleil qui fait marcher la respiration dans chaque plante",
-        "La respiration fabrique tout le glucose dont la plante a besoin le jour",
-        "Elles ont besoin d'énergie à toute heure, avec ou sans lumière"
+        "Elle prend les deux dans le sol, mais à des heures différentes",
+        "Elle prend les deux par les feuilles, dans la pluie et dans l'air",
+        "L'eau entre par les racines, et le gaz par des pores"
       ],
       "right_reason": 2,
       "error_type": null
@@ -132,7 +132,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Les stomates sont le seul endroit où tout le glucose est construit",
+        "Les stomates sont l'endroit où le glucose est construit",
         "Les mitochondries captent la lumière bien mieux que les autres parties",
         "Ils contiennent la chlorophylle, le pigment vert qui capte la lumière du soleil"
       ],
@@ -151,7 +151,7 @@
       "right_option": 1,
       "reasons": [
         "La chlorophylle y fabrique de l'oxygène",
-        "Le glucose y est décomposé pour libérer de l'énergie",
+        "L'oxygène y sert à libérer la plus grande partie de l'énergie",
         "Les tubes y brûlent le sucre pendant qu'ils le transportent"
       ],
       "right_reason": 1,
@@ -187,7 +187,7 @@
       "right_option": 2,
       "reasons": [
         "Les stomates sont les longs tubes qui pompent l'eau depuis le sol",
-        "Le phloème est le tube qui porte le glucose fabriqué dans les feuilles, pas l'eau",
+        "Le xylème monte depuis les racines, et le phloème transporte le sucre fabriqué dans les feuilles",
         "C'est le phloème qui porte l'eau, tandis que le xylème porte le sucre"
       ],
       "right_reason": 1,
@@ -199,14 +199,14 @@
       "prompt": "",
       "options": [
         "La respiration prend du dioxyde de carbone et libère de l'oxygène.",
-        "Les cellules décomposent le glucose dans les mitochondries pour libérer de l'énergie utilisable.",
-        "Les plantes continuent à utiliser de petites quantités d'oxygène la nuit."
+        "Les cellules décomposent le glucose pour libérer de l'énergie utilisable.",
+        "Les feuilles paraissent vertes parce que la chlorophylle réfléchit la lumière verte."
       ],
       "right_option": 0,
       "reasons": [
         "Elle ne libère que de l'eau",
         "C'est l'échange de gaz de la photosynthèse, et la respiration fait l'inverse",
-        "La respiration n'échange des gaz que le jour, et jamais la nuit"
+        "La respiration échange des gaz le jour et s'arrête la nuit"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -236,16 +236,16 @@
       "options": [
         "Les algues peuvent faire la photosynthèse.",
         "La photosynthèse stocke de l'énergie dans le glucose.",
-        "Les réactions de la lumière ont lieu dans les racines."
+        "Les réactions dépendantes de la lumière ont lieu dans le stroma."
       ],
       "right_option": 2,
       "reasons": [
         "Il leur faut de la chlorophylle, qui est dans les membranes des thylakoïdes",
-        "Elles ont lieu dans le stroma du chloroplaste, où aucune lumière n'arrive",
+        "Il leur faut les enzymes qui construisent le sucre, qui sont dans les thylakoïdes",
         "Elles ont lieu dans les tubes du xylème, avec toute l'eau"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -264,7 +264,7 @@
         "Elles ne respirent qu'au printemps, quand toutes les nouvelles feuilles poussent"
       ],
       "right_reason": 0,
-      "error_type": "OVER_SCOPE"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -313,12 +313,12 @@
       "options": [
         "Elle continue, car le cycle de Calvin n'utilise jamais la lumière",
         "Elle va beaucoup plus vite, pour compenser la lumière perdue",
-        "Elle s'arrête au bout d'un moment"
+        "Elle s'arrête presque aussitôt"
       ],
       "right_option": 2,
       "reasons": [
         "L'eau ne peut pas entrer la nuit",
-        "Les molécules fabriquées avec la lumière s'épuisent",
+        "Sans lumière, les molécules dont elle a besoin s'épuisent",
         "La respiration use peu à peu toute la chlorophylle des feuilles"
       ],
       "right_reason": 1,
@@ -337,7 +337,7 @@
       "reasons": [
         "Les mêmes pores laissent sortir l'eau et entrer le gaz",
         "C'est la fermeture des pores qui fabrique de l'eau nouvelle avec la lumière du soleil",
-        "Les pores fermés font monter bien plus de gaz par toutes les racines"
+        "Les pores fermés font monter bien plus de gaz par les racines"
       ],
       "right_reason": 0,
       "error_type": null
@@ -355,7 +355,7 @@
       "reasons": [
         "L'obscurité accélère la photosynthèse qui se fait dans chaque feuille",
         "Sans lumière la photosynthèse s'arrête, mais la plante continue à respirer",
-        "Une plante arrête tous ses processus dès que le soleil se couche"
+        "Une plante arrête ses processus quand le soleil se couche"
       ],
       "right_reason": 1,
       "error_type": null

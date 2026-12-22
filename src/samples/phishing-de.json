@@ -4,7 +4,7 @@
     {
       "kind": "TRUE_FALSE",
       "source_sentence_id": 5,
-      "prompt": "Das Schloss-Symbol bedeutet, dass die Website ehrlich ist.",
+      "prompt": "Das Schloss-Symbol bedeutet, dass die Website seriös ist.",
       "options": [
         "True",
         "False"
@@ -33,7 +33,7 @@
         "Das Schloss in deinem Browser prüft den Namen für dich"
       ],
       "right_reason": 1,
-      "error_type": "FALSE_ANALOGY"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
@@ -46,8 +46,8 @@
       "right_option": 0,
       "reasons": [
         "Angreifer nutzen jeden Weg, auf dem ihnen jemand vertrauen könnte",
-        "Nur echte Banken verschicken SMS",
-        "E-Mail-Filter stoppen jedes Phishing, also mussten Angreifer die E-Mail aufgeben"
+        "SMS kommen von echten Banken und Firmen",
+        "E-Mail-Filter sind so gut geworden, dass Angreifer die E-Mail aufgegeben haben"
       ],
       "right_reason": 0,
       "error_type": null
@@ -80,7 +80,7 @@
       "right_option": 0,
       "reasons": [
         "Deine Schule oder Firma kann dann die anderen warnen, die dieselbe Nachricht bekommen haben",
-        "Die Meldung sperrt sofort das Konto des Angreifers für alle",
+        "Die Meldung sperrt sofort das Konto des Angreifers",
         "Eine gemeldete Nachricht kann keine funktionierenden Links mehr enthalten"
       ],
       "right_reason": 0,
@@ -101,7 +101,7 @@
         "Dem Angreifer würde noch der zweite Nachweis fehlen"
       ],
       "right_reason": 2,
-      "error_type": "MISSING_CONDITION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "BEST_ANSWER",
@@ -124,17 +124,17 @@
     {
       "kind": "BEST_ANSWER",
       "source_sentence_id": 1,
-      "prompt": "Was ist Phishing?",
+      "prompt": "Was ahmt eine Phishing-Nachricht meist nach?",
       "options": [
-        "Eine Website sperren, damit niemand sie mehr besuchen kann",
-        "Sich als jemand Vertrautes ausgeben, um Informationen zu stehlen",
-        "Ein Programm kopieren, um es zu verkaufen"
+        "Das Passwort eines anderen Opfers",
+        "Das Aussehen einer Firma, die du kennst",
+        "Die Dateien, die auf deinem Computer sind"
       ],
       "right_option": 1,
       "reasons": [
-        "Es klappt, weil Angreifer Passwörter schneller erraten, als die Leute sie ändern",
-        "Es klappt, weil das Opfer der Person oder Firma vertraut, die scheinbar fragt",
-        "Es klappt, weil die Website keinem mehr antwortet, der sie besucht"
+        "Ein Logo, das du kennst, schaltet den Spamfilter deiner E-Mails aus",
+        "Du gibst deine Informationen leichter jemandem, dem du vertraust",
+        "Firmen lassen andere ihr Logo in jeder beliebigen E-Mail verwenden"
       ],
       "right_reason": 1,
       "error_type": null
@@ -150,9 +150,9 @@
       ],
       "right_option": 1,
       "reasons": [
-        "E-Mail-Programme prüfen jeden Link",
+        "Ein Link funktioniert nicht mehr, wenn seine Adresse gefälscht ist",
         "Der Text eines Links kann von der echten Adresse abweichen",
-        "Der Absendername passt immer zur echten Adresse hinter dem Link"
+        "Der Absendername passt zur echten Adresse hinter dem Link"
       ],
       "right_reason": 1,
       "error_type": null
@@ -168,9 +168,9 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Etwas wie ein Code zeigt, dass du es wirklich bist",
+        "Jemand anderes könnte dein Passwort kennen, hat aber diesen Nachweis nicht",
         "Dasselbe Passwort zweimal einzugeben macht es viel schwerer zu stehlen",
-        "Ein langer Benutzername verbirgt das ganze Konto vor jedem Angreifer"
+        "Ein langer Benutzername verbirgt das Konto vor Angreifern"
       ],
       "right_reason": 0,
       "error_type": null
@@ -180,7 +180,7 @@
       "source_sentence_id": 15,
       "prompt": "Was ist beim Spear-Phishing anders?",
       "options": [
-        "Es zielt mit persönlichen Details auf eine einzelne Person",
+        "Es zielt mit persönlichen Details auf ausgewählte Personen",
         "Es kommt per Telefon statt per E-Mail",
         "Es geht mit demselben Text an Millionen von Menschen"
       ],
@@ -206,7 +206,7 @@
       "reasons": [
         "Codes per SMS sind schlechter als nichts",
         "Eine SMS kann auf dem Weg zu dir abgefangen werden",
-        "Beide Arten von Codes schützen dein Konto genau gleich gut"
+        "Beide Arten von Codes schützen dein Konto gleich gut"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -216,29 +216,29 @@
       "source_sentence_id": 17,
       "prompt": "",
       "options": [
-        "Ein Passkey meldet dich mit deinem Gerät an.",
-        "Phishing-Nachrichten wollen dich oft hetzen, damit du nicht nachdenkst.",
-        "Eine Adresse mit einem geänderten Zeichen ist immer noch die echte."
+        "Eine Adresse mit einem geänderten Zeichen ist immer noch die echte.",
+        "Updates schließen Sicherheitslücken, die Angreifer nutzen könnten.",
+        "Das Schloss-Symbol bedeutet, dass die Verbindung verschlüsselt ist."
       ],
-      "right_option": 2,
+      "right_option": 0,
       "reasons": [
         "Dein Browser korrigiert das geänderte Zeichen, bevor er die Seite öffnet",
         "Eine ähnliche Adresse kann einem Angreifer gehören",
-        "Firmen besitzen alle Adressen im Internet, die ihrer eigenen ähnlich sehen"
+        "Firmen besitzen die Adressen, die ihrer eigenen ähnlich sehen"
       ],
       "right_reason": 1,
-      "error_type": "OVER_SCOPE"
+      "error_type": "FALSE_ANALOGY"
     },
     {
       "kind": "FIND_FALSE",
       "source_sentence_id": 20,
       "prompt": "",
       "options": [
-        "Ein Passwort-Manager speichert für jedes Konto ein anderes Passwort.",
-        "Mit der Maus über einen Link zu fahren zeigt seine echte Adresse.",
-        "Ein Passkey ist ein kurzes Passwort, das du auf jeder Website eingibst."
+        "Spear-Phishing nutzt Details über die Personen, auf die es zielt.",
+        "Ein Passkey ist ein kurzes Passwort, das du auf jeder Website eingibst.",
+        "Mit der Maus über einen Link zu fahren zeigt seine echte Adresse."
       ],
-      "right_option": 2,
+      "right_option": 1,
       "reasons": [
         "Er meldet dich mit deinem eigenen Gerät an, also gibt es kein Passwort zu stehlen",
         "Er ist ein Passwort, das eine Minute nach der Eingabe nicht mehr gilt",
@@ -288,20 +288,20 @@
     },
     {
       "kind": "FIND_MISTAKE",
-      "source_sentence_id": 19,
-      "prompt": "Eine Bank wird dich oft bitten, dein Passwort per E-Mail zu schicken.",
+      "source_sentence_id": 13,
+      "prompt": "Wenn du dein Passwort auf einer falschen Website eingegeben hast, ändere es nächsten Monat.",
       "options": [
-        "Eine Bank",
-        "wird dich oft bitten,",
-        "dein Passwort",
-        "per E-Mail",
-        "zu schicken."
+        "Wenn du dein Passwort",
+        "auf einer falschen Website",
+        "eingegeben hast,",
+        "ändere es",
+        "nächsten Monat."
       ],
-      "right_option": 1,
+      "right_option": 4,
       "reasons": [
-        "Banken fragen danach per E-Mail, aber nur, solange dein Konto neu ist",
-        "Banken fragen nur am Telefon danach, wo niemand eine Kopie machen kann",
-        "Die Bank muss es nicht kennen, um dir helfen zu können"
+        "Das Passwort funktioniert nach ein paar Wochen von selbst nicht mehr",
+        "Die falsche Website zeigt einen Fehler, also hat niemand das Passwort gesehen",
+        "Der Angreifer kann es in wenigen Minuten nutzen"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
@@ -309,7 +309,7 @@
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 8,
-      "prompt": "Ein kleines Forum verliert dein Passwort, und du nutzt dasselbe für deine E-Mails. Womit musst du rechnen?",
+      "prompt": "Aus einem kleinen Forum wird dein Passwort gestohlen, und du nutzt dasselbe für deine E-Mails. Womit musst du rechnen?",
       "options": [
         "Deine E-Mails sind sicher, weil es eine andere Website ist",
         "Jemand könnte auch in dein E-Mail-Konto kommen",
@@ -319,7 +319,7 @@
       "reasons": [
         "Ein Datenleck auf einer Website bricht auch die Verschlüsselung aller anderen",
         "E-Mail-Konten sind mit Foren verbunden",
-        "Ein geleaktes Passwort öffnet jedes Konto, das es nutzt"
+        "Ein geleaktes Passwort kann jedes Konto öffnen, das es nutzt"
       ],
       "right_reason": 2,
       "error_type": null
@@ -331,13 +331,13 @@
       "options": [
         "Sie zum Testen an jemand anderen weiterleiten",
         "Sie öffnen, weil du den Namen kennst",
-        "Nachfragen, bevor du sie öffnest"
+        "Persönlich nachfragen, bevor du sie öffnest"
       ],
       "right_option": 2,
       "reasons": [
-        "Ein Anhang kann schädliche Software installieren",
-        "Eine Datei unter einem Namen, den du schon kennst, ist immer sauber",
-        "Deine Freunde können jede schädliche Datei ganz ohne Risiko öffnen"
+        "Das Konto kann gestohlen sein, und die Datei kann schädlich sein",
+        "Eine Datei unter einem Namen, den du kennst, ist sauber",
+        "Deine Freunde können eine schädliche Datei ohne Risiko öffnen"
       ],
       "right_reason": 0,
       "error_type": null
@@ -353,7 +353,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "Vor Freude klicken Menschen, ohne zu prüfen",
+        "Niemand gewinnt ohne Teilnahme, aber vor Freude klicken Menschen",
         "Geschäfte schicken oft Preise an Leute, die nur ihre Website besucht haben",
         "Wettbewerbe wählen die Gewinner oft aus einer Liste von Telefonnummern"
       ],

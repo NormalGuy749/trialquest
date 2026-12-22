@@ -7,17 +7,17 @@ TCP establece la conexión con un saludo de tres pasos (SYN, SYN-ACK y ACK), par
 Primero, el cliente envía un paquete SYN al servidor para pedir una conexión.
 Segundo, el servidor responde con un paquete SYN-ACK si el puerto de destino está abierto y listo.
 Tercero, el cliente devuelve un paquete ACK para confirmar, y solo entonces pueden circular los datos de la aplicación.
-El tráfico HTTP normal, sin cifrar, escucha en el puerto TCP 80, mientras que el tráfico HTTPS cifrado usa el puerto TCP 443.
-A diferencia de TCP, UDP no hace ningún saludo y no reenvía automáticamente los paquetes perdidos.
+Los servidores escuchan el HTTP normal, sin cifrar, en el puerto TCP 80, y el HTTPS cifrado en el puerto 443.
+A diferencia de TCP, UDP no hace ningún saludo ni pide confirmaciones, así que no sabe si un paquete se ha perdido y no lo reenvía.
 Como UDP se salta las confirmaciones, las llamadas de voz en directo y los juegos en línea lo usan para reducir la latencia, y aceptan que se pierda algún paquete.
-En cambio, las transferencias críticas, como cargar páginas web o enviar correos, dependen de TCP, porque los paquetes tienen que llegar intactos y en orden.
+En cambio, transferencias críticas como enviar correos o copiar archivos entre ordenadores dependen de TCP, porque todos los paquetes tienen que llegar intactos y en orden.
 Una dirección IP identifica a un dispositivo en una red, para que los datos se puedan enviar al sitio correcto.
 Un resolutor DNS es el servidor al que pregunta tu ordenador cuando la respuesta no está en su caché local.
-Si el resolutor no sabe la respuesta, pregunta a otros servidores DNS, empezando por un servidor raíz.
-Un registro A asocia un nombre a una dirección IPv4, mientras que un registro AAAA lo asocia a una dirección IPv6.
+Si el resolutor no sabe la respuesta, pregunta a otros servidores DNS, empezando por un servidor raíz, que sabe quién se encarga de cada terminación, como com u org.
+Un registro A asocia un nombre a una dirección IPv4, mientras que un registro AAAA lo asocia a una dirección IPv6, que es cuatro veces más larga: de ahí las cuatro letras A.
 Un número de puerto le dice al ordenador qué programa o servicio debe recibir los datos.
-TCP numera sus segmentos, para que el receptor pueda volver a ponerlos en el orden correcto.
-Cuando un segmento TCP no se confirma a tiempo, el emisor lo transmite otra vez.
+TCP da a cada segmento un número de secuencia, para que el receptor pueda volver a ponerlos en el orden correcto.
+Cuando un segmento TCP no se confirma a tiempo, el emisor, que guarda una copia, lo transmite otra vez.
 HTTPS añade cifrado TLS a HTTP, para que otros en la red no puedan leer el contenido.
-Para cerrar una conexión TCP, cada lado envía un paquete FIN y el otro lado lo confirma.
+Para cerrar una conexión TCP, cada lado envía un paquete FIN cuando ya no le queda nada que enviar, y el otro lado lo confirma.
 DHCP le da a un dispositivo su dirección IP automáticamente cuando se une a una red.

@@ -29,7 +29,7 @@
       "right_option": 0,
       "reasons": [
         "Die Energie des Lichts wird in Glukose gespeichert, die die Pflanze später nutzen kann",
-        "Die ganze Energie des Lichts wird verbraucht, um Wasser in die Blätter zu heben",
+        "Die Energie des Lichts wird verbraucht, um Wasser in die Blätter zu heben",
         "Die Energie wird als einfache Wärme im Boden rund um die Wurzeln gespeichert"
       ],
       "right_reason": 0,
@@ -54,17 +54,17 @@
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 7,
-      "prompt": "Pflanzen betreiben auch tagsüber Zellatmung.",
+      "source_sentence_id": 3,
+      "prompt": "Eine Pflanze bekommt Wasser und Kohlendioxid auf verschiedenen Wegen.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 0,
       "reasons": [
-        "Das Sonnenlicht treibt die Atmung in jeder Pflanze an",
-        "Die Atmung stellt die ganze Glukose her, die die Pflanze am Tag braucht",
-        "Sie brauchen zu jeder Stunde Energie, mit oder ohne Licht"
+        "Sie holt beides aus dem Boden, aber zu verschiedenen Tageszeiten",
+        "Sie nimmt beides über die Blätter auf, aus Regen und Luft",
+        "Wasser kommt durch die Wurzeln, das Gas durch Poren"
       ],
       "right_reason": 2,
       "error_type": null
@@ -132,7 +132,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Spaltöffnungen sind der einzige Ort, an dem Glukose aufgebaut wird",
+        "Spaltöffnungen sind der Ort, an dem Glukose aufgebaut wird",
         "Mitochondrien können Licht viel besser einfangen als andere Teile",
         "Sie enthalten Chlorophyll, den grünen Farbstoff, der das Sonnenlicht einfängt"
       ],
@@ -151,7 +151,7 @@
       "right_option": 1,
       "reasons": [
         "Dort stellt Chlorophyll Sauerstoff her",
-        "Dort wird Glukose abgebaut, um Energie freizusetzen",
+        "Dort wird mit Sauerstoff der größte Teil der Energie frei",
         "Dort verbrennen die Röhren den Zucker, während sie ihn leiten"
       ],
       "right_reason": 1,
@@ -187,7 +187,7 @@
       "right_option": 2,
       "reasons": [
         "Spaltöffnungen sind die langen Röhren, die Wasser aus dem Boden pumpen",
-        "Das Phloem leitet die in den Blättern hergestellte Glukose, nicht das Wasser",
+        "Das Xylem führt von den Wurzeln nach oben, und das Phloem leitet den Zucker aus den Blättern",
         "Das Phloem leitet das Wasser, während das Xylem den Zucker leitet"
       ],
       "right_reason": 1,
@@ -199,14 +199,14 @@
       "prompt": "",
       "options": [
         "Die Atmung nimmt Kohlendioxid auf und setzt Sauerstoff frei.",
-        "Zellen bauen Glukose in den Mitochondrien ab, um nutzbare Energie freizusetzen.",
-        "Pflanzen verbrauchen auch nachts kleine Mengen Sauerstoff."
+        "Zellen bauen Glukose ab, um nutzbare Energie freizusetzen.",
+        "Blätter sehen grün aus, weil Chlorophyll grünes Licht zurückwirft."
       ],
       "right_option": 0,
       "reasons": [
         "Sie setzt nur Wasser frei",
         "Das ist der Gasaustausch der Fotosynthese, und die Atmung macht das Gegenteil",
-        "Die Atmung tauscht Gase nur am Tag aus und niemals in der Nacht"
+        "Die Atmung tauscht Gase am Tag aus und hört in der Nacht auf"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -236,16 +236,16 @@
       "options": [
         "Algen können Fotosynthese betreiben.",
         "Fotosynthese speichert Energie in Glukose.",
-        "Die Lichtreaktionen finden in den Wurzeln statt."
+        "Die Lichtreaktionen finden im Stroma statt."
       ],
       "right_option": 2,
       "reasons": [
         "Sie brauchen Chlorophyll, und das ist in den Thylakoidmembranen",
-        "Sie finden im Stroma des Chloroplasten statt, wo kein Licht hinkommt",
+        "Sie brauchen die Enzyme, die Zucker aufbauen, und die sind in den Thylakoiden",
         "Sie finden in den Röhren des Xylems statt, zusammen mit dem ganzen Wasser"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -264,7 +264,7 @@
         "Sie atmen nur im Frühling, wenn alle neuen Blätter wachsen"
       ],
       "right_reason": 0,
-      "error_type": "OVER_SCOPE"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -313,12 +313,12 @@
       "options": [
         "Sie läuft weiter, weil der Calvin-Zyklus nie Licht nutzt",
         "Sie wird viel schneller, um das fehlende Licht auszugleichen",
-        "Sie hört nach einer Weile auf"
+        "Sie hört fast sofort auf"
       ],
       "right_option": 2,
       "reasons": [
         "Nachts kann kein Wasser hinein",
-        "Die mit Licht hergestellten Moleküle gehen zur Neige",
+        "Ohne Licht gehen die Moleküle, die sie braucht, zur Neige",
         "Die Atmung verbraucht langsam das ganze Chlorophyll der Blätter"
       ],
       "right_reason": 1,
@@ -337,7 +337,7 @@
       "reasons": [
         "Dieselben Poren lassen Wasser hinaus und Gas hinein",
         "Das Schließen der Poren stellt aus dem Sonnenlicht neues Wasser her",
-        "Geschlossene Poren ziehen viel mehr Gas durch alle Wurzeln nach oben"
+        "Geschlossene Poren ziehen viel mehr Gas durch die Wurzeln nach oben"
       ],
       "right_reason": 0,
       "error_type": null
@@ -355,7 +355,7 @@
       "reasons": [
         "Dunkelheit beschleunigt die Fotosynthese, die in jedem Blatt abläuft",
         "Ohne Licht hört die Fotosynthese auf, aber die Pflanze atmet weiter",
-        "Eine Pflanze stoppt alle ihre Vorgänge, sobald die Sonne untergeht"
+        "Eine Pflanze stoppt ihre Vorgänge, wenn die Sonne untergeht"
       ],
       "right_reason": 1,
       "error_type": null

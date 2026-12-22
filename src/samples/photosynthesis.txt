@@ -3,9 +3,9 @@ It happens mainly in the chloroplasts of the leaves, thanks to a pigment called 
 To make glucose, a plant takes in carbon dioxide from the air through small pores called stomata, and water through its roots.
 During the light-dependent reactions, energy from the sun splits water molecules and releases oxygen as a by-product.
 The Calvin cycle does not use light directly, but it depends on the energy-carrying molecules made in the light-dependent reactions.
-If a plant stays in total darkness for days, photosynthesis stops because those molecules run out.
+Without light, photosynthesis stops almost at once, because the molecules made with light run out quickly.
 As well as photosynthesis, plants carry out cellular respiration twenty-four hours a day, because their cells need energy at every hour.
-Cellular respiration takes place mostly in the mitochondria, where glucose is broken down with oxygen to release usable energy (ATP).
+Cellular respiration breaks down glucose to release usable energy (ATP): it starts in the cytoplasm, but most of that energy is released in the mitochondria, with oxygen.
 Respiration uses oxygen and releases carbon dioxide, which is the opposite gas exchange to photosynthesis.
 At night, plants stop producing oxygen through photosynthesis but keep using small amounts of it for respiration.
 A common mistake is to think that plants only respire at night, when in fact their cells need energy, and respire, day and night.
@@ -19,5 +19,5 @@ More light increases the rate of photosynthesis until another factor, such as ca
 Very high temperatures damage the enzymes of photosynthesis, so the rate drops.
 Plants store extra glucose as starch, which does not dissolve in water and stays where it is until the plant needs it.
 Algae and some bacteria also carry out photosynthesis and produce a large share of the oxygen on Earth.
-Glucose made in the leaves travels to the rest of the plant through tubes called the phloem.
-Xylem tubes carry water from the roots up to the leaves, while phloem tubes carry the glucose made in the leaves.
+Sugar made in the leaves travels to the rest of the plant through tubes called the phloem.
+Xylem tubes carry water from the roots up to the leaves, while phloem tubes carry the sugar made in the leaves.

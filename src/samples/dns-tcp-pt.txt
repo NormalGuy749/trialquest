@@ -7,17 +7,17 @@ O TCP estabelece a ligação com um aperto de mão em três passos (SYN, SYN-ACK
 Primeiro, o cliente envia um pacote SYN ao servidor para pedir uma ligação.
 Segundo, o servidor responde com um pacote SYN-ACK se a porta de destino estiver aberta e pronta.
 Terceiro, o cliente devolve um pacote ACK para confirmar, e só então os dados da aplicação podem circular.
-O tráfego HTTP normal, sem cifra, escuta na porta TCP 80, enquanto o tráfego HTTPS cifrado usa a porta TCP 443.
-Ao contrário do TCP, o UDP não faz nenhum aperto de mão e não reenvia automaticamente os pacotes perdidos.
+Os servidores escutam o HTTP normal, sem cifra, na porta TCP 80, e o HTTPS cifrado na porta 443.
+Ao contrário do TCP, o UDP não faz nenhum aperto de mão nem pede confirmações, por isso não sabe se um pacote se perdeu e não o reenvia.
 Como o UDP dispensa as confirmações, as chamadas de voz em direto e os jogos online usam-no para reduzir a latência, e aceitam perder algum pacote.
-Já as transferências críticas, como carregar páginas web ou enviar e-mails, dependem do TCP, porque os pacotes têm de chegar intactos e por ordem.
+Já transferências críticas, como enviar e-mails ou copiar ficheiros entre computadores, dependem do TCP, porque todos os pacotes têm de chegar intactos e por ordem.
 Um endereço IP identifica um dispositivo numa rede, para que os dados possam ser enviados para o sítio certo.
 Um resolvedor DNS é o servidor a que o teu computador pergunta quando a resposta não está na cache local.
-Se o resolvedor não souber a resposta, pergunta a outros servidores DNS, começando por um servidor raiz.
-Um registo A associa um nome a um endereço IPv4, enquanto um registo AAAA o associa a um endereço IPv6.
+Se o resolvedor não souber a resposta, pergunta a outros servidores DNS, começando por um servidor raiz, que sabe quem trata de cada terminação, como com ou org.
+Um registo A associa um nome a um endereço IPv4, enquanto um registo AAAA o associa a um endereço IPv6, quatro vezes mais longo, daí as quatro letras A.
 Um número de porta diz ao computador que programa ou serviço deve receber os dados.
-O TCP numera os seus segmentos, para que o destinatário os possa voltar a pôr na ordem certa.
-Quando um segmento TCP não é confirmado a tempo, o emissor transmite-o outra vez.
+O TCP dá a cada segmento um número de sequência, para que o destinatário os possa voltar a pôr na ordem certa.
+Quando um segmento TCP não é confirmado a tempo, o emissor, que guarda uma cópia, transmite-o outra vez.
 O HTTPS acrescenta cifra TLS ao HTTP, para que outras pessoas na rede não possam ler o conteúdo.
-Para fechar uma ligação TCP, cada lado envia um pacote FIN e o outro lado confirma-o.
+Para fechar uma ligação TCP, cada lado envia um pacote FIN quando já não tem mais nada para enviar, e o outro lado confirma-o.
 O DHCP dá automaticamente a um dispositivo o seu endereço IP quando ele entra numa rede.

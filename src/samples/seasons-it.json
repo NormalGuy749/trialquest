@@ -64,7 +64,7 @@
       "right_option": 2,
       "reasons": [
         "L'acqua dell'oceano riflette quasi tutta la luce che arriva sulla costa",
-        "Il vento del mare porta via tutto il calore dell'estate",
+        "Il vento del mare porta via il calore dell'estate",
         "L'oceano si scalda e si raffredda lentamente"
       ],
       "right_reason": 2,
@@ -81,7 +81,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "La Terra si muove più lentamente intorno al Sole in quella settimana di giugno",
+        "La Terra gira più lentamente su sé stessa in quella settimana di giugno",
         "La Terra è più vicina al Sole che in qualsiasi altro giorno dell'anno",
         "Il nord è inclinato verso il Sole più che in qualsiasi altro giorno"
       ],
@@ -100,7 +100,7 @@
       "right_option": 0,
       "reasons": [
         "Il Sole dà meno calore quando la Terra gli si avvicina",
-        "La distanza cambia molto poco durante l'anno",
+        "Cambia del 3% circa, e siamo più vicini nell'inverno del nord",
         "La distanza cambia così in fretta che il suolo non ha il tempo di scaldarsi"
       ],
       "right_reason": 1,
@@ -111,13 +111,13 @@
       "source_sentence_id": 5,
       "prompt": "",
       "options": [
-        "I giorni sono più lunghi in estate che in inverno.",
+        "La Terra è più vicina al Sole all'inizio di gennaio.",
         "L'asse della Terra è inclinato di circa 23 gradi.",
         "In inverno la luce del Sole cade su una zona più piccola."
       ],
       "right_option": 2,
       "reasons": [
-        "Il Sole è alto, quindi la luce arriva in un solo punto del suolo",
+        "Il Sole è alto, quindi la luce arriva in un punto del suolo",
         "I giorni sono corti, quindi la luce non ha il tempo di raggiungere il suolo",
         "Il Sole è basso, quindi la stessa luce si distribuisce su più suolo"
       ],
@@ -130,7 +130,7 @@
       "prompt": "",
       "options": [
         "Agli equinozi, la notte dura il doppio del giorno.",
-        "Vicino ai poli, il Sole può non tramontare per mesi in estate.",
+        "I luoghi vicini all'equatore cambiano poco tra una stagione e l'altra.",
         "Le coste hanno stagioni più miti dei luoghi lontani dal mare."
       ],
       "right_option": 0,
@@ -180,12 +180,12 @@
         "I giorni corti lasciano che il suolo conservi il calore della notte"
       ],
       "right_reason": 0,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 2,
-      "prompt": "La metà nord comincia a inclinarsi verso il Sole. Quale stagione sta arrivando lì?",
+      "prompt": "La metà nord è inclinata al massimo verso il Sole. Quale stagione comincia lì?",
       "options": [
         "La stessa del sud",
         "L'inverno",

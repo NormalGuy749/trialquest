@@ -1,13 +1,19 @@
 """The API: rules of the game, limits and leaks."""
+import io
 import json
+import textwrap
 import time
+import zipfile
+from datetime import timedelta
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pypdf import PdfWriter
 
 import ai_engine
 import app as server
+import text_loader
 from schemas import Feedback
 
 LANGUAGES = ["en", "es", "fr", "it", "pt", "de"]
@@ -25,6 +31,7 @@ def client(monkeypatch):
     server.SESSIONS.clear()
     server.quota.update(server.fresh_quota())
     monkeypatch.setattr(server, "ACCOUNTS", False)
+    monkeypatch.setenv("GROQ_API_KEY", "a fake one")
     monkeypatch.setitem(server.SAMPLES, "dns-tcp", (SENTENCES, PACK))
     monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", server.MAX_QUESTS_PER_VISITOR)
     monkeypatch.setattr(server, "build_quest", lambda sentences, fewest=3: PACK)
@@ -84,7 +91,7 @@ def test_every_sample_can_be_played_without_ai(client, monkeypatch):
 
 
 @pytest.mark.parametrize("language", ["", "-es", "-fr", "-it", "-pt", "-de"])
-def test_the_tutorial_game_is_hidden_and_never_asks_for_a_written_reason(client, language):
+def test_the_tutorial_game_is_hidden_and_only_its_last_reason_is_written(client, language):
     assert not any(s["id"].startswith("first-steps") for s in client.get("/api/samples").json())
     sentences, pack = server.SAMPLES[f"first-steps{language}"]
     quest = client.post(f"/api/samples/first-steps{language}?count=3").json()
@@ -92,9 +99,10 @@ def test_the_tutorial_game_is_hidden_and_never_asks_for_a_written_reason(client,
     assert [q.right_option for q in pack.questions] == [q.right_option for q in server.SAMPLES["first-steps"][1].questions]
     for i, question in enumerate(pack.questions):
         reply = client.post(f"/api/quest/{quest['quest_id']}/answer", json={"index": i, "step": "answer", "choice": question.right_option}).json()
-        assert reply["reasons"] == question.reasons
+        assert reply["reasons"] == (None if i == 2 else question.reasons)
         client.post(f"/api/quest/{quest['quest_id']}/answer", json={"index": i, "step": "why", "choice": question.right_reason})
-    assert server.quota["explained"] == 0
+    reply = client.post(f"/api/quest/{quest['quest_id']}/explain", json={"index": 2, "text": "Because it is like that."}).json()
+    assert reply["verdict"] == "GOT_IT" and server.quota["explained"] == 1
 
 
 def test_short_games_have_three_questions_in_the_same_order(client):
@@ -134,6 +142,12 @@ def test_a_wrong_answer_still_asks_why(picked):
     last = game.send(0, "why", wrong(question.right_reason)).json()
     assert (last["correct"], last["right"]) == (False, question.right_reason)
     assert game.send(1, "answer", 0).status_code == 200
+
+
+def test_the_student_can_choose_to_pick_a_reason(game):
+    body = {"index": 0, "step": "answer", "choice": 0, "write": False}
+    assert game.client.post(f"{game.url}/answer", json=body).json()["reasons"] == PACK.questions[0].reasons
+    assert game.send(0, "why", 0).status_code == 200 and server.quota["explained"] == 0
 
 
 def test_every_reason_is_written(game):
@@ -225,6 +239,37 @@ def test_empty_or_endless_reasons_are_rejected(game, text):
     assert game.explain("Because it is fast.").status_code == 200
 
 
+LOOSE = {"statement": "True or false: A.", "answer": "True", "reason": "It is so.", "quote": "A is so.", "text": " It is ", "language": "es"}
+
+
+def test_a_reason_of_a_review_is_read_without_a_game(client, monkeypatch):
+    seen = []
+    monkeypatch.setattr(server, "grade_reason", lambda *given: seen.append(given) or FEEDBACK)
+    assert client.post("/api/explain", json=LOOSE).json() == FEEDBACK.model_dump()
+    assert seen == [("True or false: A.", "True", "It is so.", "A is so.", "It is", "Spanish")]
+    assert server.quota["explained"] == server.quota["explainers"]["testclient"] == 1
+    monkeypatch.setattr(server, "MAX_REASONS_PER_DAY", 1)
+    assert client.post("/api/explain", json=LOOSE).json() == {"unread": True} and len(seen) == 1
+
+
+@pytest.mark.parametrize("error", [ai_engine.GenerationError, ai_engine.QuotaError, IndexError])
+def test_a_reason_of_a_review_that_the_ai_cannot_read_does_not_count(client, monkeypatch, caplog, error):
+    def fail(*_):
+        raise error("It is")
+
+    monkeypatch.setattr(server, "grade_reason", fail)
+    assert client.post("/api/explain", json=LOOSE).json() == {"unread": True}
+    assert server.quota["explained"] == 0 and "It is" not in caplog.text
+
+
+@pytest.mark.parametrize(
+    "change", [{"text": " "}, {"text": "a" * 401}, {"statement": "a" * 1501}, {"answer": "a" * 501}, {"reason": "a" * 501}, {"quote": "a" * 1001}, {"language": "nl"}]
+)
+def test_a_reason_of_a_review_has_limits(client, change):
+    assert client.post("/api/explain", json=LOOSE | change).status_code == 422
+    assert server.quota["explained"] == 0
+
+
 def test_reasons_cannot_be_written_early(game):
     assert game.explain("Because.", index=0).status_code == 409
     game.send(0, "answer", 0)
@@ -273,6 +318,61 @@ def test_sessions_expire_and_are_limited(client, game, monkeypatch):
     assert len(server.SESSIONS) == 3
 
 
+def test_a_game_lasts_one_hour_after_the_last_move(client, game, monkeypatch):
+    start = time.monotonic()
+    for i, minutes in enumerate((50, 100)):
+        monkeypatch.setattr(server.time, "monotonic", lambda: start + minutes * 60)
+        assert game.send(i, "answer", 0).status_code == 200 and game.explain("Because.", index=i).status_code == 200
+    # When there are too many games, the one that nobody plays goes first.
+    monkeypatch.setattr(server, "MAX_SESSIONS", 2)
+    client.post("/api/samples/dns-tcp")
+    assert game.send(2, "answer", 0).status_code == 200
+    client.post("/api/samples/dns-tcp")
+    assert game.explain("Because.", index=2).status_code == 200
+
+
+def test_the_limits_start_again_the_next_day(client, monkeypatch):
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_DAY", 1)
+    monkeypatch.setattr(server, "MAX_REASONS_PER_DAY", 1)
+    for _ in range(2):
+        assert client.post("/api/quest", data={"text": NOTES}).status_code == 200
+        assert client.post("/api/quest", data={"text": NOTES}).status_code == 429
+        assert "verdict" in client.post("/api/explain", json=LOOSE).json()
+        assert client.post("/api/explain", json=LOOSE).json() == {"unread": True}
+        server.quota["day"] -= timedelta(days=1)
+
+
+def test_the_limits_fit_in_the_free_ai():
+    # The checker and the judge have 100 requests a day each. A part takes one of the first and two of the second.
+    assert 3 * server.MAX_QUESTS_PER_DAY + server.MAX_REASONS_PER_DAY <= 200
+
+
+@pytest.mark.parametrize("key", ["", "your_groq_key_here"])
+def test_without_a_key_the_game_says_so_and_reasons_are_picked(client, monkeypatch, key):
+    monkeypatch.setenv("GROQ_API_KEY", key)
+    monkeypatch.setattr(server, "grade_reason", lambda *_: pytest.fail("called"))
+    response = client.post("/api/quest", data={"text": NOTES})
+    assert (response.status_code, response.json()["detail"]) == (503, server.NO_KEY) and server.quota["used"] == 0
+    assert Game(client).send(0, "answer", 0).json()["reasons"] == PACK.questions[0].reasons
+    assert client.post("/api/explain", json=LOOSE).json() == {"unread": True}
+
+
+@pytest.mark.parametrize(
+    "headers, status",
+    [
+        ({"sec-fetch-site": "cross-site"}, 403),
+        ({"origin": "https://evil.example"}, 403),
+        ({"sec-fetch-site": "same-origin", "origin": "http://testserver"}, 200),
+        ({"origin": "http://testserver"}, 200),
+        ({"origin": "null"}, 200),
+        ({}, 200),
+    ],
+)
+def test_another_website_cannot_spend_the_ai(client, headers, status):
+    assert client.post("/api/quest", data={"text": NOTES}, headers=headers).status_code == status
+    assert server.quota["used"] == (status == 200)
+
+
 def test_own_notes(client):
     response = client.post("/api/quest", data={"text": NOTES})
     assert response.status_code == 200
@@ -289,7 +389,7 @@ def test_daily_limit(client, monkeypatch):
     monkeypatch.setattr(server, "MAX_QUESTS_PER_DAY", 1)
     assert client.post("/api/quest", data={"text": NOTES}).status_code == 200
     response = client.post("/api/quest", data={"text": NOTES})
-    assert (response.status_code, response.json()["detail"]) == (429, server.NO_QUOTA)
+    assert (response.status_code, response.json()["detail"]) == (429, server.NO_QUOTA_TODAY)
 
 
 def test_one_visitor_cannot_use_up_the_day(client):
@@ -359,7 +459,7 @@ def test_our_failures_do_not_count_for_the_visitor(client, monkeypatch):
     assert server.quota["visitors"]["1.1.1.1"] == 0
 
 
-@pytest.mark.parametrize("error, status", [(ai_engine.QuotaError, 429), (ai_engine.GenerationError, 502)])
+@pytest.mark.parametrize("error, status", [(ai_engine.QuotaError, 429), (ai_engine.GenerationError, 502), (AttributeError, 502)])
 def test_ai_failures_have_a_clear_message(client, monkeypatch, error, status):
     def fail(sentences, fewest):
         raise error("internal detail")
@@ -372,7 +472,8 @@ def test_ai_failures_have_a_clear_message(client, monkeypatch, error, status):
 
 
 def test_huge_requests_are_rejected_before_reading_them(client):
-    assert client.post("/api/quest", content=b"x" * (server.MAX_BODY_BYTES + 1)).status_code == 413
+    assert client.post("/api/quest", content=b"x" * (server.MAX_UPLOAD_BYTES + 1)).status_code == 413
+    assert client.post("/api/explain", content=b"x" * (server.MAX_BODY_BYTES + 1)).status_code == 413
     assert client.post("/api/quest", content=iter([b"x"])).status_code == 411
 
 
@@ -523,7 +624,7 @@ def test_browsers_always_ask_for_new_files(client):
     assert client.get("/store.js").headers["cache-control"] == "no-cache"
     # Two addresses for one module would give the page two copies of the progress.
     scripts = "".join((server.HERE / "static" / name).read_text(encoding="utf-8") for name in ("app.js", "account.js"))
-    assert scripts.count('from "./store.js?v=9"') == 2 and 'from "./store.js"' not in scripts
+    assert scripts.count('from "./store.js?v=10"') == 2 and 'from "./store.js"' not in scripts
 
 
 def test_failures_are_limited_per_visitor(client, monkeypatch):
@@ -540,7 +641,7 @@ def test_failures_are_limited_per_visitor(client, monkeypatch):
 
 
 def test_next_parts_are_limited_per_visitor(client, monkeypatch):
-    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", 2)  # so 4 next parts a day
+    monkeypatch.setattr(server, "MAX_QUESTS_PER_GUEST", 4)  # and as many next parts
     long_notes = " ".join(f"Fact number {i} is that the sun is a star in the sky." for i in range(60))
 
     def part(sentences, fewest=3):
@@ -559,7 +660,7 @@ def test_next_parts_are_limited_per_visitor(client, monkeypatch):
 
 
 def test_a_spent_visitor_is_told_the_real_length_from_the_start(client, monkeypatch):
-    server.quota["parts"]["testclient"] = server.MAX_QUESTS_PER_GUEST + 2
+    server.quota["parts"]["testclient"] = server.MAX_QUESTS_PER_GUEST
     long_notes = " ".join(f"Fact number {i} is that the sun is a star in the sky." for i in range(30))
     assert client.post("/api/quest", data={"text": long_notes, "count": 20}).json()["planned"] == 5
 
@@ -680,3 +781,149 @@ def test_a_long_past_answer_is_cut_and_never_refused(client, accounts, monkeypat
     body = {"question": "Why?", "earlier": ["a" * 2_000]}
     assert client.post(f"{game.url}/chat", json=body, headers={"Authorization": "Bearer good"}).status_code == 200
     assert seen == [["a" * 600]]
+
+
+# --- The reader of notes and files ------------------------------------------
+
+PARTS = "Nucleus Membrane Ribosome Wall Vacuole Golgi Lysosome Cytoplasm Nucleolus".split()
+LIST = [f"{part} is one of the parts of the cell that every student has to know for the exam" for part in PARTS]
+
+
+def office(name, *xmls):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for number, xml in enumerate(xmls, 1):
+            archive.writestr(name.format(number), xml)
+    return buffer.getvalue()
+
+
+def word(*paragraphs):
+    return office("word/document.xml", "".join(f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>" for p in paragraphs))
+
+
+def slides(*groups):
+    return office("ppt/slides/slide{}.xml", *("".join(f"<a:p><a:r><a:t>{p}</a:t></a:r></a:p>" for p in group) for group in groups))
+
+
+def test_a_list_without_full_stops_nor_bullets_is_read():
+    assert server.load_notes("\n".join(["Cell parts", *LIST])) == LIST
+    assert server.load_notes("\n".join(LIST).lower()) == [line.lower() for line in LIST]
+    assert server.load_file(word("Cell parts", *LIST), "a.docx") == LIST
+    assert server.load_file(slides(["Cell parts", *LIST[:4]], LIST[4:]), "a.pptx") == LIST
+
+
+@pytest.mark.parametrize("mark", ["•", "-", "1.", "a)", "o\t", "§"])
+def test_the_marks_of_a_list_are_left_out(mark):
+    assert server.load_notes("\n".join(f"{mark} {line}" for line in LIST)) == LIST
+
+
+def test_words_that_look_like_marks_stay():
+    assert text_loader._join_wrapped_lines("§ 5 BGB regelt das.\no sol é uma estrela") == ["§ 5 BGB regelt das.", "o sol é uma estrela"]
+
+
+@pytest.mark.parametrize("width", [45, 60, 90])
+@pytest.mark.parametrize("sample", ["dns-tcp", "photosynthesis-es", "photosynthesis-de"])
+def test_the_wrapped_lines_of_a_pdf_are_joined(sample, width):
+    sentences = server.SAMPLES[sample][0]
+    lines = ["Short title", *textwrap.wrap(" ".join(sentences), width, break_on_hyphens=False)]
+    assert set(sentences) <= set(server.load_notes("\n".join(lines)))
+
+
+def test_a_word_cut_at_the_end_of_a_line_is_whole_again():
+    assert text_loader._join_wrapped_lines("Los burgue-\nses") == ["Los burgueses"]
+    assert text_loader._join_wrapped_lines("Haupt-\nund Nebensatz") == ["Haupt- und Nebensatz"]
+
+
+def test_the_header_of_every_page_is_left_out():
+    pages = [f"Biology 1\nA fact {n * 'y'}\nThe same line\n\nMore of it {n * 'x'}\nPage {n} of 3\n" for n in (1, 2, 3)]
+    text = text_loader._without_headers(pages)
+    assert "Biology" not in text and "Page" not in text and text.count("The same line") == text.count("A fact") == 3
+    assert text_loader._without_headers(pages[:1]) == pages[0]
+
+
+@pytest.mark.parametrize("name", [".com or .org", ".NET", "(.env)"])
+def test_names_that_start_with_a_dot_keep_their_sentence_whole(name):
+    text = f"Each ending, such as {name}, has its own servers in the world."
+    assert text_loader.split_sentences(f"{text} It is so for all of them.") == [text, "It is so for all of them."]
+
+
+OTHER_LANGUAGES = {
+    "gl": "A auga é esencial para a vida na Terra. As plantas tómana polas raíces e úsana para fabricar o seu alimento. Isto ocorre cando hai luz do sol.",
+    "ca": "L'aigua és essencial per a la vida a la Terra. Les plantes la prenen per les arrels i la fan servir per fabricar el seu aliment.",
+    "eu": "Ura ezinbestekoa da Lurreko bizitzarako. Landareek sustraietatik hartzen dute eta elikagaiak egiteko erabiltzen dute.",
+    "nl": "Water is belangrijk voor het leven op aarde. Planten nemen het op met hun wortels en gebruiken het om voedsel te maken.",
+}
+
+
+@pytest.mark.parametrize("language", OTHER_LANGUAGES)
+def test_languages_that_look_like_ours_are_refused(language):
+    with pytest.raises(server.NotesError, match="can't read this language"):
+        text_loader.detect_language(OTHER_LANGUAGES[language])
+
+
+def test_no_piece_of_our_decks_is_taken_for_another_language():
+    for name, (sentences, _) in server.SAMPLES.items():
+        for i in range(max(1, len(sentences) - 7)):
+            assert text_loader.detect_language(" ".join(sentences[i : i + 8])) == server.in_language(name)[1]
+
+
+def test_word_keeps_formulas_and_hyphens_and_reads_a_text_box_once():
+    box = "<w:p><w:r><w:t>In the box</w:t></w:r></w:p>"
+    assert text_loader._xml_paragraphs(
+        "<w:p><w:r><w:t>The 3</w:t><w:noBreakHyphen/><w:t>2</w:t><w:noBreakHyphen/><w:t>1 rule</w:t></w:r></w:p><w:p/>"
+        '<w:p w:x="1"><w:r><w:t xml:space="preserve">So </w:t></w:r><m:oMath><m:t>E=m</m:t><m:sSup><m:e><m:t>c</m:t></m:e>'
+        "<m:sup><m:t>2</m:t></m:sup></m:sSup></m:oMath><w:r><w:t> &amp; more</w:t></w:r></w:p>"
+        f"<w:p><mc:Choice>{box}</mc:Choice><mc:Fallback>{box}</mc:Fallback><w:r><w:t>Out of it</w:t></w:r></w:p>"
+    ) == ["The 3-2-1 rule", "So E=mc^2 & more", "In the box", "Out of it"]
+
+
+@pytest.mark.parametrize("xml", ["<w:p >" * 400_000, "<w:p>" + "<w:t>" * 400_000, "<w:p>" + "<w:br " * 400_000, "<" + "a" * 2_900_000])
+def test_a_broken_word_file_does_not_hold_the_reader(xml):
+    start = time.perf_counter()
+    text_loader._xml_paragraphs(xml)
+    assert time.perf_counter() - start < 10  # it was more than 20 s, and it takes 0.3
+
+
+def test_all_the_slides_together_have_a_limit():
+    heavy = "<a:p><a:t>" + "a" * 2_500_000 + "</a:t></a:p>"
+    with pytest.raises(server.NotesError, match="too complex"):
+        server.load_file(office("ppt/slides/slide{}.xml", *[heavy] * 3), "a.pptx")
+
+
+def locked_pdf():
+    writer, buffer = PdfWriter(), io.BytesIO()
+    writer.add_blank_page(200, 200)
+    writer.encrypt("secret", algorithm="RC4-128")
+    writer.write(buffer)
+    return buffer.getvalue()
+
+
+@pytest.mark.parametrize(
+    "data, name, message",
+    [
+        (locked_pdf(), "a.pdf", text_loader.FILE_LOCKED),
+        (b"x" * (text_loader.MAX_FILE_BYTES + 1), "a.pdf", text_loader.PDF_TOO_BIG),
+        (b"x" * (text_loader.MAX_OFFICE_BYTES + 1), "a.docx", text_loader.FILE_TOO_BIG),
+        (slides(*[["A line"]] * 31), "a.pptx", text_loader.SLIDES_TOO_LONG),
+    ],
+    ids=["locked", "pdf", "word", "slides"],
+)
+def test_each_refused_file_gets_its_reason(data, name, message):
+    with pytest.raises(server.NotesError) as error:
+        server.load_file(data, name)
+    assert str(error.value) == message
+
+
+def test_a_word_file_with_photos_can_be_uploaded(client):
+    photos = io.BytesIO(word(*LIST * 4))
+    with zipfile.ZipFile(photos, "a") as archive:
+        archive.writestr("word/media/photo.jpg", b"x" * 7_000_000)
+    response = client.post("/api/quest", files={"file": ("a.docx", photos.getvalue())})
+    assert response.status_code == 200 and response.json()["notes"].splitlines() == LIST * 4
+
+
+def test_the_messages_of_the_reader_are_translated():
+    table = json.loads((server.HERE / "static" / "languages.json").read_text(encoding="utf-8"))
+    messages = [server.NO_KEY, server.NO_QUOTA_TODAY, text_loader.PDF_TOO_BIG, text_loader.FILE_TOO_BIG, text_loader.PDF_TOO_LONG]
+    messages += [text_loader.SLIDES_TOO_LONG, text_loader.FILE_TOO_COMPLEX, text_loader.FILE_LOCKED, text_loader.UNREADABLE]
+    assert [m for m in messages if m not in table] == []

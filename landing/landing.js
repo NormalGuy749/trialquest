@@ -5,18 +5,20 @@ const GAME = "https://trialquest.onrender.com";
 const app = location.hostname === "localhost" ? "http://localhost:8000" : GAME;
 for (const link of document.querySelectorAll(`a[href^="${GAME}"]`)) link.href = link.href.replace(GAME, app);
 
-// The free server of the game sleeps when nobody plays. This wakes it up while you read.
-fetch(`${app}/health`, { mode: "no-cors" }).catch(() => {});
+// The free server of the game sleeps when nobody plays. This wakes it up while you read, and says so if it is slow.
+const wake = document.querySelector("#wake");
+const usual = wake.textContent;
+const slow = setTimeout(() => (wake.textContent = "The free server is waking up, it can take up to a minute. Try the round below while you wait."), 2500);
+fetch(`${app}/health`, { mode: "no-cors" })
+  .then(() => {
+    clearTimeout(slow);
+    wake.textContent = usual;
+  })
+  .catch(() => {});
 
-const ROUND = [
-  { cards: ["True", "False"], right: 1, good: "Right. But why?", bad: "Not quite: it is false. But why?" },
-  {
-    cards: ["The Earth is at the same distance all year", "The tilt of the Earth makes the seasons", "The Sun shines with less power in winter"],
-    right: 1,
-    good: "You know it, and you know why. You keep the card.",
-    bad: "I fooled you! It is the tilt of the Earth that makes the seasons.",
-  },
-];
+// The round of the game in small: play the answer, then write why. This page has no AI, so it only shows the reason we expected.
+const EXPECTED = "The tilt of the Earth makes the seasons, not its distance from the Sun.";
+const PROOF = "In the notes: “The distance changes by only about 3% during the year, too little to cause the seasons: Earth is even closest in the northern winter.”";
 
 const say = document.querySelector(".say");
 const hand = document.querySelector(".hand");
@@ -30,21 +32,48 @@ function make(tag, className, text, onclick) {
   return node;
 }
 
-function deal(step) {
-  const { cards, right, good, bad } = ROUND[step];
+function lay(slot, label, text, className = "card arrive") {
+  slot.replaceChildren(make("small", "", label), text);
+  slot.className = className;
+}
+
+function deal() {
   hand.replaceChildren(
-    ...cards.map((text, i) =>
+    ...["True", "False"].map((text) =>
       make("button", "card", text, () => {
-        cam.dataset.mood = i === right ? "happy" : "sad";
-        say.textContent = i === right ? good : bad;
-        slots[step].textContent = cards[right];
-        slots[step].className = "card green arrive";
-        if (step === 0) deal(1);
-        else end();
-        hand.querySelector("button, a").focus({ preventScroll: true });
+        const right = text === "False";
+        cam.dataset.mood = right ? "happy" : "sad";
+        say.textContent = right ? "Right. But why?" : "Not quite: it is false. But why?";
+        lay(slots[0], "The answer", "False", "card green arrive answer");
+        askWhy(right);
       }),
     ),
   );
+}
+
+function askWhy(right) {
+  const form = make("form", "reason");
+  const label = make("label", "", "Why is it false? Write it in your own words.");
+  const area = Object.assign(make("textarea"), { id: "reason", rows: 3, maxLength: 400, required: true });
+  label.htmlFor = area.id;
+  const send = make("button", "button", "Compare my reason");
+  send.type = "submit";
+  form.append(label, area, send, make("small", "", "This page has no AI: what you write stays in your browser."));
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const written = area.value.trim();
+    if (!written) return area.focus();
+    say.textContent = `${right ? "You had the answer." : "You missed the answer."} Now compare the reasons. In the game, an AI reads yours and tells you what you got and what is missing.`;
+    lay(slots[1], "Your reason", written);
+    lay(slots[2], "The reason we expected", EXPECTED);
+    slots[2].append(make("small", "", PROOF));
+    end();
+    hand.querySelector("a").focus({ preventScroll: true });
+    say.scrollIntoView({ block: "nearest" });
+  };
+  hand.replaceChildren(form);
+  area.focus({ preventScroll: true });
+  form.scrollIntoView({ block: "nearest" });
 }
 
 function end() {
@@ -54,7 +83,7 @@ function end() {
     slots.forEach((slot) => (slot.className = "card slot"));
     cam.dataset.mood = "idle";
     say.textContent = "Pick a card.";
-    deal(0);
+    deal();
     hand.querySelector("button").focus({ preventScroll: true });
   });
   const box = make("div", "ending");
@@ -62,9 +91,22 @@ function end() {
   hand.replaceChildren(box);
 }
 
-deal(0);
+deal();
 
-for (const card of document.querySelectorAll(".turn")) card.onclick = () => card.setAttribute("aria-expanded", card.getAttribute("aria-expanded") === "false");
+// A screen reader keeps the question as the name of the card, and reads the answer after it once it is turned.
+document.querySelectorAll(".turn").forEach((card, i) => {
+  const question = card.querySelector("b");
+  const answer = card.querySelector(".back");
+  question.id = `faq-${i}`;
+  answer.id = `faq-${i}-answer`;
+  card.setAttribute("aria-labelledby", question.id);
+  card.onclick = () => {
+    const open = card.getAttribute("aria-expanded") === "false";
+    card.setAttribute("aria-expanded", open);
+    if (open) card.setAttribute("aria-describedby", answer.id);
+    else card.removeAttribute("aria-describedby");
+  };
+});
 
 function lookAt(clientX, clientY) {
   for (const svg of document.querySelectorAll(".cam")) {

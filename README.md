@@ -6,7 +6,7 @@ TrialQuest turns study notes into a short game. Every question has two steps: yo
 
 Built by one student for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/), in the **AI + Education** category.
 
-**Play it now: [trialquest.onrender.com](https://trialquest.onrender.com)**. No account needed. It runs on a free server that sleeps when nobody visits, so the first load can take about a minute.
+**Play it now: [trialquest.onrender.com](https://trialquest.onrender.com)**. No account needed. It runs on a free server that sleeps when nobody visits, so the first load can take about a minute. The website that presents the game is at [trialquest-home.onrender.com](https://trialquest-home.onrender.com).
 
 ![The student has answered right, and the chameleon now asks for the reason, in the student's own words](screenshots/round.png)
 
@@ -18,7 +18,7 @@ Rereading notes feels like studying, but it rarely shows you what you got wrong.
 
 1. Paste your notes, upload a PDF, Word or PowerPoint file, or choose one of three ready-made topics. *Try an example* opens a game made from sample notes in one click. Choose how many questions you want, from 3 to 20.
 2. **Answer.** There are five kinds of question: true or false, the right answer, the false sentence among three, the part of a sentence that is a mistake, and "what if" with a new situation.
-3. **Say why, in your own words.** In every question, you write the reason and the AI tells you what you got and what was missing. If you missed the answer, you see the right one and still have to work out why. *I don't know* is an honest answer too.
+3. **Say why, in your own words.** Every question asks for the reason. In most of them you pick it from three, and in about one in three you write it and the AI tells you what you got and what was missing. You can also choose to write all of them, or none. When the free AI cannot read more reasons that day, you pick them all. If you missed the answer, you see the right one and still have to work out why. *I don't know* is an honest answer too.
 4. **See the proof:** the original sentence, marked inside your notes.
 5. At the end, a list separates what you answered from what you could explain, points at the kind of mistake you repeat, and gives you the sentences to read again. You can download it.
 
@@ -28,11 +28,11 @@ Getting both right is worth 3 points, only one of them is worth 1, and neither i
 
 ![After a missed reason, the card stays red and the original sentence from the notes appears](screenshots/proof.png)
 
-**It speaks six languages.** The interface and the notes can be in English, Spanish, French, Italian, Portuguese or German. The interface follows the language of your device, and you can change it in *Appearance*. You can also answer in one language about notes in another.
+**It speaks six languages.** The interface and the notes can be in English, Spanish, French, Italian, Portuguese or German. The interface follows the language of your device, and you can change it in *Settings*. You can also answer in one language about notes in another.
 
-**No account needed.** Your browser keeps your notes, points, streak and how well you can explain each topic. The streak forgives one missed day a week. Questions whose reason you missed wait in **Review misses** until you get the reason right. Playing your own notes again repeats their saved questions, starting with the ones you missed. The AI only writes new ones if you ask for a longer game. A game left half way can be continued within the hour, even with a reason half written. If you give your exam date and how long you want to play, Home suggests what to play today.
+**No account needed.** Your browser keeps your notes, points, streak and how well you can explain each topic. The streak forgives one missed day a week. Questions whose reason you missed wait in **Review misses** until you get the reason right on two different days. Playing your own notes again repeats their saved questions, starting with the ones you missed. The AI only writes new ones if you ask for a longer game. A game left half way can be continued for an hour after your last move, even with a reason half written. If you give your exam date and how long you want to play, Home suggests what to play today.
 
-**Focus mode** shows one thing at a time with as little around it as possible, and can read it aloud in browsers that support it. You can turn it on in **Appearance**, which also changes the theme, the text size, the font, the animations and the sounds.
+**Focus mode** shows one thing at a time with as little around it as possible, and can read it aloud in browsers that support it. You can turn it on in **Settings**, which also changes the theme, the text size, the font, the animations and the sounds.
 
 ![Focus mode: a single sentence with its buttons](screenshots/focus.png)
 
@@ -58,13 +58,13 @@ flowchart TD
 - **The checkers have to reach the same answers.** The judge is not told which sentences are meant to be false, and the checker is not told which option is right. Anything that does not match is dropped.
 - **A reason has to teach something.** "The heart pumps blood because it moves blood" is true and useless. The judge says whether each reason gives a cause, a purpose, a condition or a new detail, or only repeats the answer. The ones that repeat it are only used when the notes do not give enough good ones for a game.
 - **One mistake per false sentence.** The writer also gives the corrected words. If the sentence is still not true with them, it had a second mistake, and the game never asks you to find "the" wrong part.
-- **No model approves its own work.** If one of them is not available, another one takes its place. If `gpt-oss-120b` has to check its own draft, it does so without being told the answers.
+- **Normally no model approves its own work.** The exception: if the small checker is not available or rejects too much, `gpt-oss-120b` checks its own draft, without being told the answers. If one of them is not available, another one takes its place.
 - **No checked game, no game.** If fewer than 3 questions survive, TrialQuest says so and suggests a ready-made topic.
-- **The AI reads your reason, not your grammar.** It compares the meaning of what you write with a reason that was already checked. If it is not available, you pick the reason from three and the game goes on. Every other answer is checked by the server, without AI.
+- **The AI reads your reason, not your grammar.** It compares the meaning of what you write with a reason that was already checked. When the free AI cannot read more that day, you pick the reason from three and the game goes on. Every other answer is checked by the server, without AI.
 
 ### Does the checking work?
 
-I measured it instead of trusting it. The AI wrote 112 items from 8 sets of notes in three languages. Read one by one next to the notes, 9 of them had a wrong answer or were not proven by the notes. In the 33 questions that reached the games there were **no wrong answers**, and 2 that the notes do not fully prove. The weak side is the reasons: 8 of those 33 mostly repeat the answer. The test also found a bug, now fixed: English questions about Spanish notes. The reading was done by an AI and not by an independent person. The notes, every item, the script and the details are in [`quality/`](quality/results.md).
+I measured it instead of trusting it. In the 33 questions that reached the games, none contradicts its notes, but 5 go further than the notes prove (in 2 of them the answer is false, or probably false, in the real world), and 15 have a reason that adds little to the answer. An AI did this reading, not a person, and the engine has changed since then and has not been measured again. The test also found a bug, now fixed: English questions about Spanish notes. The notes, every item, the script and the details are in [`quality/`](quality/results.md). Another script, [`quality/grade.py`](quality/grade.py), tests whether the AI grades written reasons fairly.
 
 Each false sentence belongs to one of seven types of mistakes: wrong fact, mixed-up terms, coincidence taken for cause, reversed order, overgeneralization, missing condition and false comparison. You see which one it was once you have said why, and *Explain my mistake* says what your notes say instead.
 
@@ -78,15 +78,20 @@ cd trialquest
 python -m venv .venv
 ```
 
-Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in Windows PowerShell. Then:
+Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in Windows PowerShell. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process Bypass` first. On macOS and many Linux systems the command is `python3` instead of `python`. Then:
 
 ```bash
 pip install -r requirements.txt  # requirements-dev.txt to run the tests too
 cp .env.example .env
+```
+
+Open `.env` and put your Groq key after `GROQ_API_KEY=`, in place of `your_groq_key_here`. Without a key, the ready-made topics still work, but your own notes are off and the reasons you write are not read by the AI.
+
+```bash
 uvicorn app:app --app-dir src
 ```
 
-Put your key in `.env` before starting the server, and open http://127.0.0.1:8000.
+Then open http://127.0.0.1:8000.
 
 ### Everything in Docker, with the accounts that are switched off
 
@@ -130,16 +135,16 @@ Built with FastAPI, Pydantic, Groq, pysbd, pypdf and Supabase, and hosted on Ren
 ## Privacy and security
 
 - Your notes are sent to [Groq](https://console.groq.com/docs/your-data) to write and check the game, and so are the reasons you write. Leave out anything personal. The ready-made topics only send the reasons.
-- Your notes and their questions, points, streak, cards, the questions you missed and the game you left half way are saved only in your browser (`localStorage`). You can delete them from *My decks* and *Progress*. There are no ads, no analytics and no requests to other sites: even the fonts are served from here.
-- Games stay in the server's memory for up to an hour. They end sooner if the server restarts, more than 500 are open, or you start more than 20. The server's logs do not include your notes or your reasons.
+- Your notes and their questions, points, streak, cards, the questions you missed and the game you left half way are saved only in your browser (`localStorage`). You can delete them from *My decks* and *Progress*, and download, load or delete everything from *Privacy*. There are no ads, no analytics and no requests to other sites: even the fonts are served from here.
+- Games stay in the server's memory until an hour after your last move. They end sooner if the server restarts, more than 500 are open, or you start more than 20. The server's logs do not include your notes or your reasons.
 - To apply the daily limit, the server keeps your IP address in memory. It forgets it the first time someone uses the AI on a later day, or when it restarts.
 - The answers never reach the browser before you choose, and you cannot change an answer once it is sent.
 
 ## Limits
 
-- Notes need at least 8 full sentences and can have up to 50,000 characters. The AI reads them in windows of 40 sentences spread over all the notes, so a long text is not judged only by its beginning. Files (PDF, Word, PowerPoint) can have up to 2 MB and 10 pages, are read in a separate process with time, memory and unpacked-size limits, and scanned pages or photos do not work.
-- To stay within the free AI quota, all visitors together can have 35 parts of games written a day from their own notes (a part is up to 5 questions), and each visitor can start up to 10. The AI also reads up to 125 written reasons a day, 60 per visitor; after that, you pick the reason from three. The counters live in memory, so they start again when the server restarts. Writing the first part took between 5 and 7 seconds in our tests. If too many people create games in the same minute, the server waits up to 20 seconds and tries again.
-- **Checking reduces mistakes but does not remove them.** Every question has a *Report a problem* link once you have answered it.
+- Notes need at least 8 full sentences and can have up to 50,000 characters. The AI reads them in windows of 40 sentences spread over all the notes, so a long text is not judged only by its beginning. Plain text files (`.txt`, `.md`) work too. PDF files can have up to 2 MB and 10 pages; Word and PowerPoint files up to 8 MB, and PowerPoint files up to 30 slides. They are read in a separate process with time, memory and unpacked-size limits, and scanned pages or photos do not work.
+- To stay within the free AI quota: each visitor can make up to 5 games a day from their own notes. All visitors together can have 35 parts written a day from own notes (a part is up to 5 questions). The AI reads up to 95 written reasons a day among everybody, and 40 per visitor; after that, you pick the reason from three. A game expires one hour after your last move. The counters live in memory, so they start again when the server restarts. Writing the first part took between 5 and 7 seconds in our tests. If too many people create games in the same minute, the server waits up to 20 seconds and tries again.
+- **Checking reduces mistakes but does not remove them.** Every question of a new game has a *Report a problem* link.
 - The ready-made topics were written in English and translated with AI into the other five languages. No native speaker has reviewed them yet.
 
 ## What was built before the event

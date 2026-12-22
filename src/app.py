@@ -11,7 +11,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from urllib.parse import urlsplit
+from typing import Callable, Literal
 
 import httpx
 from dotenv import load_dotenv
@@ -23,7 +24,17 @@ from pydantic import BaseModel, Field
 
 from ai_engine import GenerationError, QuotaError, answer_from_notes, build_quest, explain_mistake, grade_reason
 from schemas import BATCH, MAX_QUESTIONS, MIN_QUESTIONS, Feedback, Kind, More, Question, QuestPack, QuestPublic, public
-from text_loader import MIN_SENTENCES, NotesError, detect_language, language_name, load_file, load_notes
+from text_loader import (
+    FILE_TOO_BIG,
+    LANGUAGE_NAMES,
+    MAX_OFFICE_BYTES,
+    MIN_SENTENCES,
+    NotesError,
+    detect_language,
+    language_name,
+    load_file,
+    load_notes,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -39,28 +50,34 @@ SUPABASE_FROM_SERVER = os.getenv("SUPABASE_SERVER_URL", SUPABASE_URL)  # inside 
 SESSION_SECONDS = 60 * 60
 MAX_SESSIONS = 500
 MAX_SESSIONS_PER_VISITOR = 20  # so that one person cannot push everybody else's games out
-MAX_BODY_BYTES = 3 * 1024 * 1024
+MAX_BODY_BYTES = 1024 * 1024
+MAX_UPLOAD_BYTES = MAX_OFFICE_BYTES + 100_000  # the file, and what the form adds around it
 # Every model of the free AI takes 100 requests and 200,000 tokens a day. A part of a game takes one request of the
-# writer, one of the checker and two of the judge, which also reads the reasons. With no quota left, students pick the reason.
+# writer, one of the checker and two of the judge. The judge also reads the reasons, and the checker does when the judge
+# cannot. Between those two there are 200 requests: 35 parts take 35 + 70, and 95 are left for the reasons.
+# With no quota left, students pick the reason.
 MAX_QUESTS_PER_DAY = 35  # each part of a long game counts as one
-MAX_QUESTS_PER_VISITOR = 10  # with an account, or when there are no accounts
+MAX_QUESTS_PER_VISITOR = 5  # and as many next parts. With an account, or when there are no accounts
 MAX_QUESTS_PER_GUEST = 4 if ACCOUNTS else MAX_QUESTS_PER_VISITOR
-MAX_REASONS_PER_DAY = 125  # 100 of the model that reads them, and what the checker has left
-MAX_REASONS_PER_VISITOR = 60  # three games of 20
+MAX_REASONS_PER_DAY = 95
+MAX_REASONS_PER_VISITOR = 40  # two games of 20, so that two addresses cannot use up the day
 MAX_CHATS_PER_ACCOUNT = 10
 MAX_CHATS_PER_DAY = 60
 MAX_FAILURES_PER_VISITOR = 3  # a failed game costs AI quota too, even if it does not count as one of theirs
 MAX_PDFS_PER_VISITOR = 10
 PDF_SLOT = asyncio.Semaphore(1)  # one file at a time: a heavy one must not take all the memory
+TEXT_SLOTS = asyncio.Semaphore(2)  # a text made to be slow takes seconds, and must not stop the games of the others
 WINDOW = 40  # sentences the AI reads in one go: the cost of a part stays the same however long the notes are
 MAX_WINDOW_CHARS = 7_000
 RUN = 8  # sentences in a row, so that the AI sees each idea complete
 
-TOO_BIG = "This file is too big. Use one up to 2 MB and 10 pages."
-NO_QUOTA = "We can't take more notes right now. Try one of our topics."
-NO_QUOTA_LEFT = "You have made all your games of today. Play your saved decks, or one of our topics."
+TOO_BIG = FILE_TOO_BIG
+NO_KEY = "This server has no AI key. Add a Groq key in .env to play with your own notes."
+NO_QUOTA = "The free AI is busy right now. Try again in a while, or play a ready-made deck."
+NO_QUOTA_TODAY = "We can't take more notes today. Come back tomorrow, or play a ready-made deck."
+NO_QUOTA_LEFT = "You have used all your games for today. Play your saved decks or a ready-made one."
 NO_PDFS = "You have sent many files today. Paste your notes instead."
-AI_FAILED = "That didn't work. Try again, or pick one of our topics."
+AI_FAILED = "That didn't work. Try again, or play a ready-made deck."
 EXPIRED = "This game has expired. Start a new one."
 
 SECURITY_HEADERS = {
@@ -89,7 +106,7 @@ def load_samples() -> dict[str, tuple[list[str], QuestPack]]:
 
 
 SAMPLES = load_samples()
-# The practice game of the tutorial: it is not in the list, and its last question has a card to pick instead of a text to write, so it never calls the AI.
+# The practice game of the tutorial: it is not in the list. Its reasons are picked from three cards, except the last one, which is written.
 GUIDED = "first-steps"  # there is one in each language of the page: "first-steps-es"
 # The notes of "Try an example". Their first questions are already written, so the example works without the AI.
 EXAMPLE = "seasons"
@@ -118,7 +135,7 @@ class Session:
     sentences: list[str]
     pack: QuestPack
     is_sample: bool
-    created: float
+    used: float  # the last time that the student did something
     turns: list[TurnState]
     guided: bool = False
     planned: int = 0  # how many questions the game will have
@@ -171,7 +188,7 @@ def spread(free: list[int], sentences: list[str]) -> list[int]:
 async def write_part(sentences: list[str], free: list[int], fewest: int) -> QuestPack:
     """Questions about some of the `free` sentences, with the numbers that those have in the whole notes."""
     chosen = spread(free, sentences)
-    pack = await run_in_threadpool(build_quest, [sentences[i - 1] for i in chosen], fewest)
+    pack = await with_ai(build_quest, [sentences[i - 1] for i in chosen], fewest)
     moved = [q.model_copy(update={"source_sentence_id": chosen[q.source_sentence_id - 1]}) for q in pack.questions]
     return pack.model_copy(update={"questions": moved})
 
@@ -192,13 +209,13 @@ def start_session(
     kept = unseen_first(kinds, len(kinds) if guided else count, seen)
     pack = pack.model_copy(update={"questions": [pack.questions[i] for i in kept]})
     now = time.monotonic()
-    for key in [k for k, s in SESSIONS.items() if now - s.created > SESSION_SECONDS]:
+    for key in [k for k, s in SESSIONS.items() if now - s.used > SESSION_SECONDS]:
         del SESSIONS[key]
     theirs = [k for k, s in SESSIONS.items() if s.owner == owner]
     for key in theirs[: max(0, len(theirs) - MAX_SESSIONS_PER_VISITOR + 1)]:
         del SESSIONS[key]
     while len(SESSIONS) >= MAX_SESSIONS:
-        del SESSIONS[next(iter(SESSIONS))]  # the oldest one
+        del SESSIONS[next(iter(SESSIONS))]  # the one that nobody has used for longest
     quest_id = uuid.uuid4().hex
     planned = max(planned, len(pack.questions))
     turns = [TurnState() for _ in pack.questions]
@@ -213,8 +230,11 @@ def start_session(
 
 def find_session(quest_id: str) -> Session:
     session = SESSIONS.get(quest_id)
-    if session is None or time.monotonic() - session.created > SESSION_SECONDS:
+    now = time.monotonic()
+    if session is None or now - session.used > SESSION_SECONDS:
         raise HTTPException(404, EXPIRED)
+    session.used = now
+    SESSIONS[quest_id] = SESSIONS.pop(quest_id)  # to the end: the first ones are the first to be deleted
     return session
 
 
@@ -255,7 +275,7 @@ def use_quota(visitor: str, limit: int) -> None:
     if quota["visitors"][visitor] >= limit:
         raise HTTPException(429, NO_QUOTA_LEFT)
     if quota["used"] >= MAX_QUESTS_PER_DAY or quota["failed"][visitor] >= MAX_FAILURES_PER_VISITOR:
-        raise HTTPException(429, NO_QUOTA)
+        raise HTTPException(429, NO_QUOTA_TODAY)
     quota["used"] += 1
     quota["visitors"][visitor] += 1
 
@@ -288,10 +308,14 @@ def statement_of(question: Question) -> str:
     return question.prompt
 
 
+def has_key() -> bool:
+    return os.getenv("GROQ_API_KEY", "") not in ("", "your_groq_key_here")  # the one of .env.example
+
+
 def reasons_left(visitor: str) -> bool:
     """Reading a written reason uses the AI, so it has its own daily limit."""
     new_day()
-    if quota["explained"] >= MAX_REASONS_PER_DAY:
+    if not has_key() or quota["explained"] >= MAX_REASONS_PER_DAY:
         return False
     return quota["explainers"][visitor] < MAX_REASONS_PER_VISITOR
 
@@ -311,18 +335,51 @@ def give_back(visitor: str) -> None:
     quota["explainers"][visitor] -= 1
 
 
+async def with_ai(work: Callable, *given):
+    """Calls the AI. A failure that nobody expected, such as an empty reply, is one more failure and never an error 500."""
+    try:
+        return await run_in_threadpool(work, *given)
+    except GenerationError:
+        raise
+    except Exception as error:
+        log.error("the AI failed with %s", type(error).__name__)  # its message could have texts of the student
+        raise GenerationError("unexpected failure") from error
+
+
+async def read_reason(visitor: str, *given: str | None) -> Feedback | None:
+    """What the AI says about a written reason, or None when it cannot read it."""
+    if not may_explain(visitor):
+        return None
+    try:
+        return await with_ai(grade_reason, *given)
+    except GenerationError:
+        give_back(visitor)
+        return None
+
+
 # --- API ----------------------------------------------------------------------
 
 app = FastAPI(title="TrialQuest", docs_url=None, redoc_url=None, openapi_url=None)
 
 
+def from_another_site(request: Request) -> bool:
+    """A page of somebody else could spend the free AI from the browsers of its visitors. Old browsers and
+    programs do not say where a request comes from, and they can pass."""
+    if site := request.headers.get("sec-fetch-site"):
+        return site == "cross-site"
+    origin = request.headers.get("origin", "null")
+    return origin != "null" and urlsplit(origin).netloc != request.headers.get("host")
+
+
 @app.middleware("http")
 async def protect(request: Request, call_next):
     if request.method == "POST":
+        if from_another_site(request):
+            return JSONResponse({"detail": "This request comes from another website."}, 403)
         size = request.headers.get("content-length", "")
         if not size.isdecimal():
             return JSONResponse({"detail": "Content-Length is required."}, 411)
-        if int(size) > MAX_BODY_BYTES:
+        if int(size) > (MAX_UPLOAD_BYTES if request.url.path == "/api/quest" else MAX_BODY_BYTES):
             return JSONResponse({"detail": TOO_BIG}, 413)
     response = await call_next(request)
     response.headers.update(SECURITY_HEADERS)
@@ -384,11 +441,11 @@ async def create_quest(
             if quota["pdfs"][visitor] >= MAX_PDFS_PER_VISITOR:  # before reading it: that is the costly part
                 raise HTTPException(429, NO_PDFS)
             quota["pdfs"][visitor] += 1
-            data = await file.read()
             async with PDF_SLOT:
-                sentences = await run_in_threadpool(load_file, data, file.filename or "")
+                sentences = await run_in_threadpool(load_file, await file.read(), file.filename or "")
         else:
-            sentences = await run_in_threadpool(load_notes, text)
+            async with TEXT_SLOTS:
+                sentences = await run_in_threadpool(load_notes, text)
     except NotesError as error:
         raise HTTPException(400, str(error)) from error
     limit = MAX_QUESTS_PER_VISITOR if account else MAX_QUESTS_PER_GUEST
@@ -396,6 +453,8 @@ async def create_quest(
     if ready:
         new_day()
         pack = ready
+    elif not has_key():
+        raise HTTPException(503, NO_KEY)
     else:
         use_quota(visitor, limit)
         try:
@@ -410,7 +469,7 @@ async def create_quest(
             raise HTTPException(502, AI_FAILED) from error
     response.headers["RateLimit-Remaining"] = str(limit - quota["visitors"][visitor])
     # The game has the questions that the student asked for. The ones still missing are written while they play.
-    most_parts = limit + 2
+    most_parts = limit
     planned = max(min(count, len(pack.questions)), min(count, BATCH * (1 + max(0, most_parts - quota["parts"][visitor]))))
     quest = start_session(
         sentences, pack, is_sample=False, count=count, owner=visitor, planned=planned, most_parts=most_parts
@@ -473,6 +532,7 @@ class Turn(BaseModel):
 class Choice(Turn):
     step: Literal["answer", "why"]
     choice: int = Field(ge=0, lt=8)
+    write: bool = True  # whether the student wants to write this reason or to pick it
 
 
 class Explanation(Turn):
@@ -512,7 +572,7 @@ async def answer(request: Request, quest_id: str, body: Choice) -> dict:
         if body.choice >= len(question.options):
             raise HTTPException(422, "This option does not exist.")
         right = question.right_option
-        written = not session.guided and reasons_left(visitor_of(request))
+        written = body.write and reasons_left(visitor_of(request)) and (not session.guided or body.index == len(session.turns) - 1)
         state.step = "explain" if written else "why"
         reply = {"reasons": None if written else question.reasons}
     else:
@@ -538,15 +598,13 @@ async def explain(request: Request, quest_id: str, body: Explanation) -> dict:
     state.step = "reading"  # so that a second request cannot come in during the wait
     feedback = Feedback(understood="", missing="", verdict="NOT_YET") if body.skip else None
     visitor = visitor_of(request)
-    if not feedback and may_explain(visitor):
+    if not feedback:
         given = question.options[question.right_option]
         told = solution(session, question)
         try:
-            feedback = await run_in_threadpool(
-                grade_reason, statement_of(question), given, told["reason"], told["quote"], text, language_name(session.sentences)
+            feedback = await read_reason(
+                visitor, statement_of(question), given, told["reason"], told["quote"], text, language_name(session.sentences)
             )
-        except GenerationError:
-            give_back(visitor)
         except BaseException:
             state.step = "explain"
             raise
@@ -561,6 +619,28 @@ async def explain(request: Request, quest_id: str, body: Explanation) -> dict:
         reply = {"reasons": question.reasons}
     state.replies["explain"] = (text, reply)
     return reply
+
+
+class LooseReason(BaseModel):
+    """A question of a review or of a saved deck. Those games live in the browser, so it sends all that the AI needs."""
+
+    statement: str = Field(min_length=1, max_length=1500)
+    answer: str = Field(min_length=1, max_length=500)
+    reason: str = Field(min_length=1, max_length=500)
+    quote: str = Field(min_length=1, max_length=1000)
+    text: str = Field(min_length=1, max_length=400)
+    language: Literal["en", "es", "fr", "it", "pt", "de"]
+
+
+@app.post("/api/explain")
+async def explain_loose(request: Request, body: LooseReason) -> dict:
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(422, "Write your reason first.")
+    feedback = await read_reason(
+        visitor_of(request), body.statement, body.answer, body.reason, body.quote, text, LANGUAGE_NAMES[body.language]
+    )
+    return feedback.model_dump() if feedback else {"unread": True}
 
 
 class Chat(BaseModel):
@@ -578,12 +658,14 @@ async def tutor(request: Request, quest_id: str, body: Turn) -> dict:
         return state.replies["tutor"][1]
     if "answer" not in state.replies or state.replies["answer"][1]["correct"]:
         raise HTTPException(409, "There is no mistake to explain.")
+    if not has_key():
+        raise HTTPException(503, AI_FAILED)
     visitor = visitor_of(request)
     if not may_explain(visitor):
-        raise HTTPException(429, "You have used all the explanations of today.")
+        raise HTTPException(429, "You have used all your explanations for today.")
     chosen = question.options[state.replies["answer"][0]]
     try:
-        text = await run_in_threadpool(
+        text = await with_ai(
             explain_mistake, statement_of(question), chosen, question.options[question.right_option], solution(session, question)["quote"],
             language_name(session.sentences),
         )
@@ -606,11 +688,11 @@ async def chat(request: Request, quest_id: str, body: Chat) -> dict:
         raise HTTPException(409, "Finish the game first.")
     new_day()
     if quota["chatters"][account] >= MAX_CHATS_PER_ACCOUNT or quota["chats"] >= MAX_CHATS_PER_DAY:
-        raise HTTPException(429, "You have asked all your questions of today.")
+        raise HTTPException(429, "You have used all your questions for today.")
     quota["chatters"][account] += 1
     quota["chats"] += 1
     try:
-        answer, sources = await run_in_threadpool(answer_from_notes, session.sentences, [said[:600] for said in body.earlier], body.question.strip())
+        answer, sources = await with_ai(answer_from_notes, session.sentences, [said[:600] for said in body.earlier], body.question.strip())
     except GenerationError as error:
         quota["chatters"][account] -= 1
         quota["chats"] -= 1

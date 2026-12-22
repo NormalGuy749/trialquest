@@ -29,7 +29,7 @@
       "right_option": 0,
       "reasons": [
         "La energía de la luz acaba guardada en la glucosa, que la planta puede usar después",
-        "Toda la energía de la luz se gasta en subir el agua hasta las hojas",
+        "La energía de la luz se gasta en subir el agua hasta las hojas",
         "La energía acaba guardada como calor en el suelo que rodea las raíces"
       ],
       "right_reason": 0,
@@ -54,17 +54,17 @@
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 7,
-      "prompt": "Las plantas también hacen la respiración celular durante el día.",
+      "source_sentence_id": 3,
+      "prompt": "Una planta consigue el agua y el dióxido de carbono por vías distintas.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 0,
       "reasons": [
-        "La luz del Sol es lo que mueve la respiración dentro de cada planta",
-        "La respiración fabrica toda la glucosa que la planta necesita de día",
-        "Necesitan energía a todas horas, con luz o sin ella"
+        "Toma las dos cosas del suelo, pero a horas distintas del día",
+        "Toma las dos cosas por las hojas, de la lluvia y del aire",
+        "El agua entra por las raíces, y el gas por unos poros"
       ],
       "right_reason": 2,
       "error_type": null
@@ -132,7 +132,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Los estomas son el único sitio donde se construye toda la glucosa",
+        "Los estomas son el sitio donde se construye la glucosa",
         "Las mitocondrias capturan la luz mucho mejor que otras partes",
         "Tienen clorofila, el pigmento verde que captura la luz del Sol"
       ],
@@ -151,7 +151,7 @@
       "right_option": 1,
       "reasons": [
         "Allí la clorofila fabrica oxígeno",
-        "Allí se descompone la glucosa para liberar energía",
+        "Allí se libera, con oxígeno, la mayor parte de la energía",
         "Allí los tubos queman el azúcar mientras lo transportan"
       ],
       "right_reason": 1,
@@ -187,7 +187,7 @@
       "right_option": 2,
       "reasons": [
         "Los estomas son los tubos largos que bombean el agua desde el suelo",
-        "El floema es el tubo que lleva la glucosa fabricada en las hojas, no el agua",
+        "El xilema sube desde las raíces, y el floema lleva el azúcar fabricado en las hojas",
         "El floema es el que lleva el agua, y el xilema lleva el azúcar"
       ],
       "right_reason": 1,
@@ -199,14 +199,14 @@
       "prompt": "",
       "options": [
         "La respiración toma dióxido de carbono y libera oxígeno.",
-        "Las células descomponen la glucosa en las mitocondrias para liberar energía útil.",
-        "Las plantas siguen usando pequeñas cantidades de oxígeno de noche."
+        "Las células descomponen la glucosa para liberar energía útil.",
+        "Las hojas se ven verdes porque la clorofila refleja la luz verde."
       ],
       "right_option": 0,
       "reasons": [
         "Solo libera agua",
         "Ese es el intercambio de gases de la fotosíntesis, y la respiración hace el contrario",
-        "La respiración solo intercambia gases de día, y nunca de noche"
+        "La respiración intercambia gases de día y se para de noche"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -236,16 +236,16 @@
       "options": [
         "Las algas pueden hacer la fotosíntesis.",
         "La fotosíntesis guarda energía en la glucosa.",
-        "Las reacciones de la luz ocurren dentro de las raíces."
+        "Las reacciones dependientes de la luz ocurren en el estroma."
       ],
       "right_option": 2,
       "reasons": [
         "Necesitan clorofila, que está en las membranas de los tilacoides",
-        "Ocurren en el estroma del cloroplasto, donde no llega la luz",
+        "Necesitan las enzimas que construyen el azúcar, y esas están en los tilacoides",
         "Ocurren dentro de los tubos del xilema, junto con toda el agua"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -264,7 +264,7 @@
         "Solo respiran en primavera, cuando crecen todas las hojas nuevas"
       ],
       "right_reason": 0,
-      "error_type": "OVER_SCOPE"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -313,12 +313,12 @@
       "options": [
         "Sigue, porque el ciclo de Calvin nunca usa la luz",
         "Va mucho más rápido, para compensar la luz perdida",
-        "Se detiene al cabo de un tiempo"
+        "Se detiene casi al instante"
       ],
       "right_option": 2,
       "reasons": [
         "De noche no puede entrar agua",
-        "Se agotan las moléculas que se fabrican con luz",
+        "Sin luz, se agotan las moléculas que necesita",
         "La respiración gasta poco a poco toda la clorofila de las hojas"
       ],
       "right_reason": 1,
@@ -337,7 +337,7 @@
       "reasons": [
         "Los mismos poros dejan salir agua y entrar gas",
         "Cerrar los poros es lo que fabrica agua nueva con la luz del Sol",
-        "Los poros cerrados hacen subir mucho más gas por todas las raíces"
+        "Los poros cerrados hacen subir mucho más gas por las raíces"
       ],
       "right_reason": 0,
       "error_type": null
@@ -355,7 +355,7 @@
       "reasons": [
         "La oscuridad acelera la fotosíntesis que ocurre dentro de cada hoja",
         "Sin luz la fotosíntesis se detiene, pero la planta sigue respirando",
-        "Una planta detiene todos sus procesos en cuanto se pone el Sol"
+        "Una planta detiene sus procesos cuando se pone el Sol"
       ],
       "right_reason": 1,
       "error_type": null

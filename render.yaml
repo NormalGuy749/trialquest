@@ -8,6 +8,7 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --app-dir src --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    autoDeployTrigger: checksPass # publish only after the tests pass
     envVars:
       - key: GROQ_API_KEY
         sync: false # Render asks for it: the key is never in the repo
@@ -19,6 +20,7 @@ services:
   - type: web
     name: trialquest-home
     runtime: static
+    autoDeployTrigger: checksPass # publish only after the tests pass
     staticPublishPath: ./landing
     headers:
       - path: /*

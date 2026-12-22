@@ -33,7 +33,7 @@
         "El candado que aparece en tu navegador comprueba el nombre por ti"
       ],
       "right_reason": 1,
-      "error_type": "FALSE_ANALOGY"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
@@ -46,8 +46,8 @@
       "right_option": 0,
       "reasons": [
         "Los atacantes usan cualquier canal donde alguien pueda fiarse",
-        "Solo los bancos de verdad envían SMS",
-        "Los filtros del correo paran todo el phishing, así que los atacantes lo han dejado"
+        "Los SMS los envían bancos y empresas de verdad",
+        "Los filtros del correo han mejorado tanto que los atacantes lo han dejado"
       ],
       "right_reason": 0,
       "error_type": null
@@ -80,7 +80,7 @@
       "right_option": 0,
       "reasons": [
         "Tu centro o tu empresa puede alertar a los demás que recibieron el mismo mensaje",
-        "El aviso bloquea al momento la cuenta del atacante para todo el mundo",
+        "El aviso bloquea al momento la cuenta del atacante",
         "Un mensaje del que se ha avisado ya no puede llevar enlaces que funcionen"
       ],
       "right_reason": 0,
@@ -101,7 +101,7 @@
         "Al atacante todavía le faltaría la segunda prueba"
       ],
       "right_reason": 2,
-      "error_type": "MISSING_CONDITION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "BEST_ANSWER",
@@ -124,17 +124,17 @@
     {
       "kind": "BEST_ANSWER",
       "source_sentence_id": 1,
-      "prompt": "¿Qué es el phishing?",
+      "prompt": "¿Qué suele copiar un mensaje de phishing?",
       "options": [
-        "Bloquear una web para que no pueda visitarla nadie en absoluto",
-        "Hacerse pasar por alguien de confianza para robar información",
-        "Copiar un programa para venderlo"
+        "La contraseña de otra víctima",
+        "El aspecto de una empresa que conoces",
+        "Los archivos que hay en tu ordenador"
       ],
       "right_option": 1,
       "reasons": [
-        "Funciona porque los atacantes adivinan contraseñas más rápido de lo que la gente las cambia",
-        "Funciona porque la víctima se fía de la persona o la empresa que parece pedirlo",
-        "Funciona porque la web deja de responder a cualquiera que la visite"
+        "Un logo que conoces desactiva el filtro de spam de tu correo",
+        "Le das tu información más fácilmente a alguien de quien te fías",
+        "Las empresas dejan que otros usen su logo en cualquier correo que envíen"
       ],
       "right_reason": 1,
       "error_type": null
@@ -150,9 +150,9 @@
       ],
       "right_option": 1,
       "reasons": [
-        "Los programas de correo comprueban todos los enlaces",
+        "Un enlace deja de funcionar si su dirección es falsa",
         "El texto de un enlace puede ser distinto de su dirección real",
-        "El nombre del remitente siempre coincide con la dirección real del enlace"
+        "El nombre del remitente coincide con la dirección real del enlace"
       ],
       "right_reason": 1,
       "error_type": null
@@ -168,9 +168,9 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Algo como un código demuestra que eres tú de verdad",
+        "Otra persona podría saber tu contraseña, pero no tener esa prueba",
         "Escribir dos veces la misma contraseña hace que sea mucho más difícil robarla",
-        "Un nombre de usuario largo esconde toda la cuenta a cualquier atacante"
+        "Un nombre de usuario largo esconde la cuenta a los atacantes"
       ],
       "right_reason": 0,
       "error_type": null
@@ -180,7 +180,7 @@
       "source_sentence_id": 15,
       "prompt": "¿Qué hace distinto al spear phishing?",
       "options": [
-        "Va dirigido a una persona y usa detalles sobre ella",
+        "Va dirigido a personas concretas y usa detalles sobre ellas",
         "Llega por teléfono en vez de por correo",
         "Se envía a millones de personas con el mismo texto"
       ],
@@ -206,7 +206,7 @@
       "reasons": [
         "Los códigos por SMS son peores que nada",
         "Un SMS se puede interceptar por el camino",
-        "Los dos tipos de código protegen tu cuenta exactamente igual"
+        "Los dos tipos de código protegen tu cuenta igual"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -216,29 +216,29 @@
       "source_sentence_id": 17,
       "prompt": "",
       "options": [
-        "Una clave de acceso te identifica con tu dispositivo.",
-        "Los mensajes de phishing suelen meterte prisa para que no pienses.",
-        "Una dirección con un carácter cambiado sigue siendo la real."
+        "Una dirección con un carácter cambiado sigue siendo la real.",
+        "Las actualizaciones arreglan fallos de seguridad que podrían usar los atacantes.",
+        "El icono del candado significa que la conexión está cifrada."
       ],
-      "right_option": 2,
+      "right_option": 0,
       "reasons": [
         "El navegador corrige el carácter cambiado antes de abrir la página",
         "Una dirección parecida puede ser de un atacante",
-        "Las empresas son dueñas de todas las direcciones de internet que se parecen a la suya"
+        "Las empresas son dueñas de las direcciones que se parecen a la suya"
       ],
       "right_reason": 1,
-      "error_type": "OVER_SCOPE"
+      "error_type": "FALSE_ANALOGY"
     },
     {
       "kind": "FIND_FALSE",
       "source_sentence_id": 20,
       "prompt": "",
       "options": [
-        "Un gestor de contraseñas guarda una contraseña distinta para cada cuenta.",
-        "Poner el ratón sobre un enlace muestra su dirección real.",
-        "Una clave de acceso es una contraseña corta que escribes en cualquier web."
+        "El spear phishing usa detalles sobre las personas a las que ataca.",
+        "Una passkey es una contraseña corta que escribes en cualquier web.",
+        "Poner el ratón sobre un enlace muestra su dirección real."
       ],
-      "right_option": 2,
+      "right_option": 1,
       "reasons": [
         "Te identifica con tu propio dispositivo, así que no hay contraseña que se pueda robar",
         "Es una contraseña que deja de funcionar un minuto después de escribirla",
@@ -271,10 +271,10 @@
       "source_sentence_id": 2,
       "prompt": "Los mensajes de phishing suelen intentar que esperes con calma antes de actuar.",
       "options": [
-        "Los mensajes de phishing",
+        "Los mensajes",
+        "de phishing",
         "suelen intentar",
-        "que esperes",
-        "con calma",
+        "que esperes con calma",
         "antes de actuar."
       ],
       "right_option": 3,
@@ -288,20 +288,20 @@
     },
     {
       "kind": "FIND_MISTAKE",
-      "source_sentence_id": 19,
-      "prompt": "Un banco te pedirá a menudo que envíes tu contraseña por correo.",
+      "source_sentence_id": 13,
+      "prompt": "Si escribiste tu contraseña en una web falsa, cámbiala el mes que viene.",
       "options": [
-        "Un banco",
-        "te pedirá a menudo",
-        "que envíes",
+        "Si escribiste",
         "tu contraseña",
-        "por correo."
+        "en una web falsa,",
+        "cámbiala",
+        "el mes que viene."
       ],
-      "right_option": 1,
+      "right_option": 4,
       "reasons": [
-        "Los bancos sí las piden por correo, pero solo mientras tu cuenta es nueva",
-        "Los bancos solo las piden por teléfono, donde nadie puede hacer una copia",
-        "El banco no necesita saberlas para poder ayudarte"
+        "La contraseña deja de funcionar sola al cabo de unas semanas",
+        "La web falsa da un error, así que nadie ha visto la contraseña",
+        "El atacante puede usarla en unos minutos"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
@@ -319,7 +319,7 @@
       "reasons": [
         "Una filtración en una web también rompe el cifrado de todas las demás",
         "Las cuentas de correo están conectadas a los foros",
-        "Una contraseña filtrada abre todas las cuentas que la usan"
+        "Una contraseña filtrada puede abrir todas las cuentas que la usan"
       ],
       "right_reason": 2,
       "error_type": null
@@ -331,13 +331,13 @@
       "options": [
         "Reenviárselo a otra persona para que lo pruebe",
         "Abrirlo, porque conoces el nombre",
-        "Preguntarle antes de abrirlo"
+        "Preguntarle en persona antes de abrirlo"
       ],
       "right_option": 2,
       "reasons": [
-        "Un archivo adjunto puede instalar software dañino",
-        "Un archivo enviado con un nombre que ya conoces siempre está limpio",
-        "Tus amigos pueden abrir cualquier archivo dañino sin correr ningún riesgo"
+        "Pueden haberle robado la cuenta, y el archivo puede ser dañino",
+        "Un archivo enviado con un nombre que conoces está limpio",
+        "Tus amigos pueden abrir un archivo dañino sin correr riesgos"
       ],
       "right_reason": 0,
       "error_type": null
@@ -353,7 +353,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "La emoción hace que la gente haga clic sin comprobar",
+        "Nadie gana sin participar, pero la emoción hace que la gente haga clic",
         "Las tiendas suelen enviar premios a quienes solo visitaron su web",
         "Los concursos suelen elegir a los ganadores en una lista de teléfonos"
       ],

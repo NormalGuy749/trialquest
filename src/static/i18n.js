@@ -6,10 +6,12 @@ export const language = () => now;
 
 // "auto" is the language of the device.
 export async function setLanguage(chosen) {
-  const wanted = chosen === "auto" ? navigator.languages.map((name) => name.slice(0, 2)) : [chosen];
+  const near = { ca: "es", gl: "es", eu: "es" }; // Catalan, Galician and Basque readers read Spanish
+  const wanted = chosen === "auto" ? navigator.languages.map((name) => near[name.slice(0, 2)] ?? name.slice(0, 2)) : [chosen];
   now = wanted.find((name) => LANGUAGES.includes(name)) ?? "en";
   if (now !== "en" && Object.keys(table).length === 0) {
-    table = await fetch("languages.json?v=9").then((response) => response.json()).catch(() => ({}));
+    table = await fetch("languages.json?v=10").then((response) => (response.ok ? response.json() : {})).catch(() => ({}));
+    if (Object.keys(table).length === 0) now = "en"; // without the table the page is English, and says so
   }
   document.documentElement.lang = now;
 }

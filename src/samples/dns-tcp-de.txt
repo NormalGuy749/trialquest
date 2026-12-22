@@ -7,17 +7,17 @@ TCP baut die Verbindung mit einem Handshake in drei Schritten auf (SYN, SYN-ACK 
 Zuerst sendet der Client ein SYN-Paket an den Server, um eine Verbindung anzufragen.
 Danach antwortet der Server mit einem SYN-ACK-Paket, wenn der Zielport offen und bereit ist.
 Zuletzt sendet der Client zur Bestätigung ein ACK-Paket zurück, und erst dann können Anwendungsdaten fließen.
-Normaler, unverschlüsselter HTTP-Verkehr nutzt den TCP-Port 80, verschlüsselter HTTPS-Verkehr dagegen den TCP-Port 443.
-Anders als TCP macht UDP keinen Handshake und sendet verlorene Pakete nicht automatisch noch einmal.
+Server nehmen normales, unverschlüsseltes HTTP auf dem TCP-Port 80 an und verschlüsseltes HTTPS auf dem Port 443.
+Anders als TCP macht UDP keinen Handshake und verlangt keine Bestätigungen, also weiß es nicht, ob ein Paket verloren ging, und sendet es nicht noch einmal.
 Weil UDP auf Bestätigungen verzichtet, nutzen es Live-Sprachanrufe und Online-Spiele, um die Verzögerung zu verringern, und nehmen gelegentliche Paketverluste hin.
-Wichtige Übertragungen wie das Laden von Webseiten oder das Senden von E-Mails nutzen dagegen TCP, weil die Pakete unversehrt und in der richtigen Reihenfolge ankommen müssen.
+Wichtige Übertragungen wie das Senden von E-Mails oder das Kopieren von Dateien zwischen Computern nutzen dagegen TCP, weil alle Pakete unversehrt und in der richtigen Reihenfolge ankommen müssen.
 Eine IP-Adresse kennzeichnet ein Gerät in einem Netzwerk, damit Daten an die richtige Stelle gesendet werden können.
 Ein DNS-Resolver ist der Server, den dein Computer fragt, wenn die Antwort nicht in seinem lokalen Cache steht.
-Wenn der Resolver die Antwort nicht kennt, fragt er andere DNS-Server und beginnt bei einem Root-Server.
-Ein A-Eintrag ordnet einem Namen eine IPv4-Adresse zu, ein AAAA-Eintrag dagegen eine IPv6-Adresse.
+Wenn der Resolver die Antwort nicht kennt, fragt er andere DNS-Server und beginnt bei einem Root-Server, der weiß, wer für jede Endung wie com oder org zuständig ist.
+Ein A-Eintrag ordnet einem Namen eine IPv4-Adresse zu, ein AAAA-Eintrag dagegen eine IPv6-Adresse, die viermal so lang ist, daher die vier Buchstaben A.
 Eine Portnummer sagt dem Computer, welches Programm oder welcher Dienst die Daten bekommen soll.
-TCP nummeriert seine Segmente, damit der Empfänger sie wieder in die richtige Reihenfolge bringen kann.
-Wenn ein TCP-Segment nicht rechtzeitig bestätigt wird, überträgt der Sender es noch einmal.
+TCP gibt jedem Segment eine Sequenznummer, damit der Empfänger sie wieder in die richtige Reihenfolge bringen kann.
+Wenn ein TCP-Segment nicht rechtzeitig bestätigt wird, überträgt der Sender, der eine Kopie behält, es noch einmal.
 HTTPS ergänzt HTTP um die TLS-Verschlüsselung, damit andere im Netzwerk den Inhalt nicht lesen können.
-Um eine TCP-Verbindung zu schließen, sendet jede Seite ein FIN-Paket, und die andere Seite bestätigt es.
+Um eine TCP-Verbindung zu schließen, sendet jede Seite ein FIN-Paket, wenn sie nichts mehr zu senden hat, und die andere Seite bestätigt es.
 DHCP gibt einem Gerät automatisch seine IP-Adresse, wenn es einem Netzwerk beitritt.

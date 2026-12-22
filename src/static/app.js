@@ -1,7 +1,7 @@
 // The browser only draws what the server has already decided to reveal.
-import * as accounts from "./account.js?v=9";
-import { count, language, raw, setLanguage, t, translatePage } from "./i18n.js?v=9";
-import * as store from "./store.js?v=9";
+import * as accounts from "./account.js?v=10";
+import { count, language, raw, setLanguage, t, translatePage } from "./i18n.js?v=10";
+import * as store from "./store.js?v=10";
 
 const ERROR_NAMES = {
   WRONG_FACT: "Wrong fact",
@@ -24,8 +24,10 @@ const TIPS = {
 const WHY_TAGS = { got: "✓ Why", partly: "Why: almost", missed: "✗ Why" };
 const VERDICTS = { GOT_IT: "got", PARTLY: "partly", NOT_YET: "missed" };
 const MAX_REASON = 400;
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
-const FILE_TYPES = ".pdf,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation";
+// The same limits as the server: a PDF is read whole, and of Word and PowerPoint only the text.
+const MAX_PDF_BYTES = 2 * 1024 * 1024;
+const MAX_OFFICE_BYTES = 8 * 1024 * 1024;
+const FILE_TYPES = ".pdf,.docx,.pptx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation";
 const MAX_CHARS = 50000;
 const TOO_LONG = "That's too long. Keep it under 50,000 characters, about 10 pages.";
 const TRUE_OR_FALSE = ["True", "False"];
@@ -39,18 +41,23 @@ const look = document.querySelector("#look");
 const ADDRESSES = { home: "#play", library: "#notes", review: "#review", progress: "#progress", account: "#account", privacy: "#privacy" };
 // A deck that somebody shared has its own address: #deck/<id>
 const DECK = /^#deck\/([0-9a-f-]{36})$/;
-const viewAt = (hash) => (DECK.test(hash) ? "shared" : Object.keys(ADDRESSES).find((name) => ADDRESSES[name] === hash) ?? "home");
+// The website links to #new, which is the page of the notes.
+const viewAt = (hash) =>
+  DECK.test(hash) ? "shared" : hash === "#new" ? "notes" : Object.keys(ADDRESSES).find((name) => ADDRESSES[name] === hash) ?? "home";
 const SAMPLE_ICONS = { "dns-tcp": "net", photosynthesis: "leaf", phishing: "lock" };
 
-// The website has links to these two, which are not pages of their own.
-let view = location.hash === "#new" ? "notes" : viewAt(location.hash);
+let view = viewAt(location.hash);
 let samples = [];
 // The ready-made decks in the language of the page.
 const decksHere = () => samples.filter((sample) => sample.language === language());
-const blankNotes = () => ({ id: null, title: "", text: "", file: null, error: "" });
+// The new-notes form starts with whatever was left half written in this tab.
+const blankNotes = () => ({ id: null, title: "", text: "", file: null, error: "", ...store.draftOf() });
+const keepDraft = () => store.keepDraft(notes.id, { title: notes.title, text: notes.text });
 let notes = blankNotes();
 let tutorialStep = 0;
 let homeError = "";
+let samplesError = "";
+let accountsRead = false;
 let game = null;
 
 // --- Helpers ----------------------------------------------------------------
@@ -130,12 +137,22 @@ const SOUNDS = {
 };
 let audio = null;
 let room = null; // a short echo, so that the notes do not sound dry
+const quiet = () => prefs.values.sound !== "on" || inFocus() || !window.AudioContext;
+
+// Making the echo takes a moment, so it is ready before the first card flies. Phones only let a page sound after a touch.
+function warmUp() {
+  if (quiet()) return;
+  audio ??= new AudioContext();
+  room ??= echo();
+  if (audio.state === "suspended") audio.resume().catch(() => {});
+}
 
 function echo() {
   const length = Math.round(audio.sampleRate * 1.2);
   const tail = audio.createBuffer(2, length, audio.sampleRate);
   for (const channel of [0, 1]) {
-    tail.getChannelData(channel).set(Array.from({ length }, (_, i) => (Math.random() * 2 - 1) * (1 - i / length) ** 3));
+    const wave = tail.getChannelData(channel);
+    for (let i = 0; i < length; i += 1) wave[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 3;
   }
   const reverb = audio.createConvolver();
   reverb.buffer = tail;
@@ -161,9 +178,8 @@ function strike(pitch, at, length, loudness) {
 }
 
 function play(name) {
-  if (prefs.values.sound !== "on" || inFocus() || !window.AudioContext) return;
-  audio ??= new AudioContext();
-  room ??= echo();
+  if (quiet()) return;
+  warmUp();
   const length = name === "end" ? 1.6 : 0.45;
   for (const [pitch, start] of SOUNDS[name]) {
     const at = audio.currentTime + start;
@@ -201,32 +217,45 @@ async function request(url, options = {}) {
   throw error;
 }
 
-const post = (url, body) =>
-  request(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const post = (url, body, options = {}) =>
+  request(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), ...options });
 
 // --- Shell ------------------------------------------------------------------
 
 function go(next) {
   const hash = ADDRESSES[next] ?? (location.hash || ADDRESSES.home);
   if (location.hash !== hash) history.pushState(null, "", hash || "/");
+  // A game and its wait have no address. This extra entry is what Back takes, so that it does not leave the site.
+  else if (["round", "loading"].includes(next) && !history.state?.inGame) history.pushState({ inGame: true }, "", hash || "/");
   view = next;
   render();
 }
 
 // The browser's own Back button moves between the pages.
 addEventListener("popstate", () => {
+  look.close();
+  menu.close();
   game = null;
   view = viewAt(location.hash);
   render();
 });
 
+// A double tap must not answer the step that has just appeared under the finger.
+const SETTLE_MS = 400;
+root.addEventListener("click", (event) => view === "round" && Date.now() - game.drawn < SETTLE_MS && event.stopPropagation(), true);
+
 function render({ keepFocus = false } = {}) {
   window.speechSynthesis?.cancel();
+  if (accountsRead && !account.enabled && ["account", "shared"].includes(view)) {
+    view = "home";
+    history.replaceState(null, "", ADDRESSES.home);
+  }
   if (view === "home" && !store.read().tutorial) view = "tutorial";
   document.body.dataset.menu = view === "round" && inFocus() ? "none" : "full";
   wear();
   drawMenus();
   root.replaceChildren(screens[view]());
+  document.title = [root.querySelector("h1")?.textContent, "TrialQuest"].filter(Boolean).join(" · ");
   if (keepFocus) return;
   window.scrollTo(0, 0);
   root.querySelector("h1").focus({ preventScroll: true });
@@ -239,7 +268,7 @@ function wear() {
 }
 
 function drawMenu(place) {
-  const { misses } = store.read();
+  const misses = store.due();
   const item = (name, text, onclick, current, count) =>
     el(
       "li",
@@ -271,7 +300,7 @@ function drawMenu(place) {
       ),
       group("Study", item("notes", "My decks", open("library"), ["library", "notes", "loading"].includes(view))),
       group("You", item("chart", "Progress", open("progress"), view === "progress"), account.enabled && item("user", account.user ? "Account" : "Sign in", open("account"), view === "account")),
-      el("div", { class: "nav-end" }, stats(), el("ul", {}, item("help", "How to play", showTutorial, view === "tutorial"), item("lock", "Privacy", open("privacy"), view === "privacy"), item("look", "Appearance", openLook, false))),
+      el("div", { class: "nav-end" }, stats(), el("ul", {}, item("help", "How to play", showTutorial, view === "tutorial"), item("lock", "Privacy", open("privacy"), view === "privacy"), item("look", "Settings", openLook, false))),
     ),
   );
 }
@@ -295,7 +324,7 @@ function openLook() {
 
 // On a phone, the pages you use most are at the bottom, near your thumb. The rest is in "More".
 function drawTabs() {
-  const { misses } = store.read();
+  const misses = store.due();
   const tab = (name, text, onclick, current, waiting) =>
     el("button", { type: "button", "aria-current": current && "page", onclick }, icon(name), el("span", {}, text), waiting > 0 && el("span", { class: "count" }, String(waiting), el("span", { class: "hidden-text" }, " to review")));
   const open = (next) => () => {
@@ -304,12 +333,13 @@ function drawTabs() {
   };
   const more = () => {
     drawMenu(menu);
+    menu.querySelector("nav").prepend(iconButton("close", "Close", () => menu.close()));
     menu.showModal();
   };
   document.querySelector("#tabs").replaceChildren(
     tab("home", "Home", open("home"), ["home", "results"].includes(view)),
     tab("again", "Review", open("review"), view === "review", misses.length),
-    tab("notes", "Notes", open("library"), ["library", "notes", "loading"].includes(view)),
+    tab("notes", "Decks", open("library"), ["library", "notes", "loading"].includes(view)),
     account.enabled ? tab("user", account.user ? "Account" : "Sign in", open("account"), view === "account") : tab("chart", "Progress", open("progress"), view === "progress"),
     tab("more", "More", more, false),
   );
@@ -381,7 +411,7 @@ function missingCard() {
 // The cards won of each topic, and the ones still face down.
 function shelf(topic, open) {
   const won = cardsOf(topic.id);
-  const missing = topic.cards ? topic.cards - won.length : store.read().misses.filter(({ topicKey }) => topicKey === topic.id).length;
+  const missing = topic.cards ? topic.cards - won.length : store.read().misses.filter(({ topicKey, won }) => topicKey === topic.id && !won).length;
   return el(
     "details",
     { open },
@@ -397,12 +427,14 @@ function shelf(topic, open) {
 
 function home() {
   if (notes.id) notes = blankNotes(); // the form of the home page always starts a new deck
-  const { topics, notes: saved, misses } = store.read();
+  const { topics, notes: saved } = store.read();
+  const misses = store.due();
   const picture = ({ id, base, title: name, cards }) => ({ id, name, cards, picture: SAMPLE_ICONS[base] ?? "notes", onclick: () => startSample(id) });
   const ready = decksHere().map(picture);
   const own = saved.map((note) => ({ id: note.id, name: note.title, picture: "notes", onclick: () => playNote(note) }));
   const played = [...samples.map(picture), ...own].filter(({ id }) => topics[id]).sort((a, b) => topics[b.id].when - topics[a.id].when);
-  const paused = store.savedGame();
+  const paused = store.savedGames();
+  const practice = topics["first-steps"] && { id: "first-steps", name: topics["first-steps"].title };
   const todays = plan();
   return el(
     "div",
@@ -414,29 +446,23 @@ function home() {
       el(
         "div",
         {},
-        title("Pick a deck"),
-        played.length === 0 && !paused && el("p", {}, "Play your answer, then say why in your own words. You keep the card only if you know why."),
+        title("Turn your notes into a game"),
+        played.length === 0 && paused.length === 0 && el("p", {}, "Play your answer, then say why in your own words. You keep the card only if you know why."),
         stats(),
         // Grey: the one green button of this page makes a game from your notes.
-        paused
-          ? secondary(t("Keep going with {name}", { name: paused.name }), () => resume(paused))
+        paused.length > 0
+          ? el("div", { class: "actions" }, paused.map((left) => secondary(t("Keep going with {name}", { name: left.name }), () => resume(left))))
           : played.length > 0 && secondary(t("Play {name} again", { name: played[0].name }), played[0].onclick),
         el("p", { class: "alert", role: "alert" }, homeError),
+        el("p", { class: "links" }, link("Or pick a ready-made deck ↓", showDecks), !todays && link("Have an exam? Set the date", () => openTutorial(1))),
       ),
       chameleon("idle", "sit"),
     ),
     el(
       "section",
       { class: "write-notes" },
-      el("h2", {}, "Turn your notes into a game"),
-      el("p", { class: "pitch" }, "One AI writes the questions and another checks them. Every answer comes with the sentence of your notes that proves it."),
+      el("p", { class: "pitch" }, "One AI writes the questions and another checks them. Every answer comes with the sentence from your notes that proves it."),
       notesForm("home"),
-    ),
-    el(
-      "div",
-      { class: "pick" },
-      own.length > 0 && el("section", {}, el("h2", {}, "Your decks"), el("ul", { class: "decks" }, own.map((topic) => deck({ ...topic, text: wonText(topic) })))),
-      el("section", {}, el("h2", {}, "Ready-made decks"), el("ul", { class: "decks" }, ready.map((topic) => deck({ ...topic, text: wonText(topic) })))),
     ),
     el(
       "div",
@@ -462,14 +488,22 @@ function home() {
         secondary("Create an account", () => openAccount("create")),
       ),
     ),
-    played.length > 0 && el("section", { class: "shelves" }, el("h2", {}, "Your cards"), played.map((topic, i) => shelf(topic, i === 0))),
+    el(
+      "div",
+      { class: "pick" },
+      own.length > 0 && el("section", {}, el("h2", {}, "Your decks"), el("ul", { class: "decks" }, own.map((topic) => deck({ ...topic, text: wonText(topic) })))),
+      el("section", {}, el("h2", { id: "decks", tabindex: -1 }, "Ready-made decks"), el("ul", { class: "decks" }, ready.map((topic) => deck({ ...topic, text: wonText(topic) }))), ready.length === 0 && samplesError && [el("p", { class: "alert", role: "alert" }, samplesError), secondary("Try again", loadSamples)]),
+    ),
+    (played.length > 0 || practice) && el("section", { class: "shelves" }, el("h2", {}, "Your cards"), [...played, ...(practice ? [practice] : [])].map((topic, i) => shelf(topic, i === 0))),
   );
 }
 
 // The first click asks, and the second one deletes.
 function deleteButton(text, remove) {
+  let asked = 0;
   const button = link(text, () => {
-    if (button.dataset.sure) return remove();
+    if (button.dataset.sure) return Date.now() - asked > 500 && remove();
+    asked = Date.now();
     button.dataset.sure = "yes";
     button.textContent = t("Press again to delete it for good");
   });
@@ -485,21 +519,45 @@ function newNotes() {
   go("notes");
 }
 
+// The ready-made decks are below the notes, on the home page.
+function showDecks() {
+  if (view !== "home") go("home");
+  const heading = root.querySelector("#decks");
+  heading.scrollIntoView();
+  heading.focus({ preventScroll: true });
+}
+
+// A slow server: one click is enough, and the page says that it heard it.
+let opening = false;
+async function opened(work) {
+  if (opening) return;
+  opening = true;
+  const said = el("p", { class: "opening", role: "status" }, "Opening…");
+  document.body.append(said);
+  try {
+    await work();
+  } finally {
+    opening = false;
+    said.remove();
+  }
+}
+
 // So that anybody can see the AI at work without having notes at hand.
 // The server has the questions of these notes ready, so the example opens at once and works on a day without AI left.
 async function playExample() {
   const from = view;
   let example;
-  try {
-    example = await request(`/api/example?language=${language()}`);
-  } catch (error) {
-    homeError = error.message;
-    if (view === from) go(from);
-    return;
-  }
-  if (view !== from) return;
-  notes = { ...blankNotes(), ...example, ...store.read().notes.find(({ text }) => text === example.text) };
-  startOwnNotes({ notice: "The questions of this example were ready. With your own notes, the AI writes them in about 10 seconds." });
+  await opened(async () => {
+    try {
+      example = await request(`/api/example?language=${language()}`);
+    } catch (error) {
+      homeError = error.message;
+      if (view === from) go(from);
+    }
+  });
+  if (!example || view !== from) return;
+  notes = { ...blankNotes(), title: "", ...example, ...store.read().notes.find(({ text }) => text === example.text) };
+  startOwnNotes({ notice: "The questions for this example were already written. With your own notes, the AI writes them in about 10 seconds." });
 }
 
 // Once you have played your notes, their questions are saved and playing them again needs no AI.
@@ -537,7 +595,7 @@ function library() {
           "p",
           { class: "links" },
           link("Edit or add more", () => {
-            notes = { ...blankNotes(), ...note };
+            notes = { ...blankNotes(), ...note, ...store.draftOf(note.id) };
             go("notes");
           }),
           deleteButton("Delete", () => {
@@ -568,14 +626,59 @@ function library() {
 
 // What happens to the notes and the progress, in the order a student asks. The ones with `true` are only about accounts.
 const PRIVACY = [
-  ["What stays in your browser", "Your notes with their questions, your points, streak, cards, the questions you missed and the game you left half way. You can delete them from My decks and Progress. Nothing else is saved in your browser, and there are no ads, no analytics and no tracking."],
-  ["What goes to the AI", "To write and check your game, TrialQuest sends your notes to Groq, a company in the United States. It also sends the reasons you write, and your answer when you ask it to explain a mistake. Groq says it does not train on it, but leave out anything personal. The ready-made topics only send the reasons that you write."],
-  ["What our server keeps", "A game lives in the server's memory for one hour and then disappears. To apply the daily limits, the server keeps your IP address in memory until the next day or until it restarts. Its logs never include your notes or what you write."],
+  ["What stays in your browser", "Your notes with their questions, your points, streak, cards, the questions you missed, the games you left halfway, your exam date, your minutes a day and your settings. Notes you have not made into a game yet stay until you close the tab. You can delete your decks from My decks and your progress from Progress. There are no ads, no analytics and no tracking."],
+  ["What goes to the AI", "To write and check your game, TrialQuest sends your notes to Groq, a company in the United States. It also sends the reasons you write. In a review or a replay, the question, its answer, its reason and the sentence from your notes go to our server and to Groq too. With “Explain my mistake”, your answer goes as well. Groq says it does not train on any of it, but it may keep data for a short time, so leave out anything personal."],
+  ["What our server keeps", "A game stays in the server's memory for one hour after your last move, and then it is forgotten. To apply the daily limits, the server keeps your IP address in memory until the next day or until it restarts. Its logs never include your notes or what you write."],
   ["What an account keeps", "With an account, Supabase (in the European Union) stores your email and your progress, and the decks you share. Passwords go straight to Supabase, which only keeps a hash: our server never sees them. What you ask the chat goes to Groq too. Accounts are for people aged 14 or older.", true],
-  ["Shared decks", "A link gives anybody who has it the questions of that deck, their answers and the sentences of your notes that prove them. It stops working after 30 days, and you can stop sharing it earlier from your Account page. Do not share notes with personal data.", true],
+  ["Shared decks", "A link gives anybody who has it the questions of that deck, their answers and the sentences from your notes that prove them. It stops working after 30 days, and you can stop sharing it earlier from your Account page. Do not share notes with personal data.", true],
   ["Delete everything", "Signing out removes your progress from this browser. Delete my account, on the Account page, removes your email, your progress and your shared decks from Supabase at once.", true],
   ["Questions", "Open an issue at github.com/NormalGuy749/trialquest."],
 ];
+
+const MAX_DATA_BYTES = 5 * 1024 * 1024; // more than a browser lets a page keep
+
+// Take the decks and the progress to another device, or delete them all.
+function yourData() {
+  const status = el("p", { class: "privacy", role: "status" });
+  const picker = el("input", {
+    type: "file",
+    accept: ".json,application/json",
+    hidden: true,
+    onchange: async () => {
+      const [file] = picker.files;
+      if (!file) return;
+      const settings = file.size <= MAX_DATA_BYTES ? store.importData(await file.text()) : null;
+      picker.value = "";
+      if (!settings) return (status.textContent = t("This file could not be loaded. Use one you downloaded here."));
+      // Only the settings this page has, with a value of the same kind.
+      await changeLook(Object.fromEntries(Object.entries(settings).filter(([name, value]) => Object.hasOwn(prefs.values, name) && typeof value === typeof prefs.values[name])));
+      wear();
+      drawMenus();
+      root.querySelector("#data-status")?.replaceChildren(t("Your data is now in this browser."));
+    },
+  });
+  status.id = "data-status";
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([store.exportData(prefs.values)], { type: "application/json" }));
+    el("a", { href: url, download: "trialquest-data.json" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return el(
+    "section",
+    {},
+    el("h2", {}, "Your data"),
+    el("p", {}, "Download a copy to keep it or to move it to another device. Loading a copy adds to what is here."),
+    el("div", { class: "actions" }, secondary("Download my data", download), secondary("Load my data", () => picker.click()), picker),
+    // With an account, signing out and deleting it are on the Account page.
+    !account.user &&
+      deleteButton("Delete everything", () => {
+        store.deleteEverything();
+        location.assign("/#play");
+        location.reload();
+      }),
+    status,
+  );
+}
 
 function privacy() {
   return el(
@@ -583,8 +686,9 @@ function privacy() {
     { class: "page privacy-page" },
     topBar(),
     title("Privacy"),
-    el("p", { class: "intro" }, "Short and plain: what TrialQuest does with what you give it."),
-    PRIVACY.filter(([, , needsAccounts]) => !needsAccounts || account.enabled).map(([heading, text]) => el("section", {}, el("h2", {}, heading), el("p", {}, text))),
+    el("p", { class: "intro" }, "In short: what TrialQuest does with what you give it."),
+    PRIVACY.filter(([, , needsAccounts]) => !needsAccounts || account.enabled).map(([heading, text]) => el("section", {}, el("h2", {}, heading), el("p", {}, heading === "Questions" ? el("a", { href: "https://github.com/NormalGuy749/trialquest/issues", target: "_blank", rel: "noopener" }, text) : text))),
+    yourData(),
   );
 }
 
@@ -595,7 +699,9 @@ const blank = (heading, text, button) =>
 // --- Review and progress ------------------------------------------------------
 
 function review() {
-  const { misses } = store.read();
+  const misses = store.due();
+  const resting = store.read().misses.length > 0;
+  const left = store.savedGames().find(({ local, topicKey }) => local && !topicKey);
   const topics = Object.groupBy ? Object.groupBy(misses, ({ topic }) => topic) : { [t("All topics")]: misses };
   return el(
     "div",
@@ -604,7 +710,7 @@ function review() {
     title("Review your misses"),
     misses.length > 0
       ? [
-          el("p", { class: "privacy" }, "These are the questions whose reason you missed. Get the reason right and they leave this list."),
+          el("p", { class: "privacy" }, "These are the questions where you missed the reason. Get it right on two different days and the question leaves this list."),
           el(
             "div",
             { class: "cols" },
@@ -617,25 +723,36 @@ function review() {
                 Object.entries(topics).map(([name, list]) => el("li", {}, raw(name), el("span", { class: "tag" }, count(list.length, "question")))),
               ),
             ),
-            el("section", { class: "panel" }, lengthPicker(), el("div", { class: "actions" }, primary("Start the review", startReview))),
+            el("section", { class: "panel" }, lengthPicker(), el("div", { class: "actions" }, primary("Start the review", startReview), left && secondary(t("Keep going with {name}", { name: left.name }), () => resume(left)))),
           ),
         ]
-      : blank("Nothing to review", "When you miss a reason, the question waits for you here.", primary("Play a game", () => go("home"))),
+      : blank("Nothing to review", resting ? "You got these reasons right today. They come back tomorrow, to check that you still remember." : "When you miss a reason, the question waits for you here.", primary("Play a game", () => go("home"))),
     rest(),
   );
 }
 
 function progress() {
-  const { topics, mistakes, points } = store.read();
-  const rows = Object.values(topics).sort((a, b) => b.when - a.when);
+  const { topics, mistakes, points, notes: saved } = store.read();
+  const rows = Object.entries(topics).sort(([, a], [, b]) => b.when - a.when);
+  // The name of a topic plays it, when there is still a deck behind it.
+  const named = ([id, { title: name }]) => {
+    const note = saved.find((other) => other.id === id);
+    const play = note ? () => playNote(note) : samples.some((sample) => sample.id === id) && (() => startSample(id));
+    if (!play) return raw(name);
+    const button = link(raw(name), play);
+    button.setAttribute("aria-label", t("Play {name}", { name }));
+    return button;
+  };
   // A bar from one or two questions would look like a pattern and say nothing.
   const fooled = Object.entries(mistakes).filter(([, { seen }]) => seen >= 3).sort(([, a], [, b]) => b.missed / b.seen - a.missed / a.seen);
-  const row = (name, share, text) => el("li", {}, el("span", {}, name), meter(share), el("small", {}, text));
+  const row = (name, share, text, tip) => el("li", {}, el("span", {}, name), meter(share), el("small", {}, text), tip && el("p", {}, tip));
   return el(
     "div",
     { class: "page wide" },
     topBar(),
     el("div", { class: "head" }, title("Your progress"), stats()),
+    el("p", { class: "alert", role: "alert" }, homeError),
+    stats() && el("p", { class: "privacy" }, "One missed day a week does not break your streak."),
     rows.length === 0 && blank("Nothing here yet", "Play your first game and I will remember what you know.", primary("Play a game", () => go("home"))),
     el(
       "div",
@@ -645,7 +762,7 @@ function progress() {
           "section",
           { class: "panel" },
           el("h2", {}, "Topics you can explain"),
-          el("ul", { class: "bars" }, rows.map((topic) => row(raw(topic.title), known(topic) / topic.recent.length, t("{n} of your last {all}", { n: known(topic), all: topic.recent.length })))),
+          el("ul", { class: "bars" }, rows.map((entry) => row(named(entry), known(entry[1]) / entry[1].recent.length, t("{n} of your last {all}", { n: known(entry[1]), all: entry[1].recent.length })))),
         ),
       rows.length > 0 &&
         el(
@@ -653,11 +770,11 @@ function progress() {
           { class: "panel" },
           el("h2", {}, "Mistakes that fool you"),
           fooled.length > 0
-            ? el("ul", { class: "bars fooled" }, fooled.map(([type, { seen, missed }]) => row(ERROR_NAMES[type], missed / seen, missed ? t("{n} of {times}", { n: missed, times: count(seen, "time") }) : "Never")))
+            ? el("ul", { class: "bars fooled" }, fooled.map(([type, { seen, missed }]) => row(ERROR_NAMES[type], missed / seen, missed ? t("{n} of {all}", { n: missed, all: seen }) : "Never", missed > 0 && TIPS[type])))
             : el("p", {}, "Play more to find your weak spot."),
         ),
     ),
-    (points > 0 || rows.length > 0) &&
+    (points > 0 || rows.length > 0 || store.savedGames().length > 0) &&
       deleteButton("Delete my progress", () => {
         store.reset();
         render();
@@ -908,7 +1025,7 @@ const READING = {
   standard: ["As it is", {}],
   large: ["Large letters", { size: "large" }],
   easy: ["Easy-to-read font", { font: "easy" }],
-  focus: ["Calm: one thing at a time", { focus: "on" }],
+  focus: ["Focus mode: one thing at a time", { focus: "on" }],
 };
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -930,26 +1047,31 @@ function plan() {
   const me = profile();
   if (!me || (!me.exam && !me.daily)) return null;
   const examIn = me.exam && examDay(me.exam) >= store.today() ? examDay(me.exam) - store.today() : null;
-  const { topics, misses, notes: saved } = store.read();
-  const decks = [...saved.map((note) => ({ id: note.id, name: note.title, note })), ...decksHere().map(({ id, title: name }) => ({ id, name }))];
+  const { topics, notes: saved } = store.read();
+  const decks = [...saved.map((note) => ({ id: note.id, name: note.title, note, own: true })), ...decksHere().map(({ id, title: name }) => ({ id, name }))];
   const { left, pick, id, count: questions } = store.studyPlan({
     daily: me.daily || 10,
     examIn,
     seconds: store.playedToday(),
-    misses: misses.length,
+    misses: store.due().length,
     decks: decks.map((deck) => ({ ...deck, share: topics[deck.id] ? known(topics[deck.id]) / topics[deck.id].recent.length : null })),
   });
   const deck = decks.find((other) => other.id === id);
   const when = examIn === null ? "" : examIn === 0 ? t("Your exam is today. ") : t("Your exam is in {days}. ", { days: count(examIn, "day") });
   const time = left ? t("{minutes} left of your {all} for today.", { minutes: count(left, "minute"), all: me.daily || 10 }) : t("You have played your {minutes} for today.", { minutes: count(me.daily || 10, "minute") });
-  const play = () => (pick === "review" ? startReview(questions) : deck.note ? playNote(deck.note, questions) : startSample(deck.id, questions));
-  const what = pick === "review" ? t("Win back {cards}", { cards: count(questions, "missed card") }) : deck && t("Play {n} questions of {name}", { n: questions, name: deck.name });
+  // With saved questions, the plan asks for no more than those: only new ones spend the shared AI.
+  const kept = deck?.note?.questions?.length ?? 0;
+  const length = kept >= MIN_QUESTIONS ? Math.min(questions, kept) : questions;
+  const usesAI = deck?.note && kept < MIN_QUESTIONS;
+  const play = () => (pick === "review" ? startReview(questions) : pick === "notes" ? newNotes() : deck.note ? playNote(deck.note, length) : startSample(deck.id, length));
+  const what =
+    pick === "review" ? t("Win back {cards}", { cards: count(questions, "missed card") }) : pick === "notes" ? t("Add your exam notes") : deck && t("Play {n} questions of {name}", { n: length, name: deck.name });
   return el(
     "section",
     { class: "strip plan", "data-pick": pick || "" },
     el("span", { class: "mark good", "aria-hidden": "true" }, icon(left ? "flame" : "tick")),
-    el("div", {}, el("h2", {}, left ? "Today" : "Done for today"), el("p", {}, `${when}${time} `, link("Change", () => openTutorial(1)))),
-    left > 0 && what && secondary(what, play),
+    el("div", {}, el("h2", {}, left ? "Today" : "Done for today"), el("p", {}, `${when}${time} `, link("Change", () => openTutorial(1))), left > 0 && usesAI && el("p", {}, "The AI writes new questions for this one.")),
+    (left > 0 || pick === "notes") && what && secondary(what, play),
   );
 }
 
@@ -979,15 +1101,25 @@ function demo() {
   const pointer = el("span", { class: "pointer", "aria-hidden": "true" }, icon("pointer"), el("i", {}));
   const board = el("div", { class: "board" }, el("div", { class: "first" }, question, el("div", { class: "perch" }, cam)));
   const stage = el("div", { class: "stage", inert: true, "aria-hidden": "true" }, board, hand, pointer);
-  const box = el("div", { class: "demo" }, el("span", { class: "tag" }, "Example: just watch"), caption, stage);
+  let paused = false;
+  const pauseButton = link("Pause", () => {
+    paused = !paused;
+    pauseButton.textContent = t(paused ? "Go on" : "Pause");
+  });
+  const box = el("div", { class: "demo" }, el("span", { class: "tag" }, "Example: just watch"), pauseButton, caption, stage);
   const areas = { question, answer: slots[0], why: slots[1], hand };
-  const cards = (texts) =>
-    texts.map((text, i) => {
-      const card = el("button", { class: ["pc", isShort(text)].filter(Boolean).join(" "), type: "button", tabindex: -1 }, el("b", {}, text));
-      return card;
-    });
+  const deal = (texts) => {
+    const cards = texts.map((text) => el("button", { class: handClass(texts.map((other) => t(other))), type: "button", tabindex: -1 }, el("b", {}, text)));
+    hand.className = texts.length === 2 ? "hand even" : "hand";
+    hand.replaceChildren(...cards);
+    return cards;
+  };
   const alive = () => run === demoRun && box.isConnected;
-  const pause = (ms) => (moves() ? wait(ms) : Promise.resolve());
+  // Without animations nothing moves, but the time to read is the same.
+  const pause = async (ms) => {
+    await wait(ms);
+    while (paused && alive()) await wait(200);
+  };
   const look = (...names) => {
     for (const [name, node] of Object.entries(areas)) node.classList.toggle("dim", names.length > 0 && !names.includes(name));
   };
@@ -998,18 +1130,18 @@ function demo() {
   };
   // The hand goes to the card, and taps it.
   const tap = async (card) => {
-    if (!moves()) return;
+    if (!moves()) return pause(1500);
     // On a phone, the card can be under the menu.
     const hidden = card.getBoundingClientRect().bottom - (innerHeight - 90);
     if (hidden > 0) scrollBy({ top: hidden + 110, behavior: "smooth" });
     const [from, to] = [stage.getBoundingClientRect(), card.getBoundingClientRect()];
     pointer.style.translate = `${to.left - from.left + to.width * 0.55 - 10}px ${to.top - from.top + to.height * 0.82 - 5}px`;
     pointer.classList.add("on");
-    await wait(900);
+    await pause(900);
     pointer.classList.add("tap");
-    await wait(300);
+    await pause(300);
     card.classList.add("lift");
-    await wait(300);
+    await pause(300);
     pointer.classList.remove("tap");
   };
   const place = (slot, text, label) => {
@@ -1021,8 +1153,7 @@ function demo() {
     return pause(800);
   };
   (async () => {
-    const answers = cards(["True", "False"]);
-    hand.replaceChildren(...answers);
+    const answers = deal(["True", "False"]);
     step(1, "I ask a question.", "question");
     await pause(2600);
     if (!alive()) return;
@@ -1032,9 +1163,8 @@ function demo() {
     if (!alive()) return;
     await place(slots[0], t("False"), "Right, it is false");
     if (!alive()) return;
-    const reasons = cards(["The Moon is too cold to shine", "The Moon only reflects the light of the Sun", "The stars light it up at night"]);
-    hand.replaceChildren(...reasons);
-    step(3, "Then comes the reason. That is the part that counts. In a real game, you write it in your own words.", "hand", "answer");
+    const reasons = deal(["The Moon is too cold to shine", "The Moon only reflects the light of the Sun", "The stars light it up at night"]);
+    step(3, "Then comes the reason. That is the part that counts. In a real game, you also write some in your own words.", "question", "hand", "answer");
     await pause(2800);
     if (!alive()) return;
     await tap(reasons[1]);
@@ -1047,6 +1177,12 @@ function demo() {
       el("div", { class: "proof" }, el("div", { class: "paper" }, el("dl", {}, el("div", {}, el("dt", {}, "In the notes"), el("dd", {}, el("q", {}, "The Moon does not make light: it reflects the light of the Sun."))), el("div", {}, el("dt", {}, "Points"), el("dd", {}, "+3: you got the answer and the reason"))))),
     );
     step(4, "You knew why, so you keep the card. If you miss it, it comes back later.");
+    pauseButton.remove();
+    // On a phone, the button to go on is above: back to it, unless the student has already taken over.
+    let touched = false;
+    for (const name of ["pointerdown", "wheel", "keydown"]) addEventListener(name, () => (touched = true), { once: true, passive: true });
+    await wait(5000);
+    if (alive() && !touched) scrollTo({ top: 0, behavior: moves() ? "smooth" : "instant" });
   })();
   return box;
 }
@@ -1057,6 +1193,8 @@ function tutorial() {
 
 function watchPage() {
   const start = async (button) => {
+    const paused = store.savedGames().find((left) => left.tutorial);
+    if (paused) return resume(paused);
     button.setAttribute("aria-disabled", "true");
     tutorialError = "";
     try {
@@ -1068,6 +1206,11 @@ function watchPage() {
     }
   };
   const play = primary("Play a round myself", () => start(play));
+  // Straight to the example notes: a written reason that the AI reads.
+  const realGame = () => {
+    finishTutorial();
+    playExample();
+  };
   return el(
     "div",
     { class: "page tutorial watch" },
@@ -1076,7 +1219,7 @@ function watchPage() {
     title("Watch an example"),
     el("p", {}, "It plays by itself: just watch. Then you play a real one."),
     // Above the example, which grows while it plays and would move the buttons.
-    el("div", { class: "actions" }, play, secondary("Watch again", () => render({ keepFocus: true })), link("Skip", finishTutorial)),
+    el("div", { class: "actions" }, play, secondary("Skip to a real game", realGame), link("Watch again", () => render({ keepFocus: true })), link("Skip", finishTutorial)),
     el("p", { class: "alert", role: "alert" }, tutorialError),
     demo(),
   );
@@ -1090,7 +1233,7 @@ function aboutYouPage() {
       input.checked = String(current) === value;
       return el("label", {}, input, text);
     });
-  const exam = el("input", { id: "exam", name: "exam", type: "date", min: new Date().toLocaleDateString("en-CA") });
+  const exam = el("input", { id: "exam", name: "exam", type: "date", min: new Date().toLocaleDateString("en-CA"), max: `${new Date().getFullYear() + 5}-12-31` });
   exam.value = me.exam;
   const submit = (event) => {
     event.preventDefault();
@@ -1101,6 +1244,8 @@ function aboutYouPage() {
     store.update((state) => Object.assign(state, { profile: mine, tutorial: true }));
     tutorialStep = 0;
     go("home");
+    // The notes stay on top: the plan made from these answers is brought into sight.
+    root.querySelector(".plan")?.scrollIntoView({ block: "center" });
   };
   return el(
     "div",
@@ -1128,6 +1273,16 @@ const MIN_QUESTIONS = 3;
 const MAX_QUESTIONS = 20;
 const howMany = () => Math.min(MAX_QUESTIONS, Math.max(MIN_QUESTIONS, Math.round(prefs.values.count) || 5));
 
+// Which reasons are written, as the student chose. "some" is one in three, from the second card: the others are picked.
+const WRITING = { some: "A few", all: "All of them", none: "None, I just pick" };
+const writes = (index) => ({ all: true, none: false })[prefs.values.write] ?? index % 3 === 1;
+
+function writingPicker() {
+  const chosen = Object.hasOwn(WRITING, prefs.values.write) ? prefs.values.write : "some";
+  const options = Object.entries(WRITING).map(([value, text]) => el("option", { value, selected: value === chosen }, text));
+  return [el("label", { for: "write" }, "Reasons you write yourself"), el("select", { id: "write", onchange: ({ target }) => prefs.set({ write: target.value }) }, ...options)];
+}
+
 function lengthPicker() {
   const shown = el("output", { for: "count" }, String(howMany()));
   const input = el("input", {
@@ -1143,7 +1298,7 @@ function lengthPicker() {
       document.querySelector(".make")?.replaceChildren(makeLabel());
     },
   });
-  return el("div", { class: "length" }, el("label", { for: "count" }, "Number of questions: ", shown), input);
+  return el("div", { class: "length" }, el("label", { for: "count" }, "Number of questions: ", shown), input, ...writingPicker());
 }
 
 const makeLabel = () => t("Make {n} questions", { n: howMany() });
@@ -1155,18 +1310,28 @@ function notesForm(back) {
     Object.assign(notes, { error: "" }, changes);
     go(back);
   };
+  // Text files are read here and go into the box, after what is already there. The others go to the server.
+  const take = async (file) => {
+    if (!/\.(txt|md)$/i.test(file.name)) return change({ file });
+    if (file.size > MAX_OFFICE_BYTES) return (alert.textContent = t("This file is too big: it is over 8 MB. Paste the part you need."));
+    const text = [notes.text.trim(), (await file.text()).trim()].filter(Boolean).join("\n\n");
+    Object.assign(notes, { text, file: null, error: "" });
+    keepDraft();
+    if (view === back) go(back);
+  };
   const picker = el("input", {
     type: "file",
     accept: FILE_TYPES,
     hidden: true,
-    onchange: () => picker.files[0] && change({ file: picker.files[0] }),
+    onchange: () => picker.files[0] && take(picker.files[0]),
   });
+  const dragsFile = (event) => event.dataTransfer.types.includes("Files") && (event.preventDefault(), true);
   const submit = (event) => {
     event.preventDefault();
     if (!notes.file && !notes.text.trim()) alert.textContent = t("Paste your notes first.");
     else if (!notes.file && notes.text.length > MAX_CHARS) alert.textContent = t(TOO_LONG);
-    else if (notes.file?.size > MAX_FILE_BYTES) {
-      alert.textContent = t("This file is too big. Use one up to 2 MB and 10 pages.");
+    else if (notes.file && notes.file.size > (/\.pdf$/i.test(notes.file.name) ? MAX_PDF_BYTES : MAX_OFFICE_BYTES)) {
+      alert.textContent = t(/\.pdf$/i.test(notes.file.name) ? "This PDF is too big: it is over 2 MB. Paste the part you need." : "This file is too big: it is over 8 MB. Paste the part you need.");
     } else startOwnNotes();
   };
   const textarea = el("textarea", {
@@ -1177,14 +1342,19 @@ function notesForm(back) {
     // No maxlength: the browser would cut a long paste without a word.
     oninput: () => {
       notes.text = textarea.value;
+      keepDraft();
       counter.textContent = written();
       alert.textContent = textarea.value.length > MAX_CHARS ? t(TOO_LONG) : "";
     },
   });
   textarea.value = notes.text;
-  const written = () => t("{n} of {all} characters", { n: textarea.value.length.toLocaleString(language()), all: MAX_CHARS.toLocaleString(language()) });
+  const numbers = language() === "pt" ? "pt-PT" : language(); // plain "pt" counts the way Brazil does
+  const written = () => t("{n} of {all} characters", { n: textarea.value.length.toLocaleString(numbers), all: MAX_CHARS.toLocaleString(numbers) });
   const counter = el("p", {}, written());
-  const name = el("input", { id: "note-title", type: "text", maxlength: 60, placeholder: "For example: Biology, unit 3", oninput: () => (notes.title = name.value) });
+  const name = el("input", { id: "note-title", type: "text", maxlength: 60, placeholder: "For example: Biology, unit 3", oninput: () => {
+    notes.title = name.value;
+    keepDraft();
+  } });
   name.value = notes.title;
   const keep = () => {
     if (!notes.text.trim()) return (alert.textContent = t("Paste your notes first."));
@@ -1204,7 +1374,12 @@ function notesForm(back) {
       ];
   return el(
     "form",
-    { class: "notes-form", onsubmit: submit },
+    {
+      class: "notes-form",
+      onsubmit: submit,
+      ondragover: dragsFile,
+      ondrop: (event) => dragsFile(event) && event.dataTransfer.files[0] && take(event.dataTransfer.files[0]),
+    },
     el("div", {}, source),
     picker,
     alert,
@@ -1212,8 +1387,10 @@ function notesForm(back) {
       "div",
       { class: "actions" },
       el("button", { class: "primary make" }, makeLabel()),
-      !notes.file && secondary("Upload a file", () => picker.click()),
+      secondary(notes.file ? "Choose another file" : "Upload a file", () => picker.click()),
       back === "home" && !notes.file && secondary("Try an example", playExample),
+      // Its errors say "or play a ready-made deck", and they are not on this page.
+      back === "notes" && notes.error && secondary("See the ready-made decks", showDecks),
       notes.id && secondary("Save and close", keep),
     ),
     // Always in sight: it says where the notes go.
@@ -1224,7 +1401,7 @@ function notesForm(back) {
       el("summary", {}, "Options"),
       el("div", {}, el("label", { for: "note-title" }, "Title (optional)"), name),
       lengthPicker(),
-      el("p", {}, "Notes in English, Spanish, French, Italian, Portuguese or German, with at least 8 full sentences and up to 50,000 characters. Files in PDF, Word or PowerPoint, up to 2 MB and 10 pages."),
+      el("p", {}, "Notes in English, Spanish, French, Italian, Portuguese or German, with at least 8 full sentences and up to 50,000 characters. PDF up to 2 MB and 10 pages, Word and PowerPoint up to 8 MB, PowerPoint up to 30 slides."),
     ),
   );
 }
@@ -1233,41 +1410,34 @@ function notesPage() {
   return el("div", { class: "page" }, topBar(), title(notes.id ? "Edit your notes" : notes.file ? "Use your file" : "Add your notes"), notesForm("notes"));
 }
 
-const loading = () =>
-  el(
-    "div",
-    { class: "page loading", role: "status" },
-    el(
-      "div",
-      { class: "say" },
-      chameleon(),
-      el("div", { class: "bubble" }, title("Thinking of hard questions…"), el("p", {}, "Writing and checking your game takes about 10 seconds. If many people are playing, it can take a minute.")),
-    ),
-  );
+const SLOW_MS = 15000;
+// The two steps that really happen. There is no progress to show, so none is made up.
+function loading() {
+  const time = el("p", {}, "It usually takes about 10 seconds.");
+  setTimeout(() => (time.textContent = t("Still working. When many people are playing, it can take a minute.")), SLOW_MS);
+  const steps = el("p", {}, "One AI writes the questions and another checks them against your notes.");
+  return el("div", { class: "page loading", role: "status" }, el("div", { class: "say" }, chameleon(), el("div", { class: "bubble" }, title("Thinking of hard questions…"), steps, time)));
+}
 
 // `topicKey` is the id of the ready-made topic or of the saved note.
 function startGame(quest, { isSample, topicKey, local = false, tutorial = false, notice = "" }) {
-  if (!tutorial) store.update((state) => (state.tutorial = true));
-  game = { quest, isSample, topicKey, local, tutorial, index: 0, log: [], reported: new Set(), score: 0, started: Date.now() };
+  store.update((state) => (state.tutorial = true));
+  game = { quest, isSample, topicKey, local, tutorial, index: 0, log: [], reported: new Set(), score: 0, moved: Date.now(), cardsBefore: store.read().cards.length };
   openQuestion(notice);
   keepGame();
 }
 
-// Only games with a server behind them: a review or a replay is rebuilt from what is already saved.
+// `moved` is the last time the server heard of this game: it forgets it one hour later.
 function keepGame() {
-  if (game.local || game.tutorial) return;
-  const { quest, isSample, topicKey, index, log, stage, first, played, reasons, text, started: at } = game;
-  const name = isSample ? quest.topic : notes.title;
-  store.saveGame({ at, name, quest, isSample, topicKey, index, log, stage, first, played, reasons, text });
+  const { quest, isSample, topicKey, local, tutorial, index, log, stage, first, played, reasons, text, cardsBefore, moved: at } = game;
+  const name = isSample || local ? quest.topic : notes.title;
+  store.saveGame({ at, name, quest, isSample, topicKey, local, tutorial, index, log, stage, first, played, reasons, text, cardsBefore });
 }
 
-// A reason half written survives a reload, or a phone that closes the page.
-document.addEventListener("visibilitychange", () => document.hidden && view === "round" && keepGame());
-
-function resume({ at, name, quest, isSample, topicKey, index, log, stage, first, played, reasons, text = "" }) {
-  if (!isSample) notes = { ...blankNotes(), ...(store.read().notes.find(({ id }) => id === topicKey) ?? { id: topicKey, title: name }) };
+function resume({ at, name, quest, isSample, topicKey, local = false, tutorial = false, index, log, stage, first, played, reasons, text = "", cardsBefore }) {
+  if (!isSample && !local) notes = { ...blankNotes(), ...(store.read().notes.find(({ id }) => id === topicKey) ?? { id: topicKey, title: name }) };
   const score = log.reduce((sum, entry) => sum + entry.points, 0);
-  game = { quest, isSample, topicKey, local: false, tutorial: false, index, log, reported: new Set(), score, started: at };
+  game = { quest, isSample, topicKey, local, tutorial, index, log, reported: new Set(), score, moved: at, cardsBefore };
   if (stage === "done") {
     if (isLast()) return finish();
     game.index += 1;
@@ -1278,32 +1448,54 @@ function resume({ at, name, quest, isSample, topicKey, index, log, stage, first,
     render();
   }
   keepGame();
-  writeMore(game);
+  if (!local) writeMore(game);
 }
 
 function openQuestion(notice = "") {
-  game.since = Date.now();
+  game.since = game.drawn = Date.now();
+  warmUp();
   Object.assign(game, { stage: "answer", mood: "idle", choice: null, shown: 0, first: null, reasons: null, text: "", notice, end: null, spots: [], landed: null });
   go("round");
 }
 
 async function startSample(id, length = howMany()) {
   const from = view;
-  try {
-    const quest = await request(`/api/samples/${id}?count=${length}&seen=${store.toRepeat(id)}`, { method: "POST" });
-    if (view === from) startGame(quest, { isSample: true, topicKey: id });
-  } catch (error) {
-    homeError = error.message;
-    if (view === from) go(from);
-  }
+  await opened(async () => {
+    try {
+      const quest = await request(`/api/samples/${id}?count=${length}&seen=${store.toRepeat(id)}`, { method: "POST" });
+      if (view === from) startGame(quest, { isSample: true, topicKey: id });
+    } catch (error) {
+      homeError = error.message;
+      if (view === from) go(from);
+    }
+  });
 }
 
 const NOT_SAVED = "This browser did not let us save your notes.";
 
 function keepNote(name) {
+  const draft = notes.id;
+  // The same notes pasted again are the same deck, not a second one with the same name.
+  const twin = !notes.id && store.read().notes.find(({ text }) => text === notes.text);
+  if (twin) [notes.id, name] = [twin.id, notes.title.trim() || twin.title];
   notes.id ??= `note-${Date.now()}`;
   notes.title = name;
-  return store.saveNote({ id: notes.id, title: name, text: notes.text });
+  const saved = store.saveNote({ id: notes.id, title: name, text: notes.text });
+  if (saved) store.dropDraft(draft, notes.text);
+  return saved;
+}
+
+// The student went somewhere else while the game was being made: it is saved, to keep going with it later.
+function saveForLater(quest, sent) {
+  const id = sent.id ?? `note-${Date.now()}`;
+  const name = sent.title.trim() || quest.topic;
+  const text = quest.notes ?? sent.text;
+  if (!store.saveNote({ id, title: name, text })) return;
+  store.dropDraft(sent.id, sent.text);
+  if (notes.id === sent.id && notes.text === sent.text) notes = blankNotes();
+  store.saveGame({ at: Date.now(), name, quest, isSample: false, topicKey: id, index: 0, log: [], stage: "answer", cardsBefore: store.read().cards.length });
+  // Drawn again so that it shows, but never under somebody who is typing.
+  if (["home", "library"].includes(view)) redraw();
 }
 
 const mix = (list) => {
@@ -1315,10 +1507,11 @@ const mix = (list) => {
   return copy;
 };
 
-// The browser already knows these answers, so a review needs neither the server nor the AI.
-// Buttons call it with their click event, so only a number is a length.
-function startReview(length) {
-  const chosen = store.read().misses.slice(0, typeof length === "number" ? length : howMany());
+// The browser already knows these answers: only the written reason goes to the server, for the AI to read it.
+// Buttons call it with their click event, so only a number is a length. The newest misses are the ones of the last game.
+function startReview(length, newest = false) {
+  const misses = store.due();
+  const chosen = (newest ? misses.reverse() : misses).slice(0, typeof length === "number" ? length : howMany());
   if (chosen.length === 0) return go("review");
   startGame({ topic: t("Review"), questions: shuffled(chosen) }, { local: true });
 }
@@ -1331,11 +1524,28 @@ const shuffled = (saved) =>
     reasons: mix(question.reasons),
   }));
 
-function localReply({ index, step, choice }) {
-  const { options, reasons, answer, reason, quote, before = "", after = "", error_type } = game.quest.questions[index];
-  const right = step === "answer" ? options.indexOf(answer) : reasons.indexOf(reason);
-  const told = step === "answer" ? { reasons } : { reason, quote, before, after, error_type };
-  return { ...told, right, correct: choice === right };
+// The question in words, for the AI that reads the reason. The server says the same in its own games.
+const statementOf = ({ kind, prompt, options }) =>
+  ({ TRUE_FALSE: `True or false: ${prompt}`, FIND_FALSE: `Which of these sentences is false? ${options.join(" / ")}`, FIND_MISTAKE: `Which part of this false sentence is a mistake? ${prompt}` })[kind] ?? prompt;
+
+const READING_MS = 25000;
+const MAX_UNREAD = 2; // reasons in a row that the AI could not read: after them, the student picks from the start
+
+async function localReply({ index, step, choice, write, text, skip }) {
+  const asked = game;
+  const { reasons, reason, quote, before = "", after = "", error_type, ...question } = asked.quest.questions[index];
+  const { options, answer } = question;
+  if (step === "answer") {
+    const right = options.indexOf(answer);
+    return { reasons: !write || asked.unread >= MAX_UNREAD ? reasons : null, right, correct: choice === right };
+  }
+  const told = { reasons, reason, quote, before, after, error_type, right: reasons.indexOf(reason) };
+  if (step === "why") return { ...told, correct: choice === told.right };
+  if (skip) return { ...told, understood: "", missing: "", verdict: "NOT_YET" };
+  const body = { statement: statementOf(question), answer, reason, quote, text, language: tongue() };
+  const read = await post("/api/explain", body, { signal: AbortSignal.timeout(READING_MS) }).catch(() => ({}));
+  asked.unread = VERDICTS[read.verdict] ? 0 : (asked.unread ?? 0) + 1;
+  return asked.unread ? { reasons } : { ...read, ...told };
 }
 
 let latestAttempt = null;
@@ -1349,14 +1559,16 @@ async function startOwnNotes({ length = howMany(), spare = null, notice = "" } =
   // The student may leave, or start again, before the answer arrives.
   const attempt = (latestAttempt = Symbol("attempt"));
   const stillWaiting = () => view === "loading" && latestAttempt === attempt;
+  const sent = { ...notes };
   notes.error = "";
   go("loading");
   try {
     const quest = await request("/api/quest", { method: "POST", body, headers: await accounts.headers() });
-    if (!stillWaiting()) return;
+    if (latestAttempt !== attempt) return;
+    if (view !== "loading") return saveForLater(quest, sent);
     if (quest.notes) Object.assign(notes, { text: quest.notes, file: null });
     const saved = keepNote(notes.title.trim() || quest.topic);
-    if (quest.planned < length) notice = t("The free AI of today only has room for {n} questions.", { n: quest.planned });
+    if (quest.planned < length) notice = t("Today's free AI quota only has room for {n} questions.", { n: quest.planned });
     startGame(quest, { isSample: false, topicKey: notes.id, notice: saved ? notice : NOT_SAVED });
     writeMore(game);
   } catch (error) {
@@ -1382,6 +1594,7 @@ const tongue = () => current().language ?? game.quest.language;
 const isOurs = (text) => current().kind === "TRUE_FALSE" && TRUE_OR_FALSE.includes(text);
 const cardText = (text) => (isOurs(text) ? t(text) : text);
 const face = (text) => el("b", { lang: isOurs(text) ? null : tongue() }, raw(cardText(text)));
+const inNotes = (text) => el("span", { lang: tongue() }, raw(text));
 
 // Focus mode shows one option at a time, so it asks about each one.
 const CALM = {
@@ -1389,26 +1602,26 @@ const CALM = {
   BEST_ANSWER: { calm: "Is this the right answer?", confirm: "This is the answer" },
   FIND_FALSE: { calm: "Is this sentence false?", confirm: "This one is false", next: "Next sentence" },
   FIND_MISTAKE: { calm: "Is the mistake in this part?", confirm: "The mistake is here", next: "Next part" },
-  WHAT_IF: { calm: "Is this what happens?", confirm: "This is what happens" },
 };
+CALM.WHAT_IF = CALM.BEST_ANSWER;
 
 const asking = () =>
   game.stage === "answer"
     ? { options: current().options, next: "Next answer", ...CALM[current().kind] }
     : { options: game.reasons, calm: "Is this why?", confirm: "This is why", next: "Next reason" };
 
-// The solved question, shown while the student thinks about why. `mark` highlights the answer.
-function solved(mark = (text) => el("mark", {}, raw(text))) {
+// The solved question, shown while the student thinks about why. `mark` highlights the answer; `ours` says that it is "True" or "False", which are translated.
+function solved(mark) {
   const { kind, prompt, options } = current();
-  const answer = cardText(rightAnswer());
-  if (kind === "FIND_FALSE") return [`${answer} `, mark(t("False"))];
-  if (kind !== "FIND_MISTAKE") return [`${prompt} `, mark(answer)];
+  const answer = rightAnswer();
+  if (kind === "FIND_FALSE") return [`${answer} `, mark("False", true)];
+  if (kind !== "FIND_MISTAKE") return [`${prompt} `, mark(answer, isOurs(answer))];
   return options.flatMap((piece, i) => [i === game.first.right ? mark(piece) : piece, " "]);
 }
 
 const solvedText = () => {
-  const text = solved((part) => part).join("").trim();
-  const full = current().kind === "FIND_MISTAKE" ? t("{text} The mistake: {part}", { text, part: rightAnswer() }) : text;
+  const text = solved((part, ours) => (ours ? t(part) : part)).join("").trim();
+  const full = current().kind === "FIND_MISTAKE" ? t("{text} The mistake: {part}", { text, part: rightAnswer().replace(/[,;:]$/, "") }) : text;
   return /[.!?]$/.test(full) ? full : `${full}.`;
 };
 
@@ -1423,14 +1636,16 @@ async function send(path, body, button, alert) {
   button.setAttribute("aria-disabled", "true");
   if (isCard) hand.inert = true; // only one card can be played
   else button.textContent = t("Checking…");
+  const said = root.querySelector("#reading");
+  if (said && body.text) said.textContent = t("Checking…");
   alert.textContent = "";
   try {
-    const reply = game.local ? localReply({ index, ...body }) : await post(`/api/quest/${game.quest.quest_id}/${path}`, { index, ...body });
+    const reply = game.local ? await localReply({ index, ...body }) : await post(`/api/quest/${game.quest.quest_id}/${path}`, { index, ...body });
     if (stillHere()) receive(reply);
   } catch (error) {
     if (!stillHere()) return;
     if (error.status === 404) {
-      store.forgetGame();
+      store.forgetGame(game);
       return leave(error.message);
     }
     button.removeAttribute("aria-disabled");
@@ -1444,35 +1659,36 @@ async function send(path, body, button, alert) {
 
 const choose = (choice, button, alert) => {
   game.choice = choice;
+  warmUp();
   // Where every card was, so that the one played can fly from there.
   game.spots = [...document.querySelectorAll(".hand [data-card]")].map((card) => {
     const { left, top, width, height } = card.getBoundingClientRect();
     return { left, top: top + scrollY, width, height };
   });
-  send("answer", { step: game.stage, choice }, button, alert);
+  send("answer", { step: game.stage, choice, write: game.tutorial || writes(game.index) }, button, alert);
 };
 
+const UNREAD = "The AI can't read your reason right now. Pick one instead.";
+
 function receive(reply) {
-  if (!game.tutorial) {
-    store.addTime((Date.now() - game.since) / 1000);
-    game.since = Date.now();
-  }
+  if (!game.tutorial) store.addTime((Date.now() - game.since) / 1000);
+  game.since = game.moved = game.drawn = Date.now();
   // `given` is what the server got the first time, when its reply was lost and the student tried again.
   if (game.stage === "answer") {
     game.first = reply;
     game.played = reply.given ?? game.choice;
     game.reasons = reply.reasons;
     game.stage = reply.reasons ? "why" : "explain";
-    // Reviews and the tutorial always pick the reason: there is no AI in them.
+    // In the tutorial, the first reasons are picked. In a review, only when the AI has failed twice in a row.
     const ranOut = reply.reasons && !game.local && !game.tutorial;
-    game.notice = ranOut && !game.told ? "The AI has read all the reasons it can today, so now you pick them." : "";
+    game.notice = ranOut && !game.told ? "The AI can't read any more reasons today, so from now on you pick one." : game.local && reply.reasons ? UNREAD : "";
     game.told ||= ranOut;
     game.mood = reply.correct ? "nod" : "wince";
     game.landed = { step: 0, ...reply };
   } else if (!reply.quote) {
     // The AI could not read the written reason, so the student picks one instead.
     game.reasons = reply.reasons;
-    game.notice = "The AI can't read your reason right now. Pick one instead.";
+    game.notice = UNREAD;
     game.stage = "why";
     game.mood = "idle";
   } else {
@@ -1480,7 +1696,7 @@ function receive(reply) {
     if (reply.verdict) game.text = reply.given ?? game.text;
     game.end = { ...reply, why, picked: reply.verdict ? null : (reply.given ?? game.choice), points: store.grade(game.first.correct, why).points };
     // `shown` is kept as plain data, so that a saved game can be read back.
-    game.log.push({ ...game.end, right: game.first.correct, solved: solvedText(), shown: solved((bold) => ({ bold })) });
+    game.log.push({ ...game.end, right: game.first.correct, solved: solvedText(), shown: solved((bold, ours) => ({ bold, ours })), language: tongue(), said: reply.verdict ? game.text.trim() : reply.reasons?.[game.end.picked] ?? game.reasons[game.end.picked] });
     game.reasons = reply.reasons ?? game.reasons;
     game.end.earned = remember();
     game.notice = "";
@@ -1540,7 +1756,7 @@ async function writeMore(asked) {
 }
 
 function finish() {
-  if (!game.local && !game.tutorial) store.forgetGame();
+  store.forgetGame(game);
   store.finishGame();
   play("end");
   go("results");
@@ -1598,16 +1814,18 @@ function round() {
   return (inFocus() ? calm : screens)[game.stage]();
 }
 
+const placeText = () => t("{topic}, card {n} of {all}", { topic: game.quest.topic, n: game.index + 1, all: total() });
+
 function roundBar() {
-  const { index, log, quest } = game;
+  const { index, log } = game;
   const cards = total();
   const marks = Array.from({ length: cards }, (_, i) => el("li", { class: log[i] ? store.grade(log[i].right, log[i].why).tier : i === index && "now" }));
   return el(
     "header",
     { class: "table-bar" },
     link("Leave", () => leave()),
-    el("div", {}, el("ul", { class: cards > 10 ? "minis many" : "minis", "aria-hidden": "true" }, marks), el("span", { class: "hidden-text" }, t("{topic}, card {n} of {all}", { topic: quest.topic, n: index + 1, all: cards }))),
-    el("div", {}, scoreBox(), iconButton("look", "Appearance", openLook)),
+    el("div", {}, el("ul", { class: cards > 10 ? "minis many" : "minis", "aria-hidden": "true" }, marks), el("span", { class: "hidden-text" }, placeText(), log.length > 0 && t(" {n} fully right so far.", { n: log.filter(({ right, why }) => right && why === "got").length }))),
+    el("div", {}, scoreBox(), iconButton("look", "Settings", openLook)),
   );
 }
 
@@ -1658,12 +1876,14 @@ function board({ big, hint, below }) {
 
 const mark = (kind) => el("span", { class: `mark ${kind}`, "aria-hidden": "true" }, icon({ good: "tick", half: "almost", bad: "close" }[kind]));
 const isShort = (text) => text.length < 8 && "short";
+// The cards of a hand have all the same letter size.
+const handClass = (texts) => ["pc", texts.every(isShort) && "short"].filter(Boolean).join(" ");
 
-// A card already on the table, face up.
+// A card already on the table, face up. Without a kind it is the right card that the student missed: white, and the ✗ goes with what was played.
 const played = (kind, label, text, foot, said = el("b", {}, raw(text))) =>
-  el("div", { class: ["pc", kind, isShort(text)].filter(Boolean).join(" ") }, el("small", {}, mark(kind), label), said, foot && el("small", {}, foot));
+  el("div", { class: ["pc", kind, isShort(text)].filter(Boolean).join(" ") }, el("small", {}, kind && mark(kind), label), said, foot && el("small", {}, mark("bad"), foot));
 
-const youPlayed = (card) => t("You played: {card}", { card });
+const youPlayed = (card) => el("span", {}, t("You played: {card}", { card }));
 const myReason = () => game.text.trim() || t("I don't know");
 
 function answerCard() {
@@ -1673,13 +1893,13 @@ function answerCard() {
     FIND_MISTAKE: correct ? "You found it" : "This part was wrong",
   }[current().kind];
   const right = rightAnswer();
-  return played(correct ? "good" : "bad", label ?? (correct ? "Right" : "It was this one"), cardText(right), !correct && youPlayed(cardText(current().options[game.played])), face(right));
+  return played(correct && "good", label ?? (correct ? "Right" : "It was this one"), cardText(right), !correct && youPlayed(cardText(current().options[game.played])), face(right));
 }
 
 function reasonCard() {
   const { why, verdict: graded, reason, picked } = game.end;
-  if (graded) return played({ got: "good", partly: "half", missed: "bad" }[why], { got: "You explained it", partly: "Almost", missed: "Not yet" }[why], myReason());
-  return played(why === "got" ? "good" : "bad", why === "got" ? "Right" : "It was this one", reason, why !== "got" && youPlayed(game.reasons[picked]), face(reason));
+  if (graded) return played({ got: "good", partly: "half", missed: "bad" }[why], { got: "You explained it", partly: "Almost", missed: "Not yet" }[why], myReason(), null, el("b", { class: "mine" }, raw(myReason())));
+  return played(why === "got" && "good", why === "got" ? "Right" : "It was this one", reason, why !== "got" && youPlayed(game.reasons[picked]), face(reason));
 }
 
 
@@ -1720,9 +1940,10 @@ async function land(mood) {
   const wrong = isPick && !correct;
   // The next cards wait until this one is on the table.
   const delay = wrong ? 2500 : 650;
-  root.querySelectorAll(".hand > *, .proof > *").forEach((node, i) =>
-    node.animate([{ transform: "translateY(60vh) rotate(8deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, delay: delay + i * 70, easing: "cubic-bezier(.2,.9,.3,1.1)", fill: "backwards" }),
-  );
+  root.querySelectorAll(".hand > *, .proof > *").forEach((node, i) => {
+    const arrival = node.animate([{ transform: "translateY(60vh) rotate(8deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, delay: delay + i * 70, easing: "cubic-bezier(.2,.9,.3,1.1)", fill: "backwards" });
+    node.addEventListener("focusin", () => arrival.finish(), { once: true }); // with the keyboard, the focus never goes to something invisible
+  });
   card.style.setProperty("visibility", "hidden");
   if (wrong) {
     const miss = played("bad", "Not this one", texts[picked]);
@@ -1742,13 +1963,15 @@ async function land(mood) {
 function reportLink() {
   if (game.local) return null;
   const { quest, reported, index } = game;
-  const thanks = () => el("span", { role: "status" }, "Thanks. We will check it.");
+  const thanks = () => el("span", { role: "status", tabindex: -1 }, "Thanks. We will check it.");
   if (reported.has(index)) return thanks();
   const button = link("Report a problem", async () => {
     try {
       await post(`/api/quest/${quest.quest_id}/report`, { index });
       reported.add(index);
-      button.replaceWith(thanks());
+      const answer = thanks();
+      button.replaceWith(answer);
+      answer.focus();
     } catch {
       button.textContent = t("We couldn't send it. Try again");
     }
@@ -1760,7 +1983,6 @@ function reportLink() {
 const asked = () => {
   const { kind, prompt } = current();
   const own = (...content) => el("span", { lang: tongue() }, content);
-  if (kind === "TRUE_FALSE") return own(raw(`“${prompt}”`));
   if (kind === "FIND_FALSE") return "One of these cards is lying";
   if (kind !== "FIND_MISTAKE") return own(raw(prompt));
   if (!game.first) return "Part of this sentence is wrong";
@@ -1771,8 +1993,8 @@ const HINTS = {
   TRUE_FALSE: () => "True or false?",
   BEST_ANSWER: () => "Play the right card.",
   FIND_FALSE: () => "Play the false one.",
-  FIND_MISTAKE: () => "Touch the part that is wrong.",
-  WHAT_IF: () => "Play what would happen.",
+  FIND_MISTAKE: () => "Tap the part that is wrong.",
+  WHAT_IF: () => "Play the right card.",
 };
 
 const askWhy = () => (game.first.correct ? "Right. But why?" : "Not quite. Why is it this one?");
@@ -1783,7 +2005,7 @@ function choice() {
   const alert = el("p", { class: "alert", role: "alert" });
   const texts = first ? options : game.reasons;
   const cards = texts.map((text, i) => {
-    const card = el("button", { class: ["pc", isShort(text)].filter(Boolean).join(" "), type: "button", "data-card": i, onclick: () => choose(i, card, alert) }, face(text));
+    const card = el("button", { class: handClass(texts.map(cardText)), type: "button", "data-card": i, onclick: () => choose(i, card, alert) }, face(text));
     return card;
   });
   const pieces = first && kind === "FIND_MISTAKE";
@@ -1804,19 +2026,35 @@ function choice() {
   });
 }
 
-const EXPLAIN_HELP = "One or two sentences are enough. Groq's AI reads it, so leave out anything personal.";
+const EXPLAIN_HELP = "One or two sentences are enough, and spelling doesn't count. Groq's AI reads it, so leave out anything personal.";
 
 function reasonBox() {
+  const room = el("p", { class: "room", role: "status" });
   const box = el("textarea", {
     id: "reason",
     maxlength: MAX_REASON,
     "aria-describedby": "reason-help",
-    oninput: () => (game.text = box.value),
+    enterkeyhint: "send",
+    oninput: () => {
+      game.text = box.value;
+      const left = MAX_REASON - box.value.length;
+      const said = left > 50 ? "" : t(left > 0 ? "Almost at the limit: {n} characters." : "That is the limit: {n} characters.", { n: MAX_REASON });
+      if (room.textContent !== said) room.textContent = said;
+      keepGame(); // a reason half written survives a reload, or a phone that closes the page
+    },
+    // On a phone the keyboard can cover the button, so its own key sends the reason.
+    onkeydown: (event) => {
+      if (event.key !== "Enter" || event.shiftKey || event.isComposing || !matchMedia("(pointer: coarse)").matches) return;
+      event.preventDefault();
+      root.querySelector("#play-reason").click();
+    },
   });
   box.value = game.text;
   return [
-    el("label", { for: "reason" }, "Why? Say it in your own words"),
+    // The keyboard of a phone also covers the question, so there the label repeats it.
+    el("label", { for: "reason" }, "Why? Say it in your own words", !inFocus() && el("span", { class: "recall", lang: tongue() }, raw(solvedText()))),
     box,
+    room,
     el("p", { id: "reason-help" }, EXPLAIN_HELP),
   ];
 }
@@ -1826,11 +2064,12 @@ function explainButtons(alert) {
     if (!game.text.trim()) alert.textContent = t("Write your reason first.");
     else send("explain", { text: game.text.trim() }, confirm, alert);
   });
+  confirm.id = "play-reason";
   const skip = link("I don't know", () => {
     game.text = "";
     send("explain", { text: "", skip: true }, skip, alert);
   });
-  return el("div", { class: "actions" }, confirm, skip);
+  return el("div", { class: "actions" }, confirm, skip, el("span", { class: "hidden-text", id: "reading", role: "status" }));
 }
 
 function explain() {
@@ -1847,14 +2086,19 @@ function explain() {
 // After a wrong answer, and only then, the AI can say what went wrong. A game from the server only.
 function tutorLink() {
   if (game.local || game.tutorial || game.first.correct) return null;
-  const answer = el("p", { class: "tutor", role: "status" });
+  const answer = el("p", { class: "tutor", role: "status", tabindex: -1, lang: tongue() });
   const button = link("Explain my mistake", async () => {
+    if (button.getAttribute("aria-disabled")) return;
+    button.setAttribute("aria-disabled", "true");
     button.textContent = t("Reading…");
     try {
       const { explanation } = await post(`/api/quest/${game.quest.quest_id}/tutor`, { index: game.index });
       answer.textContent = explanation;
       button.remove();
+      answer.focus({ preventScroll: true });
+      answer.scrollIntoView({ block: "center" });
     } catch (error) {
+      button.removeAttribute("aria-disabled");
       button.textContent = error.status === 429 ? error.message : t("We couldn't explain it now. Try again");
     }
   });
@@ -1864,9 +2108,21 @@ function tutorLink() {
 // A heading or a bullet has no full stop: it goes on its own line, not glued to the next sentence.
 const gapAfter = (sentence) => (/[.!?…:;]["'”’»)]*$/.test(sentence) ? " " : "\n");
 
+// What the AI says about the written reason, and the kind of mistake of the question.
+function corrections() {
+  const { why, verdict: graded, error_type: type, understood, missing, reason } = game.end;
+  const part = (name, text, lang = tongue()) => text && el("div", {}, el("dt", {}, name), el("dd", { lang }, raw(text)));
+  return el(
+    "dl",
+    {},
+    graded && part("What you got right", understood),
+    graded && why !== "got" && part("What was missing", missing || reason),
+    type && part("Kind of mistake", t(ERROR_NAMES[type]), null),
+  );
+}
+
 function done() {
-  const { why, verdict: graded, quote, before, after, points, earned, error_type: type, understood, missing, reason } = game.end;
-  const part = (name, text) => text && el("div", {}, el("dt", {}, name), el("dd", {}, raw(text)));
+  const { verdict: graded, quote, before, after, points, earned } = game.end;
   const tutor = tutorLink();
   return board({
     big: asked(),
@@ -1878,15 +2134,10 @@ function done() {
         el(
           "div",
           { class: "paper" },
+          graded && corrections(), // the part that nobody else can tell you goes first
           el("h2", {}, fromSample() ? "In the notes" : "In your notes"),
           el("p", { class: "source", lang: tongue() }, before && el("span", { class: "around" }, raw(before + gapAfter(before))), el("mark", {}, raw(quote)), after && el("span", { class: "around" }, raw(gapAfter(quote) + after))),
-          el(
-            "dl",
-            {},
-            graded && part("What you got", understood),
-            graded && why !== "got" && part("What was missing", missing || reason),
-            type && part("Kind of mistake", t(ERROR_NAMES[type])),
-          ),
+          !graded && corrections(),
           tutor?.answer,
           el("p", { class: "links" }, tutor?.button, reportLink()),
         ),
@@ -1900,21 +2151,26 @@ function done() {
 
 const VOICES = { en: "en-US", es: "es-ES", fr: "fr-FR", it: "it-IT", pt: "pt-PT", de: "de-DE" };
 
-function listenButton(text) {
+// Each part is [text, language], because the page and the notes can be in two languages. The same button stops it.
+function listenButton(...parts) {
   if (!window.speechSynthesis) return null;
-  return secondary("Listen", () => {
+  const button = secondary("Listen", () => {
+    const wasOn = speechSynthesis.speaking || speechSynthesis.pending;
     speechSynthesis.cancel();
-    const speech = new SpeechSynthesisUtterance(text);
-    speech.lang = VOICES[tongue()] ?? VOICES.en;
-    speechSynthesis.speak(speech);
+    button.textContent = t(wasOn ? "Listen" : "Stop");
+    if (wasOn) return;
+    const speeches = parts.filter(([text]) => text).map(([text, lang]) => Object.assign(new SpeechSynthesisUtterance(text), { lang: VOICES[lang] ?? VOICES.en }));
+    speeches.at(-1).onend = speeches.at(-1).onerror = () => (button.textContent = t("Listen"));
+    speeches.forEach((speech) => speechSynthesis.speak(speech));
   });
+  return button;
 }
 
 const calmScreen = (...content) =>
   el(
     "div",
     { class: "calm" },
-    el("header", { class: "bar" }, iconButton("close", "Leave this game", () => leave()), iconButton("look", "Appearance", openLook)),
+    el("header", { class: "bar" }, iconButton("close", "Leave this game", () => leave()), el("p", {}, raw(placeText())), iconButton("look", "Settings", openLook)),
     el("div", { class: "stage" }, content),
   );
 
@@ -1925,18 +2181,20 @@ function calmChoice() {
   if (game.stage === "answer" && current().kind === "TRUE_FALSE") {
     const { prompt, options } = current();
     const buttons = options.map((text, i) => secondary(text, () => choose(i, buttons[i], alert)));
-    return calmScreen(title("True or false?"), el("p", { class: "big", lang: tongue() }, raw(prompt)), notice, el("div", { class: "actions" }, buttons, listenButton(prompt)), alert);
+    return calmScreen(title("True or false?"), el("p", { class: "big", lang: tongue() }, raw(prompt)), notice, el("div", { class: "actions" }, buttons, listenButton([t("True or false?"), language()], [prompt, tongue()])), alert);
   }
   const text = q.options[game.shown];
+  const lead = game.stage === "why" ? t(askWhy()) : "";
   const context = game.stage === "why" ? solvedText() : current().prompt;
   const move = (step) => () => {
     game.shown = (game.shown + step) % q.options.length;
     render();
+    root.querySelector(".big").focus({ preventScroll: true }); // the option is what changes, and not the question
   };
   const confirm = primary(q.confirm, () => choose(game.shown, confirm, alert));
   return calmScreen(
-    title(`${context} ${t(q.calm)}`.trim()),
-    el("p", { class: "big", lang: tongue() }, raw(text)),
+    el("h1", { tabindex: -1 }, raw(lead && `${lead} `), context && inNotes(`${context} `), q.calm),
+    el("p", { class: "big", tabindex: -1 }, inNotes(text), el("small", {}, t("{n} of {all}", { n: game.shown + 1, all: q.options.length }))),
     notice,
     el(
       "div",
@@ -1944,7 +2202,7 @@ function calmChoice() {
       confirm,
       secondary(q.next, move(1)),
       game.shown > 0 && secondary("Back", move(-1)),
-      listenButton(text),
+      game.shown === 0 ? listenButton([lead, language()], [context, tongue()], [t(q.calm), language()], [text, tongue()]) : listenButton([text, tongue()]),
     ),
     alert,
   );
@@ -1952,17 +2210,23 @@ function calmChoice() {
 
 function calmExplain() {
   const alert = el("p", { class: "alert", role: "alert" });
-  return calmScreen(title(solvedText()), el("div", { class: "reason" }, reasonBox()), explainButtons(alert), alert);
+  const buttons = explainButtons(alert);
+  buttons.append(listenButton([t(askWhy()), language()], [solvedText(), tongue()]) ?? "");
+  return calmScreen(el("h1", { tabindex: -1 }, askWhy(), " ", inNotes(solvedText())), el("div", { class: "reason" }, reasonBox()), buttons, alert);
 }
 
 function calmDone() {
-  const { quote, reason, missing, points } = game.end;
-  const [heading, lead] = verdict();
+  const { verdict: graded, quote, reason, understood, missing, points } = game.end;
+  const said = `${verdict().map((text) => t(text)).join(" ")} ${pointsText(points)}.`;
+  const tutor = tutorLink();
   return calmScreen(
-    title(`${t(heading)} ${t(lead)} ${pointsText(points)}.`),
+    title(said),
     el("q", { class: "big", lang: tongue() }, raw(quote)),
-    el("p", { class: "why", lang: tongue() }, raw(missing || reason)),
-    el("div", { class: "actions" }, nextButton(), listenButton(`${quote} ${missing || reason}`)),
+    !graded && el("p", { class: "why", lang: tongue() }, raw(reason)),
+    corrections(),
+    tutor?.answer,
+    el("div", { class: "actions" }, nextButton(), listenButton([said, language()], [`${quote} ${graded ? `${understood} ${missing || reason}` : reason}`, tongue()])),
+    el("p", { class: "links" }, tutor?.button, reportLink()),
   );
 }
 
@@ -1978,13 +2242,14 @@ function results() {
   const part = (name, got, of) => el("div", {}, el("dt", {}, name), el("dd", {}, t("{n} of {all}", { n: got, all: of })));
   const tag = (kind, text) => el("span", { class: `tag ${kind}` }, text);
   const weak = store.weakSpot(log);
-  const rows = log.map(({ shown, right, why, quote }) =>
+  const unlocked = Object.values(BACKS).findLast(([, need]) => need > game.cardsBefore && need <= store.read().cards.length);
+  const rows = log.map(({ shown, right, why, quote, language: lang }) =>
     el(
       "li",
       {},
-      el("span", {}, shown.map((part) => (typeof part === "string" ? raw(part) : el("strong", {}, raw(part.bold))))),
+      el("span", { lang }, shown.map((part) => (typeof part === "string" ? raw(part) : el("strong", { lang: part.ours ? language() : null }, raw(part.ours ? t(part.bold) : part.bold))))),
       el("span", { class: "tags" }, tag(right ? "got" : "missed", right ? "✓ Answer" : "✗ Answer"), tag(why, WHY_TAGS[why])),
-      why !== "got" && !weak?.quotes.includes(quote) && el("p", {}, "Read this again: ", el("q", {}, raw(quote))),
+      why !== "got" && !weak?.quotes.includes(quote) && el("p", {}, "Read this again: ", el("q", { lang }, raw(quote))),
     ),
   );
   return el(
@@ -2000,6 +2265,7 @@ function results() {
         title(t("You got {n} of {all} fully right.", { n: both, all: total })),
         game.cut && el("p", {}, "We could not write all the questions this time."),
         !game.tutorial && profile()?.daily && store.playedToday() >= profile().daily * 60 && el("p", {}, t("That is your {minutes} for today. Well done.", { minutes: count(profile().daily, "minute") })),
+        unlocked && el("p", {}, t("You unlocked a new card back: {name}. You can put it on in Settings.", { name: t(unlocked[0]) })),
         stats(),
       ),
       chameleon(both === total ? "happy" : "idle", "sit"),
@@ -2010,7 +2276,7 @@ function results() {
         "section",
         { class: "weak" },
         el("h2", {}, t("Your weak spot: {name}", { name: t(ERROR_NAMES[weak.type]) })),
-        el("p", {}, `${t("You missed it {n} of {times}.", { n: weak.missed, times: count(weak.seen, "time") })} ${t(TIPS[weak.type])} ${t("Read these again:")}`),
+        el("p", {}, `${t("You missed it {n} of {all} times.", { n: weak.missed, all: weak.seen })} ${t(TIPS[weak.type])} ${t("Read these again:")}`),
         el("ul", {}, weak.quotes.map((quote) => el("li", {}, el("q", {}, raw(quote))))),
       ),
     el("ul", { class: "rows log" }, rows),
@@ -2024,7 +2290,7 @@ function results() {
             game = null;
             openTutorial(1);
           })
-        : [primary("Back to home", () => leave()), explained < total && secondary("Review what I missed", startReview), secondary("Download a summary", downloadSummary)],
+        : [primary("Back to home", () => leave()), explained < total && secondary("Review what I missed", () => startReview(howMany(), true)), secondary("Download a summary", downloadSummary)],
     ),
   );
 }
@@ -2064,7 +2330,7 @@ function keepDeck() {
       });
       shareBox.replaceChildren(
         el("div", { class: "copy" }, link, copy),
-        el("p", { class: "privacy" }, `Anyone with the link can play these ${questions.length} questions, with or without an account. The sentences of your notes that prove them go with it. It works for 30 days.`),
+        el("p", { class: "privacy" }, `Anyone with the link can play these ${questions.length} questions, with or without an account. The sentences from your notes that prove them go with it. It works for 30 days.`),
       );
       alert.textContent = "";
     } catch (error) {
@@ -2111,10 +2377,10 @@ function chatPanel() {
 }
 
 function downloadSummary() {
-  const line = (name, text) => `- ${t(name)}: ${text}\n`;
+  const line = (name, text) => `- ${t(name)}${language() === "fr" ? "\u00a0" : ""}: ${text}\n`;
   const parts = game.log.map(
-    ({ solved: text, right, why, reason, quote, error_type: type }) =>
-      `## ${text}\n\n${line("Your answer", t(right ? "✓ Right" : "✗ Missed"))}${line("Your reason", t({ got: "✓ Right", partly: "Almost", missed: "✗ Missed" }[why]))}${line("Why", reason)}${line("In the notes", quote)}${type ? line("Kind of mistake", t(ERROR_NAMES[type])) : ""}`,
+    ({ solved: text, right, why, reason, quote, error_type: type, said }) =>
+      `## ${text}\n\n${line("Your answer", t(right ? "✓ Right" : "✗ Missed"))}${line("Your reason", t({ got: "✓ Right", partly: "Almost", missed: "✗ Missed" }[why]))}${said ? line("What you said", said) : ""}${line("Why", reason)}${line("In the notes", quote)}${type ? line("Kind of mistake", t(ERROR_NAMES[type])) : ""}`,
   );
   const file = new Blob([`# ${game.quest.topic}\n\n${parts.join("\n")}`], { type: "text/markdown" });
   const url = URL.createObjectURL(file);
@@ -2149,7 +2415,7 @@ function outfit() {
       Object.entries(BACKS).map(([id, [name, need]]) => {
         const locked = cards.length < need;
         const sample = el("i", { class: "back", "data-back": id, "aria-hidden": "true" });
-        return option("back", id, back === id, () => choose((state) => (state.back = id)), locked, sample, el("strong", {}, name), locked && el("span", {}, t("Win {n} more", { n: need - cards.length })));
+        return option("back", id, back === id, () => choose((state) => (state.back = id)), locked, sample, el("strong", {}, name), locked && el("span", {}, t("Win {cards}", { cards: count(need - cards.length, "more card") })));
       }),
     ),
     el(
@@ -2176,7 +2442,15 @@ async function changeLook(changes) {
   else prefs.reset();
   if (prefs.values.lang !== lang) {
     await speak();
+    homeError = notes.error = ""; // they were written in the other language
+    // What was chosen in "about you" stays.
+    const about = root.querySelector("form.about");
+    const chosen = about && new FormData(about);
     render({ keepFocus: true });
+    if (chosen) for (const input of root.querySelectorAll("form.about input")) {
+      if (input.type === "radio") input.checked = chosen.get(input.name) === input.value;
+      else input.value = chosen.get(input.name);
+    }
   }
   if (game && inFocus() !== wasFocus) {
     game.shown = game.choice ?? 0;
@@ -2250,21 +2524,40 @@ function shared() {
 
 // --- Start ------------------------------------------------------------------------
 
+function loadSamples() {
+  return request("/api/samples")
+    .then((list) => ([samples, samplesError] = [list, ""]))
+    .catch((error) => (samplesError = error.message))
+    .finally(() => view === "home" && redraw());
+}
+
+// The same page drawn again. A notes form that somebody is typing in is kept as it is, with its cursor.
+function redraw() {
+  const form = root.querySelector(".notes-form");
+  const typing = form?.contains(document.activeElement) && document.activeElement;
+  render({ keepFocus: true });
+  if (!typing) return;
+  root.querySelector(".notes-form")?.replaceWith(form);
+  typing.focus({ preventScroll: true });
+}
+
 const screens = { shared, privacy, account: accountPage, tutorial, home, library, notes: notesPage, review, progress, loading, round, results };
 // Asked before the first page is drawn, because a link to a shared deck needs to know if there are accounts.
 const accountsReady = request("/api/config")
   .then((config) => accounts.start(config, progressArrived, progressSaved))
-  .catch(() => {}); // without accounts, everybody plays as a guest
+  .catch(() => {}) // without accounts, everybody plays as a guest
+  .finally(() => {
+    // Nothing links to these two without accounts: whoever types their address goes home.
+    accountsRead = true;
+    if (["account", "shared"].includes(view) && !account.enabled) render();
+  });
 await speak();
 render();
-request("/api/samples")
-  .then((list) => (samples = list))
-  .catch((error) => (homeError = error.message))
-  .finally(() => view === "home" && render({ keepFocus: true }));
+loadSamples();
 // The pages that show the progress are drawn again when it arrives from the account.
 function progressArrived() {
   const shows = ["home", "library", "review", "progress"].includes(view) || (view === "account" && form.step !== "password");
-  if (shows) render({ keepFocus: true });
+  if (shows) redraw();
   else drawMenus();
 }
 

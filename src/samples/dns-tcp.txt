@@ -7,17 +7,17 @@ TCP establishes a connection using a three-way handshake (SYN, SYN-ACK, and ACK)
 First, the client sends a SYN packet to the server to request a connection.
 Second, the server replies with a SYN-ACK packet if the target port is open and ready.
 Third, the client sends an ACK packet back to confirm, and only then can application data flow.
-Standard unencrypted HTTP traffic listens on TCP port 80, whereas encrypted HTTPS traffic uses TCP port 443.
-Unlike TCP, UDP does not perform a handshake and does not retransmit lost packets automatically.
+Servers listen for plain, unencrypted HTTP on TCP port 80, and for encrypted HTTPS on port 443.
+Unlike TCP, UDP performs no handshake and asks for no acknowledgments, so it does not know if a packet was lost and does not send it again.
 Because UDP skips acknowledgments, applications like live voice calls and online gaming use it to reduce latency, accepting occasional packet loss.
-However, critical transfers like loading web pages or sending emails rely on TCP because missing packets must arrive intact and in order.
+However, critical transfers like sending emails or copying files between computers rely on TCP, because every packet must arrive intact and in order.
 An IP address identifies a device on a network, so that data can be sent to the right place.
 A DNS resolver is the server that your computer asks when the answer is not in its local cache.
-If the resolver does not know the answer, it asks other DNS servers, starting with a root server.
-An A record maps a name to an IPv4 address, while an AAAA record maps it to an IPv6 address.
+If the resolver does not know the answer, it asks other DNS servers, starting with a root server, which knows who is in charge of each ending, such as com or org.
+An A record maps a name to an IPv4 address, while an AAAA record maps it to an IPv6 address, which is four times as long, hence the four As.
 A port number tells the computer which program or service should receive the data.
-TCP numbers its segments, so that the receiver can put them back in the right order.
-When a TCP segment is not acknowledged in time, the sender transmits it again.
+TCP gives each segment a sequence number, so that the receiver can put them back in the right order.
+When a TCP segment is not acknowledged in time, the sender, which keeps a copy, transmits it again.
 HTTPS adds TLS encryption to HTTP, so that others on the network cannot read the content.
-To close a TCP connection, each side sends a FIN packet and the other side acknowledges it.
+To close a TCP connection, each side sends a FIN packet when it has nothing left to send, and the other side acknowledges it.
 DHCP gives a device its IP address automatically when it joins a network.

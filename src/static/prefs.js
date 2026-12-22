@@ -1,6 +1,6 @@
 // Loaded before the page is painted, so that the chosen theme never flashes.
 const prefs = (() => {
-  const defaults = { theme: "auto", size: "normal", font: "standard", motion: "on", sound: "on", focus: "off", count: 5, side: "on", lang: "auto" };
+  const defaults = { theme: "auto", size: "normal", font: "standard", motion: "on", sound: "on", focus: "off", count: 5, write: "some", side: "on", lang: "auto" };
   const deviceIsDark = matchMedia("(prefers-color-scheme: dark)");
   let saved = {};
   try {
@@ -27,6 +27,7 @@ const prefs = (() => {
 
   deviceIsDark.addEventListener("change", apply);
   apply();
-  const reset = () => set(defaults);
+  // Back to the usual looks. The language and what a game is like are not looks.
+  const reset = () => set({ ...defaults, lang: values.lang, count: values.count, write: values.write });
   return { values, set, reset };
 })();

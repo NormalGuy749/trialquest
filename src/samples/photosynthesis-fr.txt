@@ -3,9 +3,9 @@ Elle a lieu surtout dans les chloroplastes des feuilles, grâce à un pigment ap
 Pour fabriquer du glucose, la plante prend du dioxyde de carbone dans l'air par de petits pores appelés stomates, et de l'eau par ses racines.
 Pendant les réactions dépendantes de la lumière, l'énergie du soleil casse les molécules d'eau et libère de l'oxygène comme sous-produit.
 Le cycle de Calvin n'utilise pas la lumière directement, mais il dépend des molécules chargées d'énergie fabriquées dans les réactions dépendantes de la lumière.
-Si une plante reste dans le noir complet pendant des jours, la photosynthèse s'arrête parce que ces molécules s'épuisent.
+Sans lumière, la photosynthèse s'arrête presque aussitôt, car les molécules fabriquées grâce à la lumière s'épuisent très vite.
 En plus de la photosynthèse, les plantes font la respiration cellulaire vingt-quatre heures sur vingt-quatre, car leurs cellules ont besoin d'énergie à toute heure.
-La respiration cellulaire a lieu surtout dans les mitochondries, où le glucose est décomposé avec de l'oxygène pour libérer de l'énergie utilisable (ATP).
+La respiration cellulaire décompose le glucose pour libérer de l'énergie utilisable (ATP) : elle commence dans le cytoplasme, mais la plus grande partie de cette énergie est libérée dans les mitochondries, avec de l'oxygène.
 La respiration utilise de l'oxygène et libère du dioxyde de carbone, ce qui est l'échange de gaz inverse de celui de la photosynthèse.
 La nuit, les plantes cessent de produire de l'oxygène par la photosynthèse, mais continuent à en utiliser de petites quantités pour respirer.
 Une erreur courante est de croire que les plantes respirent seulement la nuit, alors qu'en fait leurs cellules ont besoin d'énergie, et respirent, jour et nuit.
@@ -19,5 +19,5 @@ Plus de lumière augmente le rythme de la photosynthèse jusqu'à ce qu'un autre
 Les températures très élevées abîment les enzymes de la photosynthèse, donc le rythme baisse.
 Les plantes stockent le glucose en trop sous forme d'amidon, qui ne se dissout pas dans l'eau et reste en place jusqu'à ce que la plante en ait besoin.
 Les algues et certaines bactéries font aussi la photosynthèse et produisent une grande part de l'oxygène de la Terre.
-Le glucose fabriqué dans les feuilles voyage vers le reste de la plante par des tubes appelés phloème.
-Les tubes du xylème portent l'eau des racines jusqu'aux feuilles, tandis que ceux du phloème portent le glucose fabriqué dans les feuilles.
+Le sucre fabriqué dans les feuilles voyage vers le reste de la plante par des tubes appelés phloème.
+Les tubes du xylème transportent l'eau des racines jusqu'aux feuilles, tandis que ceux du phloème transportent le sucre fabriqué dans les feuilles.

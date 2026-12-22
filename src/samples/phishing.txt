@@ -1,4 +1,4 @@
-Phishing is an attack in which someone pretends to be a trusted person or company to steal information.
+Phishing is an attack in which someone pretends to be a person or company that you trust, so that you hand over your information.
 Phishing messages often create urgency, such as a warning that your account will close today, so that you act without thinking.
 The name shown as the sender is easy to fake, so check the full email address as well.
 Before you click a link, hover over it to see the real address it leads to.
@@ -7,16 +7,16 @@ If a message asks for your password, do not reply; open the official website you
 A long password made of several random words is usually harder to crack than a short one with symbols.
 Using the same password on several websites is risky, because one leak can open all of those accounts.
 A password manager creates and stores a different password for each account, so you only need to remember one main password.
-Two-factor authentication asks for a second proof, such as a code from an app, after you enter your password.
+Two-factor authentication asks for a second proof, such as a code from an app, after you enter your password, because someone else may know that password.
 With two-factor authentication, a stolen password alone is usually not enough to enter your account.
 Codes sent by text message are better than no second factor, but codes from an app are safer, because a text message can be intercepted.
-If you typed your password on a fake website, change it at once and turn on two-factor authentication.
-Attackers can send phishing by text message or by phone call, not just by email.
-Spear phishing targets one person and uses details about them to look more believable.
-An unexpected attachment can install harmful software, so do not open it before you check with the sender.
-A web address such as paypa1.com can imitate a real one by changing a single character.
+If you typed your password on a fake website, change it at once, because the attacker can use it in minutes, and turn on two-factor authentication.
+Attackers can send phishing by text message or by phone call, not just by email, because any channel where people may trust them is useful.
+Spear phishing targets one person or a small group and uses details about them to look more believable.
+An unexpected attachment can install harmful software, even if it comes from someone you know, because their account may have been stolen, so ask them in person or by phone before you open it.
+A web address such as paypa1.com can imitate a real one by changing a single character, and it may belong to an attacker.
 Software updates fix security holes, so install them soon after they appear.
 A bank will not ask you to send your password or your card PIN by email, because it does not need them to help you.
 A passkey signs you in with your device, so there is no password that a fake website could steal.
 Reporting a phishing message helps your school or company warn other people.
-A prize in a contest that you never entered is a common bait in phishing messages, because excitement makes people click without checking.
+A prize in a contest that you never entered is a common bait in phishing messages: nobody wins without entering, but excitement makes people click without checking.

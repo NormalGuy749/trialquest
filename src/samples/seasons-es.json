@@ -64,7 +64,7 @@
       "right_option": 2,
       "reasons": [
         "El agua del océano refleja casi toda la luz que llega a la costa",
-        "El viento del mar se lleva todo el calor del verano",
+        "El viento del mar se lleva el calor del verano",
         "El océano se calienta y se enfría despacio"
       ],
       "right_reason": 2,
@@ -81,7 +81,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "La Tierra se mueve más despacio alrededor del Sol durante esa semana de junio",
+        "La Tierra gira más despacio sobre sí misma esa semana de junio",
         "La Tierra está más cerca del Sol que cualquier otro día del año",
         "El norte se inclina hacia el Sol más que cualquier otro día"
       ],
@@ -100,7 +100,7 @@
       "right_option": 0,
       "reasons": [
         "El Sol da menos calor cuando la Tierra se le acerca",
-        "La distancia cambia muy poco durante el año",
+        "Cambia cerca de un 3 %, y estamos más cerca en el invierno del norte",
         "La distancia cambia tan rápido que el suelo no tiene tiempo de calentarse"
       ],
       "right_reason": 1,
@@ -111,13 +111,13 @@
       "source_sentence_id": 5,
       "prompt": "",
       "options": [
-        "Los días son más largos en verano que en invierno.",
+        "La Tierra está más cerca del Sol a principios de enero.",
         "El eje de la Tierra está inclinado unos 23 grados.",
         "En invierno, la luz del Sol cae sobre una zona más pequeña."
       ],
       "right_option": 2,
       "reasons": [
-        "El Sol está alto, así que la luz llega a un único punto del suelo",
+        "El Sol está alto, así que la luz llega a un punto del suelo",
         "Los días son cortos, así que la luz no tiene tiempo de llegar al suelo",
         "El Sol está bajo, así que la misma luz se reparte por más suelo"
       ],
@@ -130,7 +130,7 @@
       "prompt": "",
       "options": [
         "En los equinoccios, la noche dura el doble que el día.",
-        "Cerca de los polos, el Sol puede no ponerse durante meses en verano.",
+        "Los lugares cercanos al ecuador cambian poco entre estaciones.",
         "Las costas tienen estaciones más suaves que los lugares del interior."
       ],
       "right_option": 0,
@@ -180,12 +180,12 @@
         "Los días cortos dejan que el suelo guarde el calor de la noche"
       ],
       "right_reason": 0,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 2,
-      "prompt": "La mitad norte empieza a inclinarse hacia el Sol. ¿Qué estación llega allí?",
+      "prompt": "La mitad norte está inclinada al máximo hacia el Sol. ¿Qué estación empieza allí?",
       "options": [
         "La misma que en el sur",
         "El invierno",

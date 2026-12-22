@@ -7,17 +7,17 @@ TCP établit la connexion par une poignée de main en trois étapes (SYN, SYN-AC
 D'abord, le client envoie un paquet SYN au serveur pour demander une connexion.
 Ensuite, le serveur répond par un paquet SYN-ACK si le port visé est ouvert et prêt.
 Enfin, le client renvoie un paquet ACK pour confirmer, et c'est seulement alors que les données de l'application peuvent circuler.
-Le trafic HTTP ordinaire, non chiffré, écoute sur le port TCP 80, tandis que le trafic HTTPS chiffré utilise le port TCP 443.
-Contrairement à TCP, UDP ne fait pas de poignée de main et ne renvoie pas automatiquement les paquets perdus.
+Les serveurs écoutent le HTTP ordinaire, non chiffré, sur le port TCP 80, et le HTTPS chiffré sur le port 443.
+Contrairement à TCP, UDP ne fait pas de poignée de main et ne demande pas d'accusé de réception, donc il ne sait pas si un paquet s'est perdu et ne le renvoie pas.
 Comme UDP se passe d'accusés de réception, les appels vocaux en direct et les jeux en ligne l'utilisent pour réduire la latence, en acceptant de perdre parfois des paquets.
-En revanche, les transferts critiques, comme charger des pages web ou envoyer des e-mails, reposent sur TCP, car les paquets doivent arriver intacts et dans l'ordre.
+En revanche, des transferts critiques, comme envoyer des e-mails ou copier des fichiers entre ordinateurs, reposent sur TCP, car tous les paquets doivent arriver intacts et dans l'ordre.
 Une adresse IP identifie un appareil sur un réseau, pour que les données puissent être envoyées au bon endroit.
 Un résolveur DNS est le serveur que ton ordinateur interroge quand la réponse n'est pas dans son cache local.
-Si le résolveur ne connaît pas la réponse, il interroge d'autres serveurs DNS, en commençant par un serveur racine.
-Un enregistrement A associe un nom à une adresse IPv4, tandis qu'un enregistrement AAAA l'associe à une adresse IPv6.
+Si le résolveur ne connaît pas la réponse, il interroge d'autres serveurs DNS, en commençant par un serveur racine, qui sait qui s'occupe de chaque terminaison, comme com ou org.
+Un enregistrement A associe un nom à une adresse IPv4, tandis qu'un enregistrement AAAA l'associe à une adresse IPv6, quatre fois plus longue, d'où les quatre lettres A.
 Un numéro de port indique à l'ordinateur quel programme ou service doit recevoir les données.
-TCP numérote ses segments, pour que le destinataire puisse les remettre dans le bon ordre.
-Quand un segment TCP n'est pas confirmé à temps, l'émetteur le transmet à nouveau.
+TCP donne à chaque segment un numéro de séquence, pour que le destinataire puisse les remettre dans le bon ordre.
+Quand un segment TCP n'est pas confirmé à temps, l'émetteur, qui en garde une copie, le transmet à nouveau.
 HTTPS ajoute le chiffrement TLS à HTTP, pour que les autres personnes du réseau ne puissent pas lire le contenu.
-Pour fermer une connexion TCP, chaque côté envoie un paquet FIN et l'autre côté le confirme.
+Pour fermer une connexion TCP, chaque côté envoie un paquet FIN quand il n'a plus rien à envoyer, et l'autre côté le confirme.
 DHCP donne automatiquement son adresse IP à un appareil quand il rejoint un réseau.

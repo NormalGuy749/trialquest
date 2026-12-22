@@ -29,7 +29,7 @@
       "right_option": 0,
       "reasons": [
         "The energy from the light ends up stored in glucose, which the plant can use later",
-        "All the energy of the light is used up in moving water up to the leaves",
+        "The energy of the light is used up in moving water up to the leaves",
         "The energy ends up stored as plain heat in the soil around the roots"
       ],
       "right_reason": 0,
@@ -54,17 +54,17 @@
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 7,
-      "prompt": "Plants carry out cellular respiration during the day too.",
+      "source_sentence_id": 3,
+      "prompt": "A plant gets water and carbon dioxide in different ways.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 0,
       "reasons": [
-        "Sunlight is the thing that drives respiration inside every plant",
-        "Respiration makes all the glucose that the plant needs by day",
-        "They need energy at every hour, light or not"
+        "It takes both from the soil, but at different hours of the day",
+        "It takes both in through the leaves, from the rain and from the air",
+        "Water comes in through the roots, and the gas through pores"
       ],
       "right_reason": 2,
       "error_type": null
@@ -132,7 +132,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Stomata are the only place where all of the glucose gets built",
+        "Stomata are the place where the glucose gets built",
         "Mitochondria can capture light much better than other parts can",
         "They hold chlorophyll, the green pigment that captures the light of the sun"
       ],
@@ -151,7 +151,7 @@
       "right_option": 1,
       "reasons": [
         "Chlorophyll there makes oxygen",
-        "Glucose is broken down there to release energy",
+        "Oxygen is used there to release most of the energy",
         "The tubes there burn the sugar while they are carrying it along"
       ],
       "right_reason": 1,
@@ -187,7 +187,7 @@
       "right_option": 2,
       "reasons": [
         "Stomata are the long tubes that pump water up from the soil",
-        "Phloem is the tube that carries the glucose made in the leaves, not the water",
+        "Xylem goes up from the roots, and phloem carries the sugar made in the leaves",
         "Phloem is what carries the water, while xylem carries the sugar"
       ],
       "right_reason": 1,
@@ -199,14 +199,14 @@
       "prompt": "",
       "options": [
         "Respiration takes in carbon dioxide and releases oxygen.",
-        "Cells break down glucose in the mitochondria to release usable energy.",
-        "Plants keep using small amounts of oxygen at night."
+        "Cells break down glucose to release usable energy.",
+        "Leaves look green because chlorophyll reflects green light."
       ],
       "right_option": 0,
       "reasons": [
         "It releases nothing but water",
         "That is the gas exchange of photosynthesis, and respiration does the opposite",
-        "Respiration only swaps gases during the day, and never at night"
+        "Respiration swaps gases during the day and stops at night"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -236,16 +236,16 @@
       "options": [
         "Algae can carry out photosynthesis.",
         "Photosynthesis stores energy in glucose.",
-        "The light reactions happen inside the roots."
+        "The light reactions happen in the stroma."
       ],
       "right_option": 2,
       "reasons": [
         "They need chlorophyll, which is in the thylakoid membranes",
-        "They happen in the stroma of the chloroplast, where no light arrives",
+        "They need the enzymes that build sugar, and those are in the thylakoids",
         "They happen inside the xylem tubes, together with all of the water"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -264,7 +264,7 @@
         "They respire only in spring, when all of the new leaves are growing"
       ],
       "right_reason": 0,
-      "error_type": "OVER_SCOPE"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "FIND_MISTAKE",
@@ -313,12 +313,12 @@
       "options": [
         "It goes on, since the Calvin cycle never uses light",
         "It goes much faster, to make up for the lost light",
-        "It stops after a while"
+        "It stops almost at once"
       ],
       "right_option": 2,
       "reasons": [
         "No water can get in at night",
-        "The molecules made with light run out",
+        "Without light, the molecules that it needs run out",
         "Respiration slowly uses up all of the chlorophyll in the leaves"
       ],
       "right_reason": 1,
@@ -337,7 +337,7 @@
       "reasons": [
         "The same pores let water out and gas in",
         "Closing the pores is what makes new water out of the sunlight",
-        "Closed pores pull much more gas up through all of the roots"
+        "Closed pores pull much more gas up through the roots"
       ],
       "right_reason": 0,
       "error_type": null
@@ -355,7 +355,7 @@
       "reasons": [
         "Darkness speeds up the photosynthesis going on inside each leaf",
         "Without light photosynthesis stops, but the plant goes on respiring",
-        "A plant stops every one of its processes as soon as the Sun sets"
+        "A plant stops its processes when the Sun sets"
       ],
       "right_reason": 1,
       "error_type": null

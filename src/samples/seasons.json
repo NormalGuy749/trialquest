@@ -64,7 +64,7 @@
       "right_option": 2,
       "reasons": [
         "The water of the ocean reflects most of the light that reaches the coast",
-        "The wind from the sea takes away all of the heat of the summer",
+        "The wind from the sea takes away the heat of the summer",
         "The ocean heats up and cools down slowly"
       ],
       "right_reason": 2,
@@ -81,7 +81,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "The Earth moves more slowly around the Sun during that week of June",
+        "The Earth spins more slowly during that week of June",
         "The Earth is closer to the Sun than on any other day of the year",
         "The north leans toward the Sun more than on any other day"
       ],
@@ -100,7 +100,7 @@
       "right_option": 0,
       "reasons": [
         "The Sun gives out less heat when the Earth comes closer to it",
-        "The distance changes very little during the year",
+        "It changes by about 3%, and we are closest in the northern winter",
         "The distance changes so fast that the ground has no time to heat up"
       ],
       "right_reason": 1,
@@ -111,13 +111,13 @@
       "source_sentence_id": 5,
       "prompt": "",
       "options": [
-        "Days are longer in summer than in winter.",
+        "The Earth is closest to the Sun in early January.",
         "The Earth's axis is tilted by about 23 degrees.",
         "In winter, sunlight falls on a smaller area."
       ],
       "right_option": 2,
       "reasons": [
-        "The Sun is high, so the light arrives at one single point of the ground",
+        "The Sun is high, so the light arrives at one point of the ground",
         "The days are short, so the light has no time to reach the ground",
         "The Sun is low, so the same light spreads over more ground"
       ],
@@ -130,13 +130,13 @@
       "prompt": "",
       "options": [
         "At the equinoxes, the night lasts twice as long as the day.",
-        "Near the poles, the Sun can stay up for months in summer.",
+        "Places near the equator change little between seasons.",
         "Coasts have milder seasons than places far inland."
       ],
       "right_option": 0,
       "reasons": [
         "The Earth turns more slowly in March and in September than in June",
-        "Neither half of the planet leans toward the Sun, so both last the same",
+        "Neither half of the planet leans toward the Sun, so day and night last the same",
         "Both halves of the planet lean away from the Sun during those two days"
       ],
       "right_reason": 1,
@@ -168,9 +168,9 @@
       "prompt": "In summer, the ground heats up because the days are shorter.",
       "options": [
         "In summer,",
-        "the ground heats",
-        "up because the",
-        "days are",
+        "the ground heats up",
+        "because the days",
+        "are",
         "shorter."
       ],
       "right_option": 4,
@@ -180,12 +180,12 @@
         "Short days let the ground keep the heat of the night"
       ],
       "right_reason": 0,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 2,
-      "prompt": "The northern half starts to lean toward the Sun. What season is coming there?",
+      "prompt": "The northern half leans toward the Sun as much as it can. What season starts there?",
       "options": [
         "The same season as in the south",
         "Winter",

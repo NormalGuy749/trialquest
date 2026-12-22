@@ -3,9 +3,9 @@ Ocurre sobre todo en los cloroplastos de las hojas, gracias a un pigmento llamad
 Para fabricar glucosa, la planta toma dióxido de carbono del aire por unos poros pequeños llamados estomas, y agua por las raíces.
 Durante las reacciones dependientes de la luz, la energía del Sol rompe las moléculas de agua y libera oxígeno como subproducto.
 El ciclo de Calvin no usa la luz directamente, pero depende de las moléculas cargadas de energía que se fabrican en las reacciones dependientes de la luz.
-Si una planta pasa días en oscuridad total, la fotosíntesis se detiene porque esas moléculas se agotan.
+Sin luz, la fotosíntesis se detiene casi al instante, porque las moléculas fabricadas con la luz se agotan enseguida.
 Además de la fotosíntesis, las plantas hacen la respiración celular las veinticuatro horas del día, porque sus células necesitan energía a todas horas.
-La respiración celular ocurre sobre todo en las mitocondrias, donde la glucosa se descompone con oxígeno para liberar energía útil (ATP).
+La respiración celular descompone la glucosa para liberar energía útil (ATP): empieza en el citoplasma, pero la mayor parte de esa energía se libera en las mitocondrias, con oxígeno.
 La respiración usa oxígeno y libera dióxido de carbono, que es el intercambio de gases contrario al de la fotosíntesis.
 De noche, las plantas dejan de producir oxígeno con la fotosíntesis, pero siguen usando pequeñas cantidades para respirar.
 Un error habitual es pensar que las plantas solo respiran de noche, cuando en realidad sus células necesitan energía, y respiran, de día y de noche.
@@ -19,5 +19,5 @@ Más luz aumenta el ritmo de la fotosíntesis hasta que otro factor, como el di�
 Las temperaturas muy altas dañan las enzimas de la fotosíntesis, así que el ritmo baja.
 Las plantas guardan la glucosa sobrante en forma de almidón, que no se disuelve en agua y se queda en su sitio hasta que la planta lo necesita.
 Las algas y algunas bacterias también hacen la fotosíntesis y producen gran parte del oxígeno de la Tierra.
-La glucosa fabricada en las hojas viaja al resto de la planta por unos tubos llamados floema.
-Los tubos del xilema llevan el agua desde las raíces hasta las hojas, mientras que los del floema llevan la glucosa fabricada en las hojas.
+El azúcar fabricado en las hojas viaja al resto de la planta por unos tubos llamados floema.
+Los tubos del xilema llevan el agua desde las raíces hasta las hojas, mientras que los del floema llevan el azúcar fabricado en las hojas.

@@ -64,7 +64,7 @@
       "right_option": 2,
       "reasons": [
         "L'eau de l'océan réfléchit presque toute la lumière qui arrive sur la côte",
-        "Le vent de la mer emporte toute la chaleur de l'été",
+        "Le vent de la mer emporte la chaleur de l'été",
         "L'océan se réchauffe et se refroidit lentement"
       ],
       "right_reason": 2,
@@ -81,9 +81,9 @@
       ],
       "right_option": 0,
       "reasons": [
-        "La Terre tourne plus lentement autour du Soleil pendant cette semaine de juin",
-        "La Terre est plus près du Soleil que tout autre jour de l'année",
-        "Le nord penche vers le Soleil plus que tout autre jour"
+        "La Terre tourne plus lentement sur elle-même pendant cette semaine de juin",
+        "La Terre est plus près du Soleil que n'importe quel autre jour de l'année",
+        "Le nord penche vers le Soleil plus que n'importe quel autre jour"
       ],
       "right_reason": 2,
       "error_type": null
@@ -100,7 +100,7 @@
       "right_option": 0,
       "reasons": [
         "Le Soleil donne moins de chaleur quand la Terre s'en approche",
-        "La distance change très peu pendant l'année",
+        "Elle change d'environ 3 %, et on est au plus près pendant l'hiver du nord",
         "La distance change si vite que le sol n'a pas le temps de se réchauffer"
       ],
       "right_reason": 1,
@@ -111,13 +111,13 @@
       "source_sentence_id": 5,
       "prompt": "",
       "options": [
-        "Les jours sont plus longs en été qu'en hiver.",
+        "La Terre est au plus près du Soleil au début de janvier.",
         "L'axe de la Terre est incliné d'environ 23 degrés.",
         "En hiver, la lumière du Soleil tombe sur une zone plus petite."
       ],
       "right_option": 2,
       "reasons": [
-        "Le Soleil est haut, donc la lumière arrive en un seul point du sol",
+        "Le Soleil est haut, donc la lumière arrive en un point du sol",
         "Les jours sont courts, donc la lumière n'a pas le temps d'atteindre le sol",
         "Le Soleil est bas, donc la même lumière s'étale sur plus de sol"
       ],
@@ -130,13 +130,13 @@
       "prompt": "",
       "options": [
         "Aux équinoxes, la nuit dure deux fois plus longtemps que le jour.",
-        "Près des pôles, le Soleil peut rester levé pendant des mois en été.",
+        "Les endroits proches de l'équateur changent peu d'une saison à l'autre.",
         "Les côtes ont des saisons plus douces que les endroits loin dans les terres."
       ],
       "right_option": 0,
       "reasons": [
         "La Terre tourne plus lentement en mars et en septembre qu'en juin",
-        "Aucune moitié de la planète ne penche vers le Soleil, donc les deux durent autant",
+        "Aucune moitié de la planète ne penche vers le Soleil, donc le jour et la nuit durent autant",
         "Les deux moitiés de la planète s'éloignent du Soleil pendant ces deux jours"
       ],
       "right_reason": 1,
@@ -180,12 +180,12 @@
         "Les jours courts laissent le sol garder la chaleur de la nuit"
       ],
       "right_reason": 0,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 2,
-      "prompt": "La moitié nord commence à pencher vers le Soleil. Quelle saison y arrive ?",
+      "prompt": "La moitié nord penche au maximum vers le Soleil. Quelle saison y commence ?",
       "options": [
         "La même saison qu'au sud",
         "L'hiver",

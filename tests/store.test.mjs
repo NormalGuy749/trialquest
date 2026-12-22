@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { isSimple } from "../src/static/account.js";
-import { WELCOME_POINTS, cleanQuestion, clear, deleteNote, studyPlan, forgetGame, saveGame, savedGame, finishGame, forAccount, grade, read, rebase, record, missedFirst, saveNote, streak, toRepeat, today, weakSpot } from "../src/static/store.js";
+import { WELCOME_POINTS, cleanQuestion, clear, deleteNote, studyPlan, due, forgetGame, saveGame, savedGames, draftOf, dropDraft, keepDraft, finishGame, deleteEverything, exportData, importData, forAccount, reset, grade, read, rebase, record, missedFirst, saveNote, streak, toRepeat, today, weakSpot } from "../src/static/store.js";
 
 test("the streak forgives one day a week, and today is never late", () => {
   assert.equal(streak([], 100), 0);
@@ -24,18 +24,22 @@ test("the day changes at the student's midnight", () => {
   assert.equal(today(after) - today(before), 1);
 });
 
-test("a miss waits in the review until its reason is right", () => {
+test("a miss waits in the review until its reason is right on two days", () => {
   const question = { topicKey: "n1", topic: "Rome", prompt: "Who?", options: ["A", "B"], error_type: "WRONG_FACT" };
   record(question, { right: true, why: "missed", points: 1 });
   record({ ...question, options: ["B", "A"] }, { right: true, why: "partly", points: 2 });
   assert.equal(read().misses.length, 1);
   record(question, { right: true, why: "got", points: 3 });
   record({ ...question, options: ["B", "A"] }, { right: true, why: "got", points: 0 });
+  assert.deepEqual([read().misses.length, due().length], [1, 0]); // right today: it rests until tomorrow
+  read().misses[0].won -= 1;
+  assert.equal(due().length, 1);
+  record(question, { right: true, why: "got", points: 0 });
   assert.equal(read().misses.length, 0);
   assert.equal(read().cards.length, 1); // the same question gives only one card
   assert.equal(read().points, 3); // the best result of the day, and not the sum
-  assert.deepEqual(read().topics.n1.recent, [0, 0, 1, 1]);
-  assert.deepEqual(read().mistakes.WRONG_FACT, { seen: 4, missed: 2 });
+  assert.deepEqual(read().topics.n1.recent, [0, 0, 1, 1, 1]);
+  assert.deepEqual(read().mistakes.WRONG_FACT, { seen: 5, missed: 2 });
 });
 
 test("a card gives its points once a day", () => {
@@ -171,16 +175,77 @@ test("the questions of your notes are kept, until the notes change", () => {
   assert.equal(read().notes.find(({ id }) => id === "n9").questions.length, 1);
   saveNote({ id: "n9", title: "Rome", text: "two" });
   assert.equal(read().notes.find(({ id }) => id === "n9").questions, undefined);
-  saveGame({ at: 1000, topicKey: "n9" });
-  assert.equal(savedGame(2000).topicKey, "n9");
-  assert.equal(savedGame(1000 + 60 * 60 * 1000), null);
-  forgetGame();
-  assert.equal(savedGame(2000), null);
   delete globalThis.localStorage;
 });
 
+test("a ready-made game does not delete the half-played one of your notes", () => {
+  const storage = new Map();
+  globalThis.localStorage = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) };
+  const names = (now = 3000) => savedGames(now).map(({ topicKey }) => topicKey);
+  storage.set("trialquest-game", JSON.stringify({ at: 1000, topicKey: "n9", isSample: false })); // as it was saved before
+  assert.deepEqual(names(), ["n9"]);
+  const sample = { at: 2000, topicKey: "dns", isSample: true };
+  saveGame(sample);
+  assert.deepEqual(names(), ["dns", "n9"]);
+  assert.deepEqual(names(1000 + 60 * 60 * 1000), []);
+  forgetGame(sample);
+  assert.deepEqual(names(), ["n9"]);
+  saveGame({ at: 2000, local: true, quest: { questions: [{ topicKey: "n9" }] } }); // a review with a question of those notes
+  deleteNote("n9");
+  assert.deepEqual(names(), []);
+  saveGame(sample);
+  forgetGame();
+  assert.deepEqual(names(), []);
+  delete globalThis.localStorage;
+});
+
+test("adding to the notes keeps their questions, and a draft lasts until it is saved", () => {
+  const storage = new Map();
+  const fake = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) };
+  globalThis.localStorage = globalThis.sessionStorage = fake;
+  const note = (text) => saveNote({ id: "n7", title: "Sea", text });
+  const saved = () => read().notes.find(({ id }) => id === "n7").questions?.map(({ prompt }) => prompt);
+  note("Salt water is dense. Ice floats.");
+  for (const [prompt, quote] of [["salt", "Salt water is dense."], ["ice", "Ice floats."]]) record({ topicKey: "n7", topic: "Sea", prompt, quote, options: ["A", "B"] }, { right: true, why: "got", points: 3 });
+  note("Salt water is dense. Ice floats. Tides follow the Moon.");
+  assert.deepEqual(saved(), ["salt", "ice"]);
+  note("Ice floats.");
+  assert.deepEqual(saved(), ["ice"]);
+  keepDraft(null, { title: "", text: "half" });
+  dropDraft(null, "other");
+  assert.equal(draftOf().text, "half");
+  dropDraft(null, "half");
+  assert.equal(draftOf(), undefined);
+  saveGame({ at: 1000, topicKey: "dns", isSample: true });
+  reset();
+  assert.deepEqual(savedGames(2000), []);
+  delete globalThis.localStorage;
+  delete globalThis.sessionStorage;
+});
+
+test("a downloaded copy adds to what is there, and anything else is turned down", () => {
+  const storage = new Map();
+  const fake = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) };
+  globalThis.localStorage = globalThis.sessionStorage = fake;
+  deleteEverything();
+  saveNote({ id: "n1", title: "Here", text: "a" });
+  const copy = JSON.parse(exportData({ lang: "es" }));
+  deleteEverything();
+  assert.equal(storage.size, 0);
+  saveNote({ id: "n2", title: "New", text: "b" });
+  assert.deepEqual(importData(JSON.stringify(copy)), { lang: "es" });
+  assert.deepEqual(read().notes.map(({ id }) => id), ["n2", "n1"]);
+  assert.equal(importData("not json"), null);
+  assert.equal(importData(JSON.stringify({ progress: copy.progress })), null);
+  importData(JSON.stringify({ app: "trialquest", progress: { points: "9", misses: [{ prompt: 1 }], notes: [{ id: 3 }], topics: { x: null }, days: "no" } }));
+  assert.deepEqual([read().points, read().misses, read().notes.length, read().topics], [0, [], 2, {}]);
+  delete globalThis.localStorage;
+  delete globalThis.sessionStorage;
+});
+
 test("the plan for today follows the exam date and the minutes left", () => {
-  const decks = [{ id: "known", share: 0.9 }, { id: "weak", share: 0.2 }, { id: "new", share: null }];
+  const decks = [{ id: "known", share: 0.9, own: true }, { id: "weak", share: 0.2, own: true }, { id: "new", share: null, own: true }];
+  const ready = { id: "dns", share: null };
   const base = { daily: 10, examIn: null, seconds: 0, misses: 0, decks };
   assert.deepEqual(studyPlan(base), { left: 10, pick: "deck", id: "new", count: 10 });
   assert.equal(studyPlan({ ...base, examIn: 3 }).id, "weak");
@@ -188,6 +253,9 @@ test("the plan for today follows the exam date and the minutes left", () => {
   assert.equal(studyPlan({ ...base, misses: 2 }).pick, "deck"); // two misses can wait when the exam is far
   assert.deepEqual(studyPlan({ ...base, seconds: 9 * 60 + 30, misses: 8 }), { left: 1, pick: "review", count: 3 });
   assert.equal(studyPlan({ ...base, seconds: 700 }).left, 0);
+  assert.equal(studyPlan({ ...base, decks: [ready, ...decks] }).id, "new"); // their own notes come first
+  assert.equal(studyPlan({ ...base, decks: [ready] }).id, "dns");
+  assert.equal(studyPlan({ ...base, examIn: 3, decks: [ready] }).pick, "notes"); // nothing ready-made is about their exam
 });
 
 test("a password of one repeated character is simple, three words are not", () => {

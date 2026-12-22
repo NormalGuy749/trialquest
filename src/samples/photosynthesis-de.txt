@@ -3,9 +3,9 @@ Sie findet hauptsächlich in den Chloroplasten der Blätter statt, dank eines Fa
 Um Glukose herzustellen, nimmt eine Pflanze durch kleine Poren, die Spaltöffnungen, Kohlendioxid aus der Luft auf und durch ihre Wurzeln Wasser.
 Bei den lichtabhängigen Reaktionen spaltet die Energie der Sonne Wassermoleküle und setzt Sauerstoff als Nebenprodukt frei.
 Der Calvin-Zyklus nutzt Licht nicht direkt, aber er hängt von den energiereichen Molekülen ab, die in den lichtabhängigen Reaktionen entstehen.
-Wenn eine Pflanze tagelang in völliger Dunkelheit steht, hört die Fotosynthese auf, weil diese Moleküle zur Neige gehen.
+Ohne Licht hört die Fotosynthese fast sofort auf, weil die mit Licht gebildeten Moleküle schnell zur Neige gehen.
 Neben der Fotosynthese betreiben Pflanzen rund um die Uhr Zellatmung, weil ihre Zellen zu jeder Stunde Energie brauchen.
-Die Zellatmung findet hauptsächlich in den Mitochondrien statt, wo Glukose mit Sauerstoff abgebaut wird, um nutzbare Energie (ATP) freizusetzen.
+Die Zellatmung baut Glukose ab, um nutzbare Energie (ATP) freizusetzen: Sie beginnt im Zytoplasma, aber der größte Teil dieser Energie wird in den Mitochondrien mit Sauerstoff frei.
 Die Atmung verbraucht Sauerstoff und setzt Kohlendioxid frei, also genau der umgekehrte Gasaustausch wie bei der Fotosynthese.
 Nachts produzieren Pflanzen keinen Sauerstoff mehr durch Fotosynthese, aber sie verbrauchen weiter kleine Mengen davon für die Atmung.
 Ein häufiger Irrtum ist, dass Pflanzen nur nachts atmen, denn in Wirklichkeit brauchen ihre Zellen Tag und Nacht Energie und atmen auch Tag und Nacht.
@@ -19,5 +19,5 @@ Mehr Licht steigert die Geschwindigkeit der Fotosynthese, bis ein anderer Faktor
 Sehr hohe Temperaturen schädigen die Enzyme der Fotosynthese, also sinkt ihre Geschwindigkeit.
 Pflanzen speichern überschüssige Glukose als Stärke, die sich nicht in Wasser löst und an ihrem Platz bleibt, bis die Pflanze sie braucht.
 Auch Algen und einige Bakterien betreiben Fotosynthese und erzeugen einen großen Teil des Sauerstoffs auf der Erde.
-Die in den Blättern hergestellte Glukose gelangt durch Röhren, die Phloem heißen, in den Rest der Pflanze.
-Die Röhren des Xylems leiten Wasser von den Wurzeln zu den Blättern, die des Phloems dagegen die in den Blättern hergestellte Glukose.
+Der in den Blättern hergestellte Zucker gelangt durch Röhren, die Phloem heißen, in den Rest der Pflanze.
+Die Röhren des Xylems leiten Wasser von den Wurzeln zu den Blättern, die des Phloems dagegen den in den Blättern hergestellten Zucker.

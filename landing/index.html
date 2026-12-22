@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://trialquest.onrender.com http://localhost:8000; base-uri 'none'; form-action 'none'">
-  <title>TrialQuest: don't just know the answer, know why</title>
-  <meta name="description" content="A card game made from your own notes. Play your answer, then say why in your own words.">
+  <title>TrialQuest: don’t just know the answer, know why</title>
+  <meta name="description" content="Turn your own notes into a card game. Play your answer, then say why in your own words. An AI reads your reason.">
+  <meta property="og:title" content="TrialQuest: don’t just know the answer, know why">
+  <meta property="og:description" content="Turn your own notes into a card game. Play your answer, then say why in your own words. An AI reads your reason.">
+  <meta property="og:url" content="https://trialquest-home.onrender.com/">
+  <meta property="og:image" content="https://trialquest-home.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TrialQuest: don’t just know the answer. Know why.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="landing.css">
@@ -15,13 +23,14 @@
   <header class="poster">
     <div class="top">
       <p class="brand"><img src="logo.svg" alt="">TrialQuest</p>
-      <a href="https://github.com/NormalGuy749/trialquest">Code</a>
+      <a href="https://github.com/NormalGuy749/trialquest">Code on GitHub</a>
     </div>
     <div class="title">
-      <h1>Don't just know the answer. Know why.</h1>
-      <p>A card game made from your own notes. Play your answer, then say why in your own words.</p>
+      <h1>Don’t just know the answer. Know why.</h1>
+      <p>Turn your own notes into a card game. Play your answer, then say why in your own words. An AI reads your reason and shows you the proof in your notes.</p>
       <a class="button" href="https://trialquest.onrender.com/#play">Play now</a>
-      <small>Free, and no account needed.</small>
+      <a class="own" href="https://trialquest.onrender.com/#new">Use my own notes</a>
+      <small id="wake" role="status">Free. No account. In six languages.</small>
     </div>
     <div class="spread" aria-hidden="true">
       <svg class="cam" data-mood="idle" viewBox="40 0 160 250">
@@ -36,19 +45,10 @@
 
   <main>
     <section class="try" id="try">
-      <div class="talk">
-        <h2>Go on, try one</h2>
-        <p class="say" role="status">Pick a card.</p>
-        <div class="table">
-          <p class="card slot"></p>
-          <p class="card slot"></p>
-        </div>
-        <div class="hand"></div>
-        <noscript>This round needs JavaScript. You can still <a href="https://trialquest.onrender.com/#play">open the game</a>.</noscript>
-      </div>
+      <h2>Go on, try one</h2>
       <div class="ask">
         <div class="flip question" data-from="#hand-card">
-          <p class="card dark"><small>True or false?</small>Summer comes when the Earth is closest to the Sun.</p>
+          <p class="card dark" id="question"><small>True or false?</small>Summer comes when the Earth is closest to the Sun.</p>
           <span class="card dark back why" aria-hidden="true">Why?</span>
         </div>
         <svg class="cam" data-mood="idle" viewBox="0 0 240 250" aria-hidden="true">
@@ -60,6 +60,16 @@
         <g class="m-sad"><path class="c-fill" d="M53 66A21 21 0 0 1 95 66Z" transform="rotate(-16 74 70)"/><path class="c-fill" d="M145 66A21 21 0 0 1 187 66Z" transform="rotate(16 166 70)"/></g><path class="m-tear" fill="#8fc7e8" stroke="#1b1d24" stroke-width="2" d="M62 92C56 101 55 109 62 109C69 109 68 101 62 92Z"/></g></g><path class="c-line" stroke-width="13" d="M95 188v13M109 188v13"/><path class="c-line" stroke-width="13" d="M131 188v13M145 188v13"/>
     
         </svg>
+      </div>
+      <div class="talk">
+        <p class="say" role="status">Pick a card.</p>
+        <div class="table">
+          <p class="card slot"></p>
+          <p class="card slot"></p>
+          <p class="card slot"></p>
+        </div>
+        <div class="hand" role="group" aria-labelledby="question"></div>
+        <noscript>This round needs JavaScript. You can still <a href="https://trialquest.onrender.com/#play">open the game</a>.</noscript>
       </div>
     </section>
 
@@ -85,7 +95,7 @@
           <div class="card dark step">
           <b>2</b>
           <h3>Play the answer, then say why</h3>
-          <p>A lucky guess is not enough. You write the reason in your own words, and the AI tells you what you got and what is missing.</p>
+          <p>A lucky guess is not enough. You pick the reason or write it in your own words, and when you write it the AI tells you what you got and what is missing.</p>
           </div>
           <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
         </li>
@@ -98,21 +108,22 @@
           <span class="card green back" aria-hidden="true"><img src="logo.svg" alt=""></span>
         </li>
       </ol>
+      <p class="checked">One AI writes the questions. Then AI models check them without seeing the answers, and whatever they do not agree with is thrown out.</p>
     </section>
 
     <section class="faq">
       <h2>Before you start</h2>
       <div>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What can I use as notes?</b></span><span class="card dark back">Text in English, Spanish, French, Italian, Portuguese or German, up to 50,000 characters, or a PDF, Word or PowerPoint file of up to 2 MB and 10 pages. You need at least 8 full sentences. Scanned pages do not work.</span></button>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Do I need an account?</b></span><span class="card dark back">No. Everything works without one. You can play the ready-made topics as often as you like, and make up to 10 games a day from your own notes. Playing the same notes again has no limit.</span></button>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What happens to my notes?</b></span><span class="card dark back">They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. Your notes and your progress are saved only in your browser, and you can delete them at any time. Leave out anything personal.</span></button>
-        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Can the AI get it wrong?</b></span><span class="card dark back">Yes, sometimes. Other AI models check every sentence and every question before you see them, and anything they do not agree on is thrown out. That makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What can I use as notes?</b></span><span class="card dark back">Text in English, Spanish, French, Italian, Portuguese or German, up to 50,000 characters, a PDF of up to 2 MB and 10 pages, or a Word or PowerPoint file of up to 8 MB. You need at least 8 full sentences. Scanned pages do not work.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Do I need an account?</b></span><span class="card dark back">No. Everything works without one. You can play the ready-made topics as often as you like, and make up to 5 games a day from your own notes, while the free AI quota we all share lasts. Playing the same notes again has no limit.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>What happens to my notes?</b></span><span class="card dark back">They are sent to Groq, the service that runs the AI, to write and check your game. So are the reasons you write. Your notes and your progress are saved in your browser, and you can delete them at any time. A game also stays in our server’s memory for about an hour. Leave out anything personal.</span></button>
+        <button class="turn" type="button" aria-expanded="false"><span class="card"><small>Turn it over</small><b>Can the AI get it wrong?</b></span><span class="card dark back">Yes, sometimes. AI models check every sentence and every question without seeing the answers, and anything they do not agree on is thrown out. That makes mistakes less common, but it does not remove them. Every question has a link to report a problem.</span></button>
       </div>
     </section>
 
     <section class="end">
       <div class="title">
-        <h2>Your turn. Do you know why?</h2>
+        <h2>Your turn.<br> Do you know why?</h2>
         <a class="button" href="https://trialquest.onrender.com/#play">Play now</a>
       </div>
       <div class="deck" aria-hidden="true">
@@ -132,7 +143,7 @@
   </main>
 
   <footer>
-    <span>TrialQuest, made by a student for ForgeHacks 2026</span>
+    <span>TrialQuest. Made by Ángel, for ForgeHacks 2026</span>
     <a href="https://github.com/NormalGuy749/trialquest">Code on GitHub</a>
     <a href="https://trialquest.onrender.com">Open the app</a>
   </footer>

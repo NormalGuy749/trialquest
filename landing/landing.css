@@ -35,6 +35,7 @@ a { color: inherit; }
 svg, img { display: block; }
 :focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
 
+p { text-wrap: pretty; }
 .button, .hand button, .again { border: 0; font: inherit; cursor: pointer; }
 .button { display: inline-block; padding: 1rem 2rem; border-radius: var(--r-control); background: var(--dark); color: var(--on-dark); font-size: 1.5rem; font-weight: 800; line-height: 1.1; text-decoration: none; }
 .button:hover { translate: 0 -3px; }
@@ -58,17 +59,18 @@ svg, img { display: block; }
 .poster { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: min(100svh, 62rem); padding-inline: var(--side); overflow: clip; background: var(--green); color: var(--on-color); }
 .top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
 .brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; font-weight: 800; }
-.brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 3px var(--on-color); }
+.brand img { margin-left: 3px; width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 3px var(--on-color); }
 .top a { padding: 0.6rem 0; font-size: 1.1875rem; font-weight: 700; }
 .title { position: relative; z-index: 1; align-self: center; width: min(100%, 43rem); padding-block: 1rem 4.5rem; }
 .title h1 { font-size: clamp(3.4rem, 7.6vw, 6.9rem); }
 .title p { max-width: 27rem; margin: 1.6rem 0 2rem; font-size: 1.375rem; font-weight: 500; line-height: 1.35; }
+.own { display: inline-block; margin-left: 1.5rem; padding: 0.6rem 0; font-weight: 700; text-underline-offset: 4px; }
 .title small { display: block; margin-top: 1rem; font-size: 1.0625rem; font-weight: 500; }
 
-.spread { position: absolute; right: max(4.5rem, calc(50vw - 660px)); bottom: -7rem; width: 31rem; height: 33rem; }
+.spread { position: absolute; right: max(4.5rem, calc(50vw - 41.25rem)); bottom: -7rem; width: 31rem; height: 33rem; }
 .spread .card { position: absolute; left: 7.5rem; bottom: 0; width: 18.5rem; height: 25.5rem; padding: 1.6rem 1.8rem; font-size: 3.25rem; font-weight: 900; line-height: 1; transform-origin: 50% 120%; }
-.spread .card:nth-of-type(1) { rotate: -21deg; animation: deal 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
-.spread .card:nth-of-type(2) { rotate: 17deg; animation: deal 0.7s 0.08s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+.spread .card:nth-of-type(1) { rotate: -24deg; animation: deal 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+.spread .card:nth-of-type(2) { rotate: 20deg; animation: deal 0.7s 0.08s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
 .spread .card:nth-of-type(2) { text-align: right; }
 .spread .card:nth-of-type(3) { rotate: -3deg; font-size: 5.6rem; }
 @keyframes deal { from { rotate: -3deg; } }
@@ -78,25 +80,33 @@ svg, img { display: block; }
 /* The round you can play */
 
 section { padding: clamp(4.5rem, 9vw, 8rem) var(--side); }
-.try { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding-top: 17rem; }
-.ask { --w: 17rem; display: flex; align-items: end; gap: 1rem; }
+/* The question comes before its answers in the page, and sits to their right on a wide screen. It stays at the top, so it does not jump when the answers grow. */
+.try { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title ask" "talk ask"; grid-template-rows: auto 1fr; align-items: start; column-gap: 3rem; padding-top: 17rem; }
+.try > h2 { grid-area: title; }
+.talk { grid-area: talk; }
+.ask { grid-area: ask; --w: 17rem; display: flex; align-items: end; gap: 1rem; }
 .ask .cam { width: 12rem; overflow: visible; }
 .question { width: var(--w); aspect-ratio: 18.5 / 25.5; }
 .question p { display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; font-size: 1.75rem; font-weight: 700; line-height: 1.25; }
 .question small { font-size: 1.0625rem; font-weight: 500; }
 .say { margin-top: 1rem; font-size: 1.5rem; font-weight: 500; }
 .table { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
-.table .card { display: flex; min-height: 10rem; padding: 1.5rem; border-radius: var(--r-card); font-size: 1.3125rem; font-weight: 700; line-height: 1.25; }
+.table .card { display: flex; flex-direction: column; gap: 1rem; min-height: 10rem; padding: 1.5rem; border-radius: var(--r-card); font-size: 1.3125rem; font-weight: 700; line-height: 1.25; }
 .table .slot, .table:not(:has(.arrive)) { display: none; }
-.table .arrive:has(+ .slot) { grid-column: 1 / -1; min-height: 5rem; }
-.table .arrive { align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; animation: arrive 0.45s cubic-bezier(0.2, 1.1, 0.4, 1); }
+.table .arrive { animation: arrive 0.45s cubic-bezier(0.2, 1.1, 0.4, 1); }
+.table .answer { grid-column: 1 / -1; align-items: center; justify-content: center; gap: 0; min-height: 5rem; font-size: 1.5rem; font-weight: 800; }
+.table small { font-size: 1rem; font-weight: 500; }
 @keyframes arrive { from { translate: 0 14rem; rotate: 6deg; } }
-.hand { display: flex; justify-content: center; gap: 1rem; min-height: 13rem; margin-top: 2rem; }
-.hand > button { flex: 0 1 16rem; padding: 1.5rem; border-radius: var(--r-card); font-size: 1.25rem; font-weight: 700; line-height: 1.25; text-align: left; transition: translate 0.2s, rotate 0.2s; }
+.hand { display: flex; justify-content: flex-start; gap: 1rem; min-height: 13rem; margin-top: 2rem; }
+.hand > button { flex: 0 1 16rem; padding: 1.5rem; border-radius: var(--r-card); font-size: 1.75rem; font-weight: 700; line-height: 1.25; text-align: left; transition: translate 0.2s, rotate 0.2s; }
 .hand > button:first-child { rotate: -3deg; translate: 0 6px; }
 .hand > button:last-child { rotate: 3deg; translate: 0 6px; }
 .hand > button:hover { rotate: 0deg; translate: 0 -12px; }
 .hand .ending { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
+.reason { display: grid; flex: 1; justify-items: start; align-content: start; gap: 0.75rem; }
+.reason label { font-weight: 700; }
+.reason textarea { width: 100%; padding: 1rem; border: 2px solid var(--soft); border-radius: var(--r-control); background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
+.reason .button { font-size: 1.25rem; }
 .again { padding: 0.6rem 0; background: none; color: inherit; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 4px; }
 
 /* How it works: three cards on a dark table */
@@ -115,7 +125,8 @@ section { padding: clamp(4.5rem, 9vw, 8rem) var(--side); }
 .how li:nth-child(2) { margin-top: 1.6rem; }
 .how li:nth-child(3) { rotate: 2.5deg; }
 .step b { display: block; font-size: 7.5rem; font-weight: 900; letter-spacing: -0.04em; line-height: 0.8; }
-.step h3 { margin: 2rem 0 0.75rem; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+.checked { max-width: 34rem; margin-top: 3rem; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
+.step h3 { text-wrap: balance; margin: 2rem 0 0.75rem; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
 
 /* Questions: cards that you turn over */
 
@@ -145,6 +156,7 @@ section { padding: clamp(4.5rem, 9vw, 8rem) var(--side); }
 
 footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 2rem var(--side); background: var(--green); color: var(--on-color); font-weight: 500; }
 footer span { margin-right: auto; }
+footer span, footer a { padding-block: 0.5rem; }
 
 /* The chameleon */
 
@@ -156,7 +168,8 @@ footer span { margin-right: auto; }
 :is([data-mood="happy"], [data-mood="sad"]) .m-calm { display: none; }
 [data-mood] :is(.m-all, .m-head, .m-tail, .m-look, .m-blink, .arms) { transform-box: view-box; }
 .m-blink { display: none; }
-[data-mood="idle"] .m-blink { display: inline; opacity: 0; animation: blink 4.6s infinite; }
+/* One blink and no more: nothing on the page moves by itself for over five seconds. */
+[data-mood="idle"] .m-blink { display: inline; opacity: 0; animation: blink 4.6s; }
 @keyframes blink { 0%, 94% { opacity: 0; } 95.5%, 98% { opacity: 1; } 100% { opacity: 0; } }
 [data-mood="idle"] .m-look { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.15s; }
 .cam[data-pose="hang"] > .m-all { transform: rotate(var(--swing, 0deg)); transform-box: view-box; transform-origin: 106px 24px; }
@@ -175,8 +188,8 @@ footer span { margin-right: auto; }
 
 @media (max-width: 1080px) {
   .poster { min-height: 0; }
-  .try { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .ask { order: -1; }
+  .try { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ask" "title" "talk"; grid-template-rows: none; }
+  .ask { margin-bottom: 2rem; }
   .gap { height: 17rem; }
   .gap i { margin-left: 0 !important; }
   .title { padding-bottom: 27rem; }
@@ -195,16 +208,17 @@ footer span { margin-right: auto; }
   .title { padding-bottom: 20.5rem; }
   .title p { font-size: 1.1875rem; }
   .title .button { display: block; text-align: center; }
+  .own { display: block; margin: 0.5rem 0 0; text-align: center; }
   .spread { scale: 0.74; transform-origin: 50% 100%; bottom: -9rem; }
   .try { padding-top: 15rem; }
   .ask { --w: min(13.5rem, 62%); justify-content: space-between; gap: 0.5rem; }
   .ask .why { font-size: 4rem; }
   .ask .cam { width: 34%; }
   .question p { padding: 1rem; font-size: 1.375rem; }
-  .table { gap: 0.5rem; margin-top: 1.5rem; }
-  .table .card { min-height: 7.5rem; padding: 1rem; font-size: 1.125rem; }
+  .table { grid-template-columns: 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+  .table .card { min-height: 0; padding: 1rem; font-size: 1.125rem; }
   .hand { gap: 1rem; min-height: 11rem; margin-top: 1.5rem; }
-  .hand > button { padding: 1rem 0.75rem; font-size: 1rem; }
+  .hand > button { padding: 1rem 0.75rem; }
   .how > .cam { right: 0; width: 8.6rem; }
   .how h2 { max-width: 62%; }
   .step { padding: 1.5rem; }
@@ -228,7 +242,32 @@ footer span { margin-right: auto; }
   .title { padding-bottom: 15.5rem; }
 }
 
+.lost p { margin-top: 1.5rem; }
+
+/* A big monitor: everything grows with the root letter. */
+@media (min-width: 1900px) {
+  html { font-size: 125%; }
+  :root { --side: max(2rem, calc(50vw - 48.4375rem)); }
+}
+
+/* A phone on its side: the button to play stays on the first screen. */
+@media (max-height: 500px) {
+  .top { padding-block: 0.75rem; }
+  .title { padding-top: 0; }
+  .title h1 { font-size: 2.6rem; }
+  .title p { max-width: 34rem; margin: 0.75rem 0 1rem; font-size: 1.125rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  .card, .button, .hand .button, .hand > button { border: 2px solid; }
+}
+
+@media print {
+  .flip { translate: none !important; rotate: none !important; scale: none !important; transform: none !important; }
+  .travels #hand-card { visibility: visible; }
 }

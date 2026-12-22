@@ -13,7 +13,7 @@
       "reasons": [
         "The outside server has to give permission first",
         "It saves time when the address is already there",
-        "That cache is the only place that stores addresses"
+        "That cache is where addresses are kept for good"
       ],
       "right_reason": 1,
       "error_type": null
@@ -46,28 +46,28 @@
       "right_option": 1,
       "reasons": [
         "It takes two, one SYN from each side",
-        "The server starts the connection, so the client only has to listen",
-        "Each side has to confirm that the other one can hear it"
+        "The server starts the connection, so the client just listens",
+        "It takes three, so that each side confirms that it hears the other"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 11,
-      "prompt": "UDP sends a lost packet again on its own.",
+      "source_sentence_id": 8,
+      "prompt": "A server replies with SYN-ACK even when the port asked for is closed.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 1,
       "reasons": [
-        "UDP asks the DNS server to send the missing packet to the receiver again",
-        "UDP waits for an ACK first, and then it sends the same packet again",
-        "UDP has no handshake and does not resend what gets lost"
+        "A SYN-ACK is how the server says that the port is closed",
+        "The server answers before it looks at which port was asked for",
+        "It replies that way when the port is open and ready"
       ],
       "right_reason": 2,
-      "error_type": "TERM_CONFUSION"
+      "error_type": "OVER_SCOPE"
     },
     {
       "kind": "TRUE_FALSE",
@@ -168,7 +168,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "The A record is the one that maps names to IPv4",
+        "An IPv6 address is four times as long as an IPv4 one, hence four As",
         "AAAA records store how long an answer stays valid in the cache",
         "The A record is already the one that maps names to IPv6"
       ],
@@ -241,8 +241,8 @@
       "right_option": 1,
       "reasons": [
         "HTTPS adds TLS encryption, which hides the content from others on the way",
-        "HTTPS hides your IP address, so nobody knows which page you asked for",
-        "HTTPS travels over UDP, so the content gets lost on the way there"
+        "HTTPS hides your IP address, so your visit stays anonymous",
+        "HTTPS uses port 80, where the content is protected from readers"
       ],
       "right_reason": 0,
       "error_type": "TERM_CONFUSION"
@@ -252,13 +252,13 @@
       "source_sentence_id": 7,
       "prompt": "The server opens the TCP handshake by sending a SYN packet.",
       "options": [
-        "The",
-        "server",
-        "opens the TCP",
-        "handshake by sending",
+        "The server",
+        "opens",
+        "the TCP handshake",
+        "by sending",
         "a SYN packet."
       ],
-      "right_option": 1,
+      "right_option": 0,
       "reasons": [
         "DNS sends the first SYN, before the address is known",
         "The client asks for the connection, so it sends the first SYN",
@@ -270,12 +270,12 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 13,
-      "prompt": "Web pages and emails rely on UDP so that their packets arrive in order.",
+      "prompt": "Emails and file copies rely on UDP so that their packets arrive in order.",
       "options": [
-        "Web pages and emails",
+        "Emails and file copies",
         "rely on",
-        "UDP so that",
-        "their packets",
+        "UDP",
+        "so that their packets",
         "arrive in order."
       ],
       "right_option": 2,
@@ -290,22 +290,21 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 20,
-      "prompt": "When a TCP segment is not acknowledged, the sender drops it for good.",
+      "prompt": "When a TCP segment is not acknowledged in time, the receiver sends it again.",
       "options": [
         "When a TCP segment",
-        "is not acknowledged,",
-        "the sender",
-        "drops it",
-        "for good."
+        "is not acknowledged in time,",
+        "the receiver",
+        "sends it again."
       ],
-      "right_option": 3,
+      "right_option": 2,
       "reasons": [
-        "TCP sends the segment again, so that no part of the data ends up missing",
+        "The sender is the one that keeps a copy until it is confirmed",
         "The receiver rebuilds the missing part by looking at the other segments",
         "The DNS server keeps a copy of the segment and delivers it later"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "WHAT_IF",
@@ -336,9 +335,9 @@
       ],
       "right_option": 1,
       "reasons": [
-        "DNS is a chain of servers that lead to the answer",
+        "The root server knows who to ask next for each ending, such as .com",
         "TCP can open a connection without knowing any address at all",
-        "DHCP keeps the full list of all the websites on the internet"
+        "DHCP keeps a list of the websites on the internet"
       ],
       "right_reason": 0,
       "error_type": null

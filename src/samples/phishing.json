@@ -33,7 +33,7 @@
         "The name is checked for you by the padlock shown in your browser"
       ],
       "right_reason": 1,
-      "error_type": "FALSE_ANALOGY"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
@@ -46,8 +46,8 @@
       "right_option": 0,
       "reasons": [
         "Attackers use any channel where someone may trust them",
-        "Only real banks send text messages",
-        "Email filters stop all the phishing, so attackers had to leave email"
+        "Text messages come from real banks and companies",
+        "Email filters have improved so much that attackers gave up on email"
       ],
       "right_reason": 0,
       "error_type": null
@@ -80,7 +80,7 @@
       "right_option": 0,
       "reasons": [
         "Your school or company can then warn the other people who got the same message",
-        "The report blocks the account of the attacker for everyone at once",
+        "The report blocks the account of the attacker straight away",
         "A message that has been reported can no longer carry any working links"
       ],
       "right_reason": 0,
@@ -101,7 +101,7 @@
         "The attacker would still need the second proof"
       ],
       "right_reason": 2,
-      "error_type": "MISSING_CONDITION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "BEST_ANSWER",
@@ -124,17 +124,17 @@
     {
       "kind": "BEST_ANSWER",
       "source_sentence_id": 1,
-      "prompt": "What is phishing?",
+      "prompt": "What does a phishing message usually copy?",
       "options": [
-        "Blocking a website so that absolutely nobody can visit it",
-        "Pretending to be someone trusted to steal information",
-        "Copying a program in order to sell it"
+        "The password of another victim",
+        "The look of a company that you know",
+        "The files that are on your computer"
       ],
       "right_option": 1,
       "reasons": [
-        "It works because attackers guess passwords faster than people change them",
-        "It works because the victim trusts the person or company that seems to be asking",
-        "It works because the website stops answering anyone who visits it"
+        "A logo that you know switches off the spam filter of your email",
+        "You give your information more easily to someone you trust",
+        "Companies let other people use their logo in any email that they send"
       ],
       "right_reason": 1,
       "error_type": null
@@ -150,9 +150,9 @@
       ],
       "right_option": 1,
       "reasons": [
-        "Email programs check every link",
+        "A link stops working when its address is fake",
         "The text of a link can differ from its real address",
-        "The sender name always matches the real address behind the link"
+        "The sender name matches the real address behind the link"
       ],
       "right_reason": 1,
       "error_type": null
@@ -168,9 +168,9 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Something like a code shows that it is really you",
+        "Someone else may know your password, but not have that proof",
         "Typing the same password twice makes it much harder to steal",
-        "A long user name hides the whole account from any attacker"
+        "A long user name hides the account from attackers"
       ],
       "right_reason": 0,
       "error_type": null
@@ -180,7 +180,7 @@
       "source_sentence_id": 15,
       "prompt": "What makes spear phishing different?",
       "options": [
-        "It targets one person using details about them",
+        "It targets chosen people using details about them",
         "It comes by phone instead of by email",
         "It is sent to millions of people with the same text"
       ],
@@ -206,7 +206,7 @@
       "reasons": [
         "Text codes are worse than nothing",
         "A text message can be intercepted on its way to you",
-        "Both kinds of code protect your account in exactly the same way"
+        "Both kinds of code protect your account the same way"
       ],
       "right_reason": 1,
       "error_type": "INVERTED_DIRECTION"
@@ -216,29 +216,29 @@
       "source_sentence_id": 17,
       "prompt": "",
       "options": [
-        "A passkey signs you in with your device.",
-        "Phishing messages often try to make you hurry, so you do not think.",
-        "An address with one changed character is still the real one."
+        "An address with one changed character is still the real one.",
+        "Software updates fix security holes that attackers could use.",
+        "A padlock icon means the connection is encrypted."
       ],
-      "right_option": 2,
+      "right_option": 0,
       "reasons": [
         "Your browser corrects the changed character before it opens the page",
         "A lookalike address can belong to an attacker",
-        "Companies own every address on the internet that looks like theirs"
+        "Companies own the addresses that look like theirs"
       ],
       "right_reason": 1,
-      "error_type": "OVER_SCOPE"
+      "error_type": "FALSE_ANALOGY"
     },
     {
       "kind": "FIND_FALSE",
       "source_sentence_id": 20,
       "prompt": "",
       "options": [
-        "A password manager keeps a different password for each account.",
-        "Hovering over a link shows its real address.",
-        "A passkey is a short password that you type on any website."
+        "Spear phishing uses details about the people it targets.",
+        "A passkey is a short password that you type on any website.",
+        "Hovering over a link shows its real address."
       ],
-      "right_option": 2,
+      "right_option": 1,
       "reasons": [
         "It signs you in with your own device, so there is no password that could be stolen",
         "It is a password that stops working one minute after you have typed it",
@@ -288,20 +288,20 @@
     },
     {
       "kind": "FIND_MISTAKE",
-      "source_sentence_id": 19,
-      "prompt": "A bank will often ask you to send your password by email.",
+      "source_sentence_id": 13,
+      "prompt": "If you typed your password on a fake website, change it next month.",
       "options": [
-        "A bank",
-        "will often ask",
-        "you to send",
+        "If you typed",
         "your password",
-        "by email."
+        "on a fake website,",
+        "change it",
+        "next month."
       ],
-      "right_option": 1,
+      "right_option": 4,
       "reasons": [
-        "Banks do ask for them by email, but only while your account is still new",
-        "Banks ask for them only by phone, where nobody can make a copy of them",
-        "The bank does not need to know them in order to help you"
+        "The password stops working by itself after a few weeks",
+        "The fake website shows an error, so nobody has seen the password",
+        "The attacker can use it in a few minutes"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
@@ -319,7 +319,7 @@
       "reasons": [
         "A leak on one website also breaks the encryption of all the others",
         "Email accounts are linked to forums",
-        "One leaked password opens every account using it"
+        "One leaked password can open every account that uses it"
       ],
       "right_reason": 2,
       "error_type": null
@@ -331,13 +331,13 @@
       "options": [
         "Forward it to a friend to test it",
         "Open it, because you know the name",
-        "Check with them before you open it"
+        "Ask them in person before you open it"
       ],
       "right_option": 2,
       "reasons": [
-        "An attachment can install harmful software",
-        "A file sent under a name that you already know is always a clean one",
-        "A friend can open any harmful file without running a risk at all"
+        "Their account may be stolen, and the file may be harmful",
+        "A file sent under a name that you know is a clean one",
+        "A friend can open a harmful file without running a risk"
       ],
       "right_reason": 0,
       "error_type": null
@@ -353,7 +353,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "Excitement makes people click without checking",
+        "Nobody wins without entering, but excitement makes people click",
         "Shops often send prizes to people who only visited their website",
         "Contests often choose the winners from a list of phone numbers"
       ],

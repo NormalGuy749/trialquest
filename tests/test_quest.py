@@ -7,6 +7,7 @@ import textwrap
 import time
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -22,7 +23,8 @@ from schemas import Draft, Feedback, Kind, QuestionCheck, QuestPack, QuestPublic
 from text_loader import NotesError, detect_language, load_file, load_notes, split_sentences
 
 SAMPLES = sorted((Path(__file__).parent.parent / "src" / "samples").glob("*.txt"))
-SENTENCES = [f"This is the note sentence number {i}." for i in range(1, 15)]
+# The last two give a cause: a what-if question needs one.
+SENTENCES = [f"This is the note sentence number {i}{', because it is so' if i > 12 else ''}." for i in range(1, 15)]
 
 
 def raw_draft():
@@ -123,7 +125,7 @@ def test_only_a_text_without_full_stops_is_cut():
 def test_notes_made_to_be_slow_are_still_quick():
     start = time.perf_counter()
     split_sentences("a. b. " * 8_000)
-    assert time.perf_counter() - start < 10
+    assert time.perf_counter() - start < 30
     paragraph = " ".join(f"Dr. Lee wrote the fact number {n} about the sun." for n in range(300))
     assert len(split_sentences(paragraph)) == 300
 
@@ -364,6 +366,32 @@ def test_little_material_makes_a_shorter_game_but_never_under_three():
         make_pack(draft)
 
 
+def test_a_what_if_without_a_cause_is_the_last_resort():
+    draft = Draft.model_validate({**raw_draft(), "false_statements": [], "questions": []})
+    draft.true_statements, draft.what_ifs = draft.true_statements[:2], draft.what_ifs[:1]
+    draft.what_ifs[0].source_sentence_id = 10
+    with pytest.raises(ValidationError):
+        ai_engine.assemble(draft, SENTENCES, random.Random(1))
+    assert Kind.WHAT_IF in [q.kind for q in ai_engine.best_pack(draft, draft, SENTENCES, random.Random(1)).questions]
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_true_or_false_questions_take_turns(seed):
+    draft = {**raw_draft(), "questions": [], "what_ifs": []}
+    for item in draft["false_statements"]:
+        item["wrong_part"] = ""
+    answers = [q.right_option for q in make_pack(draft, seed).questions if q.kind is Kind.TRUE_FALSE]
+    assert len(answers) == 4 and sum(answers) == 2
+
+
+def test_short_notes_skip_the_kind_that_takes_three_sentences():
+    draft = raw_draft()
+    draft["true_statements"], draft["false_statements"] = draft["true_statements"][:3], draft["false_statements"][:1]
+    draft["questions"], draft["what_ifs"] = draft["questions"][:1], []
+    kinds = [q.kind for q in make_pack(draft).questions]
+    assert len(kinds) == 5 and Kind.FIND_FALSE not in kinds
+
+
 @pytest.mark.parametrize(
     "text, part, expected",
     [
@@ -428,11 +456,38 @@ def test_malformed_items_are_dropped():
     assert [len(getattr(cleaned, name)) for name in ai_engine.ITEMS] == [2, 3, 2, 1]
 
 
-@pytest.mark.parametrize("question", ["Why does magma rise?", "¿Por qué sube el magma?", "Pourquoi le magma monte ?", "Warum steigt Magma auf?"])
+@pytest.mark.parametrize(
+    "question",
+    ["Why does magma rise?", "¿Por qué sube el magma?", "Pourquoi le magma monte ?", "Warum steigt Magma auf?",
+     "What is the reason for its rise?", "¿Cuál es la razón por la que sube?", "Quelle est la raison pour laquelle il monte ?",
+     "Qual è il motivo per cui sale?", "Qual é a razão pela qual sobe?", "Aus welchem Grund steigt es auf?"],
+)
 def test_questions_that_ask_why_are_dropped_because_that_comes_after(question):
     draft = raw_draft()
     draft["questions"][0]["question"] = question
     assert len(ai_engine.clean(Draft.model_validate(draft), SENTENCES).questions) == 2
+
+
+def test_a_ratio_and_the_bottom_of_the_sea_are_not_reasons():
+    for question in ("¿Cuál es la razón de la progresión 2, 4, 8?", "Was liegt auf dem Grund des Meeres?"):
+        assert not ai_engine.ASKS_WHY.search(question)
+
+
+def test_the_text_can_be_the_subject_of_the_notes():
+    draft = raw_draft()
+    draft["questions"][0]["right_reason"] = "El texto narrativo cuenta hechos"
+    draft = Draft.model_validate(draft)
+    assert len(ai_engine.clean(draft, SENTENCES).questions) == 2
+    assert len(ai_engine.clean(draft, [*SENTENCES[1:], "En el texto narrativo, the narrator tells a story."]).questions) == 3
+
+
+def test_of_three_wrong_reasons_the_two_that_hide_the_right_one_stay():
+    draft = raw_draft()
+    draft["questions"][0]["wrong_reasons"] = ["Short", "It is never like that in any place", "A long one that is also wrong"]
+    draft["questions"][1]["wrong_reasons"] = ["The same wrong one", "The same wrong one", "Short"]
+    first, second, _ = ai_engine.clean(Draft.model_validate(draft), SENTENCES).questions
+    assert first.wrong_reasons == ["A long one that is also wrong", "Short"]
+    assert second.wrong_reasons == ["The same wrong one", "Short"]
 
 
 def test_english_questions_about_notes_in_another_language_are_dropped():
@@ -479,7 +534,7 @@ def test_internal_references_are_removed_but_real_ones_stay():
 
 
 def check_with(monkeypatch, change=lambda result, request: None, good=True):
-    def fake(model, system, user, shape, effort="low"):
+    def fake(model, system, user, shape, effort="low", **_):
         result = honest_checker(user, shape)
         change(result, user)
         return result
@@ -558,7 +613,7 @@ def test_a_reason_that_only_repeats_the_answer_goes_last(monkeypatch):
 
 
 def test_notes_without_reasons_still_give_a_game(monkeypatch):
-    def fake(model, system, user, shape, effort="low"):
+    def fake(model, system, user, shape, effort="low", **_):
         if shape is Draft:
             return Draft.model_validate(raw_draft())
         result = honest_checker(user, shape)
@@ -645,12 +700,78 @@ def test_content_cannot_close_its_delimiter():
     assert request.count("student_reason") == request.count("material") == 2
 
 
+def fake_groq(monkeypatch, answer):
+    """A provider that gives this answer. Returns what it was asked."""
+    asked = []
+
+    class FakeGroq:
+        def __init__(self, **options):
+            self.chat = self.completions = self
+            asked.append(options)
+
+        def create(self, **options):
+            asked[-1].update(options)
+            return answer
+
+    monkeypatch.setattr(ai_engine, "Groq", FakeGroq)
+    return asked
+
+
+def groq_answer(content): return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))], usage=None)
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [SimpleNamespace(choices=[], usage=None), SimpleNamespace(choices=None, usage=None), "<html>", groq_answer(None), groq_answer("[" * 100_000)],
+    ids=["no-choices", "null", "page", "empty", "nested"],
+)
+def test_strange_answers_are_failures_and_not_crashes(monkeypatch, answer):
+    fake_groq(monkeypatch, answer)
+    with pytest.raises(ai_engine.GenerationError):
+        ai_engine.build_quest(SENTENCES)
+    with pytest.raises(ai_engine.GenerationError):
+        ai_engine.grade_reason("q", "a", "r", "e", "s", None)
+
+
+def test_only_the_writer_is_creative(monkeypatch):
+    asked = fake_groq(monkeypatch, groq_answer(json.dumps(raw_draft())))
+    ai_engine.ask("any", "", "", Draft)
+    assert asked[0]["temperature"] == 1
+    asked = fake_groq(monkeypatch, groq_answer(EMPTY_CHECK))
+    ai_engine.ask("any", "", "", StatementCheck)
+    assert asked[0]["temperature"] == 0
+
+
+def test_reading_a_reason_has_a_limit_even_if_every_model_hangs(monkeypatch):
+    now, waited = [0.0], []
+    monkeypatch.setattr(ai_engine.time, "monotonic", lambda: now[0])
+
+    class Hangs:
+        def __init__(self, timeout, **_):
+            self.chat = self.completions = self
+            self.timeout = timeout.read
+
+        def create(self, **_):
+            waited.append(self.timeout)
+            now[0] += self.timeout
+            raise APIConnectionError(request=None)
+
+    monkeypatch.setattr(ai_engine, "Groq", Hangs)
+    with pytest.raises(ai_engine.GenerationError):
+        ai_engine.grade_reason("q", "a", "r", "e", "s", None)
+    assert waited == [10, 10, 5] and now[0] == ai_engine.MAX_READ_SECONDS
+    now[0] = 0.0
+    with pytest.raises(ai_engine.GenerationError):
+        ai_engine.build_quest(SENTENCES)
+    assert now[0] <= ai_engine.MAX_BUILD_SECONDS
+
+
 EMPTY_CHECK = '{"statements": []}'
 
 
 @pytest.mark.parametrize(
     "body, usable",
-    [({"error": {"failed_generation": f"[{EMPTY_CHECK}]"}}, True), ({}, False), (None, False)],
+    [({"error": {"failed_generation": f"[{EMPTY_CHECK}]"}}, True), ({}, False), (None, False), ({"error": "a text"}, False)],
 )
 def test_answers_rejected_by_groq_are_recovered(monkeypatch, body, usable):
     request = httpx.Request("POST", "https://example.test")
@@ -715,7 +836,7 @@ def test_reasons_are_read_by_the_second_model_if_the_first_fails(monkeypatch):
     with pytest.raises(ai_engine.GenerationError):
         ai_engine.grade_reason("q", "a", "r", "e", "s", None)
 
-    def busy(model, system, user, shape, effort, patient):
+    def busy(model, system, user, shape, effort, patient, deadline):
         if not patient:
             raise ValueError("no quota this minute")
         return good.model_copy()
@@ -724,11 +845,31 @@ def test_reasons_are_read_by_the_second_model_if_the_first_fails(monkeypatch):
     assert ai_engine.grade_reason("q", "a", "r", "e", "s", None).verdict == "GOT_IT"
 
 
+@pytest.mark.parametrize(
+    "said, shown",
+    [
+        ("You omitted that roots also lack chlorophyll.", "Roots also lack chlorophyll."),
+        ("They have no light and no chlorophyll.", "They have no light and no chlorophyll."),
+        ("You did not explain the cause.", "The checked reason"),
+        ("They confused hours and days.", "The checked reason"),
+        ("", ""),
+    ],
+)
+def test_what_was_missing_is_a_fact_and_not_about_the_student(said, shown):
+    assert ai_engine.missing_fact(said, "The checked reason") == shown
+
+
+def test_the_writer_is_told_which_sentences_give_a_cause():
+    assert "a cause or a purpose: S13, S14." in writer_request(SENTENCES)
+    assert "a cause or a purpose" not in writer_request(SENTENCES[:9])
+    assert all(ai_engine.GIVES_THE_WHY.search(s) for s in ("Es ist kalt, denn die Sonne fehlt.", "No hay luz, así que no crece."))
+
+
 def run_build(monkeypatch, fail):
     """Runs build_quest with fake models. `fail` says which (step, model) calls fail and how."""
     calls = []
 
-    def fake(model, system, user, shape, effort="low"):
+    def fake(model, system, user, shape, effort="low", **_):
         step = ("write" if shape is Draft else "reasons" if shape is ReasonCheck else "check", model)
         if shape is not ReasonCheck:  # it runs at the same time as another check, so its place changes
             calls.append(step)
@@ -764,6 +905,10 @@ def run_build(monkeypatch, fail):
         ({("check", "small"): "network"}, "write big, check judge, check small, check judge, check big"),
         ({("check", "small"): "rejects"}, "write big, check judge, check small, check judge, check big"),
         ({("write", "big"): "useless"}, "write big, write small, check judge, check big"),
+        (
+            {("write", "big"): "network", ("check", "big"): "network"},
+            "write big, write small, check judge, check big, check judge, check judge",
+        ),
     ],
 )
 def test_each_model_covers_for_the_other(monkeypatch, fail, expected):

@@ -64,8 +64,8 @@
       "right_option": 2,
       "reasons": [
         "Das Wasser des Ozeans wirft fast das ganze Licht zurück, das die Küste erreicht",
-        "Der Wind vom Meer nimmt die ganze Wärme des Sommers mit",
-        "Der Ozean erwärmt sich und kühlt langsam ab"
+        "Der Wind vom Meer nimmt die Wärme des Sommers mit",
+        "Der Ozean erwärmt sich langsam und kühlt auch langsam ab"
       ],
       "right_reason": 2,
       "error_type": null
@@ -81,7 +81,7 @@
       ],
       "right_option": 0,
       "reasons": [
-        "Die Erde bewegt sich in dieser Juniwoche langsamer um die Sonne",
+        "Die Erde dreht sich in dieser Juniwoche langsamer um sich selbst",
         "Die Erde ist der Sonne näher als an jedem anderen Tag des Jahres",
         "Der Norden ist stärker zur Sonne geneigt als an jedem anderen Tag"
       ],
@@ -100,7 +100,7 @@
       "right_option": 0,
       "reasons": [
         "Die Sonne gibt weniger Wärme ab, wenn die Erde ihr näher kommt",
-        "Der Abstand ändert sich im Laufe des Jahres nur sehr wenig",
+        "Er ändert sich um etwa 3 %, und im Winter der Nordhälfte sind wir am nächsten",
         "Der Abstand ändert sich so schnell, dass der Boden keine Zeit hat, warm zu werden"
       ],
       "right_reason": 1,
@@ -111,13 +111,13 @@
       "source_sentence_id": 5,
       "prompt": "",
       "options": [
-        "Die Tage sind im Sommer länger als im Winter.",
+        "Die Erde ist der Sonne Anfang Januar am nächsten.",
         "Die Erdachse ist um etwa 23 Grad geneigt.",
         "Im Winter fällt das Sonnenlicht auf eine kleinere Fläche."
       ],
       "right_option": 2,
       "reasons": [
-        "Die Sonne steht hoch, also trifft das Licht nur auf einen einzigen Punkt",
+        "Die Sonne steht hoch, also trifft das Licht nur an einem Punkt auf",
         "Die Tage sind kurz, also hat das Licht keine Zeit, den Boden zu erreichen",
         "Die Sonne steht tief, also verteilt sich dasselbe Licht auf mehr Boden"
       ],
@@ -130,13 +130,13 @@
       "prompt": "",
       "options": [
         "Zu den Tagundnachtgleichen dauert die Nacht doppelt so lange wie der Tag.",
-        "In der Nähe der Pole kann die Sonne im Sommer monatelang am Himmel bleiben.",
+        "Orte nahe am Äquator verändern sich zwischen den Jahreszeiten wenig.",
         "Küsten haben mildere Jahreszeiten als Orte weit im Landesinneren."
       ],
       "right_option": 0,
       "reasons": [
         "Die Erde dreht sich im März und im September langsamer als im Juni",
-        "Keine Hälfte des Planeten ist zur Sonne geneigt, also dauern beide gleich lang",
+        "Keine Hälfte des Planeten ist zur Sonne geneigt, also dauern Tag und Nacht gleich lang",
         "Beide Hälften des Planeten sind an diesen zwei Tagen von der Sonne weg geneigt"
       ],
       "right_reason": 1,
@@ -165,12 +165,12 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 4,
-      "prompt": "Im Sommer wird der Boden warm, weil die Tage dann viel kürzer sind.",
+      "prompt": "Im Sommer wird der Boden warm, weil die Tage dann kürzer sind.",
       "options": [
         "Im Sommer",
         "wird der Boden warm,",
         "weil die Tage",
-        "dann viel",
+        "dann",
         "kürzer sind."
       ],
       "right_option": 4,
@@ -180,12 +180,12 @@
         "Kurze Tage lassen den Boden die Wärme der Nacht behalten"
       ],
       "right_reason": 0,
-      "error_type": "INVERTED_DIRECTION"
+      "error_type": "WRONG_FACT"
     },
     {
       "kind": "WHAT_IF",
       "source_sentence_id": 2,
-      "prompt": "Die Nordhälfte beginnt, sich zur Sonne zu neigen. Welche Jahreszeit kommt dort?",
+      "prompt": "Die Nordhälfte ist am stärksten zur Sonne geneigt. Welche Jahreszeit beginnt dort?",
       "options": [
         "Dieselbe wie im Süden",
         "Der Winter",

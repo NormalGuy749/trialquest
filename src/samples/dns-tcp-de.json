@@ -13,7 +13,7 @@
       "reasons": [
         "Der externe Server muss es zuerst erlauben",
         "Das spart Zeit, wenn die Adresse schon dort steht",
-        "Dieser Cache ist der einzige Ort, an dem Adressen gespeichert werden"
+        "In diesem Cache werden Adressen dauerhaft aufbewahrt"
       ],
       "right_reason": 1,
       "error_type": null
@@ -46,28 +46,28 @@
       "right_option": 1,
       "reasons": [
         "Es braucht zwei, ein SYN von jeder Seite",
-        "Der Server startet die Verbindung, also muss der Client nur zuhören",
-        "Jede Seite muss bestätigen, dass die andere sie hören kann"
+        "Der Server startet die Verbindung, also hört der Client bloß zu",
+        "Es braucht drei, damit jede Seite bestätigt, dass sie die andere hört"
       ],
       "right_reason": 2,
       "error_type": "WRONG_FACT"
     },
     {
       "kind": "TRUE_FALSE",
-      "source_sentence_id": 11,
-      "prompt": "UDP sendet ein verlorenes Paket von selbst noch einmal.",
+      "source_sentence_id": 8,
+      "prompt": "Ein Server antwortet mit SYN-ACK, auch wenn der angefragte Port geschlossen ist.",
       "options": [
         "True",
         "False"
       ],
       "right_option": 1,
       "reasons": [
-        "UDP bittet den DNS-Server, dem Empfänger das fehlende Paket noch einmal zu senden",
-        "UDP wartet zuerst auf ein ACK und sendet dann dasselbe Paket noch einmal",
-        "UDP macht keinen Handshake und sendet Verlorenes nicht noch einmal"
+        "Mit einem SYN-ACK meldet der Server, dass der Port geschlossen ist",
+        "Der Server antwortet, bevor er nachsieht, welcher Port angefragt wurde",
+        "Er antwortet so, wenn der Port offen und bereit ist"
       ],
       "right_reason": 2,
-      "error_type": "TERM_CONFUSION"
+      "error_type": "OVER_SCOPE"
     },
     {
       "kind": "TRUE_FALSE",
@@ -168,7 +168,7 @@
       ],
       "right_option": 2,
       "reasons": [
-        "Der A-Eintrag ist der, der Namen IPv4 zuordnet",
+        "Eine IPv6-Adresse ist viermal so lang wie eine IPv4-Adresse, daher die vier A",
         "AAAA-Einträge speichern, wie lange eine Antwort im Cache gültig bleibt",
         "Der A-Eintrag ist schon der, der Namen IPv6 zuordnet"
       ],
@@ -241,8 +241,8 @@
       "right_option": 1,
       "reasons": [
         "HTTPS ergänzt die TLS-Verschlüsselung, die den Inhalt unterwegs vor anderen verbirgt",
-        "HTTPS verbirgt deine IP-Adresse, also weiß niemand, welche Seite du wolltest",
-        "HTTPS läuft über UDP, also geht der Inhalt unterwegs verloren"
+        "HTTPS verbirgt deine IP-Adresse, also bleibt dein Besuch anonym",
+        "HTTPS nutzt Port 80, wo der Inhalt vor Mitlesern geschützt ist"
       ],
       "right_reason": 0,
       "error_type": "TERM_CONFUSION"
@@ -250,14 +250,14 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 7,
-      "prompt": "Beim TCP-Handshake sendet der Server zuerst ein SYN-Paket.",
+      "prompt": "Der Server beginnt den TCP-Handshake mit einem SYN-Paket.",
       "options": [
-        "Beim TCP-Handshake sendet",
-        "der Server",
-        "zuerst",
-        "ein SYN-Paket."
+        "Der Server",
+        "beginnt",
+        "den TCP-Handshake",
+        "mit einem SYN-Paket."
       ],
-      "right_option": 1,
+      "right_option": 0,
       "reasons": [
         "DNS sendet das erste SYN, bevor die Adresse bekannt ist",
         "Der Client will die Verbindung, also sendet er das erste SYN",
@@ -269,17 +269,17 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 13,
-      "prompt": "Webseiten und E-Mails nutzen UDP, damit ihre Pakete in der richtigen Reihenfolge ankommen.",
+      "prompt": "E-Mails und Dateikopien nutzen UDP, damit ihre Pakete in der richtigen Reihenfolge ankommen.",
       "options": [
-        "Webseiten und E-Mails",
+        "E-Mails und Dateikopien",
         "nutzen",
-        "UDP, damit",
-        "ihre Pakete",
+        "UDP,",
+        "damit ihre Pakete",
         "in der richtigen Reihenfolge ankommen."
       ],
       "right_option": 2,
       "reasons": [
-        "TCP ist das, was Daten unversehrt und geordnet liefert",
+        "TCP liefert die Daten unversehrt und in der richtigen Reihenfolge",
         "UDP ist langsamer als TCP, also nutzen E-Mails lieber einen anderen Port",
         "Die Pakete, aus denen eine E-Mail besteht, müssen gar nicht ankommen"
       ],
@@ -289,21 +289,21 @@
     {
       "kind": "FIND_MISTAKE",
       "source_sentence_id": 20,
-      "prompt": "Ein TCP-Segment, das nicht bestätigt wird, wird vom Sender für immer verworfen.",
+      "prompt": "Wenn ein TCP-Segment nicht rechtzeitig bestätigt wird, sendet der Empfänger es noch einmal.",
       "options": [
-        "Ein TCP-Segment,",
-        "das nicht bestätigt wird,",
-        "wird vom Sender",
-        "für immer verworfen."
+        "Wenn ein TCP-Segment nicht rechtzeitig bestätigt wird,",
+        "sendet",
+        "der Empfänger",
+        "es noch einmal."
       ],
-      "right_option": 3,
+      "right_option": 2,
       "reasons": [
-        "TCP sendet das Segment noch einmal, damit kein Teil der Daten fehlt",
+        "Der Sender behält eine Kopie, bis es bestätigt ist",
         "Der Empfänger baut den fehlenden Teil aus den anderen Segmenten wieder auf",
         "Der DNS-Server behält eine Kopie des Segments und liefert sie später"
       ],
       "right_reason": 0,
-      "error_type": "WRONG_FACT"
+      "error_type": "TERM_CONFUSION"
     },
     {
       "kind": "WHAT_IF",
@@ -334,9 +334,9 @@
       ],
       "right_option": 1,
       "reasons": [
-        "DNS ist eine Kette von Servern, die zur Antwort führen",
+        "Der Root-Server weiß, wen man für jede Endung wie .com fragen muss",
         "TCP kann eine Verbindung öffnen, ohne eine Adresse zu kennen",
-        "DHCP führt die vollständige Liste aller Websites im Internet"
+        "DHCP führt eine Liste der Websites im Internet"
       ],
       "right_reason": 0,
       "error_type": null
