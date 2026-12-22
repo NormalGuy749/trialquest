@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 from ai_engine import GenerationError, QuotaError, answer_from_notes, build_quest, explain_mistake, grade_reason
 from schemas import BATCH, MAX_QUESTIONS, MIN_QUESTIONS, Feedback, Kind, More, Question, QuestPack, QuestPublic, public
-from text_loader import MIN_SENTENCES, NotesError, detect_language, load_file, load_notes
+from text_loader import MIN_SENTENCES, NotesError, detect_language, language_name, load_file, load_notes
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -40,8 +40,8 @@ SESSION_SECONDS = 60 * 60
 MAX_SESSIONS = 500
 MAX_SESSIONS_PER_VISITOR = 20  # so that one person cannot push everybody else's games out
 MAX_BODY_BYTES = 3 * 1024 * 1024
-# Every model of the free AI takes 100 requests and 200,000 tokens a day. A part of a game takes one request
-# to write and two to check, about 5,000 tokens in each model. A reason takes one request to a third model.
+# Every model of the free AI takes 100 requests and 200,000 tokens a day. A part of a game takes one request of the
+# writer, one of the checker and two of the judge, which also reads the reasons. With no quota left, students pick the reason.
 MAX_QUESTS_PER_DAY = 35  # each part of a long game counts as one
 MAX_QUESTS_PER_VISITOR = 10  # with an account, or when there are no accounts
 MAX_QUESTS_PER_GUEST = 4 if ACCOUNTS else MAX_QUESTS_PER_VISITOR
@@ -543,7 +543,7 @@ async def explain(request: Request, quest_id: str, body: Explanation) -> dict:
         told = solution(session, question)
         try:
             feedback = await run_in_threadpool(
-                grade_reason, statement_of(question), given, told["reason"], told["quote"], text
+                grade_reason, statement_of(question), given, told["reason"], told["quote"], text, language_name(session.sentences)
             )
         except GenerationError:
             give_back(visitor)
@@ -584,7 +584,8 @@ async def tutor(request: Request, quest_id: str, body: Turn) -> dict:
     chosen = question.options[state.replies["answer"][0]]
     try:
         text = await run_in_threadpool(
-            explain_mistake, statement_of(question), chosen, question.options[question.right_option], solution(session, question)["quote"]
+            explain_mistake, statement_of(question), chosen, question.options[question.right_option], solution(session, question)["quote"],
+            language_name(session.sentences),
         )
     except GenerationError as error:
         give_back(visitor)

@@ -30,7 +30,7 @@ Getting both right is worth 3 points, only one of them is worth 1, and neither i
 
 **It speaks six languages.** The interface and the notes can be in English, Spanish, French, Italian, Portuguese or German. The interface follows the language of your device, and you can change it in *Appearance*. You can also answer in one language about notes in another.
 
-**No account needed.** Your browser keeps your notes, points, streak and how well you can explain each topic. The streak forgives one missed day a week. Questions whose reason you missed wait in **Review misses** until you get the reason right. Playing your own notes again repeats their saved questions, starting with the ones you missed, without using the AI. A game left half way can be continued within the hour, even with a reason half written. If you give your exam date and how long you want to play, Home suggests what to play today.
+**No account needed.** Your browser keeps your notes, points, streak and how well you can explain each topic. The streak forgives one missed day a week. Questions whose reason you missed wait in **Review misses** until you get the reason right. Playing your own notes again repeats their saved questions, starting with the ones you missed. The AI only writes new ones if you ask for a longer game. A game left half way can be continued within the hour, even with a reason half written. If you give your exam date and how long you want to play, Home suggests what to play today.
 
 **Focus mode** shows one thing at a time with as little around it as possible, and can read it aloud in browsers that support it. You can turn it on in **Appearance**, which also changes the theme, the text size, the font, the animations and the sounds.
 

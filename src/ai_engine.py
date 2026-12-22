@@ -480,14 +480,15 @@ def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
     raise (QuotaError if out_of_quota else GenerationError)("no model produced a quest that is safe to play")
 
 
-def grade_reason(question: str, answer: str, reason: str, evidence: str, student: str) -> Feedback:
-    """Compares what the student wrote with the reason that was already checked."""
-    request = grader_request(question, answer, reason, evidence, student)
+def grade_reason(question: str, answer: str, reason: str, evidence: str, student: str, language: str | None) -> Feedback:
+    """Compares what the student wrote with the reason that was already checked. The language is the one of the whole notes:
+    one sentence is not enough to tell Spanish from Portuguese."""
+    request = grader_request(question, answer, reason, evidence, student, language)
     for model, effort, patient in READERS:
         try:
             feedback = ask(model, GRADER_PROMPT, request, Feedback, effort, patient)
             # The models often describe the student here instead of giving the missing fact.
-            if re.match(r"(the student|they|you)\b", feedback.missing, re.IGNORECASE):
+            if re.search(r"^(they|you)\b|\b(the student|expected reason)\b", feedback.missing, re.IGNORECASE):
                 feedback.missing = reason
             return feedback
         except (GroqError, ValueError) as error:
@@ -495,9 +496,9 @@ def grade_reason(question: str, answer: str, reason: str, evidence: str, student
     raise GenerationError("no model could read the reason")
 
 
-def explain_mistake(question: str, chosen: str, right: str, evidence: str) -> str:
+def explain_mistake(question: str, chosen: str, right: str, evidence: str, language: str | None) -> str:
     """Two sentences on why the choice was wrong. It runs only after the student has answered."""
-    request = tutor_request(question, chosen, right, evidence)
+    request = tutor_request(question, chosen, right, evidence, language)
     for model, effort, patient in READERS:
         try:
             text = " ".join(ask(model, TUTOR_PROMPT, request, Tutor, effort, patient).explanation.split())

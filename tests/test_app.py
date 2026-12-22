@@ -166,7 +166,7 @@ def test_the_reason_the_ai_reads_and_what_comes_back(game, monkeypatch):
     around = {"before": SENTENCES[at - 1], "after": SENTENCES[at + 1] if at + 1 < len(SENTENCES) else ""}
     told = {"reason": reason, "quote": proof, **around, "error_type": None, "reasons": question.reasons, "right": question.right_reason}
     assert reply.json() == {**FEEDBACK.model_dump(), **told}
-    assert seen[LAST:] == [(question.prompt, question.options[question.right_option], reason, proof, "Because UDP does not wait.")]
+    assert seen[LAST:] == [(question.prompt, question.options[question.right_option], reason, proof, "Because UDP does not wait.", "English")]
     # A second try gets the first reply, with the text that counted, and does not use the AI again.
     first = {**reply.json(), "given": "Because UDP does not wait."}
     assert game.explain("Another reason").json() == first and len(seen) == LAST + 1

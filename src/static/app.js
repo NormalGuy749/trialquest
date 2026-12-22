@@ -560,7 +560,7 @@ function library() {
     topBar(),
     el("div", { class: "head" }, title("My decks"), rows.length > 0 && primary("Add notes", newNotes)),
     rows.length > 0
-      ? [el("ul", { class: "rows" }, rows), el("p", { class: "privacy" }, t("They are saved {where}. Playing again repeats your saved questions without using the AI.", { where: t(where()) }))]
+      ? [el("ul", { class: "rows" }, rows), el("p", { class: "privacy" }, t("They are saved {where}. Playing again repeats your saved questions. The AI only writes new ones if you choose a longer game.", { where: t(where()) }))]
       : blank("You have no notes yet", "Add what you are studying and I will keep it here, ready to play again.", primary("Add your notes", newNotes)),
     rest(),
   );
@@ -1861,6 +1861,9 @@ function tutorLink() {
   return { button, answer };
 }
 
+// A heading or a bullet has no full stop: it goes on its own line, not glued to the next sentence.
+const gapAfter = (sentence) => (/[.!?…:;]["'”’»)]*$/.test(sentence) ? " " : "\n");
+
 function done() {
   const { why, verdict: graded, quote, before, after, points, earned, error_type: type, understood, missing, reason } = game.end;
   const part = (name, text) => text && el("div", {}, el("dt", {}, name), el("dd", {}, raw(text)));
@@ -1876,7 +1879,7 @@ function done() {
           "div",
           { class: "paper" },
           el("h2", {}, fromSample() ? "In the notes" : "In your notes"),
-          el("p", { class: "source", lang: tongue() }, before && el("span", { class: "around" }, raw(`${before} `)), el("mark", {}, raw(quote)), after && el("span", { class: "around" }, raw(` ${after}`))),
+          el("p", { class: "source", lang: tongue() }, before && el("span", { class: "around" }, raw(before + gapAfter(before))), el("mark", {}, raw(quote)), after && el("span", { class: "around" }, raw(gapAfter(quote) + after))),
           el(
             "dl",
             {},

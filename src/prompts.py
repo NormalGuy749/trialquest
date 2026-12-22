@@ -91,12 +91,15 @@ def _inside(tag: str, text: str) -> str:
     return f"<{tag}>\n{text}\n</{tag}>"
 
 
+def _named_language(request: str, language: str | None) -> str:
+    """Only told "the language of the notes", the AI once wrote English questions about Spanish notes, and answered a
+    Spanish student in English."""
+    return f"{request}\n\nThe notes are in {language}. Write every text in {language}." if language else request
+
+
 def writer_request(sentences: list[str]) -> str:
     numbered = "\n".join(f"[S{i}] {s}" for i, s in enumerate(sentences, 1))
-    request = _inside("study_notes", numbered)
-    language = language_name(sentences)
-    # Without the name, the AI once wrote English questions, with Spanish reasons, about Spanish notes.
-    return f"{request}\n\nThe notes are in {language}. Write every text in {language}." if language else request
+    return _named_language(_inside("study_notes", numbered), language_name(sentences))
 
 
 def statements_request(statements: list[tuple[str, str]]) -> str:
@@ -123,9 +126,9 @@ def reasons_request(reasons: list[tuple[str, str]]) -> str:
     return _inside("items", "\n".join(["REASONS", *lines]))
 
 
-def tutor_request(question: str, chosen: str, right: str, evidence: str) -> str:
+def tutor_request(question: str, chosen: str, right: str, evidence: str, language: str | None) -> str:
     known = f"question: {question}\nstudent's choice: {chosen}\nright answer: {right}\nevidence: {evidence}"
-    return _inside("material", known)
+    return _named_language(_inside("material", known), language)
 
 
 def chat_request(sentences: list[tuple[int, str]], earlier: list[str], question: str) -> str:
@@ -134,6 +137,7 @@ def chat_request(sentences: list[tuple[int, str]], earlier: list[str], question:
     return f"{_inside('notes', numbered)}\n{past}{_inside('question', question)}"
 
 
-def grader_request(question: str, answer: str, reason: str, evidence: str, student: str) -> str:
+def grader_request(question: str, answer: str, reason: str, evidence: str, student: str, language: str | None) -> str:
     known = f"question: {question}\nright answer: {answer}\nexpected reason: {reason}\nevidence: {evidence}"
-    return f"{_inside('material', known)}\n{_inside('student_reason', student)}"
+    request = f"{_inside('material', known)}\n{_inside('student_reason', student)}"
+    return _named_language(request, language)

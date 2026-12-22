@@ -602,7 +602,7 @@ body[data-menu="none"] #side-toggle { display: none; }
 .proof { display: grid; grid-template-columns: minmax(0, 1fr) var(--perch); align-items: center; gap: var(--s4); }
 .proof .paper { max-width: none; }
 .proof h2 { margin: 0 0 var(--s2); font-size: var(--t2); }
-.source { max-width: 65ch; margin: 0; font-size: var(--t3); line-height: 1.5; overflow-wrap: anywhere; }
+.source { max-width: 65ch; margin: 0; font-size: var(--t3); line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 .source .around { color: var(--soft); }
 .source mark { padding: 0.05em 0.3em; border-radius: var(--r-detail); font-weight: 700; }
 .tutor { max-width: 65ch; margin-top: var(--s4); font-weight: 600; }
