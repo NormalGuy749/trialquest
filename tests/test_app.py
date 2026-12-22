@@ -132,7 +132,9 @@ def test_the_last_reason_is_written(game, monkeypatch):
     reply = game.explain("  Because UDP does not wait.  ")
     proof = SENTENCES[question.source_sentence_id - 1]
     reason = question.reasons[question.right_reason]
-    told = {"reason": reason, "quote": proof, "error_type": None, "reasons": question.reasons, "right": question.right_reason}
+    at = question.source_sentence_id - 1
+    around = {"before": SENTENCES[at - 1], "after": SENTENCES[at + 1] if at + 1 < len(SENTENCES) else ""}
+    told = {"reason": reason, "quote": proof, **around, "error_type": None, "reasons": question.reasons, "right": question.right_reason}
     assert reply.json() == {**FEEDBACK.model_dump(), **told}
     assert seen == [(question.prompt, question.options[question.right_option], reason, proof, "Because UDP does not wait.")]
     # A retry gets the same reply without using the AI again. Another text is a second try.
@@ -141,7 +143,7 @@ def test_the_last_reason_is_written(game, monkeypatch):
 
 
 def test_the_text_of_a_pdf_comes_back_to_be_saved(client, monkeypatch):
-    monkeypatch.setattr(server, "load_pdf", lambda _: SENTENCES)
+    monkeypatch.setattr(server, "load_file", lambda *_: SENTENCES)
     quest = client.post("/api/quest", files={"file": ("a.pdf", b"any")}).json()
     assert server.load_notes(quest["notes"]) == SENTENCES
     assert client.post("/api/quest", data={"text": NOTES}).json()["notes"] is None
@@ -427,7 +429,7 @@ def test_browsers_always_ask_for_new_files(client):
     assert client.get("/store.js").headers["cache-control"] == "no-cache"
     # Two addresses for one module would give the page two copies of the progress.
     scripts = "".join((server.HERE / "static" / name).read_text(encoding="utf-8") for name in ("app.js", "account.js"))
-    assert scripts.count('from "./store.js?v=3"') == 2 and 'from "./store.js"' not in scripts
+    assert scripts.count('from "./store.js?v=8"') == 2 and 'from "./store.js"' not in scripts
 
 
 def test_failures_are_limited_per_visitor(client, monkeypatch):
@@ -485,7 +487,7 @@ def test_without_the_header_the_address_is_counted(client, monkeypatch):
 
 def test_pdfs_are_limited_before_they_are_read(client, monkeypatch):
     read = []
-    monkeypatch.setattr(server, "load_pdf", lambda data: read.append(data) or SENTENCES)
+    monkeypatch.setattr(server, "load_file", lambda data, *_: read.append(data) or SENTENCES)
     monkeypatch.setattr(server, "MAX_PDFS_PER_VISITOR", 2)
     pdf = {"file": ("notes.pdf", b"%PDF", "application/pdf")}
     codes = [client.post("/api/quest", files=pdf).status_code for _ in range(3)]
@@ -505,3 +507,74 @@ def test_a_part_the_browser_missed_is_sent_again_and_costs_nothing(client):
     again = client.post(f"{url}?have=5").json()
     assert again["questions"] == written["questions"] and len(again["questions"]) == 5
     assert server.quota["used"] == used
+
+
+# --- Tutor and chat -----------------------------------------------------------
+
+
+def finish(game, wrong_first=False):
+    for i, question in enumerate(PACK.questions):
+        first = wrong(question.right_option) if wrong_first and i == 0 else question.right_option
+        game.send(i, "answer", first)
+        if i < LAST:
+            game.send(i, "why", question.right_reason)
+    game.explain("Because that is how it works.")
+
+
+def test_the_tutor_explains_a_wrong_answer_only_after_it(client, game, monkeypatch):
+    asked = []
+    monkeypatch.setattr(server, "explain_mistake", lambda *args: asked.append(args) or "Port 443 is for HTTPS.")
+    url = f"{game.url}/tutor"
+    assert client.post(url, json={"index": 0}).status_code == 409  # still open: it would be a hint
+    game.send(0, "answer", wrong(PACK.questions[0].right_option))
+    assert client.post(url, json={"index": 0}).status_code == 409
+    game.send(0, "why", PACK.questions[0].right_reason)
+    first = client.post(url, json={"index": 0})
+    assert first.json() == {"explanation": "Port 443 is for HTTPS."}
+    assert client.post(url, json={"index": 0}).json() == first.json() and len(asked) == 1  # the repeat is free
+    chosen = PACK.questions[0].options[wrong(PACK.questions[0].right_option)]
+    assert asked[0][1] == chosen
+
+
+def test_the_tutor_has_nothing_to_say_about_a_right_answer(client, game, monkeypatch):
+    monkeypatch.setattr(server, "explain_mistake", lambda *_: pytest.fail("called"))
+    game.send(0, "answer", PACK.questions[0].right_option)
+    game.send(0, "why", PACK.questions[0].right_reason)
+    assert client.post(f"{game.url}/tutor", json={"index": 0}).status_code == 409
+
+
+def test_the_tutor_shares_the_daily_reasons_of_the_visitor(client, game, monkeypatch):
+    monkeypatch.setattr(server, "explain_mistake", lambda *_: "Because.")
+    monkeypatch.setattr(server, "MAX_REASONS_PER_VISITOR", 0)
+    game.send(0, "answer", wrong(PACK.questions[0].right_option))
+    game.send(0, "why", PACK.questions[0].right_reason)
+    assert client.post(f"{game.url}/tutor", json={"index": 0}).status_code == 429
+
+
+def test_the_chat_is_only_for_accounts_and_after_the_game(client, accounts, monkeypatch):
+    monkeypatch.setattr(server, "answer_from_notes", lambda *args: ("TCP opens with a handshake.", [3]))
+    game = Game(client)
+    ask = lambda token=None: client.post(f"{game.url}/chat", json={"question": "How does TCP open?"}, headers={"Authorization": token} if token else {})
+    assert ask().status_code == 401 and ask("Bearer fake").status_code == 401
+    assert ask("Bearer good").status_code == 409  # questions are still open
+    finish(game)
+    reply = ask("Bearer good").json()
+    assert reply["answer"] == "TCP opens with a handshake." and reply["sources"] == [{"n": 3, "text": SENTENCES[2]}]
+    assert reply["left"] == server.MAX_CHATS_PER_ACCOUNT - 1
+
+
+def test_the_chat_has_a_limit_for_each_account_and_one_for_the_day(client, accounts, monkeypatch):
+    monkeypatch.setattr(server, "answer_from_notes", lambda *args: ("Yes.", [1]))
+    monkeypatch.setattr(server, "MAX_CHATS_PER_ACCOUNT", 2)
+    game = Game(client)
+    finish(game)
+    codes = [client.post(f"{game.url}/chat", json={"question": "Why?"}, headers={"Authorization": "Bearer good"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+
+
+def test_a_chat_question_is_short_and_has_a_short_past(client, accounts):
+    game = Game(client)
+    finish(game)
+    send = lambda **body: client.post(f"{game.url}/chat", json=body, headers={"Authorization": "Bearer good"}).status_code
+    assert send(question="x" * 301) == 422 and send(question="") == 422
+    assert send(question="Why?", earlier=["a"] * 7) == 422 and send(question="Why?", earlier=["a" * 601]) == 422

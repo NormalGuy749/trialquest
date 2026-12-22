@@ -173,6 +173,19 @@ export function studyPlan({ daily, examIn, seconds, misses, decks }) {
   return { left, pick: deck && "deck", id: deck?.id, count: questions };
 }
 
+// A shared deck comes from somebody else: only plain text in the right places is kept, and the rest is dropped.
+const KINDS = ["TRUE_FALSE", "BEST_ANSWER", "FIND_FALSE", "FIND_MISTAKE", "WHAT_IF"];
+const words = (value, max) => (typeof value === "string" ? value.slice(0, max) : "");
+const list = (value, max) => (Array.isArray(value) ? value.slice(0, 6).map((item) => words(item, max)) : []);
+export function cleanQuestion(raw, errorTypes = []) {
+  if (!raw || typeof raw !== "object" || !KINDS.includes(raw.kind)) return null;
+  const options = list(raw.options, 240);
+  const reasons = list(raw.reasons, 240);
+  const question = { kind: raw.kind, prompt: words(raw.prompt, 400), options, answer: words(raw.answer, 240), reasons, reason: words(raw.reason, 240), quote: words(raw.quote, 400), before: words(raw.before, 400), after: words(raw.after, 400), error_type: errorTypes.includes(raw.error_type) ? raw.error_type : null };
+  const valid = options.length >= 2 && options.every(Boolean) && options.includes(question.answer) && reasons.length === 3 && reasons.every(Boolean) && reasons.includes(question.reason) && question.quote;
+  return valid ? question : null;
+}
+
 // One solved question. `why` is "got", "partly" or "missed".
 export function record(question, { right, why, points }) {
   update((state) => {

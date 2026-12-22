@@ -22,7 +22,6 @@ const say = document.querySelector(".say");
 const hand = document.querySelector(".hand");
 const cam = document.querySelector(".ask .cam");
 const slots = document.querySelectorAll(".slot");
-const blank = [...slots].map((slot) => slot.textContent);
 
 function make(tag, className, text, onclick) {
   const node = document.createElement(tag);
@@ -52,7 +51,7 @@ function end() {
   const play = make("a", "button", "Play a whole game");
   play.href = `${app}/#play`;
   const again = make("button", "again", "Play this one again", () => {
-    slots.forEach((slot, i) => Object.assign(slot, { className: "card slot", textContent: blank[i] }));
+    slots.forEach((slot) => (slot.className = "card slot"));
     cam.dataset.mood = "idle";
     say.textContent = "Pick a card.";
     deal(0);

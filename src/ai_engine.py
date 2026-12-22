@@ -14,16 +14,21 @@ from pydantic import BaseModel, ValidationError
 
 from prompts import (
     CHECKER_PROMPT,
+    CHAT_PROMPT,
     GRADER_PROMPT,
+    TUTOR_PROMPT,
     WRITER_PROMPT,
+    chat_request,
     grader_request,
     questions_request,
     statements_request,
+    tutor_request,
     writer_request,
 )
 from schemas import (
     BATCH,
     MIN_QUESTIONS,
+    ChatAnswer,
     TRUE_OR_FALSE,
     Draft,
     DraftQuestion,
@@ -34,6 +39,7 @@ from schemas import (
     QuestionCheck,
     QuestPack,
     StatementCheck,
+    Tutor,
     Verdict,
     three_different,
 )
@@ -112,7 +118,7 @@ def _hide_sentence_numbers(text: str, notes: str) -> str:
 
 
 def _words(text: str) -> set[str]:
-    return {word.rstrip("s") for word in re.findall(r"[a-z0-9]{3,}", text.lower()) if word not in COMMON_WORDS}
+    return {word.rstrip("s") for word in re.findall(r"[^\W\d_]{3,}|\d{3,}", text.lower()) if word not in COMMON_WORDS}
 
 
 def repeats(reason: str, said: str) -> bool:
@@ -400,3 +406,44 @@ def grade_reason(question: str, answer: str, reason: str, evidence: str, student
         except (GroqError, ValueError) as error:
             _log_failure("grading", model, error)
     raise GenerationError("no model could read the reason")
+
+
+def explain_mistake(question: str, chosen: str, right: str, evidence: str) -> str:
+    """Two sentences on why the choice was wrong. It runs only after the student has answered."""
+    request = tutor_request(question, chosen, right, evidence)
+    for model in (BACKUP_MODEL, MAIN_MODEL):
+        try:
+            text = " ".join(ask(model, TUTOR_PROMPT, request, Tutor, patient=False).explanation.split())
+            if text:
+                return text[:400]
+        except (GroqError, ValueError) as error:
+            _log_failure("tutor", model, error)
+    raise GenerationError("no model could explain the mistake")
+
+
+MAX_CHAT_SENTENCES = 25  # what fits in the minute of free quota, however long the notes are
+NOT_IN_NOTES = "Your notes don't say. I only answer with what is in them."
+
+
+def closest_sentences(sentences: list[str], question: str) -> list[tuple[int, str]]:
+    """The numbered sentences that share most words with the question, in the order of the notes."""
+    wanted = _words(question)
+    ranked = sorted(range(len(sentences)), key=lambda i: -len(wanted & _words(sentences[i])))
+    return [(i + 1, sentences[i]) for i in sorted(ranked[:MAX_CHAT_SENTENCES])]
+
+
+def answer_from_notes(sentences: list[str], earlier: list[str], question: str) -> tuple[str, list[int]]:
+    """An answer only counts if it names sentences of the notes: the code, not the model, looks them up."""
+    shown = closest_sentences(sentences, question)
+    allowed = {n for n, _ in shown}
+    request = chat_request(shown, earlier, question)
+    for model in (BACKUP_MODEL, MAIN_MODEL):
+        try:
+            reply = ask(model, CHAT_PROMPT, request, ChatAnswer, patient=False)
+        except (GroqError, ValueError) as error:
+            _log_failure("chat", model, error)
+            continue
+        sources = sorted({n for n in reply.sources if n in allowed})
+        answer = " ".join(reply.answer.split())[:600]
+        return (answer, sources) if answer and sources else (NOT_IN_NOTES, [])
+    raise GenerationError("no model could answer")

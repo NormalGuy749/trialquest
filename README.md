@@ -16,7 +16,7 @@ Rereading notes feels like studying, but it rarely shows you what you got wrong.
 
 ## How a game works
 
-1. Choose one of three ready-made topics, paste your notes, or upload a PDF. *Try example notes* shows the whole flow if you have none at hand. Choose how many questions you want, from 3 to 20; a long game from your notes needs at least one sentence per question.
+1. Choose one of three ready-made topics, paste your notes, or upload a PDF, Word or PowerPoint file. *Try an example* shows the whole flow if you have none at hand. Choose how many questions you want, from 3 to 20; a long game from your notes needs at least one sentence per question.
 2. **Answer.** There are five kinds of question: true or false, the right answer, the false sentence among three, the part of a sentence that is a mistake, and "what if" with a new situation.
 3. **Say why.** You pick one of three reasons. If you missed the answer, you see the right one and still have to work out why.
 4. **In the last question, write the reason in your own words.** The AI tells you what you got and what was missing.
@@ -43,7 +43,7 @@ A language model can write a convincing question. It can also get the answer wro
 
 ```mermaid
 flowchart TD
-    A[Notes or PDF] --> B[Code splits them into numbered sentences]
+    A[Notes, PDF, Word or PowerPoint] --> B[Code splits them into numbered sentences]
     B --> C["Writer: gpt-oss-120b<br>true and false sentences and questions,<br>each with its reason and tied to one sentence of the notes"]
     C --> D[Code drops anything badly formed]
     D --> E["Checker: gpt-oss-20b<br>1. judges every sentence against the notes<br>2. answers every question and every why"]
@@ -108,7 +108,7 @@ node --test tests/store.test.mjs  # needs Node.js 22 or later
 
 | File | What it does |
 |---|---|
-| `src/text_loader.py` | Reads text or a PDF and splits it into sentences |
+| `src/text_loader.py` | Reads text, PDF, Word or PowerPoint files, finds their language (six) and splits them into sentences |
 | `src/prompts.py` | Instructions for the writer, the checker and the model that reads your reasons |
 | `src/ai_engine.py` | Writes, checks and assembles a game, and reads the reasons |
 | `src/schemas.py` | What the models may write, what counts as playable and what the browser may see |
@@ -123,7 +123,7 @@ Built with FastAPI, Pydantic, Groq, pysbd, pypdf and Supabase, and hosted on Ren
 ## Privacy and security
 
 - Your notes are sent to [Groq](https://console.groq.com/docs/your-data) to write and check the game, and so are the reasons you write. Leave out anything personal. The ready-made topics send nothing else to the AI.
-- Without an account, your notes and their questions, points, streak, cards, the questions you missed and the game you left half way are saved only in your browser (`localStorage`). You can delete them from *My notes* and *Progress*.
+- Without an account, your notes and their questions, points, streak, cards, the questions you missed and the game you left half way are saved only in your browser (`localStorage`). You can delete them from *My decks* and *Progress*.
 - With an account, Supabase also stores them, with your email. Passwords go straight from your browser to Supabase, which only keeps a hash: our server never sees them. You can delete the account and everything in it from *Account*. Signing out also clears the browser. Accounts are for people aged 14 or older.
 - The database itself keeps each account apart, with row level security, and `tests/test_accounts.py` tries to break it. Our server only holds the public key, so it cannot read anybody's progress.
 - Games stay in the server's memory for up to an hour. They end sooner if the server restarts, more than 500 are open, or you start more than 20. The server's logs do not include your notes or your reasons.
@@ -132,7 +132,7 @@ Built with FastAPI, Pydantic, Groq, pysbd, pypdf and Supabase, and hosted on Ren
 
 ## Limits
 
-- Notes must be in English, with at least 8 full sentences and up to 5,000 characters. PDFs can have up to 2 MB and 10 pages, and scanned pages do not work.
+- Notes can be in English, Spanish, French, Italian, Portuguese or German (the interface is in English), with at least 8 full sentences and up to 5,000 characters, or 20,000 with an account; each part of a long game reads a window of 40 sentences. Files (PDF, Word, PowerPoint) can have up to 2 MB and 10 pages, are read in a separate process with time, memory and unpacked-size limits, and scanned pages or photos do not work.
 - To stay within the free AI quota, TrialQuest accepts 25 attempts a day to create a game from people's own notes, and up to 2 games per visitor, or 5 with an account. After 3 failed attempts a visitor is sent to the ready-made topics. A visitor can also have 4 more parts of long games written a day (7 with an account), and send 10 PDFs, which are each read within 20 seconds. It also reads up to 45 written reasons a day, 10 per visitor. These counters live in memory, so they start again when the free server restarts. Creating a game took between 5 and 7 seconds in our tests. If too many people create games in the same minute, the server waits up to 20 seconds and tries again. The ready-made topics have no limit.
 - **Checking reduces mistakes but does not remove them.** In one test, the notes gave a fingerprint as an example of a second login step, and the game treated it as if it could not be one. Outside Focus mode, every question has a *Report a problem* link.
 
@@ -143,3 +143,14 @@ Building officially started on December 20, 2026, at 18:00 CET. Planning and des
 Added during the event: the rest of the card game and its tutorial, the separate website, optional accounts, large screens, long games written in parts, 20 questions per ready-made topic, the plan for today, new security limits and the fixes that came out of testing.
 
 AI coding assistants helped write the code, the ready-made topics and this README.
+
+## Accounts: what else they unlock
+
+- **Share a deck.** At the end of a game from your notes, *Share a link* saves its questions, with the sentences that prove them, in Supabase and gives a `#deck/…` link. Anybody can play it, with no account and no AI, for 30 days; you can stop sharing from your account page. At most 20 decks per account (enforced by the database, tested in `tests/test_accounts.py`).
+- **Ask about your notes.** After a game, a short chat answers only with what your notes say: the model must name the numbered sentences that prove each answer, the code looks them up and shows them, and without a valid sentence the answer is "Your notes don't say". 10 questions a day per account.
+- **Explain my mistake.** After a wrong answer, never before it, the AI says in two sentences what the notes say instead.
+- A privacy page in the app explains what is stored, where and for how long.
+
+## License
+
+[MIT](LICENSE).

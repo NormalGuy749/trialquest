@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { WELCOME_POINTS, clear, deleteNote, studyPlan, forgetGame, saveGame, savedGame, finishGame, forAccount, grade, read, rebase, record, saveNote, streak, today, weakSpot } from "../src/static/store.js";
+import { isSimple } from "../src/static/account.js";
+import { WELCOME_POINTS, cleanQuestion, clear, deleteNote, studyPlan, forgetGame, saveGame, savedGame, finishGame, forAccount, grade, read, rebase, record, saveNote, streak, today, weakSpot } from "../src/static/store.js";
 
 test("the streak forgives one day a week, and today is never late", () => {
   assert.equal(streak([], 100), 0);
@@ -152,4 +153,25 @@ test("the plan for today follows the exam date and the minutes left", () => {
   assert.equal(studyPlan({ ...base, misses: 2 }).pick, "deck"); // two misses can wait when the exam is far
   assert.deepEqual(studyPlan({ ...base, seconds: 9 * 60 + 30, misses: 8 }), { left: 1, pick: "review", count: 3 });
   assert.equal(studyPlan({ ...base, seconds: 700 }).left, 0);
+});
+
+test("a password of one repeated character is simple, three words are not", () => {
+  assert.equal(isSimple("aaaaaaaaaa"), true);
+  assert.equal(isSimple("abababababab"), true);
+  assert.equal(isSimple("blue horse river"), false);
+});
+
+const SHARED = { kind: "BEST_ANSWER", prompt: "Which one?", options: ["a", "b", "c"], answer: "b", reasons: ["x", "y", "z"], reason: "y", quote: "A sentence.", before: "", after: "Next.", error_type: "WRONG_FACT" };
+
+test("a shared question keeps only what it needs", () => {
+  const clean = cleanQuestion({ ...SHARED, extra: "<img src=x onerror=alert(1)>", topicKey: "note-1" }, ["WRONG_FACT"]);
+  assert.deepEqual(clean, SHARED);
+  assert.equal(cleanQuestion({ ...SHARED, error_type: "MADE_UP" }, ["WRONG_FACT"]).error_type, null);
+  assert.equal(cleanQuestion({ ...SHARED, prompt: "x".repeat(900) }).prompt.length, 400);
+});
+
+test("a shared question that cannot be played is dropped", () => {
+  for (const broken of [null, "text", [], { ...SHARED, kind: "OTHER" }, { ...SHARED, answer: "zzz" }, { ...SHARED, reasons: ["x", "y"] }, { ...SHARED, reason: "zzz" }, { ...SHARED, quote: "" }, { ...SHARED, options: ["a", 7, "b"] }, { ...SHARED, options: "abc" }]) {
+    assert.equal(cleanQuestion(broken), null, JSON.stringify(broken));
+  }
 });

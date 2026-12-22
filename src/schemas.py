@@ -110,6 +110,19 @@ class Feedback(Strict):
     verdict: Literal["GOT_IT", "PARTLY", "NOT_YET"]
 
 
+class Tutor(Strict):
+    """Why the student's choice was wrong, in a few words."""
+
+    explanation: str
+
+
+class ChatAnswer(Strict):
+    """An answer about the notes, with the numbers of the sentences that prove it. No sentence, no answer."""
+
+    answer: str
+    sources: list[int]
+
+
 # --- Safe to play -----------------------------------------------------------
 
 

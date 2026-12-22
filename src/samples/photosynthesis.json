@@ -154,7 +154,7 @@
         "Glucose is broken down there to release energy",
         "The tubes there burn the sugar while they are carrying it along"
       ],
-      "right_reason": 2,
+      "right_reason": 1,
       "error_type": null
     },
     {
@@ -226,7 +226,7 @@
         "It happens in the stroma of the chloroplast",
         "It takes place in the mitochondria, right next to respiration"
       ],
-      "right_reason": 2,
+      "right_reason": 1,
       "error_type": "TERM_CONFUSION"
     },
     {

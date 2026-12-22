@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 import httpx
 from dotenv import load_dotenv
@@ -18,11 +18,11 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
-from ai_engine import GenerationError, QuotaError, build_quest, grade_reason
+from ai_engine import GenerationError, QuotaError, answer_from_notes, build_quest, explain_mistake, grade_reason
 from schemas import BATCH, MAX_QUESTIONS, MIN_QUESTIONS, Kind, More, Question, QuestPack, QuestPublic, public
-from text_loader import NotesError, load_notes, load_pdf
+from text_loader import MAX_CHARS, MAX_LONG_CHARS, NotesError, load_file, load_notes
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -44,14 +44,17 @@ MAX_QUESTS_PER_VISITOR = 5  # with an account, or when there are no accounts
 MAX_QUESTS_PER_GUEST = 2 if ACCOUNTS else MAX_QUESTS_PER_VISITOR
 MAX_REASONS_PER_DAY = 45  # they share the quota of the model that checks the quests
 MAX_REASONS_PER_VISITOR = 10
+MAX_CHATS_PER_ACCOUNT = 10
+MAX_CHATS_PER_DAY = 60
 MAX_FAILURES_PER_VISITOR = 3  # a failed game costs AI quota too, even if it does not count as one of theirs
 MAX_PDFS_PER_VISITOR = 10
-PDF_SLOT = asyncio.Semaphore(1)  # one PDF at a time: a heavy one must not take all the memory
+PDF_SLOT = asyncio.Semaphore(1)  # one file at a time: a heavy one must not take all the memory
+WINDOW = 40  # sentences the AI reads in one go: the cost of a part stays the same however long the notes are
 
-TOO_BIG = "This PDF is too big. Use one up to 2 MB and 10 pages."
+TOO_BIG = "This file is too big. Use one up to 2 MB and 10 pages."
 NO_QUOTA = "We can't take more notes right now. Try one of our topics."
 NO_QUOTA_LEFT = "You have used your own notes {} times today. Try one of our topics{}."
-NO_PDFS = "You have sent many PDFs today. Paste your notes instead."
+NO_PDFS = "You have sent many files today. Paste your notes instead."
 AI_FAILED = "That didn't work. Try again, or pick one of our topics."
 EXPIRED = "This game has expired. Start a new one."
 
@@ -116,8 +119,8 @@ SESSIONS: dict[str, Session] = {}
 
 
 def fresh_quota() -> dict:
-    counters = {name: Counter() for name in ("visitors", "explainers", "failed", "parts", "pdfs")}
-    return {"day": date.today(), "used": 0, "explained": 0, **counters}
+    counters = {name: Counter() for name in ("visitors", "explainers", "failed", "parts", "pdfs", "chatters")}
+    return {"day": date.today(), "used": 0, "explained": 0, "chats": 0, **counters}
 
 
 quota = fresh_quota()
@@ -198,9 +201,13 @@ def use_quota(visitor: str, limit: int) -> None:
 
 def solution(session: Session, question: Question) -> dict:
     """What the student sees once the question is over."""
+    at = question.source_sentence_id - 1
     return {
         "reason": question.reasons[question.right_reason],
-        "quote": session.sentences[question.source_sentence_id - 1],
+        "quote": session.sentences[at],
+        # The sentences around the proof, so that the student sees it inside their own notes.
+        "before": session.sentences[at - 1] if at > 0 else "",
+        "after": session.sentences[at + 1] if at + 1 < len(session.sentences) else "",
         "error_type": question.error_type,
     }
 
@@ -286,6 +293,7 @@ async def create_quest(
 ) -> QuestPublic:
     account = await account_of(request)
     visitor = visitor_of(request, account)
+    longest = MAX_LONG_CHARS if account else MAX_CHARS  # an account can send longer notes
     try:
         if file is not None:
             new_day()
@@ -294,15 +302,15 @@ async def create_quest(
             quota["pdfs"][visitor] += 1
             data = await file.read()
             async with PDF_SLOT:
-                sentences = await run_in_threadpool(load_pdf, data)
+                sentences = await run_in_threadpool(load_file, data, file.filename or "", longest)
         else:
-            sentences = await run_in_threadpool(load_notes, text)
+            sentences = await run_in_threadpool(load_notes, text, longest)
     except NotesError as error:
         raise HTTPException(400, str(error)) from error
     limit = MAX_QUESTS_PER_VISITOR if account else MAX_QUESTS_PER_GUEST
     use_quota(visitor, limit)
     try:
-        pack = await run_in_threadpool(build_quest, sentences)
+        pack = await run_in_threadpool(build_quest, sentences[:WINDOW])
     except GenerationError as error:
         quota["visitors"][visitor] -= 1  # our failure, not theirs
         quota["failed"][visitor] += 1
@@ -342,6 +350,7 @@ async def more(quest_id: str, have: int | None = Query(None, ge=0, le=MAX_QUESTI
     quota["parts"][session.owner] += 1
     session.writing = True
     try:
+        free = free[:WINDOW]
         pack = await run_in_threadpool(build_quest, [session.sentences[i - 1] for i in free], 1)
     except GenerationError as error:
         quota["used"] -= 1
@@ -457,6 +466,59 @@ async def explain(request: Request, quest_id: str, body: Explanation) -> dict:
         reply = {"reasons": question.reasons}
     state.replies["explain"] = (text, reply)
     return reply
+
+
+class Chat(BaseModel):
+    question: str = Field(min_length=1, max_length=300)
+    earlier: list[Annotated[str, StringConstraints(max_length=600)]] = Field(default_factory=list, max_length=6)  # what was said before, oldest first
+
+
+@app.post("/api/quest/{quest_id}/tutor")
+async def tutor(request: Request, quest_id: str, body: Turn) -> dict:
+    """Why the choice was wrong. Only after the question is over, so that it can never be a hint."""
+    session, question, state = find_turn(quest_id, body.index)
+    if state.step != "done":
+        raise HTTPException(409, "Finish the question first.")
+    if "tutor" in state.replies:
+        return state.replies["tutor"][1]
+    if "answer" not in state.replies or state.replies["answer"][1]["correct"]:
+        raise HTTPException(409, "There is no mistake to explain.")
+    if not may_explain(visitor_of(request)):
+        raise HTTPException(429, "You have used all the explanations of today.")
+    chosen = question.options[state.replies["answer"][0]]
+    try:
+        text = await run_in_threadpool(
+            explain_mistake, statement_of(question), chosen, question.options[question.right_option], solution(session, question)["quote"]
+        )
+    except GenerationError as error:
+        raise HTTPException(502, AI_FAILED) from error
+    reply = {"explanation": text}
+    state.replies["tutor"] = (0, reply)
+    return reply
+
+
+@app.post("/api/quest/{quest_id}/chat")
+async def chat(request: Request, quest_id: str, body: Chat) -> dict:
+    """Questions about the notes of a finished game, for accounts. Every answer shows the sentences it comes from."""
+    account = await account_of(request)
+    if not account:
+        raise HTTPException(401, "Sign in to ask about your notes.")
+    session = find_session(quest_id)
+    if any(turn.step != "done" for turn in session.turns):
+        raise HTTPException(409, "Finish the game first.")
+    new_day()
+    if quota["chatters"][account] >= MAX_CHATS_PER_ACCOUNT or quota["chats"] >= MAX_CHATS_PER_DAY:
+        raise HTTPException(429, "You have asked all your questions of today.")
+    quota["chatters"][account] += 1
+    quota["chats"] += 1
+    try:
+        answer, sources = await run_in_threadpool(answer_from_notes, session.sentences, body.earlier, body.question.strip())
+    except GenerationError as error:
+        quota["chatters"][account] -= 1
+        quota["chats"] -= 1
+        raise HTTPException(502, AI_FAILED) from error
+    left = MAX_CHATS_PER_ACCOUNT - quota["chatters"][account]
+    return {"answer": answer, "sources": [{"n": n, "text": session.sentences[n - 1]} for n in sources], "left": left}
 
 
 @app.post("/api/quest/{quest_id}/report", status_code=204)
