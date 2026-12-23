@@ -34,6 +34,7 @@ from schemas import (
     BATCH,
     MIN_QUESTIONS,
     ChatAnswer,
+    Checks,
     TRUE_OR_FALSE,
     Draft,
     DraftQuestion,
@@ -518,6 +519,17 @@ def _log_failure(step: str, model: str, error: Exception) -> None:
     log.warning("%s failed with %s: %s", step, model, reason)
 
 
+def tally(written: Draft, draft: Draft, right: Draft) -> Checks:
+    """`draft` is what the code left of `written`, and `right` is what the checkers left of `draft`."""
+
+    def texts(some: Draft) -> list[str]:
+        return [getattr(item, "text", None) or item.question for name in ITEMS for item in getattr(some, name)]
+
+    kept = texts(right)
+    refused = [text for text in texts(draft) if text not in kept]
+    return Checks(written=len(texts(written)), thrown=len(texts(written)) - len(kept), example=refused[0] if refused else "")
+
+
 def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
     rng = random.Random()
     out_of_quota = False
@@ -530,7 +542,8 @@ def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
         if time.monotonic() > deadline:
             break
         try:
-            draft = clean(ask(writer, WRITER_PROMPT, writer_request(sentences), Draft, deadline=deadline), sentences)
+            written = ask(writer, WRITER_PROMPT, writer_request(sentences), Draft, deadline=deadline)
+            draft = clean(written, sentences)
         except (GroqError, ValueError) as error:
             _log_failure("writing", writer, error)
             out_of_quota |= isinstance(error, RateLimitError)
@@ -542,7 +555,9 @@ def build_quest(sentences: list[str], fewest: int = MIN_QUESTIONS) -> QuestPack:
             if time.monotonic() > deadline:
                 break
             try:
-                return best_pack(*check_facts(draft, sentences, checker, rng, deadline), sentences, rng, fewest)
+                good, right = check_facts(draft, sentences, checker, rng, deadline)
+                pack = best_pack(good, right, sentences, rng, fewest)
+                return pack.model_copy(update={"checks": tally(written, draft, right)})
             except (GroqError, ValueError) as error:
                 _log_failure("checking", checker, error)
                 out_of_quota |= isinstance(error, RateLimitError)

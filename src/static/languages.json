@@ -358,5 +358,8 @@
 "Reasons you write yourself": ["Porqués que escribes tú", "Raisons que tu écris toi-même", "Perché che scrivi tu", "Porquês que escreves tu", "Gründe, die du selbst schreibst"],
 "A few": ["Algunos", "Quelques-unes", "Alcuni", "Alguns", "Einige"],
 "All of them": ["Todos", "Toutes", "Tutti", "Todos", "Alle"],
-"None, I just pick": ["Ninguno, solo elijo", "Aucune, je choisis seulement", "Nessuno, scelgo e basta", "Nenhum, só escolho", "Keine, ich wähle nur aus"]
+"None, I just pick": ["Ninguno, solo elijo", "Aucune, je choisis seulement", "Nessuno, scelgo e basta", "Nenhum, só escolho", "Keine, ich wähle nur aus"],
+"The AI wrote {n} questions. The checks threw out {bad} of them, and you play the best ones.": ["La IA escribió {n} preguntas. Las comprobaciones descartaron {bad}, y tú juegas las mejores.", "L'IA a écrit {n} questions. Les vérifications en ont écarté {bad}, et tu joues les meilleures.", "L'IA ha scritto {n} domande. I controlli ne hanno scartate {bad}, e tu giochi le migliori.", "A IA escreveu {n} perguntas. As verificações descartaram {bad}, e tu jogas as melhores.", "Die KI hat {n} Fragen geschrieben. Die Prüfungen haben {bad} davon aussortiert, und du spielst die besten."],
+"Behind this game": ["Detrás de esta partida", "Les coulisses de cette partie", "Dietro questa partita", "Por trás deste jogo", "Hinter diesem Spiel"],
+"This one did not pass, so you did not have to answer it:": ["Esta no pasó, así que no has tenido que responderla:", "Celle-ci n'a pas été acceptée, donc tu n'as pas eu à y répondre :", "Questa non è passata, quindi non hai dovuto rispondere:", "Esta não passou, por isso não tiveste de responder:", "Diese hier wurde nicht akzeptiert, also musstest du sie nicht beantworten:"]
 }

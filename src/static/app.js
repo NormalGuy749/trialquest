@@ -1551,6 +1551,21 @@ async function localReply({ index, step, choice, write, text, skip }) {
 let latestAttempt = null;
 
 // `spare` is the saved note, whose questions are played again if the AI cannot write new ones.
+// What the AI wrote and what did not pass: the numbers are the real ones of this game.
+const checksText = ({ written, thrown }) => t("The AI wrote {n} questions. The checks threw out {bad} of them, and you play the best ones.", { n: written, bad: thrown });
+
+function behindTheGame() {
+  const { checks } = game.quest;
+  if (!checks) return null;
+  return el(
+    "section",
+    { class: "weak" },
+    el("h2", {}, "Behind this game"),
+    el("p", {}, checksText(checks)),
+    checks.example && el("p", {}, "This one did not pass, so you did not have to answer it: ", el("q", { lang: game.quest.language }, raw(checks.example))),
+  );
+}
+
 async function startOwnNotes({ length = howMany(), spare = null, notice = "" } = {}) {
   const body = new FormData();
   if (notes.file) body.append("file", notes.file);
@@ -1569,6 +1584,7 @@ async function startOwnNotes({ length = howMany(), spare = null, notice = "" } =
     if (quest.notes) Object.assign(notes, { text: quest.notes, file: null });
     const saved = keepNote(notes.title.trim() || quest.topic);
     if (quest.planned < length) notice = t("Today's free AI quota only has room for {n} questions.", { n: quest.planned });
+    if (quest.checks) notice ||= checksText(quest.checks);
     startGame(quest, { isSample: false, topicKey: notes.id, notice: saved ? notice : NOT_SAVED });
     writeMore(game);
   } catch (error) {
@@ -1740,6 +1756,11 @@ async function writeMore(asked) {
       added = reply.questions.length;
       quest.questions.push(...reply.questions);
       quest.planned = reply.planned;
+      if (quest.checks && reply.checks) {
+        quest.checks.written += reply.checks.written;
+        quest.checks.thrown += reply.checks.thrown;
+        quest.checks.example ||= reply.checks.example;
+      }
       if (game === asked) keepGame();
     } catch (error) {
       if (error.status === 404) failures = TRIES;
@@ -2280,6 +2301,7 @@ function results() {
         el("ul", {}, weak.quotes.map((quote) => el("li", {}, el("q", {}, raw(quote))))),
       ),
     el("ul", { class: "rows log" }, rows),
+    behindTheGame(),
     keepDeck(),
     chatPanel(),
     el(

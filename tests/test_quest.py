@@ -918,6 +918,17 @@ def test_each_model_covers_for_the_other(monkeypatch, fail, expected):
     assert ", ".join(" ".join(c) for c in calls) == expected
 
 
+def test_the_student_can_see_what_did_not_pass(monkeypatch):
+    run_build(monkeypatch, {})
+    assert ai_engine.build_quest(SENTENCES).checks.thrown == 0
+    written = Draft.model_validate(raw_draft())
+    draft = written.model_copy(update={"what_ifs": written.what_ifs[1:]})  # one that the code drops
+    right = draft.model_copy(update={"questions": draft.questions[1:]})  # and one that the checkers do not accept
+    checks = ai_engine.tally(written, draft, right)
+    assert (checks.written, checks.thrown) == (sum(len(getattr(written, name)) for name in ai_engine.ITEMS), 2)
+    assert checks.example == draft.questions[0].question
+
+
 @pytest.mark.parametrize("problem", ["network", "rejects"])
 def test_unchecked_material_is_never_used(monkeypatch, problem):
     run_build(monkeypatch, {("check", model): problem for model in ("judge", "big", "small")})

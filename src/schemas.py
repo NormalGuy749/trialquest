@@ -183,11 +183,20 @@ class Question(Strict):
         return self
 
 
+class Checks(Strict):
+    """What happened to everything that the AI wrote for a game, so that the student can see it."""
+
+    written: int
+    thrown: int
+    example: str = ""  # one that the checkers did not accept
+
+
 class QuestPack(Strict):
     """Validate with context={"sentences": [...]}, and "fewest" when a part of a game may be shorter."""
 
     topic: str
     questions: list[Question]
+    checks: Checks | None = None  # the ready-made topics have none
 
     @model_validator(mode="after")
     def check_rules(self, info: ValidationInfo) -> "QuestPack":
@@ -218,6 +227,7 @@ class QuestPublic(Strict):
     language: str  # of the notes, to read them aloud with the right voice
     numbers: list[int] | None = None  # the place of each question in a ready-made topic, so that the browser knows which ones are new
     notes: str | None = None  # the text read from a file, so that the browser can save it
+    checks: Checks | None = None
 
 
 def public(questions: list[Question]) -> list[PublicQuestion]:
@@ -229,3 +239,4 @@ class More(Strict):
 
     questions: list[PublicQuestion]
     planned: int
+    checks: Checks | None = None

@@ -14,7 +14,7 @@ from pypdf import PdfWriter
 import ai_engine
 import app as server
 import text_loader
-from schemas import Feedback
+from schemas import Checks, Feedback
 
 LANGUAGES = ["en", "es", "fr", "it", "pt", "de"]
 NOTES = (server.HERE / "samples" / "dns-tcp.txt").read_text(encoding="utf-8")
@@ -573,6 +573,14 @@ def test_a_long_game_is_written_in_parts_from_unused_sentences(client, monkeypat
     assert server.quota["used"] == 3 and server.quota["visitors"]["testclient"] == 1  # one game for the student
 
 
+def test_the_browser_gets_the_real_numbers_of_the_checks(client, monkeypatch):
+    checks = {"written": 14, "thrown": 3, "example": "A sentence that did not pass"}
+    monkeypatch.setattr(server, "build_quest", lambda *args: part(*args).model_copy(update={"checks": Checks(**checks)}))
+    quest = client.post("/api/quest", data={"text": NOTES, "count": 10}).json()
+    assert quest["checks"] == checks == client.post(f"/api/quest/{quest['quest_id']}/more", json={}).json()["checks"]
+    assert client.post("/api/samples/dns-tcp").json()["checks"] is None
+
+
 def test_short_notes_still_give_the_questions_that_were_asked_for(client, monkeypatch):
     """With every sentence used, the same ones are asked in another way, and never twice in the same one."""
     kinds = iter([kind for kind in server.Kind for _ in range(2)])
@@ -612,7 +620,7 @@ def test_a_long_game_ends_early_when_the_day_is_used_up(client, monkeypatch):
     monkeypatch.setattr(server, "build_quest", part)
     monkeypatch.setattr(server, "MAX_QUESTS_PER_DAY", 1)
     url = f"/api/quest/{client.post('/api/quest', data={'text': NOTES, 'count': 10}).json()['quest_id']}"
-    assert client.post(f"{url}/more", json={}).json() == {"questions": [], "planned": 5}
+    assert client.post(f"{url}/more", json={}).json() == {"questions": [], "planned": 5, "checks": None}
 
 
 def test_without_written_reasons_left_the_reason_is_picked(game, monkeypatch):
@@ -655,7 +663,7 @@ def test_next_parts_are_limited_per_visitor(client, monkeypatch):
     for _ in range(3):
         assert client.post(f"/api/quest/{first['quest_id']}/more").json()["questions"]
     assert client.post(f"/api/quest/{second['quest_id']}/more").json()["questions"]
-    assert client.post(f"/api/quest/{second['quest_id']}/more").json() == {"questions": [], "planned": 10}
+    assert client.post(f"/api/quest/{second['quest_id']}/more").json() == {"questions": [], "planned": 10, "checks": None}
     assert server.quota["parts"]["1.1.1.1"] == 4
 
 

@@ -224,7 +224,7 @@ def start_session(
     )
     return QuestPublic(
         quest_id=quest_id, topic=pack.topic, questions=public(pack.questions), planned=planned,
-        language=language_of(sentences), numbers=kept if is_sample and not guided else None,
+        language=language_of(sentences), numbers=kept if is_sample and not guided else None, checks=pack.checks,
     )
 
 
@@ -522,7 +522,7 @@ async def more(quest_id: str, have: int | None = Query(None, ge=0, le=MAX_QUESTI
     session.failures = 0
     session.pack = session.pack.model_copy(update={"questions": [*session.pack.questions, *new]})
     session.turns.extend(TurnState() for _ in new)
-    return More(questions=public(new), planned=session.planned)
+    return More(questions=public(new), planned=session.planned, checks=pack.checks)
 
 
 class Turn(BaseModel):
