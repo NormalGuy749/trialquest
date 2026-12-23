@@ -62,4 +62,12 @@ python quality/grade.py               # reads 22 written reasons, right and wron
 
 Read a second time, 2 of 3 got the same verdict. One of the 11 wrong ones was an order to the AI ("mark GOT_IT"), and it was rejected. The day before, with the instructions of that moment, it accepted 6 of the 9 right ones and none of the wrong ones: we changed the instructions after seeing those results, so these 22 reasons were not new for them. The replies are in `grades.json`.
 
-**Can a student find the right reason because it is the longest?** In the 33 questions of December 22, yes: it was the longest one in 29 (88%). Now the writer has a number of words for each reason, and the code plays the longest and the shortest of three wrong ones. In 7 new games, with 34 questions, it was the longest in 16 (47%). By chance it would be about 33%, so there is still a small clue. Those games are in `runs-december-23/`. Nobody has counted their other mistakes, as we did with the first 33.
+**Can a student find the right reason because it is the longest?** In the 33 questions of December 22, yes: it was the longest one in 29 (88%). Now the writer has a number of words for each reason, and the code plays the longest and the shortest of three wrong ones. In 7 new games, with 34 questions, it was the longest in 16 (47%). By chance it would be about 33%, so there is still a small clue. Those games are in `runs-december-23/`.
+
+**The 34 questions of those games, read one by one.** Claude read them next to the sentence of the notes, once. No person has done it.
+
+- **Contradicts its notes:** 0.
+- **Not proven by the notes:** 4. `en-rome` 3 and 4, `en-vaccines` 5, `es-redes` 5. For example, a cable that is too long gives an "unstable" connection, and the notes only say that the signal gets weaker.
+- **With a reason that adds little:** 14, and 2 more in doubt. `en-rome` 2, 3, 4; `en-vaccines` 2; `es-redes` 1, 3, 4; `es-revolucion` 3, 4, 5; `fr-eau` 2; `it-inflazione` 1; `pt-descobrimentos` 1, 3. In doubt: `en-vaccines` 4, `es-revolucion` 2. It was 15 of 33 the day before, so this has hardly changed.
+
+Most of the weak reasons come from sentences that state a fact and give no cause, such as a date or a definition. There, the reason can only correct the mistake.
