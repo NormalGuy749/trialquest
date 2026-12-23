@@ -215,11 +215,12 @@ export function streak(days, now = today()) {
 const sameQuestion = (a, b) =>
   a.topicKey === b.topicKey && a.prompt === b.prompt && [...a.options].sort().join() === [...b.options].sort().join();
 
-// Both right is worth 3. Only the answer, or only the reason, 1. Neither, nothing. "partly" is not right yet.
+// Both right is worth 3. Only the answer, or only the reason, 1. Neither, nothing.
+// The right answer with a reason that is "partly" right is worth 2, but the card stays to be reviewed.
 export const BOTH_POINTS = 3;
 export function grade(right, why) {
   const hits = Number(right) + Number(why === "got");
-  return { tier: ["missed", "half", "got"][hits], points: [0, 1, BOTH_POINTS][hits] };
+  return { tier: ["missed", "half", "got"][hits], points: right && why === "partly" ? 2 : [0, 1, BOTH_POINTS][hits] };
 }
 
 // What to study after a game: the kind of mistake made most often, and the sentences behind it. One miss is not a habit.

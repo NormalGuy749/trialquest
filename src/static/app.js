@@ -495,6 +495,7 @@ function home() {
       el("section", {}, el("h2", { id: "decks", tabindex: -1 }, "Ready-made decks"), el("ul", { class: "decks" }, ready.map((topic) => deck({ ...topic, text: wonText(topic) }))), ready.length === 0 && samplesError && [el("p", { class: "alert", role: "alert" }, samplesError), secondary("Try again", loadSamples)]),
     ),
     (played.length > 0 || practice) && el("section", { class: "shelves" }, el("h2", {}, "Your cards"), [...played, ...(practice ? [practice] : [])].map((topic, i) => shelf(topic, i === 0))),
+    el("p", { class: "privacy" }, "Made by Ángel, for ForgeHacks 2026"),
   );
 }
 

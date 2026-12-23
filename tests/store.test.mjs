@@ -152,7 +152,8 @@ test("the progress of one person never goes into the account of another", () => 
 
 test("points: both right 3, only one of them 1, neither 0", () => {
   assert.deepEqual(grade(true, "got"), { tier: "got", points: 3 });
-  for (const one of [grade(true, "missed"), grade(true, "partly"), grade(false, "got")]) assert.deepEqual(one, { tier: "half", points: 1 });
+  for (const one of [grade(true, "missed"), grade(false, "got")]) assert.deepEqual(one, { tier: "half", points: 1 });
+  assert.deepEqual(grade(true, "partly"), { tier: "half", points: 2 });
   for (const none of [grade(false, "missed"), grade(false, "partly")]) assert.deepEqual(none, { tier: "missed", points: 0 });
 });
 

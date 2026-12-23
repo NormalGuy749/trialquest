@@ -22,7 +22,7 @@ Rereading notes feels like studying, but it rarely shows you what you got wrong.
 4. **See the proof:** the original sentence, marked inside your notes.
 5. At the end, a list separates what you answered from what you could explain, points at the kind of mistake you repeat, and gives you the sentences to read again. You can download it.
 
-Getting both right is worth 3 points, only one of them is worth 1, and neither is worth none. You keep the card only if you knew why.
+Getting both right is worth 3 points, the right answer with a reason that is almost right is worth 2, only one of them is worth 1, and neither is worth none. You keep the card only if you knew why.
 
 ![The reason written by the student, with what they got and what was missing](screenshots/written.png)
 
