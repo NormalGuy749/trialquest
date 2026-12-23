@@ -417,6 +417,9 @@ summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margi
 .rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); padding: var(--s4) 0; font-size: var(--t2); font-weight: 600; }
 .rows li + li { border-top: 1px solid var(--line); }
 .rows li, .privacy-page p { overflow-wrap: anywhere; }
+.rows .liked summary { justify-content: flex-start; font-size: var(--t1); }
+.rows .liked summary::after { margin-left: var(--s3); }
+.library .rows .liked li { padding: var(--s2) 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: var(--t1); font-weight: 400; }
 .page > .rows, .cols > .panel { margin-top: var(--s5); padding: var(--inside); border-radius: var(--r-panel); background: var(--band); }
 .panel > :first-child { margin-top: 0; }
 .page > .rows, .panel:has(> .rows) { padding-block: var(--s2); }
@@ -565,12 +568,12 @@ body[data-menu="none"] #side-toggle { display: none; }
 .music { position: relative; }
 .music[aria-pressed="false"]::after { content: ""; position: absolute; width: 30px; border-top: 2.4px solid; transform: rotate(45deg); } /* crossed out: off */
 .minis { display: flex; gap: var(--s2); }
-.minis li { width: 19px; height: 27px; border-radius: var(--r-detail); background: var(--hole); }
-.minis .now { background: var(--ink); }
-.minis .got { background: var(--green); }
+.minis li { width: 19px; height: 27px; border-radius: var(--r-detail); box-shadow: inset 0 0 0 2px var(--soft); }
+.minis .now { box-shadow: none; background: var(--ink); }
+.minis .got { box-shadow: none; background: var(--green); }
 /* Not only the colour: an almost is shorter, and a miss the shortest */
-.minis .half { background: var(--yellow); clip-path: inset(35% 0 0 round var(--r-detail)); }
-.minis .missed { background: var(--red); clip-path: inset(65% 0 0 round var(--s1)); }
+.minis .half { box-shadow: none; background: var(--yellow); clip-path: inset(35% 0 0 round var(--r-detail)); }
+.minis .missed { box-shadow: none; background: var(--red); clip-path: inset(65% 0 0 round var(--s1)); }
 /* A long game has its marks in two rows of ten */
 .minis.many { display: grid; grid-template-columns: repeat(10, auto); gap: var(--s1); }
 .minis.many li { width: 0.5625rem; height: 0.8125rem; border-radius: var(--r-detail); }

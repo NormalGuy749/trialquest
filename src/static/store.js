@@ -3,10 +3,11 @@
 const KEY = "trialquest-progress";
 const MAX_MISSES = 60;
 const MAX_CARDS = 300;
-const MAX_SAVED = 20; // questions kept with each of your notes
+const MAX_SAVED = 40; // questions kept with each of your notes: a new game avoids them
+const MAX_LIKED = 60;
 export const WELCOME_POINTS = 20;
 const RECENT = 10; // how many questions decide how well you know a topic
-const empty = () => ({ points: 0, days: [], topics: {}, mistakes: {}, misses: [], cards: [], notes: [], tutorial: false, back: "plain", scarf: false, profile: null, time: null, paid: null, gone: [] });
+const empty = () => ({ points: 0, days: [], topics: {}, mistakes: {}, misses: [], liked: [], cards: [], notes: [], tutorial: false, back: "plain", scarf: false, profile: null, time: null, paid: null, gone: [] });
 
 let memory = empty();
 
@@ -106,7 +107,7 @@ function fromFile(text) {
     return null;
   }
   if (file?.app !== "trialquest" || !isObject(file.progress)) return null;
-  const { points, days, topics, mistakes, misses, cards, notes, profile } = file.progress;
+  const { points, days, topics, mistakes, misses, liked, cards, notes, profile } = file.progress;
   return {
     settings: isObject(file.settings) ? file.settings : {},
     points: Number.isFinite(points) && points > 0 ? points : 0,
@@ -114,6 +115,7 @@ function fromFile(text) {
     topics: objectsOf(topics, ({ title, recent, when, seen }) => isText(title) && Array.isArray(recent) && recent.length > 0 && Number.isFinite(when) && (seen === undefined || (Array.isArray(seen) && seen.every(Array.isArray)))),
     mistakes: objectsOf(mistakes, ({ seen, missed }) => Number.isFinite(seen) && Number.isFinite(missed)),
     misses: listOf(misses, savedQuestion),
+    liked: listOf(liked, savedQuestion),
     cards: listOf(cards, (card) => isObject(card) && [card.topicKey, card.prompt, card.answer, card.reason].every(isText) && Array.isArray(card.options) && card.options.every(isText) && card),
     notes: listOf(notes, (note) => isObject(note) && [note.id, note.title, note.text].every(isText) && { id: note.id, title: note.title.slice(0, 60), text: note.text.slice(0, 50000), questions: listOf(note.questions, savedQuestion).slice(-MAX_SAVED) }),
     profile: isObject(profile) ? profile : null,
@@ -132,6 +134,7 @@ export function importData(text) {
     for (const [id, topic] of Object.entries(data.topics)) if (!(state.topics[id]?.when >= topic.when)) state.topics[id] = topic;
     for (const [type, counts] of Object.entries(data.mistakes)) if (!(state.mistakes[type]?.seen >= counts.seen)) state.mistakes[type] = counts;
     state.misses = union(state.misses, data.misses, sameQuestion).slice(-MAX_MISSES);
+    state.liked = union(state.liked, data.liked, sameQuestion).slice(-MAX_LIKED);
     state.cards = union(state.cards, data.cards, sameQuestion).slice(-MAX_CARDS);
     state.notes = union(state.notes, data.notes, (a, b) => a.id === b.id);
     state.profile ??= data.profile;
@@ -179,6 +182,7 @@ export function rebase(local, row, user) {
     topics,
     mistakes,
     misses: union(saved.misses, local.misses, sameQuestion).filter(alive).slice(-MAX_MISSES),
+    liked: union(saved.liked, local.liked, sameQuestion).filter(alive).slice(-MAX_LIKED),
     cards: union(saved.cards, local.cards, sameQuestion).filter(alive).slice(-MAX_CARDS),
     notes: union(local.notes, saved.notes, (a, b) => a.id === b.id).filter(alive),
     gone,
@@ -194,7 +198,7 @@ export function rebase(local, row, user) {
 
 export const reset = () => {
   forgetGame(); // the half-played games are progress too
-  return update((state) => Object.assign(state, empty(), { notes: state.notes, gone: state.gone, tutorial: true }));
+  return update((state) => Object.assign(state, empty(), { notes: state.notes, liked: state.liked, gone: state.gone, tutorial: true }));
 };
 
 // Days are whole numbers in the student's own time zone.
@@ -328,6 +332,11 @@ export function record(question, { right, why, points }) {
   return earned;
 }
 
+// The questions the student wants to keep, from any deck.
+export const isLiked = (question) => read().liked.some((other) => sameQuestion(other, question));
+export const setLiked = (question, on) =>
+  update((state) => (state.liked = [...state.liked.filter((other) => !sameQuestion(other, question)), ...(on ? [question] : [])].slice(-MAX_LIKED)));
+
 const markToday = (state) => {
   if (!state.days.includes(today())) state.days = [...state.days, today()].slice(-400);
 };
@@ -370,7 +379,7 @@ export const saveNote = (note) =>
     // A new name goes to Progress and Review too.
     if (before && before.title !== note.title) {
       if (state.topics[note.id]) state.topics[note.id].title = note.title;
-      for (const miss of state.misses) if (miss.topicKey === note.id) miss.topic = note.title;
+      for (const miss of [...state.misses, ...state.liked]) if (miss.topicKey === note.id) miss.topic = note.title;
     }
     state.notes = [questions ? { ...note, questions } : note, ...state.notes.filter(({ id }) => id !== note.id)];
     state.gone = state.gone.filter((id) => id !== note.id);
@@ -383,6 +392,7 @@ export const deleteNote = (id) =>
     keepDraft(id, null);
     state.gone = [...state.gone, id].slice(-200);
     state.misses = state.misses.filter(({ topicKey }) => topicKey !== id);
+    state.liked = state.liked.filter(({ topicKey }) => topicKey !== id);
     state.cards = state.cards.filter(({ topicKey }) => topicKey !== id);
     delete state.topics[id];
   });

@@ -28,7 +28,6 @@ from text_loader import (
     FILE_TOO_BIG,
     LANGUAGE_NAMES,
     MAX_OFFICE_BYTES,
-    MIN_SENTENCES,
     NotesError,
     detect_language,
     language_name,
@@ -69,6 +68,8 @@ PDF_SLOT = asyncio.Semaphore(1)  # one file at a time: a heavy one must not take
 TEXT_SLOTS = asyncio.Semaphore(2)  # a text made to be slow takes seconds, and must not stop the games of the others
 WINDOW = 40  # sentences the AI reads in one go: the cost of a part stays the same however long the notes are
 MAX_WINDOW_CHARS = 7_000
+ENOUGH = 12  # sentences to choose from: with fewer new ones, the ones asked longest ago come back
+MAX_ASKED = 60  # what the browser may say that it has already played
 RUN = 8  # sentences in a row, so that the AI sees each idea complete
 
 TOO_BIG = FILE_TOO_BIG
@@ -143,6 +144,7 @@ class Session:
     failures: int = 0
     owner: str = ""  # who started it: an account or an address
     most_parts: int = 0  # how many next parts its owner may have written in a day
+    asked: list[tuple[str, int]] = field(default_factory=list)  # in the games before this one
 
 
 SESSIONS: dict[str, Session] = {}
@@ -168,6 +170,20 @@ def unseen_first(kinds: list[Kind], count: int, seen: list[int]) -> list[int]:
     new.sort(key=turns.get)
     old = [n for n in dict.fromkeys(seen) if n < len(kinds)]
     return sorted([*new, *old][:count])
+
+
+def asked_before(given: list[str], sentences: list[str]) -> list[tuple[str, int]]:
+    """The browser sends "KIND sentence" for each question it has saved, the oldest first. What is no longer in the notes is left out."""
+    places = {sentence: i for i, sentence in enumerate(sentences, 1)}
+    pairs = [item.partition(" ")[::2] for item in given[-MAX_ASKED:]]
+    return [(kind, places[sentence]) for kind, sentence in pairs if sentence in places]
+
+
+def still_free(total: int, asked: list[int]) -> list[int]:
+    """The sentences that no question has used. If they are few, also the ones used longest ago."""
+    last = {n: when for when, n in enumerate(asked)}
+    new = [n for n in range(1, total + 1) if n not in last]
+    return sorted(new + sorted(last, key=last.get)[: max(0, ENOUGH - len(new))])
 
 
 def spread(free: list[int], sentences: list[str]) -> list[int]:
@@ -204,6 +220,7 @@ quota = fresh_quota()
 def start_session(
     sentences: list[str], pack: QuestPack, is_sample: bool, count: int, owner: str,
     guided: bool = False, planned: int = 0, most_parts: int = 0, seen: list[int] | tuple = (),
+    asked: list[tuple[str, int]] | tuple = (),
 ) -> QuestPublic:
     kinds = [q.kind for q in pack.questions]
     kept = unseen_first(kinds, len(kinds) if guided else count, seen)
@@ -220,7 +237,7 @@ def start_session(
     planned = max(planned, len(pack.questions))
     turns = [TurnState() for _ in pack.questions]
     SESSIONS[quest_id] = Session(
-        sentences, pack, is_sample, now, turns, guided, planned, owner=owner, most_parts=most_parts
+        sentences, pack, is_sample, now, turns, guided, planned, owner=owner, most_parts=most_parts, asked=list(asked)
     )
     return QuestPublic(
         quest_id=quest_id, topic=pack.topic, questions=public(pack.questions), planned=planned,
@@ -432,6 +449,7 @@ async def create_quest(
     text: str = Form(""),
     file: UploadFile | None = File(None),
     count: int = Form(BATCH, ge=MIN_QUESTIONS, le=MAX_QUESTIONS),
+    asked: list[str] = Form([]),
 ) -> QuestPublic:
     account = await account_of(request)
     visitor = visitor_of(request, account)
@@ -448,6 +466,7 @@ async def create_quest(
                 sentences = await run_in_threadpool(load_notes, text)
     except NotesError as error:
         raise HTTPException(400, str(error)) from error
+    before = asked_before(asked, sentences)
     limit = MAX_QUESTS_PER_VISITOR if account else MAX_QUESTS_PER_GUEST
     ready = next((pack for key, (known, pack) in SAMPLES.items() if in_language(key)[0] == EXAMPLE and known == sentences), None)
     if ready:
@@ -458,7 +477,10 @@ async def create_quest(
     else:
         use_quota(visitor, limit)
         try:
-            pack = await write_part(sentences, list(range(1, len(sentences) + 1)), MIN_QUESTIONS)
+            pack = await write_part(sentences, still_free(len(sentences), [n for _, n in before]), MIN_QUESTIONS)
+            new = [q for q in pack.questions if (q.kind, q.source_sentence_id) not in before]
+            if len(new) >= MIN_QUESTIONS:
+                pack = pack.model_copy(update={"questions": new})
         except QuotaError as error:  # the free AI is busy: nobody loses anything
             quota["visitors"][visitor] -= 1
             quota["used"] -= 1
@@ -471,8 +493,10 @@ async def create_quest(
     # The game has the questions that the student asked for. The ones still missing are written while they play.
     most_parts = limit
     planned = max(min(count, len(pack.questions)), min(count, BATCH * (1 + max(0, most_parts - quota["parts"][visitor]))))
+    # The oldest first: they are the ones to repeat when there is nothing new.
+    seen = sorted((n for n, q in enumerate(pack.questions) if (q.kind, q.source_sentence_id) in before), key=lambda n: before.index((pack.questions[n].kind, pack.questions[n].source_sentence_id)))
     quest = start_session(
-        sentences, pack, is_sample=False, count=count, owner=visitor, planned=planned, most_parts=most_parts
+        sentences, pack, is_sample=False, count=count, owner=visitor, planned=planned, most_parts=most_parts, seen=seen, asked=before
     )
     if file is not None:
         quest.notes = "\n".join(sentences)
@@ -488,11 +512,8 @@ async def more(quest_id: str, have: int | None = Query(None, ge=0, le=MAX_QUESTI
     if session.writing:
         raise HTTPException(409, "The next questions are already being written.")
     have = len(session.turns)
-    used = {q.source_sentence_id for q in session.pack.questions}
-    numbers = range(1, len(session.sentences) + 1)
-    free = [i for i in numbers if i not in used]
-    if len(free) < MIN_SENTENCES:  # short notes: the same sentences, asked in another way
-        free = list(numbers)
+    # Short notes: the same sentences, asked in another way.
+    free = still_free(len(session.sentences), [n for _, n in session.asked] + [q.source_sentence_id for q in session.pack.questions])
     new_day()
     spent = quota["used"] >= MAX_QUESTS_PER_DAY or quota["parts"][session.owner] >= session.most_parts
     if have >= session.planned or spent:
@@ -504,7 +525,9 @@ async def more(quest_id: str, have: int | None = Query(None, ge=0, le=MAX_QUESTI
     try:
         pack = await write_part(session.sentences, free, 1)
         asked = {(q.kind, q.source_sentence_id) for q in session.pack.questions}
-        new = [q for q in pack.questions if (q.kind, q.source_sentence_id) not in asked][: session.planned - have]
+        new = [q for q in pack.questions if (q.kind, q.source_sentence_id) not in asked]
+        new.sort(key=lambda q: (q.kind, q.source_sentence_id) in session.asked)  # the ones of other games, last
+        new = new[: session.planned - have]
         if not new:
             raise GenerationError("every question was already asked")
     except GenerationError as error:

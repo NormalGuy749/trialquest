@@ -573,6 +573,31 @@ def test_a_long_game_is_written_in_parts_from_unused_sentences(client, monkeypat
     assert server.quota["used"] == 3 and server.quota["visitors"]["testclient"] == 1  # one game for the student
 
 
+def test_a_new_game_asks_about_what_has_not_come_out(client, monkeypatch):
+    monkeypatch.setattr(server, "build_quest", part)
+    known = [f"TRUE_FALSE {sentence}" for sentence in SENTENCES[:5]]
+    ask = lambda asked: client.post("/api/quest", data={"text": NOTES, "count": 10, "asked": asked}).json()
+    quest = ask([*known, "nonsense", "TRUE_FALSE Not in these notes."])
+    more = client.post(f"/api/quest/{quest['quest_id']}/more", json={}).json()
+    assert [q["prompt"] for q in quest["questions"] + more["questions"]] == SENTENCES[5:15]
+    # With every sentence asked, the oldest ones come back, and the game still starts.
+    everything = [f"TRUE_FALSE {sentence}" for sentence in SENTENCES]
+    assert {q["prompt"] for q in ask(everything)["questions"]} <= set(SENTENCES[:server.ENOUGH])
+
+
+def test_few_new_sentences_are_joined_by_the_oldest_ones():
+    assert server.still_free(20, [3, 1, 2]) == list(range(4, 21))
+    assert server.still_free(14, [9, 1, 5, 9]) == [n for n in range(1, 15) if n not in (5, 9)]  # 9 was asked again later
+
+
+def test_the_example_does_not_repeat_until_it_has_to(client):
+    text = client.get("/api/example").json()["text"]
+    sentences, pack = server.SAMPLES[server.EXAMPLE]
+    known = [f"{q.kind.value} {sentences[q.source_sentence_id - 1]}" for q in pack.questions[:6]]
+    quest = client.post("/api/quest", data={"text": text, "count": 5, "asked": known}).json()
+    assert not {q["prompt"] for q in quest["questions"] if q["prompt"]} & {q.prompt for q in pack.questions[:6] if q.prompt}
+
+
 def test_the_browser_gets_the_real_numbers_of_the_checks(client, monkeypatch):
     checks = {"written": 14, "thrown": 3, "example": "A sentence that did not pass"}
     monkeypatch.setattr(server, "build_quest", lambda *args: part(*args).model_copy(update={"checks": Checks(**checks)}))

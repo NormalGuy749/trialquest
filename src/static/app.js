@@ -499,7 +499,7 @@ function home() {
   const misses = store.due();
   const picture = ({ id, base, title: name, cards }) => ({ id, name, cards, picture: SAMPLE_ICONS[base] ?? "notes", onclick: () => startSample(id) });
   const ready = decksHere().map(picture);
-  const own = saved.map((note) => ({ id: note.id, name: note.title, picture: "notes", onclick: () => playNote(note) }));
+  const own = saved.map((note) => ({ id: note.id, name: note.title, picture: "notes", onclick: () => newQuestions(note) }));
   const played = [...samples.map(picture), ...own].filter(({ id }) => topics[id]).sort((a, b) => topics[b.id].when - topics[a.id].when);
   const paused = store.savedGames();
   const practice = topics["first-steps"] && { id: "first-steps", name: topics["first-steps"].title };
@@ -629,18 +629,14 @@ async function playExample() {
   startOwnNotes({ notice: "The questions for this example were already written. With your own notes, the AI writes them in about 10 seconds." });
 }
 
-// Once you have played your notes, their questions are saved and playing them again needs no AI.
-function playNote(note, length = howMany()) {
-  if ((note.questions?.length ?? 0) < length) return newQuestions(note, length);
-  replay(note, length);
-}
-
+// The saved questions of your notes, without the AI.
 function replay(note, length, notice) {
   const chosen = mix(store.missedFirst(mix(note.questions), note.id).slice(0, length));
   const questions = shuffled(chosen).map((q) => ({ ...q, topicKey: note.id, topic: note.title, isSample: false }));
   startGame({ topic: note.title, questions }, { isSample: false, topicKey: note.id, local: true, notice });
 }
 
+// Playing your notes writes new questions about what has not come out yet.
 function newQuestions(note, length = howMany()) {
   notes = { ...blankNotes(), ...note };
   startOwnNotes({ length, spare: note });
@@ -649,8 +645,24 @@ function newQuestions(note, length = howMany()) {
 // On a big screen, a page with little on it keeps the chameleon company at the bottom.
 const rest = () => el("div", { class: "rest" }, chameleon("idle", "lie"));
 
+// The questions kept with "Save this question", as one more deck.
+function likedRow(liked) {
+  const remove = (question) => {
+    store.setLiked(question, false);
+    render();
+  };
+  const list = liked.map((question) => el("li", {}, el("span", { lang: question.language }, raw(question.prompt || question.answer)), link("Remove", () => remove(question))));
+  const play = () => startGame({ topic: t("Questions you saved"), questions: shuffled(mix(liked).slice(0, howMany())) }, { local: true });
+  return el(
+    "li",
+    {},
+    el("div", {}, el("h2", {}, "Questions you saved"), el("p", {}, count(liked.length, "question")), el("details", { class: "liked" }, el("summary", {}, "See them"), el("ul", {}, list))),
+    el("div", { class: "play" }, el("button", { class: "secondary", type: "button", "aria-label": t("Play {name}", { name: t("Questions you saved") }), onclick: play }, "Play")),
+  );
+}
+
 function library() {
-  const { notes: saved, topics } = store.read();
+  const { notes: saved, topics, liked } = store.read();
   const rows = saved.map((note) =>
     el(
       "li",
@@ -676,18 +688,19 @@ function library() {
       el(
         "div",
         { class: "play" },
-        el("button", { class: "secondary", type: "button", "aria-label": t("Play {name}", { name: note.title }), onclick: () => playNote(note) }, "Play"),
-        note.questions?.length >= MIN_QUESTIONS && link("New questions", () => newQuestions(note)),
+        el("button", { class: "secondary", type: "button", "aria-label": t("Play {name}", { name: note.title }), onclick: () => newQuestions(note) }, "Play"),
+        note.questions?.length >= MIN_QUESTIONS && link("Repeat the ones you played", () => replay(note, howMany())),
       ),
     ),
   );
+  if (liked.length > 0) rows.unshift(likedRow(liked));
   return el(
     "div",
     { class: "page wide library" },
     topBar(),
     el("div", { class: "head" }, title("My decks"), rows.length > 0 && primary("Add notes", newNotes)),
     rows.length > 0
-      ? [el("ul", { class: "rows" }, rows), el("p", { class: "privacy" }, t("They are saved {where}. Playing again repeats your saved questions. The AI only writes new ones if you choose a longer game.", { where: t(where()) }))]
+      ? [el("ul", { class: "rows" }, rows), el("p", { class: "privacy" }, t("They are saved {where}. Each time you play, the AI writes new questions about what has not come out yet.", { where: t(where()) }))]
       : blank("You have no notes yet", "Add what you are studying and I will keep it here, ready to play again.", primary("Add your notes", newNotes)),
     rest(),
   );
@@ -695,7 +708,7 @@ function library() {
 
 // What happens to the notes and the progress, in the order a student asks. The ones with `true` are only about accounts.
 const PRIVACY = [
-  ["What stays in your browser", "Your notes with their questions, your points, streak, cards, the questions you missed, the games you left halfway, your exam date, your minutes a day and your settings. Notes you have not made into a game yet stay until you close the tab. You can delete your decks from My decks and your progress from Progress. There are no ads, no analytics and no tracking."],
+  ["What stays in your browser", "Your notes with their questions, your points, streak, cards, the questions you missed or saved, the games you left halfway, your exam date, your minutes a day and your settings. Notes you have not made into a game yet stay until you close the tab. You can delete your decks from My decks and your progress from Progress. There are no ads, no analytics and no tracking."],
   ["What goes to the AI", "To write and check your game, TrialQuest sends your notes to Groq, a company in the United States. It also sends the reasons you write. In a review or a replay, the question, its answer, its reason and the sentence from your notes go to our server and to Groq too. With “Explain my mistake”, your answer goes as well. Groq says it does not train on any of it, but it may keep data for a short time, so leave out anything personal."],
   ["What our server keeps", "A game stays in the server's memory for one hour after your last move, and then it is forgotten. To apply the daily limits, the server keeps your IP address in memory until the next day or until it restarts. Its logs never include your notes or what you write."],
   ["What an account keeps", "With an account, Supabase (in the European Union) stores your email and your progress, and the decks you share. Passwords go straight to Supabase, which only keeps a hash: our server never sees them. What you ask the chat goes to Groq too. Accounts are for people aged 14 or older.", true],
@@ -806,7 +819,7 @@ function progress() {
   // The name of a topic plays it, when there is still a deck behind it.
   const named = ([id, { title: name }]) => {
     const note = saved.find((other) => other.id === id);
-    const play = note ? () => playNote(note) : samples.some((sample) => sample.id === id) && (() => startSample(id));
+    const play = note ? () => newQuestions(note) : samples.some((sample) => sample.id === id) && (() => startSample(id));
     if (!play) return raw(name);
     const button = link(raw(name), play);
     button.setAttribute("aria-label", t("Play {name}", { name }));
@@ -1128,18 +1141,14 @@ function plan() {
   const deck = decks.find((other) => other.id === id);
   const when = examIn === null ? "" : examIn === 0 ? t("Your exam is today. ") : t("Your exam is in {days}. ", { days: count(examIn, "day") });
   const time = left ? t("{minutes} left of your {all} for today.", { minutes: count(left, "minute"), all: me.daily || 10 }) : t("You have played your {minutes} for today.", { minutes: count(me.daily || 10, "minute") });
-  // With saved questions, the plan asks for no more than those: only new ones spend the shared AI.
-  const kept = deck?.note?.questions?.length ?? 0;
-  const length = kept >= MIN_QUESTIONS ? Math.min(questions, kept) : questions;
-  const usesAI = deck?.note && kept < MIN_QUESTIONS;
-  const play = () => (pick === "review" ? startReview(questions) : pick === "notes" ? newNotes() : deck.note ? playNote(deck.note, length) : startSample(deck.id, length));
+  const play = () => (pick === "review" ? startReview(questions) : pick === "notes" ? newNotes() : deck.note ? newQuestions(deck.note, questions) : startSample(deck.id, questions));
   const what =
-    pick === "review" ? t("Win back {cards}", { cards: count(questions, "missed card") }) : pick === "notes" ? t("Add your exam notes") : deck && t("Play {n} questions of {name}", { n: length, name: deck.name });
+    pick === "review" ? t("Win back {cards}", { cards: count(questions, "missed card") }) : pick === "notes" ? t("Add your exam notes") : deck && t("Play {n} questions of {name}", { n: questions, name: deck.name });
   return el(
     "section",
     { class: "strip plan", "data-pick": pick || "" },
     el("span", { class: "mark good", "aria-hidden": "true" }, icon(left ? "flame" : "tick")),
-    el("div", {}, el("h2", {}, left ? "Today" : "Done for today"), el("p", {}, `${when}${time} `, link("Change", () => openTutorial(1))), left > 0 && usesAI && el("p", {}, "The AI writes new questions for this one.")),
+    el("div", {}, el("h2", {}, left ? "Today" : "Done for today"), el("p", {}, `${when}${time} `, link("Change", () => openTutorial(1))), left > 0 && deck?.note && el("p", {}, "The AI writes new questions for this one.")),
     (left > 0 || pick === "notes") && what && secondary(what, play),
   );
 }
@@ -1640,6 +1649,9 @@ async function startOwnNotes({ length = howMany(), spare = null, notice = "" } =
   if (notes.file) body.append("file", notes.file);
   else body.append("text", notes.text);
   body.append("count", length);
+  // What has already come out, for the AI to ask about something else.
+  const known = store.read().notes.find(({ id, text }) => id === notes.id || (!notes.file && text === notes.text));
+  for (const { kind, quote } of known?.questions ?? []) body.append("asked", `${kind} ${quote}`);
   // The student may leave, or start again, before the answer arrives.
   const attempt = (latestAttempt = Symbol("attempt"));
   const stillWaiting = () => view === "loading" && latestAttempt === attempt;
@@ -1801,13 +1813,28 @@ function receive(reply) {
   Object.assign(game, { mood, landed: null });
 }
 
-// Saves the points, and the whole question in case it has to be reviewed. Returns what counts for the total.
-function remember() {
+// The whole question, with its solution, as it is kept to play it again.
+function solvedQuestion() {
   const { kind, prompt, options } = current();
-  const { reason, quote, before, after, error_type, why, points } = game.end;
+  const { reason, quote, before, after, error_type } = game.end;
   const number = game.local ? current().number : game.quest.numbers?.[game.index];
   const { topicKey, topic, isSample } = { topicKey: game.topicKey, topic: game.isSample ? game.quest.topic : notes.title, isSample: game.isSample, ...(game.local && current()) };
-  return store.record({ topicKey, topic, isSample, number, language: tongue(), kind, prompt, options, answer: rightAnswer(), reasons: game.reasons, reason, quote, before, after, error_type }, { right: game.first.correct, why, points });
+  return { topicKey, topic, isSample, number, language: tongue(), kind, prompt, options, answer: rightAnswer(), reasons: game.reasons, reason, quote, before, after, error_type };
+}
+
+// Saves the points, and the question in case it has to be reviewed. Returns what counts for the total.
+const remember = () => store.record(solvedQuestion(), { right: game.first.correct, why: game.end.why, points: game.end.points });
+
+function likeButton() {
+  if (game.tutorial) return null;
+  const question = solvedQuestion();
+  const label = () => t(store.isLiked(question) ? "Saved in My decks. Undo" : "Save this question");
+  const button = link(label(), () => {
+    store.setLiked(question, !store.isLiked(question));
+    button.textContent = label();
+  });
+  button.setAttribute("aria-live", "polite");
+  return button;
 }
 
 // The free AI writes a few questions a minute, so a long game asks for the next ones while you play.
@@ -2237,7 +2264,7 @@ function done() {
           el("p", { class: "source", lang: tongue() }, before && el("span", { class: "around" }, raw(before + gapAfter(before))), el("mark", {}, raw(quote)), after && el("span", { class: "around" }, raw(gapAfter(quote) + after))),
           !graded && corrections(),
           tutor?.answer,
-          el("p", { class: "links" }, tutor?.button, reportLink()),
+          el("p", { class: "links" }, likeButton(), tutor?.button, reportLink()),
         ),
         el("div", { class: "next" }, el("strong", {}, pointsText(points)), earned < points && el("small", {}, "Today's points for this card were already in your total."), nextButton()),
       ),
@@ -2324,7 +2351,7 @@ function calmDone() {
     corrections(),
     tutor?.answer,
     el("div", { class: "actions" }, nextButton(), listenButton([said, language()], [`${quote} ${graded ? `${understood} ${missing || reason}` : reason}`, tongue()])),
-    el("p", { class: "links" }, tutor?.button, reportLink()),
+    el("p", { class: "links" }, likeButton(), tutor?.button, reportLink()),
   );
 }
 
@@ -2412,7 +2439,7 @@ function keepDeck() {
   name.addEventListener("input", () => (save.textContent = label()));
   const shareBox = el("div", { class: "share" });
   const share = async () => {
-    const questions = (store.read().notes.find(({ id }) => id === note.id)?.questions ?? []).map((q) => store.cleanQuestion(q, Object.keys(ERROR_NAMES))).filter(Boolean);
+    const questions = (store.read().notes.find(({ id }) => id === note.id)?.questions ?? []).map((q) => store.cleanQuestion(q, Object.keys(ERROR_NAMES))).filter(Boolean).slice(-MAX_QUESTIONS);
     if (questions.length < MIN_QUESTIONS) return (alert.textContent = "Play a few more questions of this deck first.");
     try {
       const id = await accounts.share(name.value.trim() || note.title, questions);

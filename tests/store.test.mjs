@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { isSimple } from "../src/static/account.js";
-import { WELCOME_POINTS, cleanQuestion, clear, deleteNote, studyPlan, due, forgetGame, saveGame, savedGames, draftOf, dropDraft, keepDraft, finishGame, deleteEverything, exportData, importData, forAccount, reset, grade, read, rebase, record, missedFirst, saveNote, streak, toRepeat, today, weakSpot } from "../src/static/store.js";
+import { WELCOME_POINTS, isLiked, setLiked, cleanQuestion, clear, deleteNote, studyPlan, due, forgetGame, saveGame, savedGames, draftOf, dropDraft, keepDraft, finishGame, deleteEverything, exportData, importData, forAccount, reset, grade, read, rebase, record, missedFirst, saveNote, streak, toRepeat, today, weakSpot } from "../src/static/store.js";
 
 test("the streak forgives one day a week, and today is never late", () => {
   assert.equal(streak([], 100), 0);
@@ -64,6 +64,21 @@ test("a topic repeats first what was missed, and then what was played longest ag
   assert.deepEqual(toRepeat("never played"), []);
   const saved = [2, 9, 4].map((number) => ({ prompt: `Q${number}`, options: ["A"] }));
   assert.deepEqual(missedFirst(saved, "dns").map(({ prompt }) => prompt), ["Q9", "Q2", "Q4"]);
+});
+
+test("a question is saved once, survives a reset and goes with its deck", () => {
+  clear();
+  const question = { topicKey: "n1", topic: "Rome", prompt: "Who?", options: ["A", "B"] };
+  setLiked(question, true);
+  setLiked({ ...question, options: ["B", "A"] }, true);
+  assert.deepEqual([read().liked.length, isLiked(question)], [1, true]);
+  reset();
+  assert.equal(read().liked.length, 1);
+  setLiked(question, false);
+  assert.equal(isLiked(question), false);
+  setLiked(question, true);
+  deleteNote("n1");
+  assert.equal(read().liked.length, 0);
 });
 
 test("a note deleted on one device does not come back from the other", () => {
