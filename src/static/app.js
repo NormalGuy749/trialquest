@@ -2236,18 +2236,18 @@ const gapAfter = (sentence) => (/[.!?…:;]["'”’»)]*$/.test(sentence) ? " "
 // What the AI says about the written reason, and the kind of mistake of the question.
 function corrections() {
   const { why, verdict: graded, error_type: type, understood, missing, reason } = game.end;
-  const part = (name, text, lang = tongue()) => text && el("div", {}, el("dt", {}, name), el("dd", { lang }, raw(text)));
+  const part = (name, text, lang = tongue(), kind = "") => text && el("div", { class: kind && `said ${kind}` }, el("dt", {}, kind && mark(kind), name), el("dd", { lang }, raw(text)));
   return el(
     "dl",
     {},
-    graded && part("What you got right", understood),
-    graded && why !== "got" && part("What was missing", missing || reason),
+    graded && part("What you got right", understood, tongue(), "good"),
+    graded && why !== "got" && part("What was missing", missing || reason, tongue(), "half"),
     type && part("Kind of mistake", t(ERROR_NAMES[type]), null),
   );
 }
 
 function done() {
-  const { verdict: graded, quote, before, after, points, earned } = game.end;
+  const { verdict: graded, why, quote, before, after, points, earned } = game.end;
   const tutor = tutorLink();
   return board({
     big: asked(),
@@ -2261,7 +2261,7 @@ function done() {
           { class: "paper" },
           graded && corrections(), // the part that nobody else can tell you goes first
           el("h2", {}, fromSample() ? "In the notes" : "In your notes"),
-          el("p", { class: "source", lang: tongue() }, before && el("span", { class: "around" }, raw(before + gapAfter(before))), el("mark", {}, raw(quote)), after && el("span", { class: "around" }, raw(gapAfter(quote) + after))),
+          el("p", { class: graded && why !== "got" ? "source calmer" : "source", lang: tongue() }, before && el("span", { class: "around" }, raw(before + gapAfter(before))), el("mark", {}, raw(quote)), after && el("span", { class: "around" }, raw(gapAfter(quote) + after))),
           !graded && corrections(),
           tutor?.answer,
           el("p", { class: "links" }, likeButton(), tutor?.button, reportLink()),

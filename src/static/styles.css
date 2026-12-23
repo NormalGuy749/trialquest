@@ -638,6 +638,12 @@ body[data-menu="none"] #side-toggle { display: none; }
 :is(.proof, .calm) dl:empty { display: none; }
 .proof .links { margin: var(--s2) 0 calc(-1 * var(--s2)); }
 :is(.proof, .calm) dt { color: var(--soft); font-weight: 600; }
+/* What the student said and what they left out: two colours, and two marks for those who do not tell them apart */
+.said { padding: var(--s3) var(--s4); border-radius: var(--r-control); background: var(--green); color: var(--on-color); }
+.said.half { background: var(--yellow); }
+:is(.proof, .calm) .said dt { display: flex; align-items: center; gap: var(--s2); color: inherit; }
+.said .mark { width: 22px; height: 22px; }
+.source.calmer mark { background: var(--fill-edge); color: inherit; } /* here green means "you said it" */
 :is(.proof, .calm) dd { font-size: var(--t3); line-height: 1.4; overflow-wrap: anywhere; }
 .next { position: sticky; bottom: var(--s4); display: grid; gap: var(--s2); text-align: center; }
 .next strong { font-size: var(--t3); }
