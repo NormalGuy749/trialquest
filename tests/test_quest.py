@@ -485,6 +485,7 @@ def test_of_three_wrong_reasons_the_two_that_hide_the_right_one_stay():
     draft = raw_draft()
     draft["questions"][0]["wrong_reasons"] = ["Short", "It is never like that in any place", "A long one that is also wrong"]
     draft["questions"][1]["wrong_reasons"] = ["The same wrong one", "The same wrong one", "Short"]
+    draft["questions"][2]["wrong_reasons"] = ["Short", "A long one that is also wrong", "One that is in the middle"]
     first, second, _ = ai_engine.clean(Draft.model_validate(draft), SENTENCES).questions
     assert first.wrong_reasons == ["A long one that is also wrong", "Short"]
     assert second.wrong_reasons == ["The same wrong one", "Short"]

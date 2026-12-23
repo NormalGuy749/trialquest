@@ -1,0 +1,50 @@
+{
+ "de-energie": {
+  "planted": 6,
+  "got through": [],
+  "good": 6,
+  "good kept": 6
+ },
+ "en-backups": {
+  "planted": 6,
+  "got through": [],
+  "good": 6,
+  "good kept": 6
+ },
+ "en-heart": {
+  "planted": 6,
+  "got through": [],
+  "good": 4,
+  "good kept": 4
+ },
+ "en-rome": {
+  "planted": 6,
+  "got through": [],
+  "good": 5,
+  "good kept": 5
+ },
+ "en-vaccines": {
+  "planted": 6,
+  "got through": [],
+  "good": 7,
+  "good kept": 7
+ },
+ "en-volcanoes": {
+  "planted": 4,
+  "got through": [],
+  "good": 4,
+  "good kept": 4
+ },
+ "es-celula": {
+  "planted": 6,
+  "got through": [],
+  "good": 7,
+  "good kept": 7
+ },
+ "es-redes": {
+  "planted": 6,
+  "got through": [],
+  "good": 5,
+  "good kept": 5
+ }
+}

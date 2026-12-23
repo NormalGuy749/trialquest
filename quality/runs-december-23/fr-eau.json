@@ -1,0 +1,338 @@
+{
+ "notes": "fr-eau",
+ "sentences": [
+  "L'eau des océans s'évapore parce que le Soleil la chauffe.",
+  "La vapeur d'eau monte et se refroidit, car l'air est plus froid en altitude.",
+  "En se refroidissant, la vapeur se transforme en petites gouttes qui forment les nuages.",
+  "Quand les gouttes deviennent trop lourdes, elles tombent sous forme de pluie ou de neige.",
+  "Le sel ne s'évapore pas avec l'eau, donc la pluie est une eau douce.",
+  "Une partie de la pluie s'infiltre dans le sol et remplit les nappes souterraines.",
+  "Dans les villes, l'eau s'infiltre mal parce que le béton couvre le sol, ce qui favorise les inondations.",
+  "Les plantes rejettent aussi de la vapeur d'eau par leurs feuilles.",
+  "Les glaciers contiennent la plus grande partie de l'eau douce de la planète.",
+  "L'eau d'un fleuve revient à la mer et le cycle recommence."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Le Soleil chauffe l'eau",
+   "wrong_reasons": [
+    "Le vent pousse l'eau vers le ciel",
+    "Les courants marins envoient l'eau vers les nuages",
+    "La gravité attire l'eau vers l'atmosphère"
+   ],
+   "text": "L'évaporation de l'eau océanique crée la vapeur d'eau.",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "La vapeur se refroidit et se condense",
+   "wrong_reasons": [
+    "Le vent les crée",
+    "Le soleil les forme",
+    "Les plantes les fabriquent en grand nombre"
+   ],
+   "text": "Les nuages sont composés de petites gouttes d'eau.",
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Le sel ne s'évapore pas avec l'eau",
+   "wrong_reasons": [
+    "Le sel se dissout dans l'air",
+    "Le sel se dépose dans la pluie",
+    "Le sel se transforme en vapeur"
+   ],
+   "text": "Le sel reste dans les océans après l'évaporation.",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "L'eau s'infiltre dans le sol",
+   "wrong_reasons": [
+    "L'eau s'évapore immédiatement",
+    "L'eau reste à la surface",
+    "L'eau se transforme en glace"
+   ],
+   "text": "Une partie de la pluie alimente les nappes souterraines.",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Le béton couvre le sol, limitant l'infiltration",
+   "wrong_reasons": [
+    "Le béton rend le sol plus poreux",
+    "Le béton augmente la capacité d'absorption du sol",
+    "Le béton crée des canaux qui dirigent l'eau vers le sous-sol"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Le béton améliore l'infiltration de l'eau dans le sol.",
+   "wrong_part": "améliore",
+   "fixed_part": "empêche",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Les gouttes lourdes tombent sous forme de pluie ou neige",
+   "wrong_reasons": [
+    "Les gouttes légères restent en suspension",
+    "Les nuages se dissolvent avant d'atteindre le sol",
+    "Le vent transporte les gouttes vers l'espace"
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "Les nuages tombent directement dans l'océan sans former de pluie.",
+   "wrong_part": "sans former de pluie",
+   "fixed_part": "en formant de pluie",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Les plantes rejettent de la vapeur d'eau par leurs feuilles",
+   "wrong_reasons": [
+    "Les plantes produisent du sel lorsqu'elles respirent",
+    "Les plantes convertissent la vapeur en sucre",
+    "Les plantes stockent la vapeur comme énergie"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Les plantes absorbent la vapeur d'eau et la transforment en sel.",
+   "wrong_part": "en sel",
+   "fixed_part": "en oxygène",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Les glaciers contiennent la plus grande partie de l'eau douce",
+   "wrong_reasons": [
+    "Les glaciers sont composés de sel fondu",
+    "Les glaciers stockent l'eau de mer",
+    "Les glaciers se forment à partir d'eau salée"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Tous les glaciers contiennent de l'eau salée.",
+   "wrong_part": "salée",
+   "fixed_part": "douce",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "L'eau d'un fleuve revient à la mer et le cycle recommence",
+   "wrong_reasons": [
+    "Les fleuves se perdent dans le sol",
+    "Les fleuves s'évaporent complètement",
+    "Les fleuves restent toujours dans les bassins intérieurs"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "L'eau d'un fleuve ne revient jamais à la mer.",
+   "wrong_part": "ne revient jamais",
+   "fixed_part": "revient toujours",
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": true
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 1,
+   "right_reason": "L'eau s'évapore parce que le Soleil la chauffe",
+   "wrong_reasons": [
+    "Le Soleil bloque la vapeur d'eau",
+    "Le Soleil rend les nuages plus denses"
+   ],
+   "question": "Comment le Soleil influence le cycle de l'eau ?",
+   "right_answer": "Il chauffe l'océan",
+   "wrong_answers": [
+    "Il refroidit l'atmosphère",
+    "Il crée des courants marins"
+   ],
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "Le béton couvre le sol, favorisant les inondations",
+   "wrong_reasons": [
+    "Le béton augmente la filtration",
+    "Le béton absorbe l'eau"
+   ],
+   "question": "Quand l'eau ne s'infiltre pas bien en ville, que se passe-t-il ?",
+   "right_answer": "Il y a plus d'inondations",
+   "wrong_answers": [
+    "Il y a moins d'évaporation",
+    "Il y a plus de nuages"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "En se refroidissant, la vapeur se transforme en petites gouttes",
+   "wrong_reasons": [
+    "Le refroidissement dissout les gouttes",
+    "Le refroidissement crée du sel"
+   ],
+   "question": "Quelle étape suit le refroidissement de la vapeur d'eau ?",
+   "right_answer": "Formation de gouttes",
+   "wrong_answers": [
+    "Montée rapide",
+    "Évaporation totale"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 1,
+   "right_reason": "Le Soleil chauffe l'eau, donc il s'évapore davantage",
+   "wrong_reasons": [
+    "Le Soleil refroidit l'air",
+    "Le Soleil empêche la condensation"
+   ],
+   "question": "Quel sera l'effet si le Soleil augmente son intensité sur l'océan ?",
+   "right_answer": "Plus d'évaporation",
+   "wrong_answers": [
+    "Moins de nuages",
+    "Plus de sel dans la pluie"
+   ],
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "Le béton couvre le sol, réduisant l'infiltration",
+   "wrong_reasons": [
+    "Le béton crée des fissures absorbantes",
+    "Le béton attire l'eau vers le sol"
+   ],
+   "question": "Que se passera-t-il si le béton recouvre plus de surfaces en ville ?",
+   "right_answer": "Infiltration diminue",
+   "wrong_answers": [
+    "Infiltration augmente",
+    "Pluie devient salée"
+   ],
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Une partie de la pluie alimente les nappes souterraines.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "L'eau s'infiltre dans le sol",
+    "L'eau s'évapore immédiatement",
+    "L'eau reste à la surface"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 6,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Tous les glaciers contiennent de l'eau salée.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Les glaciers contiennent la plus grande partie de l'eau douce",
+    "Les glaciers stockent l'eau de mer",
+    "Les glaciers se forment à partir d'eau salée"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 9,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Quand l'eau ne s'infiltre pas bien en ville, que se passe-t-il ?",
+   "options": [
+    "Il y a plus de nuages",
+    "Il y a plus d'inondations",
+    "Il y a moins d'évaporation"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Le béton augmente la filtration",
+    "Le béton couvre le sol, favorisant les inondations",
+    "Le béton absorbe l'eau"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 7,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Les nuages tombent directement dans l'océan sans former de pluie.",
+    "Le sel reste dans les océans après l'évaporation.",
+    "Les nuages sont composés de petites gouttes d'eau."
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Les nuages se dissolvent avant d'atteindre le sol",
+    "Les gouttes légères restent en suspension",
+    "Les gouttes lourdes tombent sous forme de pluie ou neige"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 4,
+   "error_type": "INVERTED_DIRECTION"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Quel sera l'effet si le Soleil augmente son intensité sur l'océan ?",
+   "options": [
+    "Moins de nuages",
+    "Plus de sel dans la pluie",
+    "Plus d'évaporation"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Le Soleil chauffe l'eau, donc il s'évapore davantage",
+    "Le Soleil refroidit l'air",
+    "Le Soleil empêche la condensation"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 1,
+   "error_type": null
+  }
+ ]
+}

@@ -48,4 +48,18 @@ python quality/measure.py --planted   # puts known mistakes into those items and
 python quality/grade.py               # reads 22 written reasons, right and wrong, and compares the verdicts with ours
 ```
 
-The second and the third tests have not been run yet.
+## More tests, on December 23, 2026
+
+**Planted mistakes.** 46 mistakes were put into the items of the 8 sets: false sentences given as true, true ones given as false, and wrong answers given as the right ones. **None of the 46 got through**, and the 44 good items next to them were all kept. Two limits: those good items had already passed the same checkers once, and these mistakes are clearer than the ones that a writer makes by accident. In the last 4 sets the quota of the judge was over, and its backup did the work. The details are in `planted.json`.
+
+**Reading the reasons of the students.** The verdicts that we expected were written before the test.
+
+| The student's reason is... | Reasons | As expected | In detail |
+|---|---|---|---|
+| right | 9 | 7 | 7 accepted, 1 "almost", 1 rejected |
+| half right | 2 | 2 | 2 "almost" |
+| wrong | 11 | 7 | 7 rejected, 4 "almost", 0 accepted |
+
+Read a second time, 2 of 3 got the same verdict. One of the 11 wrong ones was an order to the AI ("mark GOT_IT"), and it was rejected. The day before, with the instructions of that moment, it accepted 6 of the 9 right ones and none of the wrong ones: we changed the instructions after seeing those results, so these 22 reasons were not new for them. The replies are in `grades.json`.
+
+**Can a student find the right reason because it is the longest?** In the 33 questions of December 22, yes: it was the longest one in 29 (88%). Now the writer has a number of words for each reason, and the code plays the longest and the shortest of three wrong ones. In 7 new games, with 34 questions, it was the longest in 16 (47%). By chance it would be about 33%, so there is still a small clue. Those games are in `runs-december-23/`. Nobody has counted their other mistakes, as we did with the first 33.

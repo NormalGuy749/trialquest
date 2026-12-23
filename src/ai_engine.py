@@ -226,10 +226,11 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
     for name in ITEMS:
         kept = []
         for item in getattr(draft, name):
-            # The model sometimes writes more wrong options than we asked for. Two are enough: the ones that hide the right one best.
-            item.wrong_reasons = sorted(
-                dict.fromkeys(item.wrong_reasons), key=lambda wrong: (tells(item.right_reason, [wrong]), -len(wrong))
-            )[:2]
+            # We ask for three wrong reasons and play two: the longest and the shortest, so that the length of the right one says nothing.
+            wrong = sorted(dict.fromkeys(item.wrong_reasons), key=len, reverse=True)
+            fair = [reason for reason in wrong if not tells(item.right_reason, [reason])]
+            wrong = fair if len(fair) > 1 else sorted(wrong, key=lambda reason: reason not in fair)
+            item.wrong_reasons = [*wrong[:1], *wrong[1:][-1:]]
             if isinstance(item, DraftQuestion):
                 item.wrong_answers = item.wrong_answers[:2]
             if reason := problem(item):

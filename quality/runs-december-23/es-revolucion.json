@@ -1,0 +1,339 @@
+{
+ "notes": "es-revolucion",
+ "sentences": [
+  "La Revolución Francesa empezó en 1789, cuando el pueblo de París asaltó la prisión de la Bastilla.",
+  "El Estado francés estaba casi en quiebra porque había gastado mucho dinero en guerras.",
+  "La nobleza y el clero no pagaban la mayoría de los impuestos, así que casi todo el peso caía sobre el tercer estado.",
+  "El tercer estado incluía a campesinos, artesanos y burgueses, y era la gran mayoría de la población.",
+  "Las malas cosechas de 1788 hicieron subir el precio del pan y aumentaron el descontento.",
+  "La Asamblea Nacional aprobó la Declaración de los Derechos del Hombre y del Ciudadano en agosto de 1789.",
+  "Esta declaración decía que los hombres nacen libres e iguales en derechos, pero no incluía a las mujeres.",
+  "El rey Luis XVI intentó huir en 1791, y desde entonces mucha gente dejó de confiar en él.",
+  "Durante el Terror, el Comité de Salvación Pública ejecutó a miles de personas acusadas de ser enemigas de la Revolución.",
+  "Robespierre dirigió el Comité y acabó también en la guillotina en julio de 1794.",
+  "Napoleón tomó el poder en 1799 con un golpe de Estado y puso fin al periodo revolucionario."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Gastó mucho dinero en guerras",
+   "wrong_reasons": [
+    "Los impuestos eran demasiado altos",
+    "La nobleza gastaba excesivamente",
+    "El clima era muy frío ese año"
+   ],
+   "text": "El Estado francés estaba casi en quiebra.",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Así el peso recayó en el tercer estado",
+   "wrong_reasons": [
+    "Los campesinos pagaban todo",
+    "Los impuestos fueron eliminados",
+    "Los burgueses pagaban doble"
+   ],
+   "text": "La nobleza y el clero no pagaban la mayoría de los impuestos.",
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Fue en agosto de 1789",
+   "wrong_reasons": [
+    "Se aprobó en 1791",
+    "Fue aprobada por el rey",
+    "Se redactó en 1787"
+   ],
+   "text": "La Asamblea Nacional aprobó la Declaración de los Derechos del Hombre y del Ciudadano.",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Fue en julio de 1794",
+   "wrong_reasons": [
+    "Murió en prisión",
+    "Se exilió a Inglaterra",
+    "Fue ejecutado en 1792"
+   ],
+   "text": "Robespierre acabó en la guillotina.",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "El intento provocó pérdida de confianza",
+   "wrong_reasons": [
+    "El rey ganó apoyo popular",
+    "Su fuga mejoró la economía",
+    "La gente lo celebró como héroe"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "El rey Luis XVI escapó exitosamente en 1791.",
+   "wrong_part": "escapó exitosamente",
+   "fixed_part": "intentó huir",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Casi todo el peso recaía sobre ellos",
+   "wrong_reasons": [
+    "Los impuestos fueron exentos",
+    "La nobleza pagaba más",
+    "El clero cubría todos los gastos"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "El tercer estado pagaba pocos impuestos.",
+   "wrong_part": "poco",
+   "fixed_part": "mucho",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Se enfocó en eliminar enemigos",
+   "wrong_reasons": [
+    "Se dedicó a reformas educativas",
+    "Construyó hospitales masivos",
+    "Promovió la industria textil"
+   ],
+   "error_type": "FALSE_ANALOGY",
+   "text": "Durante el Terror, el Comité de Salvación Pública aumentó la producción agrícola.",
+   "wrong_part": "aumentó la producción agrícola",
+   "fixed_part": "ejecutó a miles de personas",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Fue un golpe de Estado",
+   "wrong_reasons": [
+    "Llegó por herencia real",
+    "Fue elegido por la Asamblea",
+    "Se proclamó rey en 1788"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Napoleón tomó el poder en 1789 con una revolución popular.",
+   "wrong_part": "1789",
+   "fixed_part": "1799",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Solo hablaba de hombres libres e iguales",
+   "wrong_reasons": [
+    "Protegía derechos de niños",
+    "Garantizaba igualdad de género",
+    "Otorgaba voto a todas"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La Declaración de los Derechos del Hombre incluía a las mujeres.",
+   "wrong_part": "incluía a las mujeres",
+   "fixed_part": "no incluía a las mujeres",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "El gasto militar agotó sus finanzas",
+   "wrong_reasons": [
+    "Los campesinos no pagaban nada",
+    "Los precios del pan subieron mucho en 1788"
+   ],
+   "question": "¿Qué causó que el Estado francés estuviera casi en quiebra?",
+   "right_answer": "Gastó mucho en guerras",
+   "wrong_answers": [
+    "Los impuestos altos del tercer estado",
+    "La escasez de alimentos"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "El peso fiscal recayó sobre la mayoría",
+   "wrong_reasons": [
+    "Los campesinos recibieron subsidios",
+    "El Estado no necesitaba ingresos"
+   ],
+   "question": "¿Cómo afectó que la nobleza y el clero no pagaran la mayoría de los impuestos?",
+   "right_answer": "El tercer estado cargó con casi todo",
+   "wrong_answers": [
+    "El rey pagó más impuestos",
+    "Los impuestos fueron eliminados"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 8,
+   "right_reason": "Fue el año del intento fallido",
+   "wrong_reasons": [
+    "Ese año el rey murió",
+    "Ese año la Asamblea aprobó la Declaración"
+   ],
+   "question": "¿Cuándo intentó huir el rey Luis XVI?",
+   "right_answer": "En 1791",
+   "wrong_answers": [
+    "En 1789",
+    "En 1794"
+   ],
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "El gasto militar era la causa principal",
+   "wrong_reasons": [
+    "Los precios del pan seguirían subiendo",
+    "La revolución habría empezado antes"
+   ],
+   "question": "¿Qué sucedería si el Estado francés no hubiera gastado tanto en guerras?",
+   "right_answer": "No habría estado casi en quiebra",
+   "wrong_answers": [
+    "Los impuestos del tercer estado aumentarían",
+    "La nobleza habría pagado más impuestos"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 3,
+   "right_reason": "El peso recae ahora en los privilegiados",
+   "wrong_reasons": [
+    "La revolución se habría acelerado",
+    "El rey habría perdido poder"
+   ],
+   "question": "¿Qué pasaría si la nobleza y el clero pagaran la mayoría de los impuestos?",
+   "right_answer": "El tercer estado tendría menos carga fiscal",
+   "wrong_answers": [
+    "Los campesinos pagarían más",
+    "El Estado se quedaría sin ingresos"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "El Estado francés estaba casi en quiebra.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "El clima era muy frío ese año",
+    "Gastó mucho dinero en guerras",
+    "Los impuestos eran demasiado altos"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "La Declaración de los Derechos del Hombre incluía a las mujeres.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Solo hablaba de hombres libres e iguales",
+    "Otorgaba voto a todas",
+    "Garantizaba igualdad de género"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 7,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "La nobleza y el clero no pagaban la mayoría de los impuestos.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Así el peso recayó en el tercer estado",
+    "Los impuestos fueron eliminados",
+    "Los burgueses pagaban doble"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 3,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "La Asamblea Nacional aprobó la Declaración de los Derechos del Hombre y del Ciudadano.",
+    "Napoleón tomó el poder en 1789 con una revolución popular.",
+    "Robespierre acabó en la guillotina."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Se proclamó rey en 1788",
+    "Fue elegido por la Asamblea",
+    "Fue un golpe de Estado"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 11,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "El rey Luis XVI escapó exitosamente en 1791.",
+   "options": [
+    "El rey",
+    "Luis XVI",
+    "escapó exitosamente",
+    "en 1791."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "La gente lo celebró como héroe",
+    "El rey ganó apoyo popular",
+    "El intento provocó pérdida de confianza"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 8,
+   "error_type": "WRONG_FACT"
+  }
+ ]
+}

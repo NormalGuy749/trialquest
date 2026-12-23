@@ -1,0 +1,343 @@
+{
+ "notes": "pt-descobrimentos",
+ "sentences": [
+  "No século XV, os portugueses procuravam um caminho marítimo para chegar às especiarias da Índia.",
+  "As especiarias eram caras na Europa porque passavam pelas mãos de muitos comerciantes.",
+  "A caravela tinha velas triangulares, que permitiam navegar contra o vento.",
+  "O astrolábio ajudava os marinheiros a calcular a latitude pela altura do Sol.",
+  "Bartolomeu Dias passou o cabo da Boa Esperança em 1488 e provou que o Atlântico e o Índico se ligavam.",
+  "Vasco da Gama chegou à Índia em 1498, depois de quase um ano de viagem.",
+  "Muitos marinheiros morriam de escorbuto, porque não comiam fruta nem legumes frescos.",
+  "Pedro Álvares Cabral chegou ao Brasil em 1500 com uma frota que ia para a Índia.",
+  "O Tratado de Tordesilhas, de 1494, dividiu as novas terras entre Portugal e Espanha.",
+  "O comércio enriqueceu Lisboa, mas incluiu também a escravização de milhares de africanos."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Queriam evitar rotas terrestres longas",
+   "wrong_reasons": [
+    "As rotas terrestres eram mais caras",
+    "Os portugueses não tinham navios adequados",
+    "A procura por ouro motivava as expedições"
+   ],
+   "text": "Os portugueses buscavam rotas marítimas para as especiarias indianas.",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Essas velas permitiam avançar contra o vento",
+   "wrong_reasons": [
+    "As velas eram quadradas",
+    "Facilitavam apenas navegação costeira",
+    "Eram usadas apenas para pesca"
+   ],
+   "text": "A caravela possuía velas triangulares que facilitavam a navegação.",
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Mediam a altura do Sol no céu",
+   "wrong_reasons": [
+    "Mediam a profundidade do mar",
+    "Servia para calcular a longitude",
+    "Era um instrumento de navegação terrestre"
+   ],
+   "text": "O astrolábio era usado para determinar a latitude dos navegadores.",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Estabeleceu uma linha meridional no Atlântico",
+   "wrong_reasons": [
+    "Dividiu apenas as colônias da América",
+    "Foi assinado entre Portugal e Inglaterra",
+    "Estabeleceu uma fronteira terrestre na África"
+   ],
+   "text": "O Tratado de Tordesilhas dividiu as novas terras entre duas potências europeias.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Passavam por muitos intermediários que aumentavam o preço",
+   "wrong_reasons": [
+    "Os comerciantes reduziam os custos de transporte",
+    "A produção era abundante e de baixo custo",
+    "A demanda europeia era muito baixa"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "As especiarias eram baratas na Europa porque chegavam diretamente dos comerciantes.",
+   "wrong_part": "baratas",
+   "fixed_part": "caras",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "A deficiência de vitamina C provocava a doença",
+   "wrong_reasons": [
+    "O frio aumentava a exposição ao gelo",
+    "A água salgada causava intoxicação",
+    "O sono insuficiente debilitava a tripulação"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Os marinheiros morriam de escorbuto porque navegavam em clima frio.",
+   "wrong_part": "clima frio",
+   "fixed_part": "falta de fruta e legumes frescos",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Ele provou a ligação entre Atlântico e Índico",
+   "wrong_reasons": [
+    "Ele descobriu o Brasil naquele ano",
+    "Foi o primeiro a cruzar o Pacífico",
+    "Estabeleceu a rota para a China"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Bartolomeu Dias chegou à Índia em 1488.",
+   "wrong_part": "Índia",
+   "fixed_part": "cabo da Boa Esperança",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "A viagem durou quase um ano até a Índia",
+   "wrong_reasons": [
+    "Ele partiu da África rumo ao Japão",
+    "A frota tinha como objetivo a exploração da Antártida",
+    "A viagem foi patrocinada pelos espanhóis"
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "Vasco da Gama navegou direto ao Brasil em 1498.",
+   "wrong_part": "Brasil",
+   "fixed_part": "Índia",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "O comércio gerou riqueza para a capital portuguesa",
+   "wrong_reasons": [
+    "A cidade perdeu todas as suas rotas comerciais",
+    "A economia se voltou para a agricultura local",
+    "O porto foi fechado por falta de navios"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "O comércio das especiarias não trouxe nenhum benefício a Lisboa.",
+   "wrong_part": "nenhum benefício",
+   "fixed_part": "enriqueceu",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "Intermediários aumentavam o preço",
+   "wrong_reasons": [
+    "Produção local reduzia custos",
+    "Frutas frescas aumentavam o preço",
+    "Os impostos eram baixos nas rotas terrestres"
+   ],
+   "question": "Como as especiarias se tornaram caras na Europa?",
+   "right_answer": "Passavam por muitos comerciantes",
+   "wrong_answers": [
+    "Eram produzidas em grande quantidade",
+    "Os portugueses as cultivavam na Europa"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "Falta de vitamina C provocava escorbuto",
+   "wrong_reasons": [
+    "Tempestades eram raras nas rotas",
+    "Piratas não atacavam navios portugueses",
+    "A maioria dos marinheiros tinha escudos de ferro"
+   ],
+   "question": "O que causava a morte de muitos marinheiros?",
+   "right_answer": "Não comiam fruta nem legumes frescos",
+   "wrong_answers": [
+    "Enfrentavam tempestades violentas",
+    "Sofriam ataques de piratas"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "Provou a ligação entre Atlântico e Índico",
+   "wrong_reasons": [
+    "Cabral chegou ao Brasil depois",
+    "Da Gama chegou à Índia em 1498",
+    "Nenhum desses navegadores explorou o cabo"
+   ],
+   "question": "Quem passou o cabo da Boa Esperança em 1488?",
+   "right_answer": "Bartolomeu Dias",
+   "wrong_answers": [
+    "Vasco da Gama",
+    "Pedro Álvares Cabral"
+   ],
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "A vitamina C teria prevenido a doença",
+   "wrong_reasons": [
+    "Frutas aumentam a velocidade do vento",
+    "O peso extra atrapalhava a vela principal",
+    "A presença de frutas atrairia animais marinhos"
+   ],
+   "question": "O que aconteceria se os marinheiros tivessem levado frutas frescas na viagem?",
+   "right_answer": "Eles não teriam morrido de escorbuto",
+   "wrong_answers": [
+    "Eles teriam navegado mais rápido",
+    "O navio teria ficado mais pesado"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "Sem comerciantes para aumentar o custo",
+   "wrong_reasons": [
+    "O mar sempre eleva os preços dos produtos",
+    "A demanda europeia era extremamente baixa",
+    "Os impostos sobre importação eram inexistentes"
+   ],
+   "question": "Como seria o preço das especiarias se chegassem direto da Índia sem intermediários?",
+   "right_answer": "Seriam mais baratas na Europa",
+   "wrong_answers": [
+    "Aumentariam devido ao transporte marítimo",
+    "Permaneceriam caros por falta de demanda"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Vasco da Gama navegou direto ao Brasil em 1498.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "A frota tinha como objetivo a exploração da Antártida",
+    "Ele partiu da África rumo ao Japão",
+    "A viagem durou quase um ano até a Índia"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 6,
+   "error_type": "INVERTED_DIRECTION"
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "O astrolábio era usado para determinar a latitude dos navegadores.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Mediam a profundidade do mar",
+    "Mediam a altura do Sol no céu",
+    "Era um instrumento de navegação terrestre"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 4,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Quem passou o cabo da Boa Esperança em 1488?",
+   "options": [
+    "Bartolomeu Dias",
+    "Vasco da Gama",
+    "Pedro Álvares Cabral"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Nenhum desses navegadores explorou o cabo",
+    "Da Gama chegou à Índia em 1498",
+    "Provou a ligação entre Atlântico e Índico"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 5,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "As especiarias eram baratas na Europa porque chegavam diretamente dos comerciantes.",
+    "A caravela possuía velas triangulares que facilitavam a navegação.",
+    "Os portugueses buscavam rotas marítimas para as especiarias indianas."
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Os comerciantes reduziam os custos de transporte",
+    "Passavam por muitos intermediários que aumentavam o preço",
+    "A demanda europeia era muito baixa"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 2,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "O que aconteceria se os marinheiros tivessem levado frutas frescas na viagem?",
+   "options": [
+    "Eles teriam navegado mais rápido",
+    "O navio teria ficado mais pesado",
+    "Eles não teriam morrido de escorbuto"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "A vitamina C teria prevenido a doença",
+    "A presença de frutas atrairia animais marinhos",
+    "Frutas aumentam a velocidade do vento"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 7,
+   "error_type": null
+  }
+ ]
+}

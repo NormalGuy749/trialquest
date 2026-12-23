@@ -1,0 +1,323 @@
+{
+ "notes": "en-rome",
+ "sentences": [
+  "Rome began as a small town on the river Tiber in the eighth century BC.",
+  "The Romans built straight roads so that the army could move quickly.",
+  "Aqueducts carried clean water to the cities from hills many kilometres away.",
+  "Water moved through the aqueducts by gravity, so they had a slight slope all the way.",
+  "Slaves did much of the work on farms and in mines.",
+  "Augustus became the first emperor in 27 BC, after years of civil war.",
+  "He kept the Senate, but he held the real power because he controlled the army.",
+  "The empire became too large to govern from one city, so Diocletian divided it in two.",
+  "The western empire fell in 476, when Odoacer removed the last emperor.",
+  "The eastern empire lasted almost a thousand years more, with its capital in Constantinople.",
+  "Latin changed over the centuries and became languages such as Spanish, French and Italian."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "The army needed quick travel.",
+   "wrong_reasons": [
+    "They wanted beautiful scenery.",
+    "Straight roads helped merchants sell more goods across the empire.",
+    "The roads were built to impress foreign visitors."
+   ],
+   "text": "Romans constructed straight roads for fast army movement.",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Gravity moves water downhill.",
+   "wrong_reasons": [
+    "They used pumps to lift water.",
+    "The slope prevented water from freezing in winter.",
+    "A steep drop was needed to increase water pressure for fountains."
+   ],
+   "text": "Aqueducts were built with a gentle slope to let water flow by gravity.",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Military control gave him authority.",
+   "wrong_reasons": [
+    "He owned most of the land.",
+    "The Senate granted him unlimited power.",
+    "His power came from being the first emperor."
+   ],
+   "text": "Augustus held real power because he commanded the army.",
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Size made single‑city governance impossible.",
+   "wrong_reasons": [
+    "He wanted to create two rival capitals.",
+    "The split was caused by a famine.",
+    "He divided it to increase tax revenue from each half."
+   ],
+   "text": "Diocletian split the empire because it became too large to rule from one city.",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "The army needed rapid movement.",
+   "wrong_reasons": [
+    "Merchants needed fast routes for trade.",
+    "Roads were built to showcase Roman engineering."
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Romans built straight roads so merchants could travel quickly.",
+   "wrong_part": "merchants",
+   "fixed_part": "army",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Gravity drives water flow.",
+   "wrong_reasons": [
+    "Pumps were powered by slaves.",
+    "The Romans invented early electric pumps."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Aqueducts used pumps to move water uphill.",
+   "wrong_part": "pumps",
+   "fixed_part": "gravity",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Control of the army gave him power.",
+   "wrong_reasons": [
+    "He feared losing his title.",
+    "The Senate threatened his life."
+   ],
+   "error_type": "CORRELATION_VS_CAUSATION",
+   "text": "Augustus kept the Senate because he feared the army.",
+   "wrong_part": "feared",
+   "fixed_part": "controlled",
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "The empire was too large to govern.",
+   "wrong_reasons": [
+    "The earthquake destroyed the capital.",
+    "Natural disaster forced the split."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Diocletian divided the empire after a major earthquake.",
+   "wrong_part": "earthquake",
+   "fixed_part": "size",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Odoacer removed the last emperor.",
+   "wrong_reasons": [
+    "Odoacer wanted to become emperor himself.",
+    "He was motivated by religious reasons."
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The western empire fell because Odoacer liked the capital city.",
+   "wrong_part": "liked the capital city",
+   "fixed_part": "removed the last emperor",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "The army needed rapid travel",
+   "wrong_reasons": [
+    "Merchants needed faster routes",
+    "They were built for ceremonial processions",
+    "Roads helped soldiers rest during long trips"
+   ],
+   "question": "What purpose did the straight Roman roads serve?",
+   "right_answer": "Quick army movement",
+   "wrong_answers": [
+    "Trade with distant provinces",
+    "Display of Roman wealth"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "Gravity makes water flow downhill",
+   "wrong_reasons": [
+    "They relied on animal power",
+    "Slopes prevented water from freezing",
+    "The slope was to increase water pressure for fountains"
+   ],
+   "question": "How did aqueducts move water without pumps?",
+   "right_answer": "By a slight slope",
+   "wrong_answers": [
+    "Using wind power",
+    "Through underground channels"
+   ],
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 8,
+   "right_reason": "Size made single‑city rule impossible",
+   "wrong_reasons": [
+    "The division was caused by a famine",
+    "It followed a major earthquake",
+    "It was done to increase tax revenue from each half"
+   ],
+   "question": "When did Diocletian divide the empire into two parts?",
+   "right_answer": "When it became too large",
+   "wrong_answers": [
+    "After a plague hit Rome",
+    "When the Senate demanded it"
+   ],
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "Lack of straightness hinders rapid travel",
+   "wrong_reasons": [
+    "Curved roads improve morale",
+    "The army enjoys scenic routes",
+    "Straight roads only affect trade, not the army"
+   ],
+   "question": "What happens if a new road is built without a straight layout?",
+   "right_answer": "Army moves slower",
+   "wrong_answers": [
+    "Merchants travel faster",
+    "Soldiers become more disciplined"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 4,
+   "right_reason": "Steeper slope increases flow speed",
+   "wrong_reasons": [
+    "Steep drops cause water to freeze",
+    "A steep slope reduces gravity effect",
+    "The design would require extra maintenance crews"
+   ],
+   "question": "If an aqueduct were constructed with a steep drop instead of a slight slope, what should be expected?",
+   "right_answer": "Water would flow too fast",
+   "wrong_answers": [
+    "Water would stop moving",
+    "Aqueduct would need pumps"
+   ],
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Diocletian divided the empire after a major earthquake.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "The earthquake destroyed the capital.",
+    "Natural disaster forced the split.",
+    "The empire was too large to govern."
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 8,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "What purpose did the straight Roman roads serve?",
+   "options": [
+    "Trade with distant provinces",
+    "Quick army movement",
+    "Display of Roman wealth"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "The army needed rapid travel",
+    "Merchants needed faster routes",
+    "Roads helped soldiers rest during long trips"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "Augustus kept the Senate because he feared the army.",
+   "options": [
+    "Augustus kept the",
+    "Senate because he",
+    "feared",
+    "the army."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "He feared losing his title.",
+    "Control of the army gave him power.",
+    "The Senate threatened his life."
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 7,
+   "error_type": "CORRELATION_VS_CAUSATION"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "If an aqueduct were constructed with a steep drop instead of a slight slope, what should be expected?",
+   "options": [
+    "Water would flow too fast",
+    "Aqueduct would need pumps",
+    "Water would stop moving"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Steeper slope increases flow speed",
+    "Steep drops cause water to freeze",
+    "The design would require extra maintenance crews"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 4,
+   "error_type": null
+  }
+ ]
+}

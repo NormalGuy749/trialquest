@@ -1,0 +1,339 @@
+{
+ "notes": "en-vaccines",
+ "sentences": [
+  "A vaccine trains the immune system to recognise a germ without causing the disease.",
+  "It contains a weakened germ, a piece of it, or the instructions to make that piece.",
+  "After the vaccine, white blood cells produce antibodies that fit that germ.",
+  "Some of those cells stay in the body for years as memory cells.",
+  "If the real germ arrives later, memory cells answer in hours instead of days.",
+  "Some vaccines need a second dose because the first one leaves few memory cells.",
+  "The flu vaccine changes every year because the virus changes its surface very often.",
+  "A mild fever after a vaccine is a sign that the immune system is working.",
+  "Antibiotics do not cure the flu, because they act on bacteria and not on viruses.",
+  "When most people are vaccinated, the germ finds few people to infect and it spreads less.",
+  "That protects babies who are too young to be vaccinated."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "They remain after vaccination",
+   "wrong_reasons": [
+    "They are produced only during infection",
+    "They disappear after a few weeks",
+    "They cause immediate allergic reactions"
+   ],
+   "text": "Memory cells can stay in the body for many years.",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "They target bacteria, not viruses",
+   "wrong_reasons": [
+    "They kill viruses quickly",
+    "They boost the immune system directly",
+    "They work only on fungal infections"
+   ],
+   "text": "Antibiotics are ineffective against the flu virus.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Fever indicates system is working",
+   "wrong_reasons": [
+    "Fever means the vaccine failed",
+    "Fever signals bacterial infection",
+    "Fever shows the body is rejecting the vaccine"
+   ],
+   "text": "A mild fever after vaccination shows immune activity.",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Fewer hosts are available",
+   "wrong_reasons": [
+    "Vaccinated people spread more germs",
+    "Vaccination makes germs multiply faster",
+    "Immunity increases the germ's survival rate"
+   ],
+   "text": "When many people are vaccinated, disease spread drops.",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Only those leaving few memory cells require a second dose",
+   "wrong_reasons": [
+    "Second doses boost side effects",
+    "Every vaccine contains a weak germ",
+    "Second doses are given to avoid antibiotics"
+   ],
+   "error_type": "OVER_SCOPE",
+   "text": "All vaccines need a second dose to work.",
+   "wrong_part": "All vaccines",
+   "fixed_part": "Some vaccines",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Virus surface alters frequently",
+   "wrong_reasons": [
+    "Flu virus stays identical each season",
+    "Changing the vaccine would cause illness",
+    "Yearly changes are due to manufacturing limits"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The flu vaccine never changes its composition.",
+   "wrong_part": "never changes",
+   "fixed_part": "changes yearly",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "They act on bacteria, not viruses",
+   "wrong_reasons": [
+    "Antibiotics target viral DNA",
+    "Flu is a bacterial infection",
+    "Antibiotics boost immune cells directly"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Antibiotics cure the flu by killing the virus.",
+   "wrong_part": "cure the flu",
+   "fixed_part": "do not cure the flu",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Memory cells act faster than initial response",
+   "wrong_reasons": [
+    "Memory cells take weeks to activate",
+    "They need months to locate the germ",
+    "Response time depends on fever level"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Memory cells answer in days after real infection.",
+   "wrong_part": "days",
+   "fixed_part": "hours",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Components avoid causing disease",
+   "wrong_reasons": [
+    "Full germs produce stronger antibodies",
+    "Live germs are safer than pieces",
+    "Instructions are only for bacterial vaccines"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Vaccines contain the full live germ to train immunity.",
+   "wrong_part": "full live germ",
+   "fixed_part": "weakened germ, piece, or instructions",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 6,
+   "right_reason": "First dose leaves few memory cells",
+   "wrong_reasons": [
+    "Fever indicates strong immunity",
+    "Antibiotics boost memory cell production"
+   ],
+   "question": "What makes some vaccines require a second dose?",
+   "right_answer": "Few memory cells after first dose",
+   "wrong_answers": [
+    "High fever after injection",
+    "Presence of antibiotics in the vaccine"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "Virus surface changes very often",
+   "wrong_reasons": [
+    "Constant strain prevents resistance",
+    "Antibiotics eliminate viral particles"
+   ],
+   "question": "How does the flu vaccine stay effective each year?",
+   "right_answer": "It changes yearly with the virus",
+   "wrong_answers": [
+    "It uses the same strain forever",
+    "It adds antibiotics to kill the virus"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 9,
+   "right_reason": "They act on bacteria, not viruses",
+   "wrong_reasons": [
+    "Severe flu becomes bacterial",
+    "Vaccines cause bacterial infections"
+   ],
+   "question": "When are antibiotics useful for flu symptoms?",
+   "right_answer": "Never, because flu is viral",
+   "wrong_answers": [
+    "When the flu is severe",
+    "After a vaccine dose"
+   ],
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 6,
+   "right_reason": "First dose leaves few memory cells",
+   "wrong_reasons": [
+    "One dose creates lifelong memory",
+    "Antibiotics replace vaccine function"
+   ],
+   "question": "What happens if a person receives only one dose of a vaccine that needs two?",
+   "right_answer": "Few memory cells remain, weaker protection",
+   "wrong_answers": [
+    "Complete immunity is achieved instantly",
+    "Antibiotics will compensate for the missing dose"
+   ],
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "Vaccine changes because virus surface changes often",
+   "wrong_reasons": [
+    "Vaccines self‑update with virus",
+    "Antibiotics target new viral strains"
+   ],
+   "question": "What should someone expect if the flu virus mutates more than usual this season?",
+   "right_answer": "Current vaccine may be less protective",
+   "wrong_answers": [
+    "The vaccine will automatically adapt",
+    "Antibiotics will become effective against flu"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "When many people are vaccinated, disease spread drops.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Immunity increases the germ's survival rate",
+    "Vaccinated people spread more germs",
+    "Fewer hosts are available"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 10,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Memory cells answer in days after real infection.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Response time depends on fever level",
+    "Memory cells act faster than initial response",
+    "They need months to locate the germ"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 5,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "When are antibiotics useful for flu symptoms?",
+   "options": [
+    "After a vaccine dose",
+    "When the flu is severe",
+    "Never, because flu is viral"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Severe flu becomes bacterial",
+    "They act on bacteria, not viruses",
+    "Vaccines cause bacterial infections"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 9,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "A mild fever after vaccination shows immune activity.",
+    "Vaccines contain the full live germ to train immunity.",
+    "Memory cells can stay in the body for many years."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Full germs produce stronger antibodies",
+    "Live germs are safer than pieces",
+    "Components avoid causing disease"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 2,
+   "error_type": "TERM_CONFUSION"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "What should someone expect if the flu virus mutates more than usual this season?",
+   "options": [
+    "Current vaccine may be less protective",
+    "Antibiotics will become effective against flu",
+    "The vaccine will automatically adapt"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Vaccines self-update with virus",
+    "Vaccine changes because virus surface changes often",
+    "Antibiotics target new viral strains"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 7,
+   "error_type": null
+  }
+ ]
+}

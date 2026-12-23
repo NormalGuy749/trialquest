@@ -1,0 +1,346 @@
+{
+ "notes": "es-redes",
+ "sentences": [
+  "Un switch conecta los equipos de una misma red local y envía cada trama solo al puerto de destino.",
+  "Para saber a qué puerto enviarla, el switch guarda una tabla con las direcciones MAC de los equipos.",
+  "Un router une redes distintas y elige el camino de los paquetes según la dirección IP.",
+  "La dirección MAC viene grabada en la tarjeta de red, mientras que la dirección IP puede cambiar.",
+  "El servidor DHCP reparte direcciones IP de forma automática para evitar que dos equipos usen la misma.",
+  "Si el servidor DHCP no responde, Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet.",
+  "La máscara de subred indica qué parte de la dirección IP identifica la red y qué parte identifica el equipo.",
+  "La puerta de enlace es la dirección del router a la que se envían los paquetes que van fuera de la red.",
+  "Una VLAN separa equipos conectados al mismo switch como si estuvieran en redes diferentes.",
+  "Las VLAN mejoran la seguridad porque un equipo no puede ver el tráfico de las otras VLAN.",
+  "El cable de par trenzado no debe pasar de 100 metros, porque la señal pierde fuerza con la distancia."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "cada trama tiene puerto específico",
+   "wrong_reasons": [
+    "las tramas se envían a todos los puertos",
+    "el switch decide según la dirección IP del equipo",
+    "el puerto de origen determina el envío"
+   ],
+   "text": "El switch envía tramas solo al puerto de destino.",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "las direcciones IP indican la red destino",
+   "wrong_reasons": [
+    "el router usa direcciones MAC",
+    "elige según la velocidad del cable",
+    "elige según la carga de la CPU del router"
+   ],
+   "text": "El router elige el camino de los paquetes usando la dirección IP.",
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 7,
+   "right_reason": "separa bits de red y host",
+   "wrong_reasons": [
+    "indica la velocidad de la conexión",
+    "define la longitud del cable",
+    "marca la prioridad del tráfico"
+   ],
+   "text": "La máscara de subred muestra qué parte de la IP identifica la red.",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "evita conflictos de direcciones duplicadas",
+   "wrong_reasons": [
+    "asigna direcciones MAC",
+    "requiere intervención manual",
+    "solo funciona con direcciones estáticas"
+   ],
+   "text": "El servidor DHCP asigna direcciones IP automáticamente.",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 1,
+   "right_reason": "el switch conecta equipos de una misma red local",
+   "wrong_reasons": [
+    "el switch dirige paquetes según la IP",
+    "el switch necesita direcciones MAC diferentes",
+    "el switch funciona como un router"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "El switch une redes distintas.",
+   "wrong_part": "redes distintas",
+   "fixed_part": "equipos de una misma red",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "la dirección MAC está grabada en la tarjeta de red",
+   "wrong_reasons": [
+    "la MAC se asigna por DHCP",
+    "la MAC depende de la máscara de subred",
+    "la MAC se modifica según la VLAN"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La dirección MAC cambia cada vez que se conecta a una nueva red.",
+   "wrong_part": "cambia",
+   "fixed_part": "está grabada",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "las VLAN aíslan el tráfico entre equipos",
+   "wrong_reasons": [
+    "las VLAN aumentan la velocidad del cable",
+    "las VLAN eliminan la necesidad de direcciones IP",
+    "las VLAN fusionan distintas subredes en una sola"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Una VLAN permite que todos los equipos vean el tráfico de los demás.",
+   "wrong_part": "todos los equipos vean",
+   "fixed_part": "ningún equipo vea",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "la señal pierde fuerza después de 100 metros",
+   "wrong_reasons": [
+    "la señal se mantiene igual sin importar la distancia",
+    "el cable siempre mejora la señal con más longitud",
+    "la pérdida de señal depende del tipo de router"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "El cable de par trenzado puede pasar 200 metros sin perder señal.",
+   "wrong_part": "200 metros",
+   "fixed_part": "100 metros",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Windows asigna una dirección 169.254 cuando DHCP falla",
+   "wrong_reasons": [
+    "Windows deja de funcionar sin DHCP",
+    "Windows usa la dirección MAC como IP",
+    "Windows solicita una IP estática automáticamente"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Si el servidor DHCP no responde, Windows usa cualquier dirección aleatoria.",
+   "wrong_part": "cualquier dirección aleatoria",
+   "fixed_part": "una dirección que empieza por 169.254",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": true
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 10,
+   "right_reason": "un equipo no puede ver tráfico de otras VLAN",
+   "wrong_reasons": [
+    "las VLAN cambian la dirección MAC",
+    "las VLAN hacen que el switch envíe a todos los puertos",
+    "las VLAN modifican la máscara de subred de cada equipo"
+   ],
+   "question": "¿Qué mejora la seguridad al usar VLANs?",
+   "right_answer": "Separar el tráfico entre equipos",
+   "wrong_answers": [
+    "Aumentar la velocidad del cable",
+    "Reducir la longitud del cable"
+   ],
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 11,
+   "right_reason": "la señal se debilita con la distancia",
+   "wrong_reasons": [
+    "el cable aumenta la velocidad de transmisión",
+    "el router compensa la pérdida automáticamente",
+    "las VLAN corrigen la atenuación del cable"
+   ],
+   "question": "¿Qué ocurre cuando un cable supera los 100 metros?",
+   "right_answer": "La señal pierde fuerza",
+   "wrong_answers": [
+    "La señal se vuelve más fuerte",
+    "No afecta la señal"
+   ],
+   "result": "weak reason",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "guarda direcciones MAC de los equipos",
+   "wrong_reasons": [
+    "usa la máscara de subred para decidir",
+    "se basa en la puerta de enlace predeterminada",
+    "depende del servidor DHCP para la tabla"
+   ],
+   "question": "¿Cómo sabe el switch a qué puerto enviar una trama?",
+   "right_answer": "Consultando su tabla de MAC",
+   "wrong_answers": [
+    "Analizando la dirección IP",
+    "Preguntando al router"
+   ],
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 10,
+   "right_reason": "las VLAN aíslan el tráfico entre equipos",
+   "wrong_reasons": [
+    "la VLAN cambia la dirección MAC del dispositivo",
+    "el switch envía la trama a todos los puertos",
+    "el router redirige automáticamente el tráfico entre VLANs"
+   ],
+   "question": "¿Qué sucede si se conecta un dispositivo a una VLAN diferente?",
+   "right_answer": "No podrá ver el tráfico de la VLAN original",
+   "wrong_answers": [
+    "Verá todo el tráfico de la red",
+    "El dispositivo se apagará"
+   ],
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 11,
+   "right_reason": "la señal pierde fuerza después de 100 metros",
+   "wrong_reasons": [
+    "el cable aumenta la velocidad de transmisión",
+    "el switch corrige la pérdida automáticamente",
+    "las VLAN mejoran la señal del cable"
+   ],
+   "question": "¿Qué pasa si se usa un cable de par trenzado de 150 metros entre dos equipos?",
+   "right_answer": "La comunicación será inestable",
+   "wrong_answers": [
+    "La señal será perfecta",
+    "Los equipos negociarán una velocidad mayor"
+   ],
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "La máscara de subred muestra qué parte de la IP identifica la red.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "indica la velocidad de la conexión",
+    "define la longitud del cable",
+    "separa bits de red y host"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 7,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "¿Qué mejora la seguridad al usar VLANs?",
+   "options": [
+    "Reducir la longitud del cable",
+    "Aumentar la velocidad del cable",
+    "Separar el tráfico entre equipos"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "las VLAN cambian la dirección MAC",
+    "las VLAN modifican la máscara de subred de cada equipo",
+    "un equipo no puede ver tráfico de otras VLAN"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 10,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "El router elige el camino de los paquetes usando la dirección IP.",
+    "El switch une redes distintas.",
+    "El servidor DHCP asigna direcciones IP automáticamente."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "el switch conecta equipos de una misma red local",
+    "el switch necesita direcciones MAC diferentes",
+    "el switch funciona como un router"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 1,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "Si el servidor DHCP no responde, Windows usa cualquier dirección aleatoria.",
+   "options": [
+    "Si el servidor",
+    "DHCP no",
+    "responde, Windows usa",
+    "cualquier dirección aleatoria."
+   ],
+   "right_option": 3,
+   "reasons": [
+    "Windows solicita una IP estática automáticamente",
+    "Windows asigna una dirección 169.254 cuando DHCP falla",
+    "Windows deja de funcionar sin DHCP"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 6,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "¿Qué pasa si se usa un cable de par trenzado de 150 metros entre dos equipos?",
+   "options": [
+    "La señal será perfecta",
+    "La comunicación será inestable",
+    "Los equipos negociarán una velocidad mayor"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "la señal pierde fuerza después de 100 metros",
+    "el cable aumenta la velocidad de transmisión",
+    "las VLAN mejoran la señal del cable"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 11,
+   "error_type": null
+  }
+ ]
+}
