@@ -30,3 +30,8 @@ def test_app_js_parses_and_uses_only_what_store_js_exports():
 
     used = set(re.findall(r"\bstore\.(?!js\b)(\w+)", source))
     assert used <= names, sorted(used - names)
+
+
+def test_a_reason_picked_on_purpose_does_not_say_that_the_ai_ran_out():
+    source = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert re.search(r"const unread = reply\.reasons && .*writes\(game\.index\);", source)

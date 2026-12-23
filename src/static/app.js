@@ -142,10 +142,47 @@ const quiet = () => prefs.values.sound !== "on" || inFocus() || !window.AudioCon
 // Making the echo takes a moment, so it is ready before the first card flies. Phones only let a page sound after a touch.
 function warmUp() {
   if (quiet()) return;
-  audio ??= new AudioContext();
+  wake();
   room ??= echo();
+}
+
+function wake() {
+  audio ??= new AudioContext();
   if (audio.state === "suspended") audio.resume().catch(() => {});
 }
+
+// Soft background music, only during a game and only for who turns it on. The file is downloaded then, and not before.
+const MUSIC_LEVEL = 0.2;
+let song = null; // the decoded file, or its promise
+let playing = null; // { level, source } while it sounds
+
+async function updateMusic() {
+  const on = prefs.values.music === "on";
+  root.querySelector(".music")?.setAttribute("aria-pressed", String(on));
+  if (!on || view !== "round" || inFocus() || document.hidden || !window.AudioContext) {
+    playing?.level.gain.setTargetAtTime(0, audio.currentTime, 0.15);
+    playing?.source?.stop(audio.currentTime + 1);
+    playing = null;
+    return;
+  }
+  wake();
+  if (playing) return;
+  const mine = (playing = { level: audio.createGain(), source: null });
+  try {
+    song ??= fetch("music.mp3").then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(response.status))).then((file) => audio.decodeAudioData(file));
+    const buffer = await song;
+    if (playing !== mine) return; // turned off while it was loading
+    mine.source = Object.assign(audio.createBufferSource(), { buffer, loop: true });
+    mine.source.connect(mine.level).connect(audio.destination);
+    mine.level.gain.setValueAtTime(0, audio.currentTime);
+    mine.level.gain.linearRampToValueAtTime(MUSIC_LEVEL, audio.currentTime + 2);
+    mine.source.start();
+  } catch {
+    song = null; // the game goes on without music, and the next card tries again
+    if (playing === mine) playing = null;
+  }
+}
+document.addEventListener("visibilitychange", updateMusic);
 
 function echo() {
   const length = Math.round(audio.sampleRate * 1.2);
@@ -255,6 +292,7 @@ function render({ keepFocus = false } = {}) {
   wear();
   drawMenus();
   root.replaceChildren(screens[view]());
+  updateMusic();
   document.title = [root.querySelector("h1")?.textContent, "TrialQuest"].filter(Boolean).join(" · ");
   if (keepFocus) return;
   window.scrollTo(0, 0);
@@ -1696,9 +1734,10 @@ function receive(reply) {
     game.played = reply.given ?? game.choice;
     game.reasons = reply.reasons;
     game.stage = reply.reasons ? "why" : "explain";
-    // In the tutorial, the first reasons are picked. In a review, only when the AI has failed twice in a row.
-    const ranOut = reply.reasons && !game.local && !game.tutorial;
-    game.notice = ranOut && !game.told ? "The AI can't read any more reasons today, so from now on you pick one." : game.local && reply.reasons ? UNREAD : "";
+    // Most reasons are picked on purpose. Only when this one should be written did the AI fail or run out.
+    const unread = reply.reasons && !game.tutorial && writes(game.index);
+    const ranOut = unread && !game.local;
+    game.notice = ranOut && !game.told ? "The AI can't read any more reasons today, so from now on you pick one." : unread && game.local ? UNREAD : "";
     game.told ||= ranOut;
     game.mood = reply.correct ? "nod" : "wince";
     game.landed = { step: 0, ...reply };
@@ -1847,8 +1886,15 @@ function roundBar() {
     { class: "table-bar" },
     link("Leave", () => leave()),
     el("div", {}, el("ul", { class: cards > 10 ? "minis many" : "minis", "aria-hidden": "true" }, marks), el("span", { class: "hidden-text" }, placeText(), log.length > 0 && t(" {n} fully right so far.", { n: log.filter(({ right, why }) => right && why === "got").length }))),
-    el("div", {}, scoreBox(), iconButton("look", "Settings", openLook)),
+    el("div", {}, scoreBox(), musicButton(), iconButton("look", "Settings", openLook)),
   );
+}
+
+function musicButton() {
+  const button = iconButton("music", "Music", () => changeLook({ music: prefs.values.music === "on" ? "off" : "on" }));
+  button.classList.add("music");
+  button.title = t("Music");
+  return button;
 }
 
 // Counts up from the last score shown to the new one.
@@ -2479,6 +2525,7 @@ async function changeLook(changes) {
     game.shown = game.choice ?? 0;
     render({ keepFocus: true });
   }
+  updateMusic();
 }
 
 look.addEventListener("change", ({ target }) => target.closest("#outfit") || changeLook({ [target.name]: target.value }));

@@ -635,6 +635,12 @@ def test_browsers_always_ask_for_new_files(client):
     assert scripts.count('from "./store.js?v=10"') == 2 and 'from "./store.js"' not in scripts
 
 
+def test_the_music_is_served_and_starts_off(client):
+    reply = client.get("/music.mp3")
+    assert reply.headers["content-type"] == "audio/mpeg" and len(reply.content) < 1_000_000
+    assert 'music: "off"' in client.get("/prefs.js").text
+
+
 def test_failures_are_limited_per_visitor(client, monkeypatch):
     def fail(*_args, **_options):
         raise ai_engine.GenerationError("simulated")
