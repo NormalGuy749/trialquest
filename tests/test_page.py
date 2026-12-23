@@ -32,6 +32,11 @@ def test_app_js_parses_and_uses_only_what_store_js_exports():
     assert used <= names, sorted(used - names)
 
 
+def test_the_volume_rules_every_sound():
+    source = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert source.count("audio.destination") == 1 and "master.connect(audio.destination)" in source
+
+
 def test_a_reason_picked_on_purpose_does_not_say_that_the_ai_ran_out():
     source = (STATIC / "app.js").read_text(encoding="utf-8")
     assert re.search(r"const unread = reply\.reasons && .*writes\(game\.index\);", source)

@@ -133,11 +133,15 @@ const SOUNDS = {
   happy: [[523, 0], [659, 0.09], [784, 0.18], [1047, 0.27]],
   wince: [[311, 0]],
   sad: [[330, 0], [262, 0.17]],
+  tap: [[440, 0]],
+  hover: [[659, 0]],
   end: [[523, 0], [659, 0.1], [784, 0.2], [262, 0.34], [659, 0.34], [1047, 0.34]], // a run up and a chord
 };
+const SOFT = { tap: [0.12, 0.035], hover: [0.07, 0.012] }; // the quietest ones: [length, loudness]
 let audio = null;
+let master = null; // everything goes through it, so that one volume rules the music and the sounds
 let room = null; // a short echo, so that the notes do not sound dry
-const quiet = () => prefs.values.sound !== "on" || inFocus() || !window.AudioContext;
+const quiet = () => prefs.values.sound === "off" || inFocus() || !window.AudioContext;
 
 // Making the echo takes a moment, so it is ready before the first card flies. Phones only let a page sound after a touch.
 function warmUp() {
@@ -147,8 +151,18 @@ function warmUp() {
 }
 
 function wake() {
-  audio ??= new AudioContext();
+  if (!audio) {
+    audio = new AudioContext();
+    master = audio.createGain();
+    master.connect(audio.destination);
+    setVolume();
+  }
   if (audio.state === "suspended") audio.resume().catch(() => {});
+}
+
+// 70 is the level the sounds were made for, so there is room to turn them up.
+function setVolume() {
+  if (master) master.gain.value = Math.min(100, Math.max(0, prefs.values.volume)) / 70;
 }
 
 // Soft background music, only during a game and only for who turns it on. The file is downloaded then, and not before.
@@ -173,7 +187,7 @@ async function updateMusic() {
     const buffer = await song;
     if (playing !== mine) return; // turned off while it was loading
     mine.source = Object.assign(audio.createBufferSource(), { buffer, loop: true });
-    mine.source.connect(mine.level).connect(audio.destination);
+    mine.source.connect(mine.level).connect(master);
     mine.level.gain.setValueAtTime(0, audio.currentTime);
     mine.level.gain.linearRampToValueAtTime(MUSIC_LEVEL, audio.currentTime + 2);
     mine.source.start();
@@ -195,7 +209,7 @@ function echo() {
   reverb.buffer = tail;
   const level = audio.createGain();
   level.gain.value = 0.25;
-  reverb.connect(level).connect(audio.destination);
+  reverb.connect(level).connect(master);
   return reverb;
 }
 
@@ -208,7 +222,7 @@ function strike(pitch, at, length, loudness) {
   volume.gain.linearRampToValueAtTime(loudness, at + 0.012);
   volume.gain.exponentialRampToValueAtTime(0.001, at + length);
   note.connect(volume);
-  volume.connect(audio.destination);
+  volume.connect(master);
   volume.connect(room);
   note.start(at);
   note.stop(at + length);
@@ -217,13 +231,29 @@ function strike(pitch, at, length, loudness) {
 function play(name) {
   if (quiet()) return;
   warmUp();
-  const length = name === "end" ? 1.6 : 0.45;
+  const [length, loudness] = SOFT[name] ?? [name === "end" ? 1.6 : 0.45, 0.13];
   for (const [pitch, start] of SOUNDS[name]) {
     const at = audio.currentTime + start;
-    strike(pitch, at, length, 0.13);
-    strike(pitch * 4, at, length * 0.2, 0.025);
+    strike(pitch, at, length, loudness);
+    strike(pitch * 4, at, length * 0.2, loudness / 5);
   }
 }
+
+// A tiny tap for each control that is used, and a fainter one when the mouse goes over it.
+const wantsTaps = () => prefs.values.sound === "on";
+document.addEventListener("click", ({ target }) => {
+  // A click on a label comes again from its input, and the volume has its own sound.
+  if (wantsTaps() && target.closest("button, a[href], summary, select, input:not([type=range])")) play("tap");
+});
+let lastHover = 0;
+document.addEventListener("pointerover", ({ target, relatedTarget, pointerType, timeStamp }) => {
+  // Browsers only let a page sound after a click, and a note asked for before would wait and sound then.
+  if (!wantsTaps() || pointerType !== "mouse" || audio?.state !== "running" || timeStamp - lastHover < 60) return;
+  const control = target.closest("button, a[href], summary, select, label:has(input)");
+  if (!control || control.contains(relatedTarget) || control.matches(":disabled, :has(:disabled)")) return;
+  lastHover = timeStamp;
+  play("hover");
+});
 
 function react(svg, mood) {
   setMood(svg, mood);
@@ -2461,6 +2491,7 @@ function downloadSummary() {
 
 function fillLook() {
   for (const input of look.querySelectorAll("input")) input.checked = prefs.values[input.name] === input.value;
+  look.querySelector("#volume").value = prefs.values.volume;
   look.querySelector("#outfit").replaceChildren(...outfit());
 }
 
@@ -2525,10 +2556,15 @@ async function changeLook(changes) {
     game.shown = game.choice ?? 0;
     render({ keepFocus: true });
   }
+  setVolume();
   updateMusic();
 }
 
-look.addEventListener("change", ({ target }) => target.closest("#outfit") || changeLook({ [target.name]: target.value }));
+look.addEventListener("change", ({ target }) => {
+  if (target.id === "volume") play("nod"); // to hear how loud it is now
+  else if (!target.closest("#outfit")) changeLook({ [target.name]: target.value });
+});
+look.querySelector("#volume").addEventListener("input", ({ target }) => changeLook({ volume: Number(target.value) }));
 look.querySelector("#look-reset").addEventListener("click", () => {
   changeLook();
   fillLook();

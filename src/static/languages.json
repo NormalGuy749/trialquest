@@ -365,5 +365,8 @@
 "Small": ["Pequeña", "Petite", "Piccola", "Pequena", "Klein"],
 "Made by Ángel, for ForgeHacks 2026": ["Hecho por Ángel, para ForgeHacks 2026", "Créé par Ángel, pour ForgeHacks 2026", "Creato da Ángel, per ForgeHacks 2026", "Feito por Ángel, para o ForgeHacks 2026", "Von Ángel gemacht, für ForgeHacks 2026"],
 "Music": ["Música", "Musique", "Musica", "Música", "Musik"],
-"A soft piano while you play.": ["Un piano suave mientras juegas.", "Un piano doux pendant que tu joues.", "Un pianoforte dolce mentre giochi.", "Um piano suave enquanto jogas.", "Ein sanftes Klavier, während du spielst."]
+"A soft piano while you play.": ["Un piano suave mientras juegas.", "Un piano doux pendant que tu joues.", "Un pianoforte dolce mentre giochi.", "Um piano suave enquanto jogas.", "Ein sanftes Klavier, während du spielst."],
+"Volume": ["Volumen", "Volume", "Volume", "Volume", "Lautstärke"],
+"For the sounds and the music.": ["Para los sonidos y la música.", "Pour les sons et la musique.", "Per i suoni e la musica.", "Para os sons e a música.", "Für die Töne und die Musik."],
+"Only for answers": ["Solo al responder", "Seulement pour les réponses", "Solo per le risposte", "Só nas respostas", "Nur bei Antworten"]
 }

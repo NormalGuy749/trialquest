@@ -144,6 +144,7 @@
       <fieldset class="pills">
         <legend>Sounds</legend>
         <label><input type="radio" name="sound" value="on">On</label>
+        <label><input type="radio" name="sound" value="answers">Only for answers</label>
         <label><input type="radio" name="sound" value="off">Off</label>
         <p>Focus mode is always quiet.</p>
       </fieldset>
@@ -153,6 +154,11 @@
         <label><input type="radio" name="music" value="off">Off</label>
         <p>A soft piano while you play.</p>
       </fieldset>
+      <div class="length">
+        <label for="volume">Volume</label>
+        <input type="range" id="volume" min="0" max="100" step="5">
+        <p>For the sounds and the music.</p>
+      </div>
       <footer>
         <button class="link" type="button" id="look-reset">Reset to default</button>
         <button class="primary">Done</button>

@@ -34,7 +34,7 @@ Getting both right is worth 3 points, the right answer with a reason that is alm
 
 **Focus mode** shows one thing at a time with as little around it as possible, and can read it aloud in browsers that support it. You can turn it on in **Settings**, which also changes the theme, the text size, the font, the animations, the sounds and the music.
 
-**Music** is off until you turn it on with the button next to your score. It was written with AI help and recorded in FL Studio with the instruments that come with it.
+**Music** is off until you turn it on with the button next to your score. It was written with AI help and recorded in FL Studio with the instruments that come with it. **Settings** has one volume for the music and the sounds, and can turn off the small taps that the buttons make.
 
 ![Focus mode: a single sentence with its buttons](screenshots/focus.png)
 
