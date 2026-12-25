@@ -68,7 +68,7 @@ PDF_SLOT = asyncio.Semaphore(1)  # one file at a time: a heavy one must not take
 TEXT_SLOTS = asyncio.Semaphore(2)  # a text made to be slow takes seconds, and must not stop the games of the others
 WINDOW = 40  # sentences the AI reads in one go: the cost of a part stays the same however long the notes are
 MAX_WINDOW_CHARS = 7_000
-ENOUGH = 12  # sentences to choose from: with fewer new ones, the ones asked longest ago come back
+ENOUGH = 8  # sentences to choose from: with fewer new ones, the ones asked longest ago come back. With 12, short notes repeated at once
 MAX_ASKED = 60  # what the browser may say that it has already played
 RUN = 8  # sentences in a row, so that the AI sees each idea complete
 

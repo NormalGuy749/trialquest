@@ -451,7 +451,7 @@ def test_malformed_items_are_dropped():
     draft["false_statements"][0]["wrong_reasons"] = ["same", "Same "]
     draft["questions"][0]["wrong_answers"] = ["only one"]
     draft["what_ifs"][0]["question"] = " "
-    draft["true_statements"][2]["right_reason"] = "It is described like that in the notes"
+    draft["true_statements"][2]["right_reason"] = "Esa es la medida indicada en la nota"
     cleaned = ai_engine.clean(Draft.model_validate(draft), SENTENCES)
     assert [len(getattr(cleaned, name)) for name in ai_engine.ITEMS] == [2, 3, 2, 1]
 
@@ -912,10 +912,28 @@ def test_reasons_are_read_by_the_second_model_if_the_first_fails(monkeypatch):
         ("You did not explain the cause.", "The checked reason"),
         ("They confused hours and days.", "The checked reason"),
         ("", ""),
+        ("No mencionaste que la escasez les dio poder.", "La escasez les dio poder."),
+        ("No mencionaste la escasez.", "The checked reason"),
+        ("No tienen luz ni clorofila.", "No tienen luz ni clorofila."),
+        ("Tu n'as pas mentionné que l'eau s'évapore.", "L'eau s'évapore."),
+        ("Du hast nicht erwähnt, dass Wurzeln kein Licht haben.", "The checked reason"),
     ],
 )
 def test_what_was_missing_is_a_fact_and_not_about_the_student(said, shown):
     assert ai_engine.missing_fact(said, "The checked reason") == shown
+
+
+@pytest.mark.parametrize(
+    "said, language, shown",
+    [
+        ("You entendiste que se ve mejor.", "Spanish", "Entendiste que se ve mejor."),
+        ("You as compris.", "French", "Tu as compris."),
+        ("You know it.", "English", "You know it."),
+        ("Entiendes por qué.", "Spanish", "Entiendes por qué."),
+    ],
+)
+def test_praise_is_not_half_in_english(said, language, shown):
+    assert ai_engine.in_their_language(said, language) == shown
 
 
 def test_the_writer_is_told_which_sentences_give_a_cause():

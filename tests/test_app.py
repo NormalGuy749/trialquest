@@ -1,5 +1,6 @@
 """The API: rules of the game, limits and leaks."""
 import io
+import itertools
 import json
 import textwrap
 import time
@@ -587,7 +588,12 @@ def test_a_new_game_asks_about_what_has_not_come_out(client, monkeypatch):
 
 def test_few_new_sentences_are_joined_by_the_oldest_ones():
     assert server.still_free(20, [3, 1, 2]) == list(range(4, 21))
-    assert server.still_free(14, [9, 1, 5, 9]) == [n for n in range(1, 15) if n not in (5, 9)]  # 9 was asked again later
+    assert server.still_free(10, [9, 1, 5, 9]) == [n for n in range(1, 11) if n not in (5, 9)]  # 9 was asked again later
+
+
+def test_a_short_game_does_not_ask_twice_about_the_same_sentence():
+    before, now = [1, 2, 3, 4, 5, 6, 7, 8], [9, 10, 11, 12]
+    assert not set(server.still_free(12, before + now)) & set(now)
 
 
 def test_the_example_does_not_repeat_until_it_has_to(client):
@@ -609,10 +615,11 @@ def test_the_browser_gets_the_real_numbers_of_the_checks(client, monkeypatch):
 def test_short_notes_still_give_the_questions_that_were_asked_for(client, monkeypatch):
     """With every sentence used, the same ones are asked in another way, and never twice in the same one."""
     kinds = iter([kind for kind in server.Kind for _ in range(2)])
+    starts = itertools.cycle((0, 3))  # as the AI does, not always the first sentences
 
     def build(sentences, fewest=3):
-        kind = next(kinds)
-        questions = [PACK.questions[0].model_copy(update={"source_sentence_id": i + 1, "kind": kind}) for i in range(5)]
+        kind, start = next(kinds), next(starts)
+        questions = [PACK.questions[0].model_copy(update={"source_sentence_id": start + i + 1, "kind": kind}) for i in range(5)]
         return PACK.model_copy(update={"questions": questions})
 
     monkeypatch.setattr(server, "build_quest", build)

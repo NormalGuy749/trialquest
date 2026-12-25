@@ -2242,6 +2242,7 @@ function corrections() {
     {},
     graded && part("What you got right", understood, tongue(), "good"),
     graded && why !== "got" && part("What was missing", missing || reason, tongue(), "half"),
+    graded && why === "got" && part("You could also say", missing), // a good reason can still leave something out
     type && part("Kind of mistake", t(ERROR_NAMES[type]), null),
   );
 }

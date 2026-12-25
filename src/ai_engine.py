@@ -70,7 +70,7 @@ MAX_BUILD_SECONDS = 75  # nobody waits longer for a game
 MAX_READ_SECONDS = 25  # nor for the AI to read a reason, with all its attempts
 FIRST_READ_SECONDS = 10  # a model that hangs leaves time for the next one
 ITEMS = ("true_statements", "false_statements", "questions", "what_ifs")
-NAMES_THE_NOTES = re.compile(r"\b(the notes|the text|los apuntes|el texto|le texte|gli appunti|il testo|o texto|der text)\b", re.IGNORECASE)
+NAMES_THE_NOTES = re.compile(r"\b(the notes?|the text|los apuntes|las? notas?|el texto|les? notes?|le texte|gli appunti|il testo|os apontamentos|o texto|der text|den notizen)\b", re.IGNORECASE)
 # "Reason" alone is not enough: "razón" is also a ratio, and "Grund" is also the bottom of the sea.
 ASKS_WHY = re.compile(
     r"^\W*(why|por qué|por que|porque|pourquoi|perché|warum|weshalb|wieso)\b"
@@ -81,7 +81,13 @@ ASKS_WHY = re.compile(
 # How the models start when they talk about the student instead of giving the missing fact: "You omitted that...".
 ABOUT_THE_STUDENT = re.compile(
     r"^(?:you|they|the student) (?:(?:have|has|also|only|just) )*(?:omitted|forgot|missed|left out"
-    r"|(?:did not|didn't|need to|needed to|should|could) (?:\w+ )?(?:mention|say|explain|include|state|add|give))\b(?: that\b)?[\s:]*",
+    r"|(?:did not|didn't|need to|needed to|should|could) (?:\w+ )?(?:mention|say|explain|include|state|add|give))\b(?: that\b)?[\s:]*"
+    # The same in the other languages, only when a whole sentence comes after "that".
+    r"|^(?:no (?:has )?(?:mencionaste|dijiste|explicaste|indicaste|mencionado|dicho|explicado|indicado)|(?:te )?(?:faltó|falta|ha faltado)(?: \w+)?"
+    r"|(?:olvidaste|omitiste)(?: \w+)?) que\b\s*"
+    r"|^(?:tu n'as pas (?:mentionné|dit|expliqué|précisé)|tu as oublié de (?:mentionner|dire|préciser)|il manque) (?:que |qu')"
+    r"|^non hai (?:menzionato|detto|spiegato|indicato) che\b\s*"
+    r"|^não (?:mencionaste|disseste|explicaste|indicaste|referiste) que\b\s*",
     re.IGNORECASE,
 )
 # In the six languages. A card with one of these words looks false at first sight.
@@ -194,10 +200,10 @@ def without_why(text: str) -> str:
 SAYS_THE_RESULT = re.compile(r",\s+(?:so|así que|por lo que|donc|quindi|perciò|por isso|então|deshalb|daher)\s+(.+)$", re.IGNORECASE | re.DOTALL)
 
 
-def without_result(reason: str, answer: str) -> str:
+def without_result(reason: str, said: str) -> str:
     """ "Workers were missing, so they asked for more" says the answer again after the cause."""
     tail = SAYS_THE_RESULT.search(reason)
-    if not tail or not repeats(tail[1], answer) or len(reason[: tail.start()].split()) < 2:
+    if not tail or not repeats(tail[1], said) or len(reason[: tail.start()].split()) < 2:
         return reason
     return reason[: tail.start()] + ("." if reason.rstrip().endswith(".") else "")
 
@@ -259,7 +265,7 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
         kept = []
         for item in getattr(draft, name):
             if isinstance(item, DraftQuestion):
-                item.right_reason = without_result(item.right_reason, item.right_answer)
+                item.right_reason = without_result(item.right_reason, f"{item.question} {item.right_answer}")
             # We ask for three wrong reasons and play two: the longest and the shortest, so that the length of the right one says nothing.
             wrong = sorted(dict.fromkeys(item.wrong_reasons), key=len, reverse=True)
             fair = [reason for reason in wrong if not tells(item.right_reason, [reason])]
@@ -627,10 +633,19 @@ def missing_fact(missing: str, reason: str) -> str:
     missing = missing.strip()
     fact = ABOUT_THE_STUDENT.sub("", missing)
     if (fact != missing and len(_words(fact)) < 2) or re.search(
-        r"^(you|they (confused|mixed|repeated|swapped))\b|\b(the student|expected reason)\b", fact, re.IGNORECASE
+        r"^(you|they (confused|mixed|repeated|swapped)|no (has )?(mencion|explic)\w+|no (dijiste|has dicho)|olvidaste|omitiste|te (falt|ha faltado)\w*"
+        r"|tu (n'as|as oublié)|non hai|não (mencionaste|disseste|explicaste)|du hast)\b|\b(the student|expected reason)\b", fact, re.IGNORECASE
     ):
         return reason
     return fact[:1].upper() + fact[1:]
+
+
+def in_their_language(understood: str, language: str | None) -> str:
+    """Told to start with "You", the AI once wrote "You entendiste" to a Spanish student."""
+    if language in (None, "English") or not understood.startswith("You "):
+        return understood
+    said = {"French": "tu ", "German": "du "}.get(language, "") + understood[4:]
+    return said[:1].upper() + said[1:]
 
 
 def grade_reason(question: str, answer: str, reason: str, evidence: str, student: str, language: str | None) -> Feedback:
@@ -641,6 +656,7 @@ def grade_reason(question: str, answer: str, reason: str, evidence: str, student
         try:
             feedback = ask(model, GRADER_PROMPT, request, Feedback, effort, patient, deadline)
             feedback.missing = missing_fact(feedback.missing, reason)
+            feedback.understood = in_their_language(feedback.understood, language)
             return feedback
         except (GroqError, ValueError) as error:
             _log_failure("grading", model, error)
