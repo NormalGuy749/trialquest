@@ -1,0 +1,338 @@
+{
+ "notes": "pt-descobrimentos",
+ "sentences": [
+  "No século XV, os portugueses procuravam um caminho marítimo para chegar às especiarias da Índia.",
+  "As especiarias eram caras na Europa porque passavam pelas mãos de muitos comerciantes.",
+  "A caravela tinha velas triangulares, que permitiam navegar contra o vento.",
+  "O astrolábio ajudava os marinheiros a calcular a latitude pela altura do Sol.",
+  "Bartolomeu Dias passou o cabo da Boa Esperança em 1488 e provou que o Atlântico e o Índico se ligavam.",
+  "Vasco da Gama chegou à Índia em 1498, depois de quase um ano de viagem.",
+  "Muitos marinheiros morriam de escorbuto, porque não comiam fruta nem legumes frescos.",
+  "Pedro Álvares Cabral chegou ao Brasil em 1500 com uma frota que ia para a Índia.",
+  "O Tratado de Tordesilhas, de 1494, dividiu as novas terras entre Portugal e Espanha.",
+  "O comércio enriqueceu Lisboa, mas incluiu também a escravização de milhares de africanos."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Queriam evitar rotas terrestres caras",
+   "wrong_reasons": [
+    "Precisavam de novas colônias",
+    "Buscavam ouro nas Américas",
+    "Queriam descobrir novas espécies marinhas"
+   ],
+   "text": "Os portugueses buscavam rotas marítimas para as especiarias indianas.",
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Permitiam navegar contra o vento",
+   "wrong_reasons": [
+    "Era mais fácil de construir",
+    "Tinha maior capacidade de carga",
+    "Era usada apenas em rios"
+   ],
+   "text": "A caravela possuía velas triangulares.",
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Comprovou a ligação entre Atlântico e Índico",
+   "wrong_reasons": [
+    "Descobriu o caminho para o Pacífico",
+    "Chegou primeiro ao Brasil",
+    "Encontrou ouro na África"
+   ],
+   "text": "Bartolomeu Dias contornou o Cabo da Boa Esperança em 1488.",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Estabeleceu um meridiano de demarcação",
+   "wrong_reasons": [
+    "Proibiu a colonização portuguesa",
+    "Distribuiu terras apenas na África",
+    "Foi assinado em 1500"
+   ],
+   "text": "O Tratado de Tordesilhas dividiu as novas terras entre Portugal e Espanha.",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Passavam por muitos comerciantes",
+   "wrong_reasons": [
+    "Era devido à baixa demanda",
+    "Os comerciantes vendiam a preço fixo",
+    "A produção local era suficiente"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "As especiarias eram baratas na Europa porque eram abundantes.",
+   "wrong_part": "baratas",
+   "fixed_part": "caras",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Precisavam de vitamina C",
+   "wrong_reasons": [
+    "Era causado por ataques de piratas",
+    "Devido ao frio intenso do mar",
+    "Por falta de água potável"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "Os marinheiros morriam de escorbuto porque navegavam muito rápido.",
+   "wrong_part": "navegavam muito rápido",
+   "fixed_part": "não comiam fruta nem legumes frescos",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Viagem durou quase um ano",
+   "wrong_reasons": [
+    "Ele partiu de Lisboa em 1490",
+    "Chegou por terra",
+    "Foi enviado por Cristóvão Colombo"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Vasco da Gama chegou à Índia em 1488.",
+   "wrong_part": "1488",
+   "fixed_part": "1498",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Sua frota seguia para a Índia",
+   "wrong_reasons": [
+    "Ele foi o primeiro a circunavegar o globo",
+    "Ele encontrou ouro no Brasil",
+    "Ele estabeleceu colônias na África"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Pedro Álvares Cabral descobriu a Índia em 1500.",
+   "wrong_part": "descobriu a Índia",
+   "fixed_part": "chegou ao Brasil",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Milhares de africanos foram escravizados",
+   "wrong_reasons": [
+    "Só utilizavam mão‑de‑obra livre",
+    "A escravização ocorreu somente na América",
+    "O comércio era totalmente regulado por leis religiosas"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "O comércio de especiarias enriqueceu Portugal sem envolver escravização.",
+   "wrong_part": "sem envolver escravização",
+   "fixed_part": "incluiu também a escravização",
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": true
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "Cada intermediário aumentava o preço",
+   "wrong_reasons": [
+    "Era devido ao clima europeu",
+    "A demanda era baixa nas cidades"
+   ],
+   "question": "Como as especiarias se tornaram caras na Europa?",
+   "right_answer": "Passavam por muitos comerciantes",
+   "wrong_answers": [
+    "Eram produzidas em pouca quantidade",
+    "Os reis as taxavam excessivamente"
+   ],
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "Faltava vitamina C essencial",
+   "wrong_reasons": [
+    "Era causado por doenças contagiosas",
+    "A falta de sono provocava a doença"
+   ],
+   "question": "Quando muitos marinheiros morriam de escorbuto?",
+   "right_answer": "Quando não comiam fruta nem legumes frescos",
+   "wrong_answers": [
+    "Quando navegavam em águas geladas",
+    "Quando ficavam sem água potável"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "A forma permitia melhor aproveitamento do ar",
+   "wrong_reasons": [
+    "Era feita de madeira mais leve",
+    "Tinha um casco reforçado"
+   ],
+   "question": "O que a caravela podia fazer graças às suas velas triangulares?",
+   "right_answer": "Navegar contra o vento",
+   "wrong_answers": [
+    "Transportar mais carga",
+    "Resistir a tempestades fortes"
+   ],
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "Falta de vitamina C causa a doença",
+   "wrong_reasons": [
+    "A falta de sal na dieta provocaria desidratação",
+    "A ausência de proteína causaria fadiga imediata"
+   ],
+   "question": "Um marinheiro embarca sem frutas nem legumes frescos. O que deve esperar?",
+   "right_answer": "Desenvolver escorbuto",
+   "wrong_answers": [
+    "Ficar com náuseas leves",
+    "Ter maior resistência ao frio"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "Cada intermediário acrescenta sua margem",
+   "wrong_reasons": [
+    "Os impostos são reduzidos nas rotas",
+    "A oferta abundante reduz o custo"
+   ],
+   "question": "Um comerciante compra especiarias que passam por vários intermediários. O que acontece ao preço?",
+   "right_answer": "Ele aumenta significativamente",
+   "wrong_answers": [
+    "Mantém-se estável",
+    "Diminui devido à concorrência"
+   ],
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Os portugueses buscavam rotas marítimas para as especiarias indianas.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Queriam evitar rotas terrestres caras",
+    "Queriam descobrir novas espécies marinhas",
+    "Buscavam ouro nas Américas"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 1,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Bartolomeu Dias contornou o Cabo da Boa Esperança em 1488.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Descobriu o caminho para o Pacífico",
+    "Encontrou ouro na África",
+    "Comprovou a ligação entre Atlântico e Índico"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 5,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Como as especiarias se tornaram caras na Europa?",
+   "options": [
+    "Passavam por muitos comerciantes",
+    "Eram produzidas em pouca quantidade",
+    "Os reis as taxavam excessivamente"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Era devido ao clima europeu",
+    "Cada intermediário aumentava o preço",
+    "A demanda era baixa nas cidades"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "O que a caravela podia fazer graças às suas velas triangulares?",
+   "options": [
+    "Resistir a tempestades fortes",
+    "Navegar contra o vento",
+    "Transportar mais carga"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Era feita de madeira mais leve",
+    "Tinha um casco reforçado",
+    "A forma permitia melhor aproveitamento do ar"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 3,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Um marinheiro embarca sem frutas nem legumes frescos. O que deve esperar?",
+   "options": [
+    "Desenvolver escorbuto",
+    "Ficar com náuseas leves",
+    "Ter maior resistência ao frio"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Falta de vitamina C causa a doença",
+    "A falta de sal na dieta provocaria desidratação",
+    "A ausência de proteína causaria fadiga imediata"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 7,
+   "error_type": null
+  }
+ ]
+}

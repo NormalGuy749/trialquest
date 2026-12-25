@@ -45,6 +45,7 @@ from schemas import (
     QuestionCheck,
     QuestPack,
     ReasonCheck,
+    TrueStatement,
     StatementCheck,
     Tutor,
     Verdict,
@@ -174,6 +175,33 @@ def repeats(reason: str, said: str) -> bool:
     return bool(words) and len(words & _words(said)) >= 0.75 * len(words)
 
 
+# "since" and "so" are left out: they also mean other things.
+SAYS_WHY = re.compile(
+    r",?\s+(?:because|due to|so that|porque|ya que|debido a|para que|parce que|puisque|à cause de|afin de|perché|poiché|affinché"
+    r"|devido a|weil|aufgrund)\b.*$",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def without_why(text: str) -> str:
+    """ "It gets hot because it is thin" leaves nothing to explain. The checkers see what is left."""
+    short = SAYS_WHY.sub("", text)
+    if short == text or len(short.split()) < 2:
+        return text
+    return short + "." if text.rstrip().endswith(".") else short
+
+
+SAYS_THE_RESULT = re.compile(r",\s+(?:so|así que|por lo que|donc|quindi|perciò|por isso|então|deshalb|daher)\s+(.+)$", re.IGNORECASE | re.DOTALL)
+
+
+def without_result(reason: str, answer: str) -> str:
+    """ "Workers were missing, so they asked for more" says the answer again after the cause."""
+    tail = SAYS_THE_RESULT.search(reason)
+    if not tail or not repeats(tail[1], answer) or len(reason[: tail.start()].split()) < 2:
+        return reason
+    return reason[: tail.start()] + ("." if reason.rstrip().endswith(".") else "")
+
+
 def stands_out(right: str, wrong: list[str]) -> bool:
     """Clearly the longest card: a student can pick it without knowing anything."""
     return bool(wrong) and len(right) > 1.1 * max(map(len, wrong))
@@ -216,6 +244,9 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
                 return "needs a question and 3 different answers"
             if ASKS_WHY.search(item.question):
                 return "asks why, and that comes after"
+            # "Which is bigger, A or B?" names a wrong answer too, so it gives nothing away.
+            if repeats(item.right_answer, item.question) and not any(repeats(a, item.question) for a in item.wrong_answers):
+                return "the question gives the answer away"
             if repeats(item.right_reason, f"{item.question} {item.right_answer}"):
                 return "the reason only repeats the answer"
         elif not item.text.strip():
@@ -227,13 +258,18 @@ def clean(draft: Draft, sentences: list[str]) -> Draft:
     for name in ITEMS:
         kept = []
         for item in getattr(draft, name):
+            if isinstance(item, DraftQuestion):
+                item.right_reason = without_result(item.right_reason, item.right_answer)
             # We ask for three wrong reasons and play two: the longest and the shortest, so that the length of the right one says nothing.
             wrong = sorted(dict.fromkeys(item.wrong_reasons), key=len, reverse=True)
             fair = [reason for reason in wrong if not tells(item.right_reason, [reason])]
             wrong = fair if len(fair) > 1 else sorted(wrong, key=lambda reason: reason not in fair)
             item.wrong_reasons = [*wrong[:1], *wrong[1:][-1:]]
             if isinstance(item, DraftQuestion):
-                item.wrong_answers = item.wrong_answers[:2]
+                item.right_answer = without_why(item.right_answer)
+                item.wrong_answers = [without_why(answer) for answer in item.wrong_answers[:2]]
+            elif isinstance(item, TrueStatement):  # in a false one, the mistake can be in the cause
+                item.text = without_why(item.text)
             if reason := problem(item):
                 log.info("%s dropped: %s", name, reason)
             else:
@@ -285,14 +321,14 @@ def judge(request: str, model: str, deadline: float = math.inf) -> StatementChec
 
 
 def empty_reasons(reasons: list[tuple[str, str]], deadline: float = math.inf) -> set[int]:
-    """The places of the reasons that only repeat what the student has just read.
+    """The places of the reasons that only repeat what the student has just read, or add a detail that explains nothing.
     It is a request of its own: asked together with the questions, the small model never found any."""
     try:
         result = ask(READER_MODEL, REASONS_PROMPT, reasons_request(reasons), ReasonCheck, "none", deadline=deadline)
     except (GroqError, ValueError) as error:
         _log_failure("judging the reasons", READER_MODEL, error)
         return set()
-    return {r.id for r in result.reasons if r.teaches == "REPEATS"}
+    return {r.id for r in result.reasons if r.teaches in ("REPEATS", "DETAIL")}
 
 
 def check_facts(
@@ -310,6 +346,8 @@ def check_facts(
 
     items = [(s, s.text) for s in (*draft.true_statements, *draft.false_statements)]
     items += [(s, fixed(s)) for s in draft.false_statements if s.wrong_part and s.fixed_part.strip() and fixed(s) != s.text]
+    # The small checker also accepts answers that go further than the notes, above all in new situations.
+    items += [(q, f"{q.question} {q.right_answer}") for q in (*draft.questions, *draft.what_ifs)]
     rng.shuffle(items)
     # Two requests: the questions say which statements are meant to be false, and the small model
     # trusts that hint. In our tests, it then accepted as false 22 of 30 that could be true, not 6.
@@ -318,7 +356,7 @@ def check_facts(
         s.id: Verdict.UNCLEAR if s.both_can_be_true == (s.verdict is Verdict.CONTRADICTED) else s.verdict
         for s in result.statements
     }
-    judged = {(id(item), text == item.text): verdicts.get(i) for i, (item, text) in enumerate(items)}
+    judged = {(id(item), text == getattr(item, "text", text)): verdicts.get(i) for i, (item, text) in enumerate(items)}
     kept = draft.model_copy()
     kept.true_statements = [s for s in draft.true_statements if judged[id(s), True] is Verdict.SUPPORTED]
     kept.false_statements = [s for s in draft.false_statements if judged[id(s), True] is Verdict.CONTRADICTED]
@@ -351,6 +389,7 @@ def check_facts(
                 why(f'The answer to "{q.question}" is "{q.right_answer}". Why?', q),
             )
             for q in getattr(draft, name)
+            if judged[id(q), True] is Verdict.SUPPORTED
         ]
         for name in ("questions", "what_ifs")
     }
@@ -398,7 +437,8 @@ def tells(right: str, wrong: list[str]) -> bool:
 def choose(
     draft: Draft, sentences: list[str], rng: random.Random, fewest: int, better: Draft | None, with_trio: bool
 ) -> list[dict]:
-    """One question of each kind if there is material, and never two about the same sentence."""
+    """One question of each kind if there is material, and never two about the same sentence.
+    With `better`, the rest of the draft only comes in until there are enough questions for a game."""
     solid = [item for name in ITEMS for item in getattr(better or draft, name)]
 
     def says_why(item: Explained) -> bool:
@@ -426,6 +466,10 @@ def choose(
         key=worst,
     )
     questions = sorted(draft.questions, key=worst)
+
+    def good(items: list[Explained]) -> list[Explained]:
+        return [item for item in items if item in solid]
+
     # A new situation is a guess when its sentence gives no cause: those ones are the last resort.
     what_ifs, guesses = [], []
     for item in sorted(draft.what_ifs, key=worst):
@@ -461,7 +505,7 @@ def choose(
         if item := take(items):
             add(kind, item, item.question, *mix(item.right_answer, item.wrong_answers, rng))
 
-    def add_true_or_false() -> None:
+    def add_true_or_false(true: list, false: list) -> None:
         answers = [q["right_option"] for q in made if q["kind"] is Kind.TRUE_FALSE]
         trues, falses = answers.count(0), answers.count(1)
         false_first = trues > falses or (trues == falses and rng.random() < 0.5)
@@ -469,11 +513,11 @@ def choose(
             add(Kind.TRUE_FALSE, item, item.text, TRUE_OR_FALSE, int(isinstance(item, FalseStatement)))
 
     # The kinds that are harder to fill choose first.
-    add_question(Kind.WHAT_IF, what_ifs)
-    add_question(Kind.BEST_ANSWER, questions)
-    if item := take([s for s in false if s.wrong_part]):
+    add_question(Kind.WHAT_IF, good(what_ifs))
+    add_question(Kind.BEST_ANSWER, good(questions))
+    if item := take([s for s in good(false) if s.wrong_part]):
         add(Kind.FIND_MISTAKE, item, " ".join(item.text.split()), *split_around(item.text, item.wrong_part))
-    if with_trio and (item := take(false)):
+    if with_trio and (item := take(good(false))):
         # The closest in the notes, so that the three sentences stay on one subject.
         pool = {s.source_sentence_id: s for s in draft.true_statements if s.source_sentence_id not in used}
         near = sorted(pool, key=lambda source: abs(source - item.source_sentence_id))[:2]
@@ -482,15 +526,22 @@ def choose(
             add(Kind.FIND_FALSE, item, "", *mix(item.text, [pool[source].text for source in near], rng))
         else:
             used.remove(item.source_sentence_id)
-    while len(made) < BATCH:
-        before = len(made)
-        add_true_or_false()
-        if len(made) < BATCH:
-            add_question(Kind.BEST_ANSWER, questions)
-        if len(made) == before:
-            add_question(Kind.WHAT_IF, what_ifs if left(what_ifs) else guesses if better and len(made) < fewest else [])
-        if len(made) == before:
-            break  # nothing left: a shorter game is better than a repeated question
+
+    def fill(goal: int, true: list, false: list, questions: list, what_ifs: list) -> None:
+        while len(made) < goal:
+            before = len(made)
+            add_true_or_false(true, false)
+            if len(made) < goal:
+                add_question(Kind.BEST_ANSWER, questions)
+            if len(made) == before:
+                add_question(Kind.WHAT_IF, what_ifs)
+            if len(made) == before:
+                break  # nothing left: a shorter game is better than a repeated question
+
+    fill(BATCH, good(true), good(false), good(questions), good(what_ifs))
+    if better:
+        fill(MIN_QUESTIONS, true, false, questions, what_ifs)
+        fill(fewest, [], [], [], guesses)
     return made
 
 

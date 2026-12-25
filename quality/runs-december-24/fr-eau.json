@@ -1,0 +1,310 @@
+{
+ "notes": "fr-eau",
+ "sentences": [
+  "L'eau des océans s'évapore parce que le Soleil la chauffe.",
+  "La vapeur d'eau monte et se refroidit, car l'air est plus froid en altitude.",
+  "En se refroidissant, la vapeur se transforme en petites gouttes qui forment les nuages.",
+  "Quand les gouttes deviennent trop lourdes, elles tombent sous forme de pluie ou de neige.",
+  "Le sel ne s'évapore pas avec l'eau, donc la pluie est une eau douce.",
+  "Une partie de la pluie s'infiltre dans le sol et remplit les nappes souterraines.",
+  "Dans les villes, l'eau s'infiltre mal parce que le béton couvre le sol, ce qui favorise les inondations.",
+  "Les plantes rejettent aussi de la vapeur d'eau par leurs feuilles.",
+  "Les glaciers contiennent la plus grande partie de l'eau douce de la planète.",
+  "L'eau d'un fleuve revient à la mer et le cycle recommence."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Le refroidissement transforme la vapeur en gouttes",
+   "wrong_reasons": [
+    "Le vent pousse la vapeur vers le sol",
+    "Les nuages se forment grâce à la lumière du soleil qui chauffe l'air",
+    "Les gouttes tombent immédiatement dès qu'elles apparaissent dans le ciel"
+   ],
+   "text": "La vapeur d'eau se condense en petites gouttes lorsqu'elle se refroidit.",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Le poids excessif les fait tomber",
+   "wrong_reasons": [
+    "Le vent les pousse vers le haut",
+    "Le soleil les fait s'évaporer rapidement",
+    "Les gouttes restent en suspension grâce à la gravité"
+   ],
+   "text": "Les gouttes d'eau lourdes retombent sous forme de précipitations.",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Le sel ne s'évapore pas avec l'eau",
+   "wrong_reasons": [
+    "Le sel se dissout dans l'air",
+    "Le sel se transforme en vapeur",
+    "Le sel s'évapore plus rapidement que l'eau"
+   ],
+   "text": "Le sel reste derrière quand l'eau s'évapore.",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Ils contiennent la plus grande partie",
+   "wrong_reasons": [
+    "Ils stockent uniquement de l'eau salée",
+    "Ils libèrent constamment toute l'eau douce",
+    "Ils ne contiennent aucune forme d'eau"
+   ],
+   "text": "Les glaciers renferment la majorité de l'eau douce de la planète.",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Le soleil la chauffe, pas refroidit",
+   "wrong_reasons": [
+    "Le vent fait évaporer l'eau",
+    "La lune augmente la température de l'eau",
+    "Les courants marins refroidissent l'eau avant l'évaporation"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Le soleil refroidit l'eau des océans pour créer de la vapeur.",
+   "wrong_part": "refroidit",
+   "fixed_part": "chauffe",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Le béton couvre le sol, donc empêche l'infiltration",
+   "wrong_reasons": [
+    "Le béton augmente la porosité du sol",
+    "Le béton rend le sol plus perméable",
+    "Le béton absorbe l'eau comme une éponge"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Le béton accélère l'infiltration de l'eau dans le sol.",
+   "wrong_part": "accélère",
+   "fixed_part": "empêche",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Les plantes rejettent la vapeur par leurs feuilles",
+   "wrong_reasons": [
+    "Les racines filtrent la vapeur d'air",
+    "Les feuilles stockent la vapeur comme de l'eau",
+    "Les racines libèrent la vapeur dans le sol"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Les plantes absorbent de la vapeur d'eau à travers leurs racines.",
+   "wrong_part": "absorbent",
+   "fixed_part": "rejettent",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Les gouttes deviennent neige seulement quand il fait froid",
+   "wrong_reasons": [
+    "La température n'influence jamais la forme de la précipitation",
+    "Le vent transforme chaque pluie en neige",
+    "Les nuages décident de la forme sans lien avec la température"
+   ],
+   "error_type": "OVER_SCOPE",
+   "text": "La pluie tombe toujours sous forme de neige.",
+   "wrong_part": "toujours",
+   "fixed_part": "parfois",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Le béton couvre le sol, donc l'infiltration est mauvaise",
+   "wrong_reasons": [
+    "Le béton rend le sol plus absorbant",
+    "Le béton crée des fissures qui facilitent l'infiltration",
+    "Le béton augmente la capacité de stockage souterrain"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "L'eau de pluie s'infiltre bien dans les villes grâce au béton.",
+   "wrong_part": "bien",
+   "fixed_part": "mal",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 1,
+   "right_reason": "Le Soleil la chauffe avec son énergie",
+   "wrong_reasons": [
+    "Le vent pousse l'eau vers le ciel",
+    "Le sable absorbe l'eau et la relâche en vapeur",
+    "Les nuages se forment dès que l'eau touche l'air"
+   ],
+   "question": "Comment l'eau des océans passe-t-elle dans l'atmosphère ?",
+   "right_answer": "Elle s'évapore",
+   "wrong_answers": [
+    "Elle se solidifie",
+    "Elle se condense immédiatement"
+   ],
+   "result": "kept",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "Le béton empêche l'infiltration du sol",
+   "wrong_reasons": [
+    "Le vent crée des fissures",
+    "Le soleil rend le sol imperméable",
+    "Les racines des plantes bloquent les pores du sol"
+   ],
+   "question": "Quand l'eau s'infiltre mal dans les villes ?",
+   "right_answer": "Quand le béton couvre le sol",
+   "wrong_answers": [
+    "Quand les arbres sont trop nombreux",
+    "Quand le sol est très sableux"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "Le refroidissement transforme la vapeur en gouttes",
+   "wrong_reasons": [
+    "Le vent disperse la vapeur",
+    "Le soleil réchauffe la vapeur avant qu'elle ne se condense",
+    "Les nuages apparaissent uniquement grâce au vent"
+   ],
+   "question": "Quel phénomène se produit lorsque la vapeur d'eau se refroidit en altitude ?",
+   "right_answer": "Elle forme des nuages",
+   "wrong_answers": [
+    "Elle reste invisible",
+    "Elle devient liquide au sol"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 1,
+   "right_reason": "Le Soleil chauffe l'eau, accélérant l'évaporation",
+   "wrong_reasons": [
+    "Le vent refroidit instantanément l'eau",
+    "Le sel empêche toute évaporation supplémentaire",
+    "Les courants marins absorbent toute chaleur ajoutée"
+   ],
+   "question": "Un bateau verse de l'eau chaude sur la mer. Que devrait se produire ?",
+   "right_answer": "L'évaporation augmente",
+   "wrong_answers": [
+    "L'eau se solidifie immédiatement",
+    "L'eau reste inchangée"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "Sans béton, le sol peut absorber l'eau",
+   "wrong_reasons": [
+    "Les arbres bloquent l'eau",
+    "Le sol devient plus imperméable",
+    "Les routes augmentent la capacité d'absorption"
+   ],
+   "question": "Une ville remplace le béton par des parcs. Que doit-elle attendre concernant l'infiltration ?",
+   "right_answer": "L'infiltration s'améliore",
+   "wrong_answers": [
+    "L'infiltration diminue",
+    "L'infiltration reste identique"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Comment l'eau des océans passe-t-elle dans l'atmosphère ?",
+   "options": [
+    "Elle se condense immédiatement",
+    "Elle se solidifie",
+    "Elle s'évapore"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Les nuages se forment dès que l'eau touche l'air",
+    "Le Soleil la chauffe avec son énergie",
+    "Le vent pousse l'eau vers le ciel"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 1,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "L'eau de pluie s'infiltre bien dans les villes grâce au béton.",
+    "Les glaciers renferment la majorité de l'eau douce de la planète.",
+    "Le sel reste derrière quand l'eau s'évapore."
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Le béton couvre le sol, donc l'infiltration est mauvaise",
+    "Le béton crée des fissures qui facilitent l'infiltration",
+    "Le béton rend le sol plus absorbant"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 7,
+   "error_type": "MISSING_CONDITION"
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "La pluie tombe toujours sous forme de neige.",
+   "options": [
+    "La pluie tombe",
+    "toujours",
+    "sous forme",
+    "de neige."
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Le vent transforme chaque pluie en neige",
+    "La température n'influence jamais la forme de la précipitation",
+    "Les gouttes deviennent neige seulement quand il fait froid"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 4,
+   "error_type": "OVER_SCOPE"
+  }
+ ]
+}

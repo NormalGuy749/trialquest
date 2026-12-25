@@ -21,7 +21,7 @@ from prompts import WRITER_PROMPT, writer_request  # noqa: E402
 from schemas import Draft, DraftQuestion, FalseStatement, TrueStatement  # noqa: E402
 from text_loader import load_notes  # noqa: E402
 
-RUNS = HERE / "runs"
+RUNS = HERE / "runs-december-24"
 
 
 def measure(name: str) -> dict:

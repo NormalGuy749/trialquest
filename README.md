@@ -57,8 +57,8 @@ flowchart TD
 ```
 
 - **The proof is always real.** The models never write the quote. They only give a sentence number, and the code looks that sentence up in your notes.
-- **The checkers have to reach the same answers.** The judge is not told which sentences are meant to be false, and the checker is not told which option is right. Anything that does not match is dropped.
-- **A reason has to teach something.** "The heart pumps blood because it moves blood" is true and useless. The judge says whether each reason gives a cause, a purpose, a condition or a new detail, or only repeats the answer. The ones that repeat it are only used when the notes do not give enough good ones for a game.
+- **The checkers have to reach the same answers.** The judge is not told which sentences are meant to be false, and the checker is not told which option is right. The judge also has to find the right answer proven by its sentence. Anything that does not match is dropped.
+- **A reason has to teach something.** "The heart pumps blood because it moves blood" is true and useless. The judge says whether each reason gives a cause, a purpose, a condition or only a detail, or if it repeats the answer. Details and repetitions are only used to reach 3 questions when the notes do not give enough good ones.
 - **One mistake per false sentence.** The writer also gives the corrected words. If the sentence is still not true with them, it had a second mistake, and the game never asks you to find "the" wrong part.
 - **Normally no model approves its own work.** The exception: if the small checker is not available or rejects too much, `gpt-oss-120b` checks its own draft, without being told the answers. If one of them is not available, another one takes its place.
 - **No checked game, no game.** If fewer than 3 questions survive, TrialQuest says so and suggests a ready-made topic.
@@ -66,7 +66,18 @@ flowchart TD
 
 ### Does the checking work?
 
-I measured it instead of trusting it. In 67 questions from 15 games, none contradicts its notes, but 9 go further than the notes prove (in at least 2 of them the answer is false, or probably false, in the real world), and 29 have a reason that adds little to the answer. An AI did this reading, not a person, and it was not repeated after the engine changed. Then I planted 46 mistakes on purpose, such as a false sentence given as true, and the checkers stopped all 46 and kept the 44 good items next to them. The test also found a bug, now fixed: English questions about Spanish notes. The notes, every item, the script and the details are in [`quality/`](quality/results.md). Another script, [`quality/grade.py`](quality/grade.py), tests whether the AI grades written reasons fairly: it accepted none of 11 wrong reasons, and 7 of 9 right ones.
+I measured it instead of trusting it, and the first result was not good enough. So I made the judge stricter and measured again:
+
+| Questions read one by one | December 22 and 23 | December 24, stricter judge |
+|---|---|---|
+| Played, in how many games | 67 in 15 | 42 in 11 |
+| Contradict their notes | 0 | 0 |
+| Go further than their notes prove | 9 (13%) | 4 (10%), and 1 in doubt |
+| Have a reason that adds little | 29 (43%), and 5 in doubt | 4 (10%), and 4 in doubt |
+
+An AI did these readings, and the samples are small. I also read 31 of the last 42 myself: the notes clearly proved 26 answers, I was not sure about 4 and one was not proven. 2 of the 31 reasons only repeated the answer. All 4 doubts were "what if" questions, which are still the weakest part. In at least 2 of the first 67, the answer is false, or probably false, in the real world. The price of the stricter judge is that games start with fewer questions: 6 of the 11 had only 3, and the game writes the rest while you play.
+
+I also planted 79 mistakes on purpose, such as a false sentence given as true. The checkers stopped all of them, and kept 74 of the 76 good items next to them. The notes, every item, the script and the details are in [`quality/`](quality/results.md). Another script, [`quality/grade.py`](quality/grade.py), tests whether the AI grades written reasons fairly: it accepted none of 11 wrong reasons, and 7 of 9 right ones.
 
 Each false sentence belongs to one of seven types of mistakes: wrong fact, mixed-up terms, coincidence taken for cause, reversed order, overgeneralization, missing condition and false comparison. You see which one it was once you have said why, and *Explain my mistake* says what your notes say instead.
 

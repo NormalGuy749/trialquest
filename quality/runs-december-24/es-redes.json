@@ -1,0 +1,299 @@
+{
+ "notes": "es-redes",
+ "sentences": [
+  "Un switch conecta los equipos de una misma red local y envía cada trama solo al puerto de destino.",
+  "Para saber a qué puerto enviarla, el switch guarda una tabla con las direcciones MAC de los equipos.",
+  "Un router une redes distintas y elige el camino de los paquetes según la dirección IP.",
+  "La dirección MAC viene grabada en la tarjeta de red, mientras que la dirección IP puede cambiar.",
+  "El servidor DHCP reparte direcciones IP de forma automática para evitar que dos equipos usen la misma.",
+  "Si el servidor DHCP no responde, Windows se asigna una dirección que empieza por 169.254 y no puede salir a Internet.",
+  "La máscara de subred indica qué parte de la dirección IP identifica la red y qué parte identifica el equipo.",
+  "La puerta de enlace es la dirección del router a la que se envían los paquetes que van fuera de la red.",
+  "Una VLAN separa equipos conectados al mismo switch como si estuvieran en redes diferentes.",
+  "Las VLAN mejoran la seguridad porque un equipo no puede ver el tráfico de las otras VLAN.",
+  "El cable de par trenzado no debe pasar de 100 metros, porque la señal pierde fuerza con la distancia."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "Conoce la MAC de cada puerto",
+   "wrong_reasons": [
+    "Los puertos siempre están abiertos",
+    "Envía a todos los puertos simultáneamente sin distinguir direcciones"
+   ],
+   "text": "Un switch envía tramas solo al puerto de destino.",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "La IP indica la red de destino",
+   "wrong_reasons": [
+    "Usa la dirección MAC para decidir",
+    "Selecciona la ruta aleatoriamente sin mirar la dirección"
+   ],
+   "text": "El router elige el camino según la dirección IP.",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Evita duplicados entre equipos",
+   "wrong_reasons": [
+    "Asigna siempre la misma dirección a cada equipo",
+    "Distribuye direcciones MAC en lugar de IP"
+   ],
+   "text": "El servidor DHCP reparte direcciones IP automáticamente.",
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Crea dominios de broadcast independientes",
+   "wrong_reasons": [
+    "Une todas las máquinas en una única red física",
+    "Permite que los equipos vean todo el tráfico de otras VLAN"
+   ],
+   "text": "Una VLAN separa equipos como si fueran redes distintas.",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "La señal se atenúa con la distancia",
+   "wrong_reasons": [
+    "La longitud no afecta la señal",
+    "Solo la calidad del cable determina la pérdida",
+    "Los repetidores siempre compensan cualquier distancia"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "El cable de par trenzado puede superar los 200 metros sin perder señal.",
+   "wrong_part": "200 metros",
+   "fixed_part": "100 metros",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Un equipo no puede ver tráfico de otras VLAN",
+   "wrong_reasons": [
+    "Aumentan la latencia por aislamiento",
+    "Limitan el ancho de banda disponible para cada VLAN",
+    "Obligan a usar cables más gruesos"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "Las VLAN reducen la velocidad de la red porque añaden más tráfico.",
+   "wrong_part": "reducen la velocidad",
+   "fixed_part": "mejoran la seguridad",
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Usa la MAC para decidir el puerto de destino",
+   "wrong_reasons": [
+    "La tabla contiene nombres de dominio",
+    "Los puertos se asignan por número de puerto TCP",
+    "Se basa en la máscara de subred"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "El switch guarda una tabla con direcciones IP para enviar tramas.",
+   "wrong_part": "direcciones IP",
+   "fixed_part": "direcciones MAC",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "La dirección asignada no permite salida a Internet",
+   "wrong_reasons": [
+    "Usa una dirección estática previamente configurada",
+    "Se conecta automáticamente a la VPN",
+    "Obtiene una dirección IPv6 en su lugar"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Si el servidor DHCP no responde, Windows se queda sin dirección IP.",
+   "wrong_part": "se queda sin dirección IP",
+   "fixed_part": "asigna una dirección 169.254",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "El router dirige el tráfico externo",
+   "wrong_reasons": [
+    "El hub decide la ruta de salida",
+    "El servidor DNS dirige los paquetes externos",
+    "La tarjeta de red determina la puerta de enlace"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "La puerta de enlace es la dirección del switch que envía paquetes fuera de la red.",
+   "wrong_part": "switch",
+   "fixed_part": "router",
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": true
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 10,
+   "right_reason": "Un equipo no ve el tráfico de otras VLAN",
+   "wrong_reasons": [
+    "Los dispositivos comparten la misma dirección MAC",
+    "Las VLAN eliminan la necesidad de routers"
+   ],
+   "question": "¿Qué mejora la seguridad cuando se usan VLAN?",
+   "right_answer": "Separan el tráfico entre grupos",
+   "wrong_answers": [
+    "Aumentan la velocidad de transmisión",
+    "Reducen la longitud del cable necesario"
+   ],
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 11,
+   "right_reason": "La señal pierde fuerza con la distancia",
+   "wrong_reasons": [
+    "El ruido eléctrico es independiente de la distancia",
+    "Los repetidores siempre compensan cualquier pérdida"
+   ],
+   "question": "¿Cuándo debe limitarse la longitud del cable de par trenzado?",
+   "right_answer": "Al superar 100 metros",
+   "wrong_answers": [
+    "Al superar 10 metros",
+    "Al usar conectores de fibra"
+   ],
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 8,
+   "right_reason": "Es la dirección del router para tráfico externo",
+   "wrong_reasons": [
+    "El hub decide la ruta de salida",
+    "La tarjeta de red determina la puerta de enlace"
+   ],
+   "question": "¿Cómo funciona la puerta de enlace en una red doméstica?",
+   "right_answer": "Envía paquetes fuera de la red al router",
+   "wrong_answers": [
+    "Redirige al switch interno",
+    "Envía todo el tráfico al servidor DHCP"
+   ],
+   "result": "weak reason",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 10,
+   "right_reason": "Las VLAN impiden que un equipo vea tráfico ajeno",
+   "wrong_reasons": [
+    "El switch duplica el ancho de banda automáticamente",
+    "Las VLAN eliminan la necesidad de direcciones IP"
+   ],
+   "question": "Un equipo se conecta a una VLAN sin permiso. ¿Qué debería esperarse?",
+   "right_answer": "No podrá ver el tráfico de otras VLAN",
+   "wrong_answers": [
+    "Tendrá acceso a todas las redes del switch",
+    "Su velocidad de conexión aumentará"
+   ],
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 11,
+   "right_reason": "La señal pierde fuerza al superar 100 metros",
+   "wrong_reasons": [
+    "La longitud no afecta la calidad de la señal",
+    "Los repetidores internos del switch compensan la pérdida"
+   ],
+   "question": "Se instala un cable de 150 metros entre dos pisos. ¿Qué ocurrirá?",
+   "right_answer": "La señal se debilitará y se perderá comunicación",
+   "wrong_answers": [
+    "El cable funcionará sin problemas",
+    "La velocidad de transmisión será mayor"
+   ],
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "El servidor DHCP reparte direcciones IP automáticamente.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Distribuye direcciones MAC en lugar de IP",
+    "Asigna siempre la misma dirección a cada equipo",
+    "Evita duplicados entre equipos"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 5,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Las VLAN reducen la velocidad de la red porque añaden más tráfico.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Un equipo no puede ver tráfico de otras VLAN",
+    "Limitan el ancho de banda disponible para cada VLAN",
+    "Obligan a usar cables más gruesos"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 10,
+   "error_type": "MISSING_CONDITION"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Se instala un cable de 150 metros entre dos pisos. ¿Qué ocurrirá?",
+   "options": [
+    "El cable funcionará sin problemas",
+    "La señal se debilitará y se perderá comunicación",
+    "La velocidad de transmisión será mayor"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "La longitud no afecta la calidad de la señal",
+    "La señal pierde fuerza al superar 100 metros",
+    "Los repetidores internos del switch compensan la pérdida"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 11,
+   "error_type": null
+  }
+ ]
+}

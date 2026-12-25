@@ -70,7 +70,7 @@ def honest_checker(request, shape):
         checked = [
             {"id": i, "both_can_be_true": is_true, "verdict": "SUPPORTED" if is_true else "CONTRADICTED"}
             for i, text in re.findall(r"id (\d+)\n  statement: (.*)", request)
-            for is_true in [text.startswith("True") or "other part" in text]
+            for is_true in [text.startswith("True") or "other part" in text or "right option" in text]
         ]
         return StatementCheck.model_validate({"statements": checked})
     if shape is ReasonCheck:
@@ -513,6 +513,48 @@ def test_the_ai_is_told_the_language_of_the_feedback():
     assert tutor_request(*material, "Spanish").endswith("Write every text in Spanish.")
 
 
+@pytest.mark.parametrize(
+    "text, short",
+    [
+        ("Se calienta más, porque tiene más resistencia.", "Se calienta más."),
+        ("It delays sleep because it stops melatonin", "It delays sleep"),
+        ("Porque es aislante", "Porque es aislante"),
+        ("It has been open since 1950", "It has been open since 1950"),
+    ],
+)
+def test_the_reason_is_never_given_away_in_the_answer(text, short):
+    draft = Draft.model_validate(raw_draft())
+    draft.questions[0].right_answer = draft.true_statements[0].text = draft.false_statements[0].text = text
+    kept = ai_engine.clean(draft, SENTENCES)
+    assert kept.questions[0].right_answer == kept.true_statements[0].text == short
+    assert kept.false_statements[0].text == text  # there, the mistake can be in the cause
+
+
+@pytest.mark.parametrize(
+    "reason, short",
+    [
+        ("Faltaban trabajadores, así que los que quedaban pudieron pedir mejores salarios", "Faltaban trabajadores"),
+        ("Few workers were left, so they could ask for better wages.", "Few workers were left."),
+        ("Their pulls add together, so the tides are stronger", "Their pulls add together, so the tides are stronger"),
+    ],
+)
+def test_a_reason_does_not_say_the_answer_again(reason, short):
+    answer = "Los supervivientes pudieron pedir mejores salarios" if "Faltaban" in reason else "They could ask for better wages"
+    assert ai_engine.without_result(reason, answer) == short
+    draft = Draft.model_validate(raw_draft())
+    draft.questions[0].right_answer, draft.questions[0].right_reason = answer, reason
+    assert ai_engine.clean(draft, SENTENCES).questions[0].right_reason == short
+
+
+def test_a_question_that_says_its_answer_is_dropped():
+    draft = Draft.model_validate(raw_draft())
+    draft.questions[0].question, draft.questions[0].right_answer = "Who wins with a fixed debt?", "Who has a fixed debt"
+    draft.questions[1].question, draft.questions[1].right_answer = "Which is closer, the Sun or the Moon?", "The Moon"
+    draft.questions[1].wrong_answers = ["The Sun", "Mars"]
+    draft.questions[2].question, draft.questions[2].right_answer = "What wins with a fixed debt?", "The fixed debt"
+    assert [q.right_answer for q in ai_engine.clean(draft, SENTENCES).questions] == ["The Moon"]
+
+
 def test_extra_wrong_options_are_ignored():
     draft = raw_draft()
     for item in (item for name in ai_engine.ITEMS for item in draft[name]):
@@ -599,11 +641,11 @@ def test_answers_the_checker_does_not_accept_are_dropped(monkeypatch):
 
 
 
-def test_a_reason_that_only_repeats_the_answer_goes_last(monkeypatch):
+def test_a_reason_that_does_not_say_why_goes_last(monkeypatch):
     def repeated(result, request):
         for number, known in re.findall(r"id (\d+)\n  known: (.*)", request):
             if any(text in known for text in ("True 1", "False 7", "Question 13?")):
-                result.reasons[int(number)].teaches = "REPEATS"
+                result.reasons[int(number)].teaches = "DETAIL" if "False 7" in known else "REPEATS"
 
     kept = check_with(monkeypatch, repeated)
     assert counts(kept) == [5, 3, 3, 1] and not any(s.text.startswith("False 7") for s in kept.false_statements)
@@ -623,7 +665,23 @@ def test_notes_without_reasons_still_give_a_game(monkeypatch):
         return result
 
     monkeypatch.setattr(ai_engine, "ask", fake)
-    assert len(ai_engine.build_quest(SENTENCES).questions) == 5
+    assert len(ai_engine.build_quest(SENTENCES).questions) == 3
+
+
+def test_weak_reasons_only_fill_the_places_that_good_ones_leave():
+    right = Draft.model_validate(raw_draft())
+    good = right.model_copy(update={"true_statements": [], "false_statements": [], "what_ifs": [], "questions": right.questions[:2]})
+    for seed in range(10):
+        sources = {q.source_sentence_id for q in ai_engine.best_pack(good, right, SENTENCES, random.Random(seed)).questions}
+        assert len(sources) == 3 and {10, 11} < sources
+
+
+def test_an_answer_the_judge_does_not_accept_is_dropped(monkeypatch):
+    def unsure(result, request):
+        if found := re.search(r"id (\d+)\n  statement: Question 13\?", request):
+            result.statements[int(found[1])].verdict = Verdict.UNCLEAR
+
+    assert counts(check_with(monkeypatch, unsure)) == [5, 4, 3, 1]
 
 
 def test_an_answer_the_notes_do_not_prove_is_dropped(monkeypatch):

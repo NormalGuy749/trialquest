@@ -106,7 +106,7 @@ class QuestionCheck(Strict):
 
 class CheckedReason(Strict):
     id: int
-    teaches: Literal["CAUSE", "PURPOSE", "CONDITION", "DETAIL", "REPEATS"]  # a reason that only repeats the answer asks for no thinking
+    teaches: Literal["CAUSE", "PURPOSE", "CONDITION", "DETAIL", "REPEATS"]  # REPEATS and DETAIL do not say why
 
 
 class ReasonCheck(Strict):

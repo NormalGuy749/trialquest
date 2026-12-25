@@ -1,0 +1,38 @@
+{
+ "en-tides": {
+  "planted": 6,
+  "got through": [],
+  "good": 5,
+  "good kept": 4
+ },
+ "en-sleep": {
+  "planted": 5,
+  "got through": [],
+  "good": 4,
+  "good kept": 4
+ },
+ "es-electricidad": {
+  "planted": 6,
+  "got through": [],
+  "good": 5,
+  "good kept": 5
+ },
+ "es-edad-media": {
+  "planted": 4,
+  "got through": [],
+  "good": 4,
+  "good kept": 4
+ },
+ "pt-descobrimentos": {
+  "planted": 6,
+  "got through": [],
+  "good": 8,
+  "good kept": 7
+ },
+ "en-vaccines": {
+  "planted": 6,
+  "got through": [],
+  "good": 6,
+  "good kept": 6
+ }
+}

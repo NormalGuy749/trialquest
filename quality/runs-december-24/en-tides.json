@@ -1,0 +1,342 @@
+{
+ "notes": "en-tides",
+ "sentences": [
+  "Tides are the regular rise and fall of the sea.",
+  "Most coasts have two high tides and two low tides each day.",
+  "Tides happen because the gravity of the Moon pulls the water of the oceans.",
+  "The Sun also pulls the water, but its effect is weaker because it is much farther away.",
+  "When the Sun and the Moon line up, their pulls add together, so the tides are stronger.",
+  "These strong tides are called spring tides, and they happen at full moon and at new moon.",
+  "When the Sun and the Moon form a right angle, their pulls partly cancel, so the tides are weaker.",
+  "High tide arrives about 50 minutes later each day, because the Moon moves around the Earth while the Earth turns.",
+  "In the Mediterranean Sea the tides are small, because it is almost closed and little water can enter.",
+  "The Bay of Fundy in Canada has the highest tides in the world, about 16 metres.",
+  "Tidal power stations use the moving water to turn turbines.",
+  "Their energy is easy to plan, because the times of the tides are known years before."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "The Moon's gravity pulls the water",
+   "wrong_reasons": [
+    "The Sun's gravity pulls the water",
+    "Earth's rotation pulls the water into tides",
+    "Wind pushes the water onto the shore"
+   ],
+   "text": "The Moon's gravity pulls ocean water.",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "They happen at full moon and at new moon",
+   "wrong_reasons": [
+    "They happen at quarter moons",
+    "They happen when the Sun is farthest from Earth",
+    "They happen only during eclipses"
+   ],
+   "text": "Spring tides occur at full and new moons.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "The Moon moves while Earth turns",
+   "wrong_reasons": [
+    "The Sun moves faster than Earth",
+    "Earth's tilt delays the tide",
+    "Ocean currents shift the tide timing"
+   ],
+   "text": "High tide arrives about fifty minutes later each day.",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 12,
+   "right_reason": "Times of tides are known years before",
+   "wrong_reasons": [
+    "Tides change randomly each year",
+    "Wind forecasts determine turbine output",
+    "Solar panels store tidal energy"
+   ],
+   "text": "Tidal power plants can schedule energy production easily.",
+   "result": "kept",
+   "final_sentence": 12,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Its effect is weaker because it is much farther away",
+   "wrong_reasons": [
+    "The Sun is larger than the Moon",
+    "The Sun's heat pushes water",
+    "The Moon's distance makes its pull weaker"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The Sun pulls water stronger than the Moon.",
+   "wrong_part": "stronger",
+   "fixed_part": "weaker",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "Their pulls partly cancel, so the tides are weaker",
+   "wrong_reasons": [
+    "Angles increase water volume",
+    "Right angles double the pull",
+    "Moon's gravity adds to the Sun's pull at right angles"
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "When the Sun and Moon form a right angle, tides are strongest.",
+   "wrong_part": "strongest",
+   "fixed_part": "weaker",
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Tides happen because the gravity of the Moon pulls the water",
+   "wrong_reasons": [
+    "Wind speed determines tide height",
+    "Storms create high tides",
+    "Air pressure variations drive tides"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Tides are caused by wind blowing on the sea surface.",
+   "wrong_part": "wind",
+   "fixed_part": "gravity",
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "Most coasts have two high tides and two low tides each day",
+   "wrong_reasons": [
+    "Some coasts have three high tides daily",
+    "Tides depend on local weather only",
+    "High tides occur twice a month"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "All coasts have only one high tide each day.",
+   "wrong_part": "only one",
+   "fixed_part": "two",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Use the moving water to turn turbines",
+   "wrong_reasons": [
+    "They burn fuel to heat water",
+    "Solar panels heat the seawater",
+    "Wind turbines heat the water for power"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Tidal power stations work by heating water to generate steam.",
+   "wrong_part": "heating water",
+   "fixed_part": "turn turbines",
+   "result": "weak reason",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "Their pulls add together, so the tides are stronger",
+   "wrong_reasons": [
+    "Spin speed changes water level",
+    "Wind pressure raises sea level"
+   ],
+   "question": "What causes tides to be stronger when the Sun and Moon align?",
+   "right_answer": "Their pulls add together",
+   "wrong_answers": [
+    "The Earth spins faster",
+    "Wind pushes water inland"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 8,
+   "right_reason": "The Moon moves while Earth turns",
+   "wrong_reasons": [
+    "Moon speed speeds up tides",
+    "Moon halts Earth's rotation"
+   ],
+   "question": "How does the Moon’s movement affect daily tide timing?",
+   "right_answer": "It delays high tide by about fifty minutes",
+   "wrong_answers": [
+    "It makes tides occur earlier each day",
+    "It stops tides for a day"
+   ],
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 6,
+   "right_reason": "They happen at full moon and at new moon",
+   "wrong_reasons": [
+    "Eclipses increase tidal pull",
+    "Quarter moons double the tide"
+   ],
+   "question": "When are spring tides observed?",
+   "right_answer": "At full moon and new moon",
+   "wrong_answers": [
+    "During a solar eclipse only",
+    "When the Moon is at first quarter"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 5,
+   "right_reason": "Their pulls add together, so the tides are stronger",
+   "wrong_reasons": [
+    "Alignment stops water motion",
+    "Sun and Moon pull water away"
+   ],
+   "question": "A fisherman watches the Sun and Moon line up. What should they expect?",
+   "right_answer": "Higher water levels",
+   "wrong_answers": [
+    "Calm sea with no movement",
+    "Water recedes completely"
+   ],
+   "result": "kept",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 8,
+   "right_reason": "The Moon moves while Earth turns",
+   "wrong_reasons": [
+    "Faster Moon speeds up tides",
+    "Moon motion advances tide timing"
+   ],
+   "question": "A coastal city experiences the Moon moving eastward faster than usual. What will happen to the daily tide schedule?",
+   "right_answer": "High tide will arrive later each day",
+   "wrong_answers": [
+    "Tides will stop completely",
+    "High tide will arrive earlier each day"
+   ],
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Tidal power plants can schedule energy production easily.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Times of tides are known years before",
+    "Solar panels store tidal energy",
+    "Wind forecasts determine turbine output"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 12,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Spring tides occur at full and new moons.",
+    "The Moon's gravity pulls ocean water.",
+    "When the Sun and Moon form a right angle, tides are strongest."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Their pulls partly cancel, so the tides are weaker",
+    "Moon's gravity adds to the Sun's pull at right angles",
+    "Right angles double the pull"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 7,
+   "error_type": "INVERTED_DIRECTION"
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "The Sun pulls water stronger than the Moon.",
+   "options": [
+    "The Sun",
+    "pulls water",
+    "stronger",
+    "than the Moon."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Its effect is weaker because it is much farther away",
+    "The Moon's distance makes its pull weaker",
+    "The Sun's heat pushes water"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 4,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "A coastal city experiences the Moon moving eastward faster than usual. What will happen to the daily tide schedule?",
+   "options": [
+    "High tide will arrive later each day",
+    "High tide will arrive earlier each day",
+    "Tides will stop completely"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Faster Moon speeds up tides",
+    "Moon motion advances tide timing",
+    "The Moon moves while Earth turns"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 8,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "A fisherman watches the Sun and Moon line up. What should they expect?",
+   "options": [
+    "Higher water levels",
+    "Calm sea with no movement",
+    "Water recedes completely"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Alignment stops water motion",
+    "Their pulls add together, so the tides are stronger",
+    "Sun and Moon pull water away"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 5,
+   "error_type": null
+  }
+ ]
+}

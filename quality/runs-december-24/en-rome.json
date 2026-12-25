@@ -1,0 +1,313 @@
+{
+ "notes": "en-rome",
+ "sentences": [
+  "Rome began as a small town on the river Tiber in the eighth century BC.",
+  "The Romans built straight roads so that the army could move quickly.",
+  "Aqueducts carried clean water to the cities from hills many kilometres away.",
+  "Water moved through the aqueducts by gravity, so they had a slight slope all the way.",
+  "Slaves did much of the work on farms and in mines.",
+  "Augustus became the first emperor in 27 BC, after years of civil war.",
+  "He kept the Senate, but he held the real power because he controlled the army.",
+  "The empire became too large to govern from one city, so Diocletian divided it in two.",
+  "The western empire fell in 476, when Odoacer removed the last emperor.",
+  "The eastern empire lasted almost a thousand years more, with its capital in Constantinople.",
+  "Latin changed over the centuries and became languages such as Spanish, French and Italian."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "the army needed rapid travel",
+   "wrong_reasons": [
+    "they liked scenery",
+    "the roads helped traders transport goods across the empire efficiently",
+    "soldiers preferred walking on hills during marches instead of using roads"
+   ],
+   "text": "Romans constructed straight roads for rapid army movement.",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "they were built with a slight slope",
+   "wrong_reasons": [
+    "because of rain",
+    "the aqueducts were built underground to hide them from enemies",
+    "gravity was used only in the summer when rivers were low"
+   ],
+   "text": "Aqueducts relied on gravity to move water.",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 7,
+   "right_reason": "he commanded the army directly",
+   "wrong_reasons": [
+    "due to his age",
+    "the Senate granted him unlimited legislative authority over all provinces",
+    "his marriage alliances secured loyalty from all neighboring kingdoms through diplomacy"
+   ],
+   "text": "Augustus kept the Senate but exercised real power.",
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 8,
+   "right_reason": "governing from one city was impossible",
+   "wrong_reasons": [
+    "to impress enemies",
+    "the division allowed each half to focus on local trade routes",
+    "by splitting, the tax system could be simplified for all citizens"
+   ],
+   "text": "Diocletian split the empire into two halves.",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "the army needed rapid travel",
+   "wrong_reasons": [
+    "for aesthetic",
+    "curved roads helped farmers bring crops to market faster through valleys",
+    "they were designed to match the hills' natural curves for drainage"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "The Romans built curved roads to improve trade.",
+   "wrong_part": "curved",
+   "fixed_part": "straight",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "he commanded the army directly",
+   "wrong_reasons": [
+    "to please citizens",
+    "the Senate gave him authority over military decisions through formal votes",
+    "controlling the Senate allowed him to tax citizens without opposition"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "Augustus kept the army but held the real power because he controlled the Senate.",
+   "wrong_part": "army",
+   "fixed_part": "Senate",
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "it was too large to govern",
+   "wrong_reasons": [
+    "as a result",
+    "the division caused the western part to collapse later in the fifth century",
+    "splitting the empire increased trade routes, which led to its downfall"
+   ],
+   "error_type": "CORRELATION_VS_CAUSATION",
+   "text": "Because the empire fell, Diocletian divided it in two.",
+   "wrong_part": "fell",
+   "fixed_part": "became too large",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "they were built with a slight slope",
+   "wrong_reasons": [
+    "to save energy",
+    "pumps allowed water to flow uphill during droughts in the mountainous regions",
+    "using pumps reduced the need for regular maintenance of the channels"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "Aqueducts moved water quickly because they were built with pumps.",
+   "wrong_part": "pumps",
+   "fixed_part": "gravity",
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "the army needed rapid travel",
+   "wrong_reasons": [
+    "to impress locals",
+    "straight roads were built only in the capital for ceremonial purposes",
+    "the design helped merchants avoid getting lost on long journeys"
+   ],
+   "error_type": "OVER_SCOPE",
+   "text": "All Roman roads were straight because the army needed speed.",
+   "wrong_part": "All",
+   "fixed_part": "Some",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "the army could move quickly",
+   "wrong_reasons": [
+    "they liked scenery",
+    "the roads helped traders transport goods across the empire efficiently",
+    "soldiers preferred walking on hills during marches instead of using roads"
+   ],
+   "question": "What did the Romans build to let the army move quickly?",
+   "right_answer": "straight roads",
+   "wrong_answers": [
+    "curved roads",
+    "bridges",
+    "aqueducts"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "they had a slight slope",
+   "wrong_reasons": [
+    "because of rain",
+    "the aqueducts were built underground to hide them from enemies",
+    "gravity was used only in the summer when rivers were low"
+   ],
+   "question": "How did water travel through Roman aqueducts?",
+   "right_answer": "by gravity",
+   "wrong_answers": [
+    "by pumps",
+    "by manual labor",
+    "by wind"
+   ],
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "because he controlled the army",
+   "wrong_reasons": [
+    "due to his age",
+    "the Senate granted him unlimited legislative authority over all provinces",
+    "his marriage alliances secured loyalty from all neighboring kingdoms through diplomacy"
+   ],
+   "question": "When Augustus became emperor, what gave him real power?",
+   "right_answer": "control of the army",
+   "wrong_answers": [
+    "support of the Senate",
+    "great wealth",
+    "popular acclaim"
+   ],
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "the army could move quickly",
+   "wrong_reasons": [
+    "they liked scenery",
+    "the roads helped traders transport goods across the empire efficiently",
+    "soldiers preferred walking on hills during marches instead of using roads"
+   ],
+   "question": "A Roman soldier needs to move troops across the empire quickly. What should they expect?",
+   "right_answer": "straight roads allow fast movement",
+   "wrong_answers": [
+    "mountain paths slow them down",
+    "river crossings delay them",
+    "foggy weather hinders travel"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 4,
+   "right_reason": "they had a slight slope",
+   "wrong_reasons": [
+    "because of rain",
+    "the aqueducts were built underground to hide them from enemies",
+    "gravity was used only in the summer when rivers were low"
+   ],
+   "question": "A city builds an aqueduct without a slope. What should they expect?",
+   "right_answer": "water will not flow properly",
+   "wrong_answers": [
+    "water will flow faster",
+    "aqueduct will flood",
+    "water will become polluted"
+   ],
+   "result": "weak reason",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Diocletian split the empire into two halves.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "governing from one city was impossible",
+    "to impress enemies",
+    "the division allowed each half to focus on local trade routes"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 8,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "The Romans built curved roads to improve trade.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "for aesthetic",
+    "curved roads helped farmers bring crops to market faster through valleys",
+    "the army needed rapid travel"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 2,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "How did water travel through Roman aqueducts?",
+   "options": [
+    "by manual labor",
+    "by pumps",
+    "by gravity"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "because of rain",
+    "they had a slight slope",
+    "the aqueducts were built underground to hide them from enemies"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 4,
+   "error_type": null
+  }
+ ]
+}

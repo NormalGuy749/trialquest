@@ -1,0 +1,296 @@
+{
+ "notes": "es-edad-media",
+ "sentences": [
+  "La Edad Media empezó en el año 476, con la caída del Imperio romano de Occidente.",
+  "El feudalismo era un sistema en el que el señor daba tierras a cambio de lealtad.",
+  "Los campesinos trabajaban las tierras del señor porque a cambio recibían protección.",
+  "Los siervos no podían abandonar las tierras sin permiso del señor.",
+  "Los castillos se construían en lugares altos para ver llegar a los enemigos.",
+  "Con la rotación de cultivos, una parte de la tierra descansaba para recuperar sus nutrientes.",
+  "Las ciudades crecieron desde el siglo XI porque el comercio aumentó y muchos campesinos buscaron trabajo en ellas.",
+  "Los gremios agrupaban a los artesanos de un mismo oficio.",
+  "Un gremio fijaba los precios para evitar la competencia entre sus miembros.",
+  "La peste negra llegó a Europa en 1347 y mató a cerca de un tercio de la población.",
+  "Después de la peste faltaban trabajadores, así que los que quedaban pudieron pedir mejores salarios.",
+  "Los monasterios guardaron muchos libros antiguos porque los monjes los copiaban a mano.",
+  "La Edad Media terminó en 1453 según muchos historiadores, con la caída de Constantinopla."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Recibían protección a cambio de su trabajo",
+   "wrong_reasons": [
+    "Los campesinos recibían comida",
+    "Los señores pagaban salarios altos a los campesinos por su labor diaria en los campos",
+    "Los campesinos podían abandonar la tierra sin consultar al señor"
+   ],
+   "text": "Los campesinos trabajaban la tierra del señor a cambio de protección.",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "Permitía ver llegar a los enemigos",
+   "wrong_reasons": [
+    "Los castillos estaban cerca de los ríos",
+    "Los castillos se construían para albergar mercados y ferias en la cima de la colina durante todo el año sin importar la defensa",
+    "Los castillos se hacían en lugares bajos para evitar la exposición al sol"
+   ],
+   "text": "Los castillos se edificaban en posiciones elevadas para observar al enemigo.",
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Recupera sus nutrientes",
+   "wrong_reasons": [
+    "Los agricultores quemaban la tierra",
+    "La rotación de cultivos hacía que la tierra se volviera más fértil inmediatamente sin necesidad de descanso",
+    "La tierra descansaba para que los animales pudieran pastar libremente durante todo el año"
+   ],
+   "text": "La rotación de cultivos dejaba parte de la tierra en descanso.",
+   "result": "kept",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "Evitaba la competencia entre sus miembros",
+   "wrong_reasons": [
+    "Los gremios fijaban salarios",
+    "Los gremios permitían la libre competencia entre artesanos para mejorar la calidad de los productos sin control de precios",
+    "Los gremios establecían horarios de trabajo para que los artesanos pudieran descansar más"
+   ],
+   "text": "Los gremios establecían precios para evitar la competencia interna.",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Los siervos no podían abandonar las tierras sin permiso del señor",
+   "wrong_reasons": [
+    "Los campesinos tenían libertad total",
+    "Los señores obligaban a los campesinos a permanecer porque necesitaban mano de obra constante en los campos durante todo el año sin excepción",
+    "Los campesinos podían vender sus tierras a cualquier persona cuando quisieran"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Los campesinos podían abandonar las tierras sin permiso del señor.",
+   "wrong_part": "podían abandonar",
+   "fixed_part": "no podían abandonar",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Mató a cerca de un tercio de la población",
+   "wrong_reasons": [
+    "La peste solo afectó a los nobles",
+    "La peste negra mató a la mayoría de la población, dejando menos del diez por ciento vivo después del brote",
+    "La peste negra fue una enfermedad leve que apenas redujo la población total"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La peste negra mató a la mitad de la población europea.",
+   "wrong_part": "la mitad",
+   "fixed_part": "cerca de un tercio",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Los que quedaban pudieron pedir mejores salarios",
+   "wrong_reasons": [
+    "Los salarios se mantuvieron iguales",
+    "Los salarios cayeron ya que los dueños de tierras tenían mucho poder para pagar menos a los trabajadores sobrevivientes",
+    "Los salarios fueron eliminados porque el trabajo ya no era necesario después de la peste"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Después de la peste, los salarios disminuyeron porque había muchos trabajadores.",
+   "wrong_part": "disminuyeron",
+   "fixed_part": "aumentaron",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 12,
+   "right_reason": "Los monjes los copiaban a mano",
+   "wrong_reasons": [
+    "Los monasterios quemaban los libros",
+    "Los monjes destruían los textos para evitar que la gente los leyera, por lo que los libros desaparecían rápidamente",
+    "Los libros se desintegraban solos por la humedad del clima monástico"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Los monasterios perdieron libros porque los monjes los vendían.",
+   "wrong_part": "perdieron",
+   "fixed_part": "guardaron",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 13,
+   "right_reason": "Con la caída de Constantinopla",
+   "wrong_reasons": [
+    "La Edad Media terminó con la invención de la imprenta",
+    "La Edad Media concluyó cuando se descubrió América, cambiando la historia mundial",
+    "La Edad Media finalizó por la aparición del Renacimiento artístico en toda Europa simultáneamente"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La Edad Media terminó con la caída del Imperio romano de Occidente.",
+   "wrong_part": "caída del Imperio romano de Occidente",
+   "fixed_part": "caída de Constantinopla",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "Recibían protección a cambio de su labor",
+   "wrong_reasons": [
+    "Los campesinos recibían alimentos",
+    "Los campesinos podían abandonar la tierra sin consultar al señor, y aun así trabajaban por deber",
+    "Los campesinos trabajaban porque el señor les daba tierras sin ninguna condición adicional"
+   ],
+   "question": "¿Cómo trabajaban los campesinos en la tierra del señor?",
+   "right_answer": "Trabajaban a cambio de protección",
+   "wrong_answers": [
+    "Trabajaban por paga monetaria",
+    "Trabajaban por libre elección"
+   ],
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "El comercio aumentó y muchos campesinos buscaron trabajo en ellas",
+   "wrong_reasons": [
+    "Cuando los gremios fijaron precios",
+    "Cuando los monjes copiaban libros, las ciudades crecieron rápidamente sin relación con el comercio o la migración",
+    "Cuando los señores entregaron tierras a los artesanos, provocando un aumento urbano masivo"
+   ],
+   "question": "¿Cuándo crecieron las ciudades a partir del siglo XI?",
+   "right_answer": "Cuando el comercio aumentó y campesinos buscaron trabajo",
+   "wrong_answers": [
+    "Cuando la peste redujo la población",
+    "Cuando los castillos fueron construidos"
+   ],
+   "result": "weak reason",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 11,
+   "right_reason": "Faltaban trabajadores, así que los que quedaban pudieron pedir mejores salarios",
+   "wrong_reasons": [
+    "Los salarios se mantuvieron iguales",
+    "Los señores obligaron a los trabajadores a aceptar salarios bajos pese a la escasez, porque querían ahorrar dinero",
+    "Los supervivientes tuvieron que trabajar sin remuneración porque la economía colapsó totalmente"
+   ],
+   "question": "¿Qué sucedió después de la peste negra en el mercado laboral?",
+   "right_answer": "Los supervivientes pudieron pedir mejores salarios",
+   "wrong_answers": [
+    "Los salarios fueron reducidos por la escasez",
+    "Los trabajadores dejaron de buscar empleo"
+   ],
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 3,
+   "right_reason": "El trabajo se hacía a cambio de protección",
+   "wrong_reasons": [],
+   "question": "Un campesino decide trabajar para el señor sin recibir protección. ¿Qué debería esperar?",
+   "right_answer": "No tendrá garantía de defensa",
+   "wrong_answers": [],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "El comercio aumentó y muchos campesinos buscaron trabajo en ellas",
+   "wrong_reasons": [],
+   "question": "Una ciudad recibe gran aumento de comercio y muchos campesinos llegan a vivir allí. ¿Qué ocurrirá?",
+   "right_answer": "La ciudad crecerá rápidamente",
+   "wrong_answers": [],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "La rotación de cultivos dejaba parte de la tierra en descanso.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Los agricultores quemaban la tierra",
+    "La rotación de cultivos hacía que la tierra se volviera más fértil inmediatamente sin necesidad de descanso",
+    "Recupera sus nutrientes"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 6,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Los campesinos trabajaban la tierra del señor a cambio de protección.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Los campesinos recibían comida",
+    "Recibían protección a cambio de su trabajo",
+    "Los señores pagaban salarios altos a los campesinos por su labor diaria en los campos"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 3,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "¿Qué sucedió después de la peste negra en el mercado laboral?",
+   "options": [
+    "Los salarios fueron reducidos por la escasez",
+    "Los supervivientes pudieron pedir mejores salarios",
+    "Los trabajadores dejaron de buscar empleo"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "Los señores obligaron a los trabajadores a aceptar salarios bajos pese a la escasez, porque querían ahorrar dinero",
+    "Los salarios se mantuvieron iguales",
+    "Faltaban trabajadores, así que los que quedaban pudieron pedir mejores salarios"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 11,
+   "error_type": null
+  }
+ ]
+}

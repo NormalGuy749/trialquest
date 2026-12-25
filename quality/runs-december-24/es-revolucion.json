@@ -1,0 +1,309 @@
+{
+ "notes": "es-revolucion",
+ "sentences": [
+  "La Revolución Francesa empezó en 1789, cuando el pueblo de París asaltó la prisión de la Bastilla.",
+  "El Estado francés estaba casi en quiebra porque había gastado mucho dinero en guerras.",
+  "La nobleza y el clero no pagaban la mayoría de los impuestos, así que casi todo el peso caía sobre el tercer estado.",
+  "El tercer estado incluía a campesinos, artesanos y burgueses, y era la gran mayoría de la población.",
+  "Las malas cosechas de 1788 hicieron subir el precio del pan y aumentaron el descontento.",
+  "La Asamblea Nacional aprobó la Declaración de los Derechos del Hombre y del Ciudadano en agosto de 1789.",
+  "Esta declaración decía que los hombres nacen libres e iguales en derechos, pero no incluía a las mujeres.",
+  "El rey Luis XVI intentó huir en 1791, y desde entonces mucha gente dejó de confiar en él.",
+  "Durante el Terror, el Comité de Salvación Pública ejecutó a miles de personas acusadas de ser enemigas de la Revolución.",
+  "Robespierre dirigió el Comité y acabó también en la guillotina en julio de 1794.",
+  "Napoleón tomó el poder en 1799 con un golpe de Estado y puso fin al periodo revolucionario."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 1,
+   "right_reason": "el asalto marcó el inicio de la Revolución",
+   "wrong_reasons": [
+    "el rey la defendió",
+    "solo los nobles participaron",
+    "la asaltó una milicia extranjera"
+   ],
+   "text": "La Bastilla fue asaltada por el pueblo de París en 1789.",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "las cosechas escasas hicieron subir el costo del pan",
+   "wrong_reasons": [
+    "el gobierno redujo impuestos",
+    "la demanda de carne bajó",
+    "se exportó pan a Inglaterra"
+   ],
+   "text": "El precio del pan aumentó tras las cosechas malas de 1788.",
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "la Asamblea Nacional la adoptó ese mes",
+   "wrong_reasons": [
+    "fue escrita por Robespierre",
+    "se aprobó en 1792",
+    "no incluía derechos civiles"
+   ],
+   "text": "La Declaración de los Derechos del Hombre se aprobó en agosto de 1789.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "el Comité de Salvación Pública acusó a muchos como enemigos",
+   "wrong_reasons": [
+    "solo nobles fueron ejecutados",
+    "las ejecuciones fueron voluntarias",
+    "el rey ordenó las ejecuciones"
+   ],
+   "text": "Durante el Terror se ejecutaron miles de personas.",
+   "result": "kept",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 1,
+   "right_reason": "el asalto ocurrió en 1789",
+   "wrong_reasons": [
+    "el asalto fue en 1791",
+    "la toma nunca ocurrió",
+    "la Bastilla fue demolida antes"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La Revolución Francesa comenzó en 1790 cuando se tomó la Bastilla.",
+   "wrong_part": "1790",
+   "fixed_part": "1789",
+   "result": "weak reason",
+   "final_sentence": 1,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 3,
+   "right_reason": "nobleza y clero estaban exentos",
+   "wrong_reasons": [
+    "el clero pagaba más",
+    "la nobleza pagaba todos los impuestos",
+    "el tercer estado pagaba menos impuestos que la nobleza"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "La nobleza pagaba la mayoría de los impuestos, mientras el clero no pagaba ninguno.",
+   "wrong_part": "nobleza",
+   "fixed_part": "clero",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 2,
+   "right_reason": "el gasto en guerras provocó la quiebra",
+   "wrong_reasons": [
+    "la quiebra motivó guerras",
+    "el Estado no gastaba en guerras",
+    "las guerras fueron para salvar la economía"
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "El Estado francés gastó mucho en guerras porque estaba casi en quiebra.",
+   "wrong_part": "porque",
+   "fixed_part": "para",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "solo los compradores de pan notaron aumento",
+   "wrong_reasons": [
+    "solo la nobleza pagó más",
+    "el precio del pan bajó después",
+    "el aumento afectó a toda la población igualmente"
+   ],
+   "error_type": "MISSING_CONDITION",
+   "text": "Todas las personas en Francia vieron subir el precio del pan por las cosechas de 1788.",
+   "wrong_part": "Todas",
+   "fixed_part": "Muchos",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "el comité ejecutaba sin juicios formales",
+   "wrong_reasons": [
+    "el comité tenía jueces electos",
+    "se respetaban los derechos humanos",
+    "las decisiones eran aprobadas por el rey"
+   ],
+   "error_type": "FALSE_ANALOGY",
+   "text": "El Comité de Salvación Pública funcionaba como un tribunal moderno de justicia.",
+   "wrong_part": "como",
+   "fixed_part": "no como",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": true
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 2,
+   "right_reason": "las guerras consumieron gran parte del presupuesto",
+   "wrong_reasons": [
+    "pobreza general",
+    "rebeliones internas",
+    "inflación provocada por la monarquía"
+   ],
+   "question": "¿Qué provocó que el Estado francés estuviera casi en quiebra?",
+   "right_answer": "Gastó mucho dinero en guerras",
+   "wrong_answers": [
+    "La escasez de alimentos",
+    "La falta de apoyo del clero"
+   ],
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "nobleza y clero no pagaban la mayoría de los impuestos",
+   "wrong_reasons": [
+    "clero pagaba mucho",
+    "el tercer estado estaba exento",
+    "todos los grupos pagaban igual"
+   ],
+   "question": "¿Cómo se distribuyó la carga impositiva en la Francia pre‑revolucionaria?",
+   "right_answer": "Cayó mayormente sobre el tercer estado",
+   "wrong_answers": [
+    "Solo la nobleza pagaba",
+    "El rey pagaba todo"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 5,
+   "right_reason": "las cosechas escasas elevaron el costo del pan",
+   "wrong_reasons": [
+    "más alimentos disponibles",
+    "reducción de impuestos",
+    "mejoras en la agricultura"
+   ],
+   "question": "¿Qué efecto tuvieron las malas cosechas de 1788?",
+   "right_answer": "Subió el precio del pan",
+   "wrong_answers": [
+    "Disminuyó la producción textil",
+    "Aumentó el salario de los artesanos"
+   ],
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 2,
+   "right_reason": "el gasto militar agota los fondos del Estado",
+   "wrong_reasons": [
+    "las guerras generan ingresos",
+    "el impuesto sobre la tierra cubrirá todo",
+    "el comercio internacional compensará los gastos"
+   ],
+   "question": "Un gobernante gasta enormes sumas en una guerra prolongada. ¿Qué debería esperar para su tesoro?",
+   "right_answer": "Quedará casi en quiebra",
+   "wrong_answers": [
+    "Aumentará la prosperidad",
+    "No afectará las finanzas"
+   ],
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 5,
+   "right_reason": "las cosechas escasas elevaron el costo del pan",
+   "wrong_reasons": [
+    "más producción de trigo",
+    "reducción de la demanda",
+    "política monetaria expansiva"
+   ],
+   "question": "Un campesino ve subir el precio del pan después de una cosecha fallida. ¿Qué causa directa tiene ese aumento?",
+   "right_answer": "Las malas cosechas de 1788",
+   "wrong_answers": [
+    "El aumento de salarios",
+    "La disminución de impuestos"
+   ],
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Durante el Terror se ejecutaron miles de personas.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "el rey ordenó las ejecuciones",
+    "las ejecuciones fueron voluntarias",
+    "el Comité de Salvación Pública acusó a muchos como enemigos"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 9,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "¿Cómo se distribuyó la carga impositiva en la Francia pre-revolucionaria?",
+   "options": [
+    "Solo la nobleza pagaba",
+    "El rey pagaba todo",
+    "Cayó mayormente sobre el tercer estado"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "clero pagaba mucho",
+    "nobleza y clero no pagaban la mayoría de los impuestos",
+    "el tercer estado estaba exento"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 3,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Un gobernante gasta enormes sumas en una guerra prolongada. ¿Qué debería esperar para su tesoro?",
+   "options": [
+    "No afectará las finanzas",
+    "Aumentará la prosperidad",
+    "Quedará casi en quiebra"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "el comercio internacional compensará los gastos",
+    "el gasto militar agota los fondos del Estado",
+    "las guerras generan ingresos"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 2,
+   "error_type": null
+  }
+ ]
+}

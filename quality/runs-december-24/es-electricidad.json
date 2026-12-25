@@ -1,0 +1,348 @@
+{
+ "notes": "es-electricidad",
+ "sentences": [
+  "La corriente eléctrica es el movimiento de electrones por un conductor.",
+  "La tensión se mide en voltios y la intensidad se mide en amperios.",
+  "El cobre se usa en los cables porque sus electrones se mueven con facilidad.",
+  "El plástico cubre los cables porque es aislante y evita que la corriente llegue a las personas.",
+  "La ley de Ohm dice que la intensidad es igual a la tensión dividida entre la resistencia.",
+  "Si la resistencia aumenta y la tensión no cambia, la intensidad baja.",
+  "En un circuito en serie, si una bombilla se funde, las demás se apagan porque el camino de la corriente se corta.",
+  "En un circuito en paralelo, cada bombilla tiene su propio camino, así que las demás siguen encendidas.",
+  "Las casas usan circuitos en paralelo para que cada aparato funcione por separado.",
+  "El fusible se funde cuando pasa demasiada corriente, y así protege la instalación.",
+  "El diferencial corta la corriente cuando detecta una fuga, para proteger a las personas.",
+  "En España, los enchufes de las casas dan 230 voltios.",
+  "Un cable fino se calienta más que uno grueso, porque tiene más resistencia."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "La ley de Ohm establece esa relación",
+   "wrong_reasons": [
+    "La tensión se mide en voltios",
+    "La resistencia se mide en ohmios",
+    "La intensidad se mide en amperios y varía con la corriente"
+   ],
+   "text": "La intensidad se calcula dividiendo la tensión entre la resistencia.",
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "Más resistencia reduce la corriente",
+   "wrong_reasons": [
+    "La intensidad sube",
+    "La tensión cae",
+    "La resistencia se vuelve cero"
+   ],
+   "text": "Si la resistencia aumenta sin cambiar la tensión, la intensidad disminuye.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "Protegen la instalación al romper el circuito",
+   "wrong_reasons": [
+    "Se funden por alta tensión",
+    "Se funden por baja resistencia",
+    "Se funden al cortar la corriente"
+   ],
+   "text": "Los fusibles se funden cuando la corriente es excesiva.",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 11,
+   "right_reason": "Así evitan peligros para las personas",
+   "wrong_reasons": [
+    "Cortan por sobrecarga",
+    "Cortan por alta temperatura",
+    "Cortan cuando la tensión es alta"
+   ],
+   "text": "Los diferenciales cortan la corriente ante una fuga.",
+   "result": "kept",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 3,
+   "right_reason": "Los electrones se mueven con facilidad en el cobre",
+   "wrong_reasons": [
+    "El cobre es un aislante",
+    "El cobre es más rígido que el plástico",
+    "El cobre se elige por su color brillante"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Los cables de cobre se usan porque son más baratos que el plástico.",
+   "wrong_part": "más baratos",
+   "fixed_part": "tienen baja resistencia",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "Es aislante y evita contactos peligrosos",
+   "wrong_reasons": [
+    "El plástico conduce la electricidad",
+    "El plástico aumenta la resistencia",
+    "El plástico sirve para enfriar los cables"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "El plástico cubre los cables para que la corriente sea más fuerte.",
+   "wrong_part": "más fuerte",
+   "fixed_part": "no llegue a las personas",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": true
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "El camino de la corriente se corta al fundirse una bombilla",
+   "wrong_reasons": [
+    "La corriente busca otro camino",
+    "La bombilla fundida aumenta la tensión",
+    "Las demás bombillas reciben menos resistencia"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "En un circuito en serie, si una bombilla se funde, las demás se encienden.",
+   "wrong_part": "se encienden",
+   "fixed_part": "se apagan",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "Cada bombilla tiene su propio camino de corriente",
+   "wrong_reasons": [
+    "La corriente se redistribuye a las demás",
+    "La bombilla fundida corta el circuito completo",
+    "La tensión cae en todo el sistema"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "En un circuito en paralelo, si una bombilla se funde, todas las demás también se apagan.",
+   "wrong_part": "también se apagan",
+   "fixed_part": "siguen encendidas",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 13,
+   "right_reason": "Más resistencia genera más calor",
+   "wrong_reasons": [
+    "Los cables finos conducen mejor",
+    "Los cables gruesos son aislantes",
+    "La resistencia no afecta al calor"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Un cable fino se calienta menos que uno grueso porque tiene menos resistencia.",
+   "wrong_part": "menos",
+   "fixed_part": "más",
+   "result": "kept",
+   "final_sentence": 13,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "El camino de la corriente se corta",
+   "wrong_reasons": [
+    "La corriente aumenta",
+    "El circuito mantiene la tensión",
+    "La resistencia total disminuye"
+   ],
+   "question": "¿Qué ocurre cuando una bombilla se funde en un circuito en serie?",
+   "right_answer": "Se apagan las demás bombillas",
+   "wrong_answers": [
+    "Se encienden las demás bombillas",
+    "La corriente se desvía a otro circuito"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 11,
+   "right_reason": "Detecta una fuga y corta el flujo",
+   "wrong_reasons": [
+    "El diferencial mide la resistencia",
+    "El diferencial regula la intensidad",
+    "El diferencial controla la temperatura"
+   ],
+   "question": "¿Cómo protege el diferencial a las personas?",
+   "right_answer": "Cortando la corriente en una fuga",
+   "wrong_answers": [
+    "Aumentando la tensión",
+    "Desconectando el fusible"
+   ],
+   "result": "weak reason",
+   "final_sentence": 11,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 13,
+   "right_reason": "Tiene más resistencia",
+   "wrong_reasons": [
+    "El grosor no afecta al calor",
+    "La corriente es idéntica en ambos",
+    "La resistencia es la misma en cualquier diámetro"
+   ],
+   "question": "¿Qué diferencia hay entre cables finos y gruesos al calentarse?",
+   "right_answer": "El cable fino se calienta más",
+   "wrong_answers": [
+    "El cable grueso se calienta más",
+    "Ambos se calientan igual"
+   ],
+   "result": "kept",
+   "final_sentence": 13,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 8,
+   "right_reason": "Cada una tiene su propio camino",
+   "wrong_reasons": [
+    "El circuito pierde tensión",
+    "La corriente se redistribuye",
+    "La resistencia total aumenta"
+   ],
+   "question": "Al conectar una bombilla fundida en un circuito en paralelo, ¿qué debería pasar con las otras bombillas?",
+   "right_answer": "Seguirán encendidas",
+   "wrong_answers": [
+    "Se apagarán todas",
+    "Se reducirán su intensidad"
+   ],
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 13,
+   "right_reason": "Tiene más resistencia",
+   "wrong_reasons": [
+    "El cobre es siempre aislante",
+    "El grosor no influye en la temperatura",
+    "La tensión se reduce al usar cobre fino"
+   ],
+   "question": "Si se usa un cable de cobre muy delgado para una toma de 230 V, ¿qué puede suceder?",
+   "right_answer": "El cable se calentará más",
+   "wrong_answers": [
+    "El cable no conducirá corriente",
+    "El cable enfriará la instalación"
+   ],
+   "result": "kept",
+   "final_sentence": 13,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Los fusibles se funden cuando la corriente es excesiva.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Se funden al cortar la corriente",
+    "Se funden por alta tensión",
+    "Protegen la instalación al romper el circuito"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 10,
+   "error_type": null
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Los diferenciales cortan la corriente ante una fuga.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Así evitan peligros para las personas",
+    "Cortan por sobrecarga",
+    "Cortan cuando la tensión es alta"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 11,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "¿Qué ocurre cuando una bombilla se funde en un circuito en serie?",
+   "options": [
+    "La corriente se desvía a otro circuito",
+    "Se apagan las demás bombillas",
+    "Se encienden las demás bombillas"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "La corriente aumenta",
+    "El circuito mantiene la tensión",
+    "El camino de la corriente se corta"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 7,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_MISTAKE",
+   "prompt": "El plástico cubre los cables para que la corriente sea más fuerte.",
+   "options": [
+    "El plástico",
+    "cubre los cables",
+    "para que la",
+    "corriente sea",
+    "más fuerte."
+   ],
+   "right_option": 4,
+   "reasons": [
+    "El plástico aumenta la resistencia",
+    "El plástico sirve para enfriar los cables",
+    "Es aislante y evita contactos peligrosos"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 4,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Si se usa un cable de cobre muy delgado para una toma de 230 V, ¿qué puede suceder?",
+   "options": [
+    "El cable se calentará más",
+    "El cable enfriará la instalación",
+    "El cable no conducirá corriente"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "La tensión se reduce al usar cobre fino",
+    "Tiene más resistencia",
+    "El grosor no influye en la temperatura"
+   ],
+   "right_reason": 1,
+   "source_sentence_id": 13,
+   "error_type": null
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "notes": "en-sleep",
+ "sentences": [
+  "A teenager needs between 8 and 10 hours of sleep each night.",
+  "During deep sleep, the body repairs muscles and releases growth hormone.",
+  "REM sleep is the phase with the most vivid dreams.",
+  "In REM sleep the muscles are almost paralysed, so that we do not act out our dreams.",
+  "Sleep helps memory because the brain repeats and stores what it learned during the day.",
+  "The hormone melatonin tells the body that it is time to sleep.",
+  "Bright light at night delays sleep, because it stops the release of melatonin.",
+  "Caffeine keeps us awake because it blocks adenosine, the substance that makes us feel tired.",
+  "Half of the caffeine is still in the body about five hours after a coffee.",
+  "The body clock of teenagers runs later, so they feel sleepy later at night.",
+  "A short nap of 20 minutes helps more than a long one, because we wake up before deep sleep starts.",
+  "Each cycle of sleep lasts about 90 minutes."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "growth hormone is released then",
+   "wrong_reasons": [
+    "muscles grow quickly",
+    "the body builds new bones during deep sleep because it is quiet and safe for growth",
+    "deep sleep creates new skin cells, so the body can heal wounds faster and stronger"
+   ],
+   "text": "During deep sleep the body repairs muscles.",
+   "result": "kept",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 3,
+   "right_reason": "it is the REM phase",
+   "wrong_reasons": [
+    "dreams are rare",
+    "REM phase makes the brain produce bright colors, allowing memory of scenes to stay longer and feel more realistic for the whole day",
+    "the brain in REM stores data, so the dreams become clearer and easier to remember when you wake up in the morning"
+   ],
+   "text": "REM sleep contains the most vivid dreams.",
+   "result": "weak reason",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 5,
+   "right_reason": "brain stores what was learned",
+   "wrong_reasons": [
+    "memory fades fast",
+    "the brain rewrites all information, which erases old facts and replaces them with new ideas that are more useful for future tasks",
+    "sleep allows the brain to delete unnecessary details, so the mind can focus on important events and ignore minor distractions during the night"
+   ],
+   "text": "Sleep improves memory by repeating daily learning.",
+   "result": "weak reason",
+   "final_sentence": 5,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 9,
+   "right_reason": "caffeine half stays in body",
+   "wrong_reasons": [
+    "caffeine disappears quickly",
+    "the body metabolizes caffeine slowly, keeping most of it for a whole day and making you feel jittery long after drinking coffee",
+    "caffeine is stored in muscles, so even after five hours the concentration is high enough to affect heart rate and concentration for many more hours"
+   ],
+   "text": "Half of caffeine remains after about five hours.",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 1,
+   "right_reason": "needs are between 8 and 10 hours",
+   "wrong_reasons": [
+    "six hours enough",
+    "most teens feel rested after a short night because their bodies adjust to school schedules and early classes that demand less rest",
+    "sleeping less than seven hours improves focus, so teenagers should aim for six hours to stay alert during exams and sports activities"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Teenagers need exactly 6 hours of sleep each night.",
+   "wrong_part": "exactly 6 hours",
+   "fixed_part": "between 8 and 10 hours",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 4,
+   "right_reason": "paralysis prevents acting out dreams",
+   "wrong_reasons": [
+    "muscles move freely",
+    "REM paralysis is weak, letting the body move slightly so dreams can be expressed physically without harming the sleeper",
+    "the brain sends signals to keep muscles toned during REM, which helps maintain strength and prevents atrophy over long sleeping periods"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "During REM sleep the muscles are fully active.",
+   "wrong_part": "fully active",
+   "fixed_part": "almost paralysed",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "melatonin signals sleep time",
+   "wrong_reasons": [
+    "keeps you alert",
+    "melatonin rises in the morning, making you feel energetic and ready for the day’s tasks and activities",
+    "the hormone encourages the brain to process information quickly, so staying awake becomes easier and mental performance improves throughout the night"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Melatonin tells the body to stay awake.",
+   "wrong_part": "stay awake",
+   "fixed_part": "that it is time to sleep",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 8,
+   "right_reason": "caffeine blocks adenosine causing alertness",
+   "wrong_reasons": [
+    "causes drowsiness",
+    "caffeine boosts adenosine levels, which relaxes the nervous system and makes you feel calm and ready for rest after drinking coffee",
+    "the substance interacts with brain receptors to slow heart rate, lower blood pressure and create a feeling of relaxation that helps you fall asleep faster"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Caffeine makes us sleepy because it increases adenosine.",
+   "wrong_part": "makes us sleepy",
+   "fixed_part": "keeps us awake",
+   "result": "kept",
+   "final_sentence": 8,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 10,
+   "right_reason": "body clock runs later for teens",
+   "wrong_reasons": [
+    "sleep early",
+    "their internal rhythm shifts forward, so they become tired around dinner time and need to go to bed before homework begins",
+    "teenagers’ circadian cycle speeds up, making them naturally want to rise at sunrise and finish schoolwork before the afternoon classes start"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "Teenagers feel sleepy early in the evening.",
+   "wrong_part": "early in the evening",
+   "fixed_part": "later at night",
+   "result": "kept",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "so we do not act out dreams",
+   "wrong_reasons": [
+    "muscles move",
+    "paralysis stops movement, so dreams stay in mind and do not cause injury while sleeping at night",
+    "the brain disables motor signals, preventing any physical response to dream imagery and protecting the sleeper from accidental harm"
+   ],
+   "question": "What happens to muscles during REM sleep?",
+   "right_answer": "They are almost paralysed",
+   "wrong_answers": [
+    "They become very strong",
+    "They contract rapidly"
+   ],
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "it stops melatonin release",
+   "wrong_reasons": [
+    "light helps",
+    "bright light stimulates melatonin, which speeds up the sleep process and makes you fall asleep faster when it is dark outside",
+    "exposure to illumination at night tells the brain to release more hormones, causing the body to feel sleepy earlier and improve overall sleep quality"
+   ],
+   "question": "What effect does bright light at night have on sleep?",
+   "right_answer": "It delays sleep",
+   "wrong_answers": [
+    "It makes sleep deeper",
+    "It increases REM cycles"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 11,
+   "right_reason": "we wake up before deep sleep",
+   "wrong_reasons": [
+    "long nap better",
+    "short naps keep you in deep sleep, which improves memory but makes you feel groggy after waking up from the nap period",
+    "the body uses a brief rest to complete full sleep cycles, so staying asleep longer is unnecessary and can cause disorientation when returning to daily activities"
+   ],
+   "question": "When is a short nap more helpful than a long one?",
+   "right_answer": "Before deep sleep starts",
+   "wrong_answers": [
+    "After deep sleep ends",
+    "During REM sleep"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 7,
+   "right_reason": "bright light stops melatonin",
+   "wrong_reasons": [
+    "they fall asleep quickly",
+    "the light triggers hormone release that speeds up sleep onset, making the teenager feel sleepy earlier than usual",
+    "exposure to illumination at night tells the brain to increase alertness, so the teen will wake up refreshed and ready for school the next day"
+   ],
+   "question": "A teenager stays up late watching a bright screen. What should they expect?",
+   "right_answer": "Their sleep will be delayed",
+   "wrong_answers": [],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 11,
+   "right_reason": "nap ends before deep sleep",
+   "wrong_reasons": [
+    "they feel groggy",
+    "the caffeine forces the body into deep sleep, causing a heavy feeling after waking and reducing the benefits of a short nap",
+    "the stimulant blocks adenosine, preventing any restorative processes, so the short rest becomes ineffective and leaves the person more tired than before"
+   ],
+   "question": "Someone drinks coffee and then takes a 20‑minute nap. What should they expect?",
+   "right_answer": "The nap will still be refreshing",
+   "wrong_answers": [],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "Teenagers feel sleepy early in the evening.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "body clock runs later for teens",
+    "sleep early",
+    "teenagers’ circadian cycle speeds up, making them naturally want to rise at sunrise and finish schoolwork before the afternoon classes start"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 10,
+   "error_type": "WRONG_FACT"
+  },
+  {
+   "kind": "TRUE_FALSE",
+   "prompt": "During deep sleep the body repairs muscles.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "the body builds new bones during deep sleep because it is quiet and safe for growth",
+    "muscles grow quickly",
+    "growth hormone is released then"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 2,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "What happens to muscles during REM sleep?",
+   "options": [
+    "They contract rapidly",
+    "They become very strong",
+    "They are almost paralysed"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "so we do not act out dreams",
+    "the brain disables motor signals, preventing any physical response to dream imagery and protecting the sleeper from accidental harm",
+    "muscles move"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 4,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "What effect does bright light at night have on sleep?",
+   "options": [
+    "It makes sleep deeper",
+    "It delays sleep",
+    "It increases REM cycles"
+   ],
+   "right_option": 1,
+   "reasons": [
+    "exposure to illumination at night tells the brain to release more hormones, causing the body to feel sleepy earlier and improve overall sleep quality",
+    "light helps",
+    "it stops melatonin release"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 7,
+   "error_type": null
+  },
+  {
+   "kind": "FIND_FALSE",
+   "prompt": "",
+   "options": [
+    "Sleep improves memory by repeating daily learning.",
+    "Half of caffeine remains after about five hours.",
+    "Caffeine makes us sleepy because it increases adenosine."
+   ],
+   "right_option": 2,
+   "reasons": [
+    "caffeine blocks adenosine causing alertness",
+    "the substance interacts with brain receptors to slow heart rate, lower blood pressure and create a feeling of relaxation that helps you fall asleep faster",
+    "causes drowsiness"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 8,
+   "error_type": "WRONG_FACT"
+  }
+ ]
+}

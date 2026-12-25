@@ -1,0 +1,309 @@
+{
+ "notes": "it-inflazione",
+ "sentences": [
+  "L'inflazione è l'aumento generale dei prezzi in un periodo di tempo.",
+  "Quando i prezzi salgono, con lo stesso denaro si comprano meno cose.",
+  "Se la domanda cresce più della produzione, i prezzi aumentano perché i prodotti non bastano per tutti.",
+  "Anche un aumento del costo dell'energia fa salire i prezzi, perché produrre e trasportare costa di più.",
+  "La banca centrale alza i tassi di interesse per frenare l'inflazione.",
+  "Con i tassi alti, chiedere un prestito costa di più e le famiglie spendono meno.",
+  "Chi ha un debito a tasso fisso è avvantaggiato dall'inflazione, perché restituisce denaro che vale meno.",
+  "Chi tiene i risparmi in contanti perde potere d'acquisto.",
+  "La deflazione è il contrario: i prezzi scendono in modo generale.",
+  "La deflazione è pericolosa perché le persone rimandano gli acquisti e le aziende vendono meno."
+ ],
+ "items": [
+  {
+   "group": "true_statements",
+   "source_sentence_id": 2,
+   "right_reason": "con lo stesso denaro si comprano meno cose",
+   "wrong_reasons": [
+    "Il denaro vale di più",
+    "L'inflazione aumenta la quantità di beni disponibili per tutti i consumatori, perciò il potere d'acquisto cresce",
+    "Quando i prezzi salgono, le famiglie possono acquistare più beni di lusso grazie alla maggiore spesa"
+   ],
+   "text": "L'inflazione riduce il potere d'acquisto del denaro.",
+   "result": "weak reason",
+   "final_sentence": 2,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 6,
+   "right_reason": "con i tassi alti, chiedere un prestito costa di più",
+   "wrong_reasons": [
+    "Tassi alti",
+    "I tassi alti abbassano il costo dei prestiti perché le banche vogliono più clienti",
+    "Quando i tassi aumentano, le banche offrono sconti sui prestiti per stimolare la domanda"
+   ],
+   "text": "Tassi di interesse alti rendono i prestiti più costosi.",
+   "result": "weak reason",
+   "final_sentence": 6,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 10,
+   "right_reason": "le persone rimandano gli acquisti e le aziende vendono meno",
+   "wrong_reasons": [
+    "Rimandano acquisti",
+    "Durante la deflazione, i consumatori acquistano subito per approfittare dei prezzi più bassi",
+    "Le aziende aumentano la produzione perché la deflazione spinge la domanda verso l'alto"
+   ],
+   "text": "La deflazione induce le persone a rimandare gli acquisti.",
+   "result": "weak reason",
+   "final_sentence": 10,
+   "can_find_mistake": false
+  },
+  {
+   "group": "true_statements",
+   "source_sentence_id": 4,
+   "right_reason": "produrre e trasportare costa di più",
+   "wrong_reasons": [
+    "Energia più cara",
+    "Il costo dell'energia influisce solo sui prezzi dell'elettricità domestica, non sui prodotti",
+    "Quando l'energia costa di più, le imprese riducono i prezzi per mantenere le vendite"
+   ],
+   "text": "L’aumento del costo energetico fa crescere i prezzi dei prodotti.",
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 1,
+   "right_reason": "è l'aumento generale dei prezzi",
+   "wrong_reasons": [
+    "Aumento dei salari",
+    "L'inflazione riguarda solo i salari, non i prezzi dei beni",
+    "Quando i salari crescono, l'inflazione diminuisce perché le famiglie spendono meno"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "L'inflazione è l'aumento dei salari in un periodo di tempo.",
+   "wrong_part": "aumento dei salari",
+   "fixed_part": "aumento generale dei prezzi",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 5,
+   "right_reason": "alza i tassi di interesse per frenare l'inflazione",
+   "wrong_reasons": [
+    "Abbassa i tassi",
+    "Abbassare i tassi riduce l'inflazione perché i prestiti diventano più costosi",
+    "Quando la banca centrale abbassa i tassi, le famiglie spendono meno, frenando l'inflazione"
+   ],
+   "error_type": "TERM_CONFUSION",
+   "text": "La banca centrale abbassa i tassi per frenare l'inflazione.",
+   "wrong_part": "abbassa",
+   "fixed_part": "alza",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 6,
+   "right_reason": "con i tassi alti, le famiglie spendono meno",
+   "wrong_reasons": [
+    "Spendono di più",
+    "Tassi alti aumentano la spesa perché le famiglie vogliono compensare il costo dei prestiti",
+    "Con i tassi alti, le famiglie aumentano gli acquisti per sfruttare gli interessi elevati"
+   ],
+   "error_type": "INVERTED_DIRECTION",
+   "text": "Le famiglie spendono di più quando i tassi sono alti.",
+   "wrong_part": "spendono di più",
+   "fixed_part": "spendono meno",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 9,
+   "right_reason": "i prezzi scendono in modo generale",
+   "wrong_reasons": [
+    "Fa salire",
+    "Durante la deflazione, i prezzi aumentano perché le imprese riducono la produzione",
+    "La deflazione porta a prezzi più alti poiché i consumatori acquistano più rapidamente"
+   ],
+   "error_type": "WRONG_FACT",
+   "text": "La deflazione fa salire i prezzi.",
+   "wrong_part": "fa salire",
+   "fixed_part": "fa scendere",
+   "result": "weak reason",
+   "final_sentence": 9,
+   "can_find_mistake": false
+  },
+  {
+   "group": "false_statements",
+   "source_sentence_id": 7,
+   "right_reason": "restituisce denaro che vale meno",
+   "wrong_reasons": [
+    "Riduce i debiti",
+    "Le banche alzano i tassi per diminuire il valore dei debiti esistenti",
+    "Quando le banche aumentano i tassi, tutti i debiti vengono cancellati perché il denaro perde valore"
+   ],
+   "error_type": "CORRELATION_VS_CAUSATION",
+   "text": "L'inflazione riduce i debiti perché le banche aumentano i tassi.",
+   "wrong_part": "riduce i debiti",
+   "fixed_part": "avvantaggia chi ha debito a tasso fisso",
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 3,
+   "right_reason": "i prodotti non bastano per tutti",
+   "wrong_reasons": [
+    "Domanda diminuisce",
+    "La produzione cresce più della domanda, quindi il mercato si equilibra",
+    "I consumatori risparmiano di più quando la domanda è alta, perciò i prezzi restano stabili"
+   ],
+   "question": "Cosa succede quando la domanda supera la produzione?",
+   "right_answer": "I prezzi aumentano",
+   "wrong_answers": [
+    "La produzione aumenta",
+    "I salari diminuiscono"
+   ],
+   "result": "kept",
+   "final_sentence": 3,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 4,
+   "right_reason": "produrre e trasportare costa di più",
+   "wrong_reasons": [
+    "Energia più cara",
+    "Il costo dell'energia influisce solo sui costi di produzione, non sui prezzi finali",
+    "Quando l'energia costa di più, le aziende riducono le spese pubblicitarie, perciò i prezzi restano invariati"
+   ],
+   "question": "Cosa provoca l’aumento dei prezzi quando il costo dell'energia sale?",
+   "right_answer": "I prezzi aumentano",
+   "wrong_answers": [
+    "Le esportazioni crescono",
+    "Il consumo diminuisce"
+   ],
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  },
+  {
+   "group": "questions",
+   "source_sentence_id": 7,
+   "right_reason": "restituisce denaro che vale meno",
+   "wrong_reasons": [
+    "Debito variabile",
+    "Il debitore paga più interesse perché l'inflazione aumenta il valore del denaro",
+    "Chi ha debito a tasso fisso perde valore perché le rate diventano più costose con l'inflazione"
+   ],
+   "question": "Chi beneficia dell’inflazione se ha un debito a tasso fisso?",
+   "right_answer": "Chi ha un debito a tasso fisso",
+   "wrong_answers": [
+    "Chi risparmia in contanti",
+    "Chi ha un mutuo variabile"
+   ],
+   "result": "kept",
+   "final_sentence": 7,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 3,
+   "right_reason": "i prodotti sono più dei clienti",
+   "wrong_reasons": [
+    "Domanda stabile",
+    "Quando la produzione supera la domanda, i prezzi salgono per effetto di scarsità",
+    "Un aumento della produzione porta sempre a un aumento dei prezzi, indipendentemente dalla domanda"
+   ],
+   "question": "Un'azienda aumenta la produzione ma la domanda resta stabile. Cosa dovrebbe aspettarsi?",
+   "right_answer": "I prezzi non salgono",
+   "wrong_answers": [
+    "I prezzi salgono",
+    "Le vendite diminuiscono"
+   ],
+   "result": "dropped",
+   "final_sentence": null,
+   "can_find_mistake": false
+  },
+  {
+   "group": "what_ifs",
+   "source_sentence_id": 4,
+   "right_reason": "produrre e trasportare costa di più",
+   "wrong_reasons": [
+    "Energia più cara",
+    "Il costo dell'energia influenza solo i costi di trasporto, non i prezzi dei beni",
+    "Un aumento dell'energia riduce i costi di produzione perché le aziende investono in risparmio energetico"
+   ],
+   "question": "Il prezzo dell'energia raddoppia. Cosa succederà ai prezzi dei beni?",
+   "right_answer": "Saliranno",
+   "wrong_answers": [
+    "Scenderanno",
+    "Rimarranno invariati"
+   ],
+   "result": "kept",
+   "final_sentence": 4,
+   "can_find_mistake": false
+  }
+ ],
+ "game": [
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Cosa succede quando la domanda supera la produzione?",
+   "options": [
+    "I prezzi aumentano",
+    "I salari diminuiscono",
+    "La produzione aumenta"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "i prodotti non bastano per tutti",
+    "I consumatori risparmiano di più quando la domanda è alta, perciò i prezzi restano stabili",
+    "Domanda diminuisce"
+   ],
+   "right_reason": 0,
+   "source_sentence_id": 3,
+   "error_type": null
+  },
+  {
+   "kind": "BEST_ANSWER",
+   "prompt": "Chi beneficia dell’inflazione se ha un debito a tasso fisso?",
+   "options": [
+    "Chi risparmia in contanti",
+    "Chi ha un mutuo variabile",
+    "Chi ha un debito a tasso fisso"
+   ],
+   "right_option": 2,
+   "reasons": [
+    "Debito variabile",
+    "Chi ha debito a tasso fisso perde valore perché le rate diventano più costose con l'inflazione",
+    "restituisce denaro che vale meno"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 7,
+   "error_type": null
+  },
+  {
+   "kind": "WHAT_IF",
+   "prompt": "Il prezzo dell'energia raddoppia. Cosa succederà ai prezzi dei beni?",
+   "options": [
+    "Saliranno",
+    "Scenderanno",
+    "Rimarranno invariati"
+   ],
+   "right_option": 0,
+   "reasons": [
+    "Un aumento dell'energia riduce i costi di produzione perché le aziende investono in risparmio energetico",
+    "Energia più cara",
+    "produrre e trasportare costa di più"
+   ],
+   "right_reason": 2,
+   "source_sentence_id": 4,
+   "error_type": null
+  }
+ ]
+}
