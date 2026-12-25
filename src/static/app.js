@@ -522,7 +522,7 @@ function home() {
           ? el("div", { class: "actions" }, paused.map((left) => secondary(t("Keep going with {name}", { name: left.name }), () => resume(left))))
           : played.length > 0 && secondary(t("Play {name} again", { name: played[0].name }), played[0].onclick),
         el("p", { class: "alert", role: "alert" }, homeError),
-        el("p", { class: "links" }, link("Or pick a ready-made deck ↓", showDecks), !todays && link("Have an exam? Set the date", () => openTutorial(1))),
+        el("p", { class: "links" }, link("Or pick a ready-made deck", showDecks), !todays && link("Have an exam? Set the date", () => openTutorial(1))),
       ),
       chameleon("idle", "sit"),
     ),
@@ -2000,7 +2000,8 @@ function board({ big, hint, below }) {
 }
 
 const mark = (kind) => el("span", { class: `mark ${kind}`, "aria-hidden": "true" }, icon({ good: "tick", half: "almost", bad: "close" }[kind]));
-const isShort = (text) => text.length < 8 && "short";
+// "Verdadero" is longer, but it must be as big as "True".
+const isShort = (text) => (text.length < 8 || TRUE_OR_FALSE.some((word) => t(word) === text)) && "short";
 // The cards of a hand have all the same letter size.
 const handClass = (texts) => ["pc", texts.every(isShort) && "short"].filter(Boolean).join(" ");
 
