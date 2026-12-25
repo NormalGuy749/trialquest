@@ -6,6 +6,8 @@ TrialQuest turns study notes into a short game. Every question has two steps: yo
 
 Built by one student for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/), in the **AI + Education** category.
 
+**Watch the video (2:30): [youtu.be/kivc-WkUPik](https://youtu.be/kivc-WkUPik)**
+
 **Play it now: [trialquest.onrender.com](https://trialquest.onrender.com)**. No account needed. It runs on a free server that sleeps when nobody visits, so the first load can take about a minute. The website that presents the game is at [trialquest-home.onrender.com](https://trialquest-home.onrender.com).
 
 ![The student has answered right, and the chameleon now asks for the reason, in the student's own words](screenshots/round.png)
